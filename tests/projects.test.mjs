@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {budget} from '../projects/reliability.mjs';
+import {review} from '../projects/access-review.mjs';
+const person = {id:'a',active:true,roles:['Viewer']};
+const grant = {id:'a',role:'Viewer'};
+test('allowed grant is omitted',()=>assert.deepEqual(review([person],[grant]),[]));
+test('one finding per distinct grant',()=>assert.deepEqual(review([], [grant,grant]),[{...grant,issue:'Missing owner'}]));
+test('inactive owner takes priority',()=>assert.equal(review([{...person,active:false,roles:[]}],[grant])[0].issue,'Inactive owner'));
+test('unexpected role is flagged',()=>assert.equal(review([{...person,roles:[]}],[grant])[0].issue,'Outside role'));
+test('duplicate IDs stop reconciliation',()=>assert.throws(()=>review([person,person],[])));
+test('incomplete grant rejected',()=>assert.throws(()=>review([],[{}])));
+test('unsorted overlapping and nested windows',()=>assert.equal(budget(43200,99.9,[[20,40],[0,30],[8,9]]).remaining,3.2));
+test('boundary clipping',()=>assert.equal(budget(60,99,[[-10,5],[55,80],[90,100]]).outage,10));
+test('exact target',()=>assert.equal(budget(100,99,[[0,1]]).remaining,0));
+test('perfect service',()=>assert.equal(budget(60,100,[]).availability,100));
+test('over budget',()=>assert.equal(budget(43200,99.99,[[0,40]]).remaining,-35.68));
+test('bad interval rejected',()=>assert.throws(()=>budget(60,99,[[3,1]])));

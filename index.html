@@ -7,21 +7,22 @@
 <meta name="author" content="Vivek Patel">
 <meta name="theme-color" content="#09121c">
 <title>Vivek Patel | IT operations, security &amp; analytics</title>
-<link rel="icon" href="mark.svg?v=733c21a">
-<link rel="stylesheet" href="design.css?v=733c21a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Vivek Patel","sameAs":["https://github.com/Vivekp088"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Rutgers University–New Brunswick"},"knowsAbout":["IT support","Security monitoring","Data analytics","PowerShell"]}}</script>
-<script src="lab.js?v=733c21a" defer></script>
+<link rel="icon" href="mark.svg?v=portfolio3">
+<link rel="stylesheet" href="design.css?v=portfolio3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Vivek Patel","sameAs":["https://github.com/Vivekp088","https://www.linkedin.com/in/vivekp08/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Rutgers University–New Brunswick"},"knowsAbout":["IT support","Security monitoring","Data analytics","PowerShell"]}}</script>
+<script src="lab.js?v=portfolio3" defer></script>
+<script type="module" src="projects/demo.mjs"></script>
 </head>
 <body>
 <a href="#work" class="skip">Skip to work</a>
-<header><nav aria-label="Main"><a class="logo" href="#top" aria-label="Vivek Patel, home"><img src="mark.svg" alt="" width="34" height="34"></a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="https://github.com/Vivekp088">GitHub →</a></nav></header>
+<header><nav aria-label="Main"><a class="logo" href="#top" aria-label="Vivek Patel, home"><img src="mark.svg?v=portfolio3" alt="" width="34" height="34"></a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="https://github.com/Vivekp088">GitHub →</a></nav></header>
 <main id="top">
 <section class="intro">
 <div><small>Systems &nbsp; / &nbsp; Security &nbsp; / &nbsp; Data</small>
 <h1>Vivek Patel<span>.</span></h1>
 <p class="lead">I troubleshoot systems and build tools that explain what went wrong.</p>
 <p>My day starts with Windows, Microsoft 365 and user access. My projects take those support questions into network design, security monitoring and analytics.</p>
-<a class="cta" href="#work">Explore projects ↓</a><a class="alt" href="#about">Background</a></div>
+<a class="cta" href="#work">Explore projects ↓</a><a class="alt" href="https://www.linkedin.com/in/vivekp08/">LinkedIn →</a></div>
 <div class="lab" id="lab"><div class="bar"><small>Network lab</small><small>Offline model</small></div>
 <img src="stack.svg" width="640" height="380" alt="">
 <div class="panel"><h2>Who can reach Services?</h2>
@@ -61,11 +62,26 @@
 <label>Identity<meter min="0" max="100" value="82.5"></meter>82.5%</label>
 <label>Applications<meter min="0" max="100" value="84.6"></meter>84.6%</label></div>
 <a href="https://github.com/Vivekp088/power-bi-service-desk">Explore the model →</a></div></article>
+<article id="rutgers" data-group="Security">
+<div><small>06 &nbsp; / &nbsp; Rutgers University</small><h3>Phishing awareness &amp; incident review</h3><p>GoPhish · Wireshark · Windows and Linux logs</p></div>
+<div><h4>Did more people recognize a suspicious message?</h4><p>I supported a phishing awareness exercise at Rutgers and practiced alert triage in the security lab. My case study separates campaign reporting from incident evidence.</p>
+<details><summary>Compare two fictional rounds</summary><p>12 reports from 80 deliveries is 15%. Ten from 50 is 20%. The second round had fewer reports and a higher reporting rate. Different audiences could explain the change.</p></details>
+<a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md">Read the campaign and lab notes →</a></div></article>
+<article id="access" data-group="Security">
+<div><small>07 &nbsp; / &nbsp; Identity governance</small><h3>Access review</h3><p>JavaScript · Data reconciliation · Role-based access</p></div>
+<div><h4>Which permissions need a second look?</h4><p>I compared five synthetic permission records with a staff roster. One grant is valid and another is a duplicate. Three unique exceptions remain for a reviewer.</p>
+<div class="demo" hidden><label>Review queue <select id="finding"><option value="">All exceptions</option><option>Inactive owner</option><option>Outside role</option><option>Missing owner</option></select></label><ul aria-live="polite" id="findings"></ul></div>
+<a href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs">Inspect the reconciliation logic →</a></div></article>
+<article id="reliability" data-group="Operations">
+<div><small>08 &nbsp; / &nbsp; Reliability engineering</small><h3>Uptime calculator</h3><p>Time intervals · Availability targets · Automated tests</p></div>
+<div><h4>Did two incidents break the monthly target?</h4><p>Two outages lasted 30 and 20 minutes, with a 10-minute overlap. Counting the overlap once gives 40 minutes of downtime in a 30-day month. Change the target to see how much downtime is left.</p>
+<div class="demo" hidden><label>Availability target <select id="target"><option value="99.5">99.5%</option><option selected value="99.9">99.9%</option><option value="99.99">99.99%</option></select></label><p role="status" id="budget"></p></div>
+<a href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs">See the interval calculation →</a></div></article>
 </section>
 <section id="skills"><small>02 &nbsp; / &nbsp; Skills</small><h2>Tools in practice<span>.</span></h2>
 <div class="skills"><a href="#soc"><b>Detection engineering →</b><p>Compare Windows event classifications, flag incomplete evidence and document Wazuh and Sigma lab work.</p></a><a href="#network"><b>Network design →</b><p>Plan IPv4 subnets, trace VLAN paths and test route selection after a configuration change.</p></a><a href="#tools"><b>Endpoint support →</b><p>Use PowerShell to check storage and service health, then turn the results into a ticket summary.</p></a><a href="#bi"><b>Business intelligence →</b><p>Define service targets with DAX, prepare data in Power Query and reconcile totals in SQL.</p></a><a href="#race"><b>Interface design →</b><p>Make lap comparisons usable on a phone with responsive layouts, clear labels and predictable controls.</p></a><a href="#race"><b>Software delivery →</b><p>Build Python and JavaScript workflows with Git, Docker and automated checks in GitHub Actions.</p></a></div></section>
 <section id="about"><small>03 &nbsp; / &nbsp; Background</small><h2>Background<span>.</span></h2>
 <div class="columns"><div><h4>Operations &amp; support</h4><p>My work covers Microsoft 365, Windows support, access changes, connectivity issues and clear handoffs. At Amazon I worked on fulfillment quality. During a Rutgers externship with Infragistics, I built interactive data views in Python and Streamlit.</p><a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md">Read a sample ticket →</a></div>
 <div><h4>Education &amp; credentials</h4><p>Rutgers University–New Brunswick, B.A. in Information Technology and Informatics, with a minor in Critical Intelligence Studies.</p><p>CompTIA A+ · CompTIA Network+<br>IBM Cybersecurity Analyst · Google IT Support</p></div></div></section>
-</main><footer>Vivek Patel <a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a></footer>
+</main><footer><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a> <a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a></footer>
 </body></html>

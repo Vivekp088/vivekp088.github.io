@@ -54,3 +54,8 @@ small{font-size:10px}.intro .lead{font-size:22px}.intro p{font-size:16px}.intro{
 .cta{margin-right:14px;padding:12px 14px}.panel{padding:16px 12px}.bar{padding:14px 12px 0}.choose button{font-size:13px;padding:5px}.panel h2{font-size:18px}
 #path{font-size:12px;min-height:39px}.filters button{font-size:13px;padding:8px 10px}.skills{grid-template-columns:1fr}article{padding:32px 0;gap:16px}footer{flex-wrap:wrap;gap:10px}
 }
+.demo{border-left:2px solid var(--mint);padding:4px 0 4px 16px;margin:20px 0}
+.demo label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.demo select{min-height:44px;padding:8px;background:#10202e;color:var(--ink);border:1px solid #486476;border-radius:6px;font:inherit}
+.demo ul,.demo p{font:14px/1.8 ui-monospace,monospace;color:var(--mint);padding:0;list-style:none;margin:12px 0 0}
+footer a:first-child{margin:0 auto 0 0}

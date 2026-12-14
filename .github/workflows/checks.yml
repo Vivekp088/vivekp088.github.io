@@ -12,8 +12,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - name: Check interactive portfolio syntax
-        run: node --check lab.js
+          node-version: 22
+      - run: node --check lab.js
+      - run: node --check projects/demo.mjs
+      - run: node --test tests/projects.test.mjs
