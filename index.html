@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vivek Patel, New Jersey. IT operations, security monitoring, PowerShell automation, network design and data analytics. Explore working examples and reproducible tests.">
+<meta name="description" content="Vivek Patel. IT operations, security monitoring, PowerShell automation, network design and data analytics. Explore working examples and reproducible tests.">
 <meta name="author" content="Vivek Patel">
-<meta name="theme-color" content="#102e30">
+<meta name="theme-color" content="#09121c">
 <title>Vivek Patel | IT operations, security &amp; analytics</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="design.css">
@@ -14,39 +14,45 @@
 </head>
 <body>
 <a href="#work" class="skip">Skip to work</a>
-<header><nav><a class="logo" href="#top"><img src="mark.svg" alt="" width="38" height="38">Vivek Patel</a><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/Vivekp088">GitHub →</a></nav></header>
+<header><nav aria-label="Main"><a class="logo" href="#top" aria-label="Vivek Patel, home"><img src="mark.svg" alt="" width="34" height="34"></a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="https://github.com/Vivekp088">GitHub →</a></nav></header>
 <main id="top">
 <section class="intro">
-<div><small>New Jersey, USA &nbsp; / &nbsp; Rutgers University</small>
+<div><small>Systems &nbsp; / &nbsp; Security &nbsp; / &nbsp; Data</small>
 <h1>Vivek Patel<span>.</span></h1>
-<p class="lead">IT operations, security monitoring<br>and data analytics.</p>
-<p>I support people and systems at work. In my own projects, I take a question that comes up in practice, build a small test and document what the result actually tells me.</p>
-<a class="cta" href="#work">Explore my work &nbsp; ↓</a></div>
-<div class="art"><canvas id="terrain" width="1080" height="910" aria-hidden="true"></canvas><small>VP &nbsp; / &nbsp; Field notes</small><div>01 &nbsp;–&nbsp; 05</div><small>Systems &nbsp; / &nbsp; Signals &nbsp; / &nbsp; Decisions</small></div>
+<p class="lead">I troubleshoot systems and build tools that explain what went wrong.</p>
+<p>My day starts with Windows, Microsoft 365 and user access. My projects take those support questions into network design, security monitoring and analytics.</p>
+<a class="cta" href="#work">Explore projects ↓</a><a class="alt" href="#about">Background</a></div>
+<div class="lab" id="lab"><div class="bar"><small>Network lab</small><small>Offline model</small></div>
+<img src="stack.svg" width="640" height="380" alt="">
+<div class="panel"><h2>Who can reach Services?</h2>
+<div class="choose" hidden role="group" aria-label="Choose a source network"><button aria-pressed="true">Staff</button><button aria-pressed="false">Guest</button><button aria-pressed="false">Management</button></div>
+<div id="path" aria-live="polite"><strong>Allowed</strong> · Staff VLAN 10 → Services VLAN 30</div>
+<a href="https://github.com/Vivekp088/network-infrastructure-lab/blob/main/topology.json">Inspect the access rules →</a></div></div>
 </section>
-<section id="work"><small>01 &nbsp; / &nbsp; Selected work</small><h2>Five problems I explored<span>.</span></h2>
-<div class="filters" hidden><button aria-pressed="true">All work</button><button>Security</button><button>Operations</button><button>Analytics</button></div>
-<article data-group="Analytics">
+<section id="work"><small>01 &nbsp; / &nbsp; Case studies</small><h2>Selected work<span>.</span></h2>
+<div class="filters" hidden role="group" aria-label="Filter projects"><button aria-pressed="true">All work</button><button aria-pressed="false">Security</button><button aria-pressed="false">Operations</button><button aria-pressed="false">Networking</button><button aria-pressed="false">Analytics</button></div>
+<div class="sr" role="status" id="count"></div>
+<article id="race" data-group="Analytics">
 <div><small>01 &nbsp; / &nbsp; Open source</small><h3>F1 Race Intelligence</h3><p>Python · FastF1 · OpenF1 · JavaScript · Docker</p></div>
 <div><h4>Should the fastest lap count?</h4><p>In a four-lap test, a yellow flag coincides with the quickest lap. I separated raw timing from clean pace and added checks for missing pit records.</p>
 <details><summary>See the test case</summary><p>The synthetic laps were 92, 91, 130 and 92 seconds. The flag excludes lap two. Lap three exceeds the outlier threshold. The clean median is 92 seconds from just two laps. Showing the count makes that limitation visible.</p></details>
 <a href="https://vivekp088.github.io/f1-race-intelligence/app/?race=2025%7CAustralia&amp;drivers=NOR%2CVER&amp;lap=57&amp;open=1#moment-heading">Explore Melbourne →</a><a href="https://github.com/Vivekp088/f1-race-intelligence">Source →</a></div></article>
-<article data-group="Security">
+<article id="soc" data-group="Security">
 <div><small>02 &nbsp; / &nbsp; Synthetic events</small><h3>SOC detection lab</h3><p>Python · Windows events · Wazuh lab notes</p></div>
 <div><h4>What happens when evidence is missing?</h4><p>A simple classification rule got five of eight cases wrong. I added event context and an unknown outcome so incomplete records stay visible.</p>
 <details><summary>Compare the two rules</summary><p>The revised test produced two reviews, three clear results and three unknowns. All matched the labels in this small fixture. The private Wazuh lab is separate from this public Python exercise.</p></details>
-<a href="https://github.com/Vivekp088/soc-detection-lab">Inspect the fixtures →</a></div></article>
-<article data-group="Operations">
+<a href="https://github.com/Vivekp088/soc-detection-lab">Review test events →</a></div></article>
+<article id="tools" data-group="Operations">
 <div><small>03 &nbsp; / &nbsp; Read-only tools</small><h3>IT automation toolkit</h3><p>PowerShell 7 · Service checks · Ticket summaries</p></div>
 <div><h4>When does rounding hide a warning?</h4><p>At 14.999% free space, a display rounded to two decimals reads 15.00%. I changed the decision to use the unrounded value and wrote a regression check.</p>
 <details><summary>Try the boundary case</summary><label>Free space (%) <input id="space" type="number" min="0" max="100" step="0.001" value="14.999"></label><p id="result" aria-live="polite">14.999% is below the 15% threshold. Review storage.</p></details>
-<a href="https://github.com/Vivekp088/it-automation-toolkit">Run the toolkit →</a></div></article>
-<article data-group="Operations">
+<a href="https://github.com/Vivekp088/it-automation-toolkit">View the toolkit →</a></div></article>
+<article id="network" data-group="Networking">
 <div><small>04 &nbsp; / &nbsp; Offline model</small><h3>Network infrastructure</h3><p>IPv4 · VLANs · Subnetting · Route selection</p></div>
 <div><h4>Can a matching route still be wrong?</h4><p>I designed four office subnets and modeled two faults. Removing the local route leaves a default match that would send traffic in the wrong direction.</p>
 <details><summary>Read the recovery check</summary><p>Restore the local prefix and VLAN 30. The staff path to Services should be permitted. Guest access to Services must remain denied. The model checks these decisions without sending traffic.</p></details>
 <a href="https://github.com/Vivekp088/network-infrastructure-lab">See the topology →</a></div></article>
-<article data-group="Analytics">
+<article id="bi" data-group="Analytics">
 <div><small>05 &nbsp; / &nbsp; Synthetic data</small><h3>Service desk analytics</h3><p>Power BI · Power Query · DAX · SQLite</p></div>
 <div><h4>Which tickets count toward compliance?</h4><p>421 of 545 resolved tickets met their targets. Dividing by all 600 would count open tickets as failures. I checked the report inputs independently in SQLite.</p>
 <div class="chart" aria-label="Resolved tickets within target by queue">
@@ -56,8 +62,10 @@
 <label>Applications<meter min="0" max="100" value="84.6"></meter>84.6%</label></div>
 <a href="https://github.com/Vivekp088/power-bi-service-desk">Explore the model →</a></div></article>
 </section>
-<section id="about"><small>02 &nbsp; / &nbsp; Background</small><h2>Beyond the lab<span>.</span></h2>
-<div class="columns"><div><h4>Operations &amp; support</h4><p>My work covers Microsoft 365, Windows support, access changes, connectivity issues and clear handoffs. I also maintain a private community publication with staged releases.</p><a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md">Read a sample ticket →</a></div>
+<section id="skills"><small>02 &nbsp; / &nbsp; Skills</small><h2>Tools in practice<span>.</span></h2>
+<div class="skills"><a href="#soc"><b>Detection engineering →</b><p>Compare Windows event classifications, flag incomplete evidence and document Wazuh and Sigma lab work.</p></a><a href="#network"><b>Network design →</b><p>Plan IPv4 subnets, trace VLAN paths and test route selection after a configuration change.</p></a><a href="#tools"><b>Endpoint support →</b><p>Use PowerShell to check storage and service health, then turn the results into a ticket summary.</p></a><a href="#bi"><b>Business intelligence →</b><p>Define service targets with DAX, prepare data in Power Query and reconcile totals in SQL.</p></a><a href="#race"><b>Interface design →</b><p>Make lap comparisons usable on a phone with responsive layouts, clear labels and predictable controls.</p></a><a href="#race"><b>Software delivery →</b><p>Build Python and JavaScript workflows with Git, Docker and automated checks in GitHub Actions.</p></a></div></section>
+<section id="about"><small>03 &nbsp; / &nbsp; Background</small><h2>Background<span>.</span></h2>
+<div class="columns"><div><h4>Operations &amp; support</h4><p>My work covers Microsoft 365, Windows support, access changes, connectivity issues and clear handoffs. At Amazon I worked on fulfillment quality. During a Rutgers externship with Infragistics, I built interactive data views in Python and Streamlit.</p><a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md">Read a sample ticket →</a></div>
 <div><h4>Education &amp; credentials</h4><p>Rutgers University–New Brunswick, B.A. in Information Technology and Informatics, with a minor in Critical Intelligence Studies.</p><p>CompTIA A+ · CompTIA Network+<br>IBM Cybersecurity Analyst · Google IT Support</p></div></div></section>
 </main><footer>Vivek Patel <a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a></footer>
 </body></html>
