@@ -205,7 +205,37 @@ function paint(canvas, kind, color) {
     disk(x, y, 4, color);
     disk(x, y, 2, white);
   }
-  if (kind === "network") {
+  if (kind === "monitor") {
+    for (let j = 0; j < 3; j++) {
+      const y = 57 + j * 33;
+      box(212, y, 133, 30, night);
+      box(216, y + 4, 125, 22, color);
+      box(218, y + 6, 121, 18, night);
+      for (let i = 0; i < 10; i++) box(226 + i * 7, y + 11, 4, 8, color);
+      disk(324, y + 15, 4, j === 1 ? "#ffae62" : white);
+    }
+  } else if (kind === "consent") {
+    disk(277, 100, 59, night);
+    disk(277, 100, 54, color);
+    for (const [x, y] of [
+      [250, 80],
+      [274, 59],
+      [265, 121],
+      [308, 107],
+      [299, 135],
+      [236, 105],
+      [282, 92],
+    ])
+      disk(x, y, 6, night);
+    for (const [x, y, r] of [
+      [326, 64, 23],
+      [300, 49, 14],
+      [330, 87, 12],
+    ])
+      disk(x, y, r, night);
+    disk(332, 37, 5, color);
+    disk(352, 61, 4, color);
+  } else if (kind === "network") {
     for (const [x, y] of [
       [197, 62],
       [331, 42],

@@ -10,8 +10,8 @@
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
     <title>Vivek Patel | IT operations, security &amp; analytics</title>
-    <link rel="icon" href="mark.svg?v=term1" />
-    <link rel="stylesheet" href="design.css?v=term1" />
+    <link rel="icon" href="mark.svg?v=term2" />
+    <link rel="stylesheet" href="design.css?v=term2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -28,9 +28,10 @@
         }
       }
     </script>
-    <script src="scenes.js?v=1" defer></script>
-    <script src="lab.js?v=term1" defer></script>
+    <script src="scenes.js?v=2" defer></script>
+    <script src="lab.js?v=term2" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
+    <script type="module" src="projects/desk.mjs"></script>
   </head>
   <body id="top">
     <a href="#work" class="skip">Skip to projects</a>
@@ -44,8 +45,13 @@
     <main>
       <section class="shell" aria-label="Portfolio terminal">
         <div class="title">
-          <i></i><i></i><i></i><span>vivek@portfolio &nbsp; ~ &nbsp; / &nbsp; home</span
-          ><kbd> / </kbd>
+          <i></i><i></i><i></i><span>vivek@portfolio &nbsp; ~ &nbsp; / &nbsp; home</span><kbd>/</kbd
+          ><select id="palette" aria-label="Terminal theme">
+            <option value="auto">Auto</option>
+            <option value="green">Green</option>
+            <option value="amber">Amber</option>
+            <option value="ice">Ice</option>
+          </select>
         </div>
         <div class="hero">
           <canvas width="420" height="200" id="scene" aria-hidden="true"></canvas>
@@ -75,14 +81,58 @@
           /><button>Run ↵</button>
         </form>
         <div class="hints" hidden>
-          <small>Try</small> <button>hello</button><button>ls</button><button>open f1</button
-          ><button>skills</button><button>help</button>
+          <small>Try</small><button>hello</button><button>theme green</button
+          ><button>open f1</button><button>random</button><button>speed</button
+          ><button>help</button>
         </div>
+        <details id="connection">
+          <summary>Connection test <small>Latency / download / upload</small></summary>
+          <div class="meterBox">
+            <p>
+              Test your internet connection over Wi-Fi, mobile data or Ethernet. This measures the
+              path to Cloudflare, including the browser and network. It cannot isolate the speed of
+              your router.
+            </p>
+            <div class="readings">
+              <div>Download<b id="down">—</b>Mbps</div>
+              <div>Upload<b id="up">—</b>Mbps</div>
+              <div>Latency<b id="latency">—</b>ms</div>
+              <div>Variation<b id="variation">—</b>ms</div>
+            </div>
+            <p>
+              Starting contacts Cloudflare, which receives your IP address. Each test uses 7.5 MB of
+              generated data plus network overhead. No personal files are sent.
+            </p>
+            <button id="startTest">Start test</button
+            ><progress
+              id="testProgress"
+              hidden
+              max="4"
+              value="0"
+              aria-label="Completed measurements"
+            ></progress>
+            <p id="progressText" role="status">
+              Run twice in different locations to compare results.
+            </p>
+            <details>
+              <summary>How to read these numbers</summary>
+              <p>
+                Download and upload are median rates from three short transfers in each direction,
+                including request time. Fast links may read low. Latency is the median of five HTTP
+                round trips. Variation is the median absolute change between consecutive round
+                trips.
+              </p>
+            </details>
+            <a href="https://speed.cloudflare.com/" rel="noreferrer"
+              >Open Cloudflare’s full test →</a
+            >
+          </div>
+        </details>
       </section>
       <section id="work">
         <div class="sectionHead">
           <h2><span>~/</span>projects</h2>
-          <small>08 case studies</small>
+          <small>10 case studies</small>
         </div>
         <div class="layout">
           <div class="index">
@@ -93,9 +143,11 @@
                 <option value="tools">IT automation toolkit</option>
                 <option value="network">Network infrastructure</option>
                 <option value="bi">Service desk analytics</option>
-                <option value="rutgers">Rutgers security lab</option>
+                <option value="rutgers">Rutgers GoPhish lab</option>
                 <option value="access">Access review</option>
                 <option value="reliability">Uptime calculator</option>
+                <option value="monitor">Network monitoring replay</option>
+                <option value="consent">Cookie consent lab</option>
               </select></label
             >
             <div class="list">
@@ -121,7 +173,7 @@
               >
               <a href="#rutgers"
                 ><small>06</small>
-                <div>Rutgers security lab<em>GoPhish · Incident review</em></div></a
+                <div>Rutgers GoPhish lab<em>GoPhish · Incident review</em></div></a
               >
               <a href="#access"
                 ><small>07</small>
@@ -131,6 +183,14 @@
                 ><small>08</small>
                 <div>Uptime calculator<em>JavaScript · Reliability</em></div></a
               >
+              <a href="#monitor"
+                ><small>09</small>
+                <div>Network monitoring replay<em>Python · Incident response</em></div></a
+              >
+              <a href="#consent"
+                ><small>10</small>
+                <div>Cookie consent lab<em>JavaScript · Privacy</em></div></a
+              >
             </div>
           </div>
           <div id="cases">
@@ -138,7 +198,7 @@
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>01 / 08</small>
+                  <small>01 / 10</small>
                   <h3>F1 Race Intelligence</h3>
                   <em>Python · Racing analytics</em>
                 </div>
@@ -186,7 +246,7 @@
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>02 / 08</small>
+                  <small>02 / 10</small>
                   <h3>SOC detection lab</h3>
                   <em>Python · Alert triage</em>
                 </div>
@@ -225,7 +285,7 @@
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>03 / 08</small>
+                  <small>03 / 10</small>
                   <h3>IT automation toolkit</h3>
                   <em>PowerShell · Endpoint support</em>
                 </div>
@@ -273,7 +333,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>04 / 08</small>
+                  <small>04 / 10</small>
                   <h3>Network infrastructure</h3>
                   <em>IPv4 · VLANs & routing</em>
                 </div>
@@ -327,7 +387,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>05 / 08</small>
+                  <small>05 / 10</small>
                   <h3>Service desk analytics</h3>
                   <em>Power BI · SQL & DAX</em>
                 </div>
@@ -374,27 +434,45 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   >
                 </div>
               </div>
-              <a class="next" href="#rutgers">Next / Rutgers security lab →</a>
+              <a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
             </article>
             <article id="rutgers" data-color="#ff91ac" style="--accent: #ff91ac" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>06 / 08</small>
-                  <h3>Rutgers security lab</h3>
+                  <small>06 / 10</small>
+                  <h3>Rutgers GoPhish lab</h3>
                   <em>GoPhish · Incident review</em>
                 </div>
               </div>
               <div class="notes">
-                <h4>Fewer reports can mean a higher reporting rate.</h4>
+                <h4>Would a familiar name change what someone trusts?</h4>
                 <p>
-                  At Rutgers I supported a phishing awareness exercise and reviewed Windows and
-                  Linux logs. A raw report count can be misleading across groups of different sizes.
+                  My Rutgers team and I worked through a contained GoPhish awareness simulation. We
+                  explored how personalized details and a familiar-looking sender could influence
+                  decisions about simulated links and attachments.
                 </p>
-                <h5>Approach</h5>
+                <h5>What I would improve</h5>
                 <p>
-                  For this illustrative comparison I count each reporter once, divide by deliveries
-                  and keep the observation window consistent.
+                  Make reporting easy even after someone interacts with a message. Track how long
+                  the first report takes and whether people can find the right support channel. Keep
+                  individual identities out of the debrief.
+                </p>
+                <details class="exercise">
+                  <summary>Practice a decision</summary>
+                  <p>
+                    A message appears to come from someone you know. It asks you to review an
+                    unexpected file. What would you do first?
+                  </p>
+                  <button id="trust">Trust the display name</button>
+                  <button id="verify">Verify separately</button>
+                  <p id="feedback" role="status">Choose an answer to see the reasoning.</p>
+                </details>
+                <h5>From report to incident review</h5>
+                <p>
+                  In separate lab work I reviewed Windows and Linux logs with network context from
+                  Wireshark. Here is a fictional handoff showing why timing alone cannot establish a
+                  connection.
                 </p>
                 <div class="snippet">
                   <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
@@ -407,8 +485,9 @@ NEXT   Confirm the session with the account owner</code></pre>
                 </div>
                 <h5>Illustrative outcome</h5>
                 <p>
-                  In two fictional rounds, reporting rises from 12 of 80 to 10 of 50. That is a
-                  five-point increase. Different audiences could explain the change.
+                  In two fictional rounds, the reporting rate rises from 15% (12 of 80) to 20% (10
+                  of 50). That is a five-point increase. Different audiences could explain the
+                  change.
                 </p>
                 <div class="links">
                   <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
@@ -422,7 +501,7 @@ NEXT   Confirm the session with the account owner</code></pre>
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>07 / 08</small>
+                  <small>07 / 10</small>
                   <h3>Access review</h3>
                   <em>JavaScript · Identity governance</em>
                 </div>
@@ -479,7 +558,7 @@ seen.add(key);</code></pre>
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>08 / 08</small>
+                  <small>08 / 10</small>
                   <h3>Uptime calculator</h3>
                   <em>JavaScript · Reliability</em>
                 </div>
@@ -530,81 +609,211 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                   >
                 </div>
               </div>
+              <a class="next" href="#monitor">Next / Network monitoring replay →</a>
+            </article>
+            <article id="monitor" data-color="#62e7c0" style="--accent: #62e7c0" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>09 / 10</small>
+                  <h3>Network monitoring replay</h3>
+                  <em>Python · SNMP · Flask</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>When does a spike become an incident?</h4>
+                <p>
+                  My Rutgers project used Python to monitor network devices through SNMP and surface
+                  alerts in Flask. I rebuilt one decision here with synthetic data. A simple
+                  threshold would flag four separate readings above 100 ms.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  Open one incident after three consecutive high readings. Wait for two normal
+                  readings before marking it resolved. Missing data breaks a streak.
+                </p>
+                <div class="snippet">
+                  <a
+                    href="https://github.com/Vivekp088/network-monitoring-replay/blob/main/monitor.py"
+                    >monitor.py →</a
+                  >
+                  <pre><code>if self.high &gt;= 3 and not self.active:
+    self.active = True
+    return "open"</code></pre>
+                </div>
+                <h5>Replay eight minutes</h5>
+                <label
+                  >Threshold <output id="limit" for="threshold">100 ms</output
+                  ><input id="threshold" type="range" min="60" max="160" value="100" step="5"
+                /></label>
+                <div id="trace" aria-label="Synthetic latency by minute, starting at zero"></div>
+                <p id="events" role="status"></p>
+                <p>
+                  At 100 ms the short spike passes without an alert. At 120 ms the streak breaks. A
+                  higher threshold can hide a real slowdown.
+                </p>
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/network-monitoring-replay"
+                    >Source and tests →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#consent">Next / Cookie consent lab →</a>
+            </article>
+            <article id="consent" data-color="#ffbd75" style="--accent: #ffbd75" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>10 / 10</small>
+                  <h3>Cookie consent lab</h3>
+                  <em>WordPress · PHP · JavaScript</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>What happens when someone changes their mind?</h4>
+                <p>
+                  My WordPress project paired a consent banner with an admin dashboard for reviewing
+                  cookie categories. This standalone demo recreates the decision logic with
+                  fictional entries. It sets no cookies.
+                </p>
+                <h5>The failure case</h5>
+                <p>
+                  A single “accepted” flag could let marketing run when a visitor chose only
+                  analytics. I check each purpose independently and hold unknown entries for review.
+                </p>
+                <div class="snippet">
+                  <a href="https://github.com/Vivekp088/cookie-consent-lab/blob/main/policy.mjs"
+                    >policy.mjs →</a
+                  >
+                  <pre><code>return Object.hasOwn(choices, category) &amp;&amp;
+  choices[category] === true ? 'Allow' : 'Block';</code></pre>
+                </div>
+                <h5>Change a simulated preference</h5>
+                <div class="prefs">
+                  <label><input type="checkbox" id="analytics" /> Analytics</label
+                  ><label><input type="checkbox" id="marketing" /> Marketing</label>
+                </div>
+                <ul id="decisions" aria-live="polite"></ul>
+                <p>
+                  Turn analytics on, then off. Page views return to Block while marketing stays
+                  independent. This demonstrates a policy decision. Enforcing it on a site also
+                  requires controlling the scripts.
+                </p>
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/cookie-consent-lab">Source and tests →</a>
+                </div>
+              </div>
               <a class="next" href="#race">Next / F1 Race Intelligence →</a>
             </article>
           </div>
         </div>
       </section>
       <section id="skills">
-        <h2><span>~/</span>skills</h2>
+        <div class="sectionHead">
+          <h2><span>~/</span>skills</h2>
+          <small>Explore the work</small>
+        </div>
         <div class="skills">
-          <a href="#soc"
-            ><b>Detection engineering →</b>
-            <p>
-              Compare Windows event classifications, flag incomplete evidence and document Wazuh and
-              Sigma lab work.
-            </p></a
-          ><a href="#network"
-            ><b>Network design →</b>
-            <p>
-              Plan IPv4 subnets, trace VLAN paths and test route selection after a configuration
-              change.
-            </p></a
-          ><a href="#tools"
-            ><b>Endpoint support →</b>
-            <p>
-              Use PowerShell to check storage and service health, then turn the results into a
-              ticket summary.
-            </p></a
+          <a href="#tools"
+            ><b>IT support →</b>
+            <p>Windows · Microsoft 365 · Active Directory · PowerShell</p>
+            <em>Turn a device check into a useful support ticket.</em></a
+          ><a href="#monitor"
+            ><b>Network operations →</b>
+            <p>TCP/IP · DNS · DHCP · SNMP · VLANs · Wireshark</p>
+            <em>Separate a short spike from a sustained incident.</em></a
+          ><a href="#soc"
+            ><b>Security monitoring →</b>
+            <p>Wazuh · Sysmon · Sigma · Windows events · GoPhish</p>
+            <em>Review an alert when evidence is missing.</em></a
           ><a href="#bi"
-            ><b>Business intelligence →</b>
-            <p>
-              Define service targets with DAX, prepare data in Power Query and reconcile totals in
-              SQL.
-            </p></a
+            ><b>Data & reporting →</b>
+            <p>SQL · Power BI · Tableau · DAX · Excel · Python</p>
+            <em>Reconcile service metrics across teams.</em></a
+          ><a href="#consent"
+            ><b>Web development →</b>
+            <p>JavaScript · PHP · WordPress · HTML · CSS</p>
+            <em>Test changes to a visitor’s preferences.</em></a
           ><a href="#race"
-            ><b>Interface design →</b>
-            <p>
-              Make lap comparisons usable on a phone with responsive layouts, clear labels and
-              predictable controls.
-            </p></a
-          ><a href="#race"
-            ><b>Software delivery →</b>
-            <p>
-              Build Python and JavaScript workflows with Git, Docker and automated checks in GitHub
-              Actions.
-            </p></a
+            ><b>Engineering & delivery →</b>
+            <p>Git · GitHub Actions · Docker · Streamlit · APIs</p>
+            <em>Follow a race from raw timing to analysis.</em></a
           >
         </div>
       </section>
       <section id="about">
         <h2><span>~/</span>about</h2>
-        <div class="columns">
+        <div class="story">
           <div>
-            <h4>Operations &amp; support</h4>
+            <h3>I like figuring out why the same problem keeps coming back.</h3>
             <p>
-              My work covers Microsoft 365, Windows support, access changes, connectivity issues and
-              clear handoffs. At Amazon I worked on fulfillment quality. During a Rutgers externship
-              with Infragistics, I built interactive data views in Python and Streamlit.
+              Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
+              document or a report that gives two teams different answers. I like tracing the issue
+              back to its source and leaving the next person a clearer way through.
             </p>
-            <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md"
-              >Read a sample ticket →</a
-            >
+            <h5>Rutgers University–New Brunswick</h5>
+            <p>
+              B.A. in Information Technology and Informatics, 2025. I focused on cybersecurity and
+              minored in Critical Intelligence Studies.
+            </p>
+            <em>CompTIA A+ · Network+ · IBM Cybersecurity Analyst · Google IT Support</em>
+            <h5>Outside the terminal</h5>
+            <p>
+              I follow Formula 1 closely enough to build a race analysis platform. I also play
+              tennis and golf, take wildlife photos and look for the next place to explore.
+            </p>
+            <a href="https://www.linkedin.com/in/vivekp08/">Connect on LinkedIn →</a>
           </div>
-          <div>
-            <h4>Education &amp; credentials</h4>
-            <p>
-              Rutgers University–New Brunswick, B.A. in Information Technology and Informatics, with
-              a minor in Critical Intelligence Studies.
-            </p>
-            <p>CompTIA A+ · CompTIA Network+<br />IBM Cybersecurity Analyst · Google IT Support</p>
+          <div class="journey">
+            <div>
+              <small>2025 – present · Administrative Executive</small>
+              <h4>Amerise Pharmaceuticals</h4>
+              <p>
+                I coordinate suppliers, quotations, shipments and compliance records, including
+                distribution work for Bioexcel Pharma. I use Odoo to keep orders traceable and help
+                colleagues with Microsoft 365, devices and connectivity when needed.
+              </p>
+            </div>
+            <div>
+              <small>2024 – 2025 · Rutgers MBS externship</small>
+              <h4>Infragistics</h4>
+              <p>
+                I co-led a five-person team studying how people used Slingshot. We identified ten
+                user segments and translated their different behaviors into product recommendations.
+              </p>
+            </div>
+            <div>
+              <small>2024 · University Program Scholar</small>
+              <h4>NielsenIQ</h4>
+              <p>
+                My team studied purchasing patterns for a Pernod Ricard case. Presenting our
+                recommendations taught me to start with the decision a chart needs to support.
+              </p>
+            </div>
+            <div>
+              <small>2024 · Operations internship</small>
+              <h4>Amazon</h4>
+              <p>
+                I led a 20-person quality effort, conducted more than 15 audits and helped turn
+                recurring defects into clearer procedures for the next shift.
+              </p>
+            </div>
+            <div>
+              <small>Since 2018 · Volunteer leadership</small>
+              <h4>BAPS</h4>
+              <p>
+                I help lead weekly programs for 50 to 100 children. At Robbinsville Akshardham I
+                worked alongside a volunteer community of over 12,500. Coordinating with people from
+                different trades taught me when to step up and when to listen.
+              </p>
+            </div>
           </div>
         </div>
       </section>
     </main>
     <footer>
-      <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a>
-      <a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a>
+      <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a
+      ><a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>

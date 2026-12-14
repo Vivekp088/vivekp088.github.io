@@ -5,6 +5,10 @@ const picker = one("#picker");
 const getCard = (id) => cards.find((card) => card.id === id);
 const aliases = {
   f1: "race",
+  gophish: "rutgers",
+  cookies: "consent",
+  wordpress: "consent",
+  snmp: "monitor",
   lab: "network",
   networking: "network",
   powershell: "tools",
@@ -37,7 +41,15 @@ function route(jump = true) {
   one(".title span").textContent = "vivek@portfolio   ~ / " + theme;
   draw(one("#scene"), theme, color);
   draw(card.querySelector("canvas"), card.id, card.dataset.color);
+  const selected = one(".list [aria-current]");
+  const list = one(".list");
+  if (
+    selected.offsetTop < list.scrollTop ||
+    selected.offsetTop + selected.offsetHeight > list.scrollTop + list.clientHeight
+  )
+    list.scrollTop = selected.offsetTop - list.clientHeight / 2;
   if (!jump || !raw) return;
+  if (raw === "connection") one("#connection").open = true;
   let target = raw === "lab" ? one("#lab") : requested ? one("#work") : document.getElementById(id);
   if (target) target.scrollIntoView({ block: "start" });
 }
@@ -62,6 +74,102 @@ route(false);
 window.addEventListener("load", () => route());
 const input = one("#command"),
   output = one("#output");
+const palette = one("#palette");
+const palettes = ["auto", "green", "amber", "ice"];
+function setPalette(name) {
+  if (!palettes.includes(name)) return false;
+  document.body.dataset.palette = name;
+  palette.value = name;
+  try {
+    localStorage.setItem("vp.palette", name);
+  } catch {}
+  return true;
+}
+try {
+  setPalette(localStorage.getItem("vp.palette") || "auto");
+} catch {
+  setPalette("auto");
+}
+palette.onchange = () => setPalette(palette.value);
+
+function subnet(input) {
+  const match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(input);
+  if (!match || match.slice(1, 5).some((x) => +x > 255 || String(+x) !== x) || +match[5] > 32)
+    return "Use an IPv4 address and prefix, e.g. subnet 10.20.0.97/28";
+  const prefix = +match[5],
+    size = 2 ** (32 - prefix);
+  const address = match.slice(1, 5).reduce((acc, v) => acc * 256 + Number(v), 0);
+  const start = Math.floor(address / size) * size;
+  const ip = (v) => [24, 16, 8, 0].map((n) => (v >>> n) & 255).join(".");
+  return (
+    "Network " +
+    ip(start) +
+    "/" +
+    prefix +
+    " · Mask " +
+    ip(2 ** 32 - size) +
+    "\nRange " +
+    ip(start) +
+    " – " +
+    ip(start + size - 1) +
+    " · " +
+    size.toLocaleString() +
+    " addresses"
+  );
+}
+function search(term) {
+  if (!term) return "Try find python, find sql or find powershell";
+  return (
+    cards
+      .filter((c) => c.textContent.toLowerCase().includes(term))
+      .map((c) => "open " + c.id + "  /  " + c.querySelector("h3").textContent.trim())
+      .join("\n") || "No matches. Use ls for all projects."
+  );
+}
+function extra(words) {
+  const [cmd, arg] = words;
+  switch (cmd) {
+    case "green":
+    case "matrix":
+    case "hacker":
+    case "theme":
+    case "color": {
+      const name = ["theme", "color"].includes(cmd) ? arg : "green";
+      return setPalette(name)
+        ? "Theme set to " + name + ". Use theme auto to restore project colors."
+        : "Choose theme green, theme amber, theme ice or theme auto.";
+    }
+    case "find":
+      return search(words.slice(1).join(" "));
+    case "subnet":
+      return subnet(arg || "");
+    case "date":
+      return new Date().toLocaleString();
+    case "pwd":
+      return "~/" + (location.hash.slice(1) || "home");
+    case "contact":
+      return "LinkedIn · linkedin.com/in/vivekp08/\nGitHub · github.com/Vivekp088";
+    case "random": {
+      const pool = cards.filter((c) => c.hidden);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      input.blur();
+      go(pick.id);
+      return "Opening ~/" + pick.id;
+    }
+    case "speed":
+    case "wifi":
+    case "speedtest":
+    case "ping":
+      input.blur();
+      one("#connection").open = true;
+      one("#startTest").focus({ preventScroll: true });
+      one("#connection").scrollIntoView({ block: "center" });
+      return "Choose Start test to measure this connection.";
+    default:
+      return null;
+  }
+}
+
 const historyLines = [];
 let cursor = 0;
 function write(message) {
@@ -85,11 +193,13 @@ function run(value) {
     return;
   }
   write("$ " + text);
-  if (["hello", "hi", "whoami"].includes(cmd)) {
+  const answer = extra(words);
+  if (answer !== null) write(answer);
+  else if (["hello", "hi", "whoami"].includes(cmd)) {
     write("Hello! I’m Vivek. Try “open f1” for race data or “open network” for the VLAN lab.");
   } else if (cmd === "help") {
     write(
-      "hello · ls · open <project> · skills · about · home · clear\nUse ↑ and ↓ for history. This local demo only navigates the portfolio.",
+      "Explore   ls · open f1 · find python · random · skills · about · contact\nTools     speed · subnet 10.20.0.97/28 · date · pwd\nDisplay   theme green / amber / ice / auto · clear\nKeys      / focus · ↑ ↓ history · Ctrl+L clear · Esc leave",
     );
   } else if (cmd === "ls") {
     write("Open a project with open <name>\n" + cards.map((c) => c.id).join(" · "));
@@ -118,10 +228,14 @@ one("form").onsubmit = (e) => {
 };
 for (const hint of document.querySelectorAll(".hints button"))
   hint.onclick = () => {
-    input.focus({ preventScroll: true });
     run(hint.textContent);
   };
 input.onkeydown = (e) => {
+  if (e.key === "l" && e.ctrlKey) {
+    e.preventDefault();
+    output.replaceChildren();
+    return;
+  }
   if (e.key === "Escape") {
     input.blur();
     return;

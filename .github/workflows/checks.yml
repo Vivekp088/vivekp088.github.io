@@ -18,4 +18,5 @@ jobs:
       - run: node --check lab.js
       - run: node --check scenes.js
       - run: node --check projects/demo.mjs
+      - run: node --check projects/desk.mjs
       - run: node --test tests/projects.test.mjs

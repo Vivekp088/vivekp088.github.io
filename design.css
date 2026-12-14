@@ -752,3 +752,323 @@ h4 {
     position: static;
   }
 }
+#palette {
+  width: auto;
+  font: 600 12px var(--mono);
+  color: var(--accent);
+  padding: 5px 8px;
+  min-height: 30px;
+  min-width: 80px;
+}
+body[data-palette="green"] {
+  --tone: #73fa95;
+  --bg: #040e09;
+  --filter: grayscale(1) sepia(1) saturate(4) hue-rotate(78deg) brightness(0.83);
+}
+body[data-palette="amber"] {
+  --tone: #ffca65;
+  --bg: #130e05;
+  --filter: grayscale(1) sepia(1) saturate(3.2) brightness(0.92);
+}
+body[data-palette="ice"] {
+  --tone: #7ee5ff;
+  --bg: #03101a;
+  --filter: grayscale(1) sepia(1) saturate(3) hue-rotate(148deg);
+}
+body[data-palette]:not([data-palette="auto"]) {
+  --accent: var(--tone) !important;
+  --edge: color-mix(in srgb, var(--tone) 22%, var(--bg));
+  --ink: color-mix(in srgb, var(--tone) 30%, white);
+  --sub: color-mix(in srgb, var(--tone) 35%, #ccc);
+}
+body[data-palette]:not([data-palette="auto"])
+  :is(
+    .shell,
+    .hero,
+    .cover,
+    header,
+    .title,
+    .skills a,
+    .list,
+    article,
+    select,
+    .hints button,
+    .snippet,
+    form button,
+    .index label
+  ) {
+  background-color: color-mix(in srgb, var(--tone) 4%, var(--bg));
+  border-color: var(--edge);
+}
+body[data-palette]:not([data-palette="auto"]) article {
+  --accent: var(--tone) !important;
+}
+body[data-palette]:not([data-palette="auto"]) canvas {
+  filter: var(--filter);
+}
+body[data-palette]:not([data-palette="auto"]) .hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #0002 3px 4px);
+}
+body[data-palette]:not([data-palette="auto"]) :is(h1, .cmd, form input, #output) {
+  color: var(--tone);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--tone) 23%, transparent);
+}
+#connection {
+  border-top: 1px solid var(--edge);
+  padding: 0 5%;
+  font-size: 15px;
+}
+summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font: 600 14px/1.6 var(--mono);
+  color: var(--accent);
+}
+summary small {
+  float: right;
+  line-height: 22px;
+}
+.meterBox {
+  padding: 0 0 22px;
+  color: var(--sub);
+}
+.meterBox p {
+  margin: 0 0 16px;
+  max-width: 78ch;
+}
+.readings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.readings div {
+  font: 13px var(--mono);
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #ffffff04;
+}
+.readings b {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(21px, 3vw, 34px);
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+#startTest,
+.exercise button {
+  background: var(--accent);
+  color: var(--bg);
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  margin-bottom: 12px;
+}
+progress {
+  margin-left: 16px;
+  accent-color: var(--accent);
+  max-width: 42%;
+}
+.exercise {
+  border-block: 1px solid var(--edge);
+}
+.exercise button {
+  font-size: 13px;
+  margin-right: 4px;
+}
+.list {
+  position: relative;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+.list a {
+  padding: 12px;
+}
+.skills em {
+  border-top: 1px solid var(--edge);
+  padding-top: 13px;
+  margin-top: 16px;
+}
+.story {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 8%;
+  margin-top: 36px;
+}
+.story p {
+  margin: 12px 0 22px;
+  color: #c0c6ce;
+  max-width: 62ch;
+}
+.story h3 {
+  font-size: clamp(27px, 3vw, 40px);
+  line-height: 1.15;
+}
+.story a {
+  color: var(--accent);
+}
+.journey {
+  border-left: 1px solid var(--edge);
+  padding-left: 26px;
+}
+.journey div {
+  position: relative;
+}
+.journey div:before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.journey h4 {
+  margin-top: 5px;
+  font-size: 21px;
+}
+.journey small {
+  color: var(--accent);
+}
+#threshold {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: 8px;
+  padding: 0;
+}
+#trace {
+  display: flex;
+  gap: 4px;
+  position: relative;
+  height: 174px;
+  border-bottom: 1px solid var(--edge);
+  margin-top: 18px;
+}
+#trace:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  bottom: var(--limit);
+  border-top: 1px dashed var(--ink);
+}
+#trace div {
+  flex: 1;
+  height: var(--height);
+  align-self: end;
+  text-align: center;
+  background: var(--accent);
+  color: #081220;
+  padding-top: 8px;
+  font: 600 13px var(--mono);
+  border-radius: 4px 4px 0 0;
+}
+#trace .high {
+  background: #ffb169;
+}
+.prefs {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.prefs input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+#decisions {
+  list-style: none;
+  padding: 0;
+  font: 14px var(--mono);
+}
+#decisions li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 0;
+}
+#decisions b,
+#limit {
+  color: var(--accent);
+}
+@media (max-width: 850px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .readings {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .list {
+    max-height: none;
+  }
+}
+@media (max-width: 650px) {
+  .title {
+    height: 46px;
+  }
+  #palette {
+    margin-left: auto;
+    min-width: 68px;
+    padding: 4px;
+    min-height: 36px;
+  }
+  .title span {
+    left: 45%;
+  }
+  summary small {
+    display: none;
+  }
+  #trace div {
+    font-size: 11px;
+  }
+  .hints {
+    gap: 7px;
+  }
+  .hints button {
+    flex: auto;
+    padding: 7px;
+    min-height: 39px;
+  }
+  .readings {
+    gap: 8px;
+  }
+  .readings div {
+    padding: 10px;
+  }
+  .story {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 420px) {
+  .title span {
+    left: 43%;
+    font-size: 9px;
+  }
+  .title i {
+    display: none;
+  }
+  .title span {
+    left: 14px;
+    transform: none;
+  }
+  .prefs {
+    gap: 6px;
+  }
+}
+@media(max-width:650px){
+  .hints:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hints button{padding:7px 2px;font-size:clamp(10px,2.9vw,12px)}
+  .hero{padding-bottom:48%}
+  .hero:after{z-index:-1}
+}
