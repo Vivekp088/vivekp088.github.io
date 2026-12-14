@@ -1,87 +1,610 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vivek Patel. IT operations, security monitoring, PowerShell automation, network design and data analytics. Explore working examples and reproducible tests.">
-<meta name="author" content="Vivek Patel">
-<meta name="theme-color" content="#09121c">
-<title>Vivek Patel | IT operations, security &amp; analytics</title>
-<link rel="icon" href="mark.svg?v=portfolio3">
-<link rel="stylesheet" href="design.css?v=portfolio3">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Vivek Patel","sameAs":["https://github.com/Vivekp088","https://www.linkedin.com/in/vivekp08/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Rutgers University–New Brunswick"},"knowsAbout":["IT support","Security monitoring","Data analytics","PowerShell"]}}</script>
-<script src="lab.js?v=portfolio3" defer></script>
-<script type="module" src="projects/demo.mjs"></script>
-</head>
-<body>
-<a href="#work" class="skip">Skip to work</a>
-<header><nav aria-label="Main"><a class="logo" href="#top" aria-label="Vivek Patel, home"><img src="mark.svg?v=portfolio3" alt="" width="34" height="34"></a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="https://github.com/Vivekp088">GitHub →</a></nav></header>
-<main id="top">
-<section class="intro">
-<div><small>Systems &nbsp; / &nbsp; Security &nbsp; / &nbsp; Data</small>
-<h1>Vivek Patel<span>.</span></h1>
-<p class="lead">I troubleshoot systems and build tools that explain what went wrong.</p>
-<p>My day starts with Windows, Microsoft 365 and user access. My projects take those support questions into network design, security monitoring and analytics.</p>
-<a class="cta" href="#work">Explore projects ↓</a><a class="alt" href="https://www.linkedin.com/in/vivekp08/">LinkedIn →</a></div>
-<div class="lab" id="lab"><div class="bar"><small>Network lab</small><small>Offline model</small></div>
-<img src="stack.svg" width="640" height="380" alt="">
-<div class="panel"><h2>Who can reach Services?</h2>
-<div class="choose" hidden role="group" aria-label="Choose a source network"><button aria-pressed="true">Staff</button><button aria-pressed="false">Guest</button><button aria-pressed="false">Management</button></div>
-<div id="path" aria-live="polite"><strong>Allowed</strong> · Staff VLAN 10 → Services VLAN 30</div>
-<a href="https://github.com/Vivekp088/network-infrastructure-lab/blob/main/topology.json">Inspect the access rules →</a></div></div>
-</section>
-<section id="work"><small>01 &nbsp; / &nbsp; Case studies</small><h2>Selected work<span>.</span></h2>
-<div class="filters" hidden role="group" aria-label="Filter projects"><button aria-pressed="true">All work</button><button aria-pressed="false">Security</button><button aria-pressed="false">Operations</button><button aria-pressed="false">Networking</button><button aria-pressed="false">Analytics</button></div>
-<div class="sr" role="status" id="count"></div>
-<article id="race" data-group="Analytics">
-<div><small>01 &nbsp; / &nbsp; Open source</small><h3>F1 Race Intelligence</h3><p>Python · FastF1 · OpenF1 · JavaScript · Docker</p></div>
-<div><h4>Should the fastest lap count?</h4><p>In a four-lap test, a yellow flag coincides with the quickest lap. I separated raw timing from clean pace and added checks for missing pit records.</p>
-<details><summary>See the test case</summary><p>The synthetic laps were 92, 91, 130 and 92 seconds. The flag excludes lap two. Lap three exceeds the outlier threshold. The clean median is 92 seconds from just two laps. Showing the count makes that limitation visible.</p></details>
-<a href="https://vivekp088.github.io/f1-race-intelligence/app/?race=2025%7CAustralia&amp;drivers=NOR%2CVER&amp;lap=57&amp;open=1#moment-heading">Explore Melbourne →</a><a href="https://github.com/Vivekp088/f1-race-intelligence">Source →</a></div></article>
-<article id="soc" data-group="Security">
-<div><small>02 &nbsp; / &nbsp; Synthetic events</small><h3>SOC detection lab</h3><p>Python · Windows events · Wazuh lab notes</p></div>
-<div><h4>What happens when evidence is missing?</h4><p>A simple classification rule got five of eight cases wrong. I added event context and an unknown outcome so incomplete records stay visible.</p>
-<details><summary>Compare the two rules</summary><p>The revised test produced two reviews, three clear results and three unknowns. All matched the labels in this small fixture. The private Wazuh lab is separate from this public Python exercise.</p></details>
-<a href="https://github.com/Vivekp088/soc-detection-lab">Review test events →</a></div></article>
-<article id="tools" data-group="Operations">
-<div><small>03 &nbsp; / &nbsp; Read-only tools</small><h3>IT automation toolkit</h3><p>PowerShell 7 · Service checks · Ticket summaries</p></div>
-<div><h4>When does rounding hide a warning?</h4><p>At 14.999% free space, a display rounded to two decimals reads 15.00%. I changed the decision to use the unrounded value and wrote a regression check.</p>
-<details><summary>Try the boundary case</summary><label>Free space (%) <input id="space" type="number" min="0" max="100" step="0.001" value="14.999"></label><p id="result" aria-live="polite">14.999% is below the 15% threshold. Review storage.</p></details>
-<a href="https://github.com/Vivekp088/it-automation-toolkit">View the toolkit →</a></div></article>
-<article id="network" data-group="Networking">
-<div><small>04 &nbsp; / &nbsp; Offline model</small><h3>Network infrastructure</h3><p>IPv4 · VLANs · Subnetting · Route selection</p></div>
-<div><h4>Can a matching route still be wrong?</h4><p>I designed four office subnets and modeled two faults. Removing the local route leaves a default match that would send traffic in the wrong direction.</p>
-<details><summary>Read the recovery check</summary><p>Restore the local prefix and VLAN 30. The staff path to Services should be permitted. Guest access to Services must remain denied. The model checks these decisions without sending traffic.</p></details>
-<a href="https://github.com/Vivekp088/network-infrastructure-lab">See the topology →</a></div></article>
-<article id="bi" data-group="Analytics">
-<div><small>05 &nbsp; / &nbsp; Synthetic data</small><h3>Service desk analytics</h3><p>Power BI · Power Query · DAX · SQLite</p></div>
-<div><h4>Which tickets count toward compliance?</h4><p>421 of 545 resolved tickets met their targets. Dividing by all 600 would count open tickets as failures. I checked the report inputs independently in SQLite.</p>
-<div class="chart" aria-label="Resolved tickets within target by queue">
-<label>Devices<meter min="0" max="100" value="58.7"></meter>58.7%</label>
-<label>Connectivity<meter min="0" max="100" value="81.3"></meter>81.3%</label>
-<label>Identity<meter min="0" max="100" value="82.5"></meter>82.5%</label>
-<label>Applications<meter min="0" max="100" value="84.6"></meter>84.6%</label></div>
-<a href="https://github.com/Vivekp088/power-bi-service-desk">Explore the model →</a></div></article>
-<article id="rutgers" data-group="Security">
-<div><small>06 &nbsp; / &nbsp; Rutgers University</small><h3>Phishing awareness &amp; incident review</h3><p>GoPhish · Wireshark · Windows and Linux logs</p></div>
-<div><h4>Did more people recognize a suspicious message?</h4><p>I supported a phishing awareness exercise at Rutgers and practiced alert triage in the security lab. My case study separates campaign reporting from incident evidence.</p>
-<details><summary>Compare two fictional rounds</summary><p>12 reports from 80 deliveries is 15%. Ten from 50 is 20%. The second round had fewer reports and a higher reporting rate. Different audiences could explain the change.</p></details>
-<a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md">Read the campaign and lab notes →</a></div></article>
-<article id="access" data-group="Security">
-<div><small>07 &nbsp; / &nbsp; Identity governance</small><h3>Access review</h3><p>JavaScript · Data reconciliation · Role-based access</p></div>
-<div><h4>Which permissions need a second look?</h4><p>I compared five synthetic permission records with a staff roster. One grant is valid and another is a duplicate. Three unique exceptions remain for a reviewer.</p>
-<div class="demo" hidden><label>Review queue <select id="finding"><option value="">All exceptions</option><option>Inactive owner</option><option>Outside role</option><option>Missing owner</option></select></label><ul aria-live="polite" id="findings"></ul></div>
-<a href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs">Inspect the reconciliation logic →</a></div></article>
-<article id="reliability" data-group="Operations">
-<div><small>08 &nbsp; / &nbsp; Reliability engineering</small><h3>Uptime calculator</h3><p>Time intervals · Availability targets · Automated tests</p></div>
-<div><h4>Did two incidents break the monthly target?</h4><p>Two outages lasted 30 and 20 minutes, with a 10-minute overlap. Counting the overlap once gives 40 minutes of downtime in a 30-day month. Change the target to see how much downtime is left.</p>
-<div class="demo" hidden><label>Availability target <select id="target"><option value="99.5">99.5%</option><option selected value="99.9">99.9%</option><option value="99.99">99.99%</option></select></label><p role="status" id="budget"></p></div>
-<a href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs">See the interval calculation →</a></div></article>
-</section>
-<section id="skills"><small>02 &nbsp; / &nbsp; Skills</small><h2>Tools in practice<span>.</span></h2>
-<div class="skills"><a href="#soc"><b>Detection engineering →</b><p>Compare Windows event classifications, flag incomplete evidence and document Wazuh and Sigma lab work.</p></a><a href="#network"><b>Network design →</b><p>Plan IPv4 subnets, trace VLAN paths and test route selection after a configuration change.</p></a><a href="#tools"><b>Endpoint support →</b><p>Use PowerShell to check storage and service health, then turn the results into a ticket summary.</p></a><a href="#bi"><b>Business intelligence →</b><p>Define service targets with DAX, prepare data in Power Query and reconcile totals in SQL.</p></a><a href="#race"><b>Interface design →</b><p>Make lap comparisons usable on a phone with responsive layouts, clear labels and predictable controls.</p></a><a href="#race"><b>Software delivery →</b><p>Build Python and JavaScript workflows with Git, Docker and automated checks in GitHub Actions.</p></a></div></section>
-<section id="about"><small>03 &nbsp; / &nbsp; Background</small><h2>Background<span>.</span></h2>
-<div class="columns"><div><h4>Operations &amp; support</h4><p>My work covers Microsoft 365, Windows support, access changes, connectivity issues and clear handoffs. At Amazon I worked on fulfillment quality. During a Rutgers externship with Infragistics, I built interactive data views in Python and Streamlit.</p><a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md">Read a sample ticket →</a></div>
-<div><h4>Education &amp; credentials</h4><p>Rutgers University–New Brunswick, B.A. in Information Technology and Informatics, with a minor in Critical Intelligence Studies.</p><p>CompTIA A+ · CompTIA Network+<br>IBM Cybersecurity Analyst · Google IT Support</p></div></div></section>
-</main><footer><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a> <a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Vivek Patel. IT operations, security monitoring, PowerShell automation, network design and data analytics. Explore working examples and reproducible tests."
+    />
+    <meta name="author" content="Vivek Patel" />
+    <meta name="theme-color" content="#0c0e16" />
+    <title>Vivek Patel | IT operations, security &amp; analytics</title>
+    <link rel="icon" href="mark.svg?v=term1" />
+    <link rel="stylesheet" href="design.css?v=term1" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "sameAs": ["https://github.com/Vivekp088", "https://www.linkedin.com/in/vivekp08/"],
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Rutgers University–New Brunswick"
+          },
+          "knowsAbout": ["IT support", "Security monitoring", "Data analytics", "PowerShell"]
+        }
+      }
+    </script>
+    <script src="scenes.js?v=1" defer></script>
+    <script src="lab.js?v=term1" defer></script>
+    <script type="module" src="projects/demo.mjs"></script>
+  </head>
+  <body id="top">
+    <a href="#work" class="skip">Skip to projects</a>
+    <header>
+      <nav aria-label="Main">
+        <a href="#top" class="brand"><b>&gt;_</b> vivek<span>@</span>patel</a>
+        <a href="#work">Projects</a><a href="#skills">Skills</a><a href="#about">About</a
+        ><a class="git" href="https://github.com/Vivekp088">GitHub →</a>
+      </nav>
+    </header>
+    <main>
+      <section class="shell" aria-label="Portfolio terminal">
+        <div class="title">
+          <i></i><i></i><i></i><span>vivek@portfolio &nbsp; ~ &nbsp; / &nbsp; home</span
+          ><kbd> / </kbd>
+        </div>
+        <div class="hero">
+          <canvas width="420" height="200" id="scene" aria-hidden="true"></canvas>
+          <div class="bio">
+            <div class="cmd"><b>~ $</b> whoami</div>
+            <h1>Vivek Patel<span>.</span></h1>
+            <p>IT operations, cybersecurity &amp; network design</p>
+            <div>
+              I build tools for investigating alerts, tracing network faults and making sense of
+              messy data.
+            </div>
+            <a class="primary" href="#work">Explore projects ↓</a
+            ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn →</a>
+          </div>
+        </div>
+        <div id="output" role="log" aria-label="Terminal output"></div>
+        <form hidden>
+          <label for="command">vivek<span>@</span>lab <b>~ $</b></label
+          ><input
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="none"
+            id="command"
+            maxlength="96"
+            placeholder="Type hello or help…"
+            aria-label="Portfolio command"
+          /><button>Run ↵</button>
+        </form>
+        <div class="hints" hidden>
+          <small>Try</small> <button>hello</button><button>ls</button><button>open f1</button
+          ><button>skills</button><button>help</button>
+        </div>
+      </section>
+      <section id="work">
+        <div class="sectionHead">
+          <h2><span>~/</span>projects</h2>
+          <small>08 case studies</small>
+        </div>
+        <div class="layout">
+          <div class="index">
+            <label
+              >Choose a project<select aria-label="Choose a project" id="picker" hidden>
+                <option value="race">F1 Race Intelligence</option>
+                <option value="soc">SOC detection lab</option>
+                <option value="tools">IT automation toolkit</option>
+                <option value="network">Network infrastructure</option>
+                <option value="bi">Service desk analytics</option>
+                <option value="rutgers">Rutgers security lab</option>
+                <option value="access">Access review</option>
+                <option value="reliability">Uptime calculator</option>
+              </select></label
+            >
+            <div class="list">
+              <a href="#race"
+                ><small>01</small>
+                <div>F1 Race Intelligence<em>Python · Racing analytics</em></div></a
+              >
+              <a href="#soc"
+                ><small>02</small>
+                <div>SOC detection lab<em>Python · Alert triage</em></div></a
+              >
+              <a href="#tools"
+                ><small>03</small>
+                <div>IT automation toolkit<em>PowerShell · Endpoint support</em></div></a
+              >
+              <a href="#network"
+                ><small>04</small>
+                <div>Network infrastructure<em>IPv4 · VLANs & routing</em></div></a
+              >
+              <a href="#bi"
+                ><small>05</small>
+                <div>Service desk analytics<em>Power BI · SQL & DAX</em></div></a
+              >
+              <a href="#rutgers"
+                ><small>06</small>
+                <div>Rutgers security lab<em>GoPhish · Incident review</em></div></a
+              >
+              <a href="#access"
+                ><small>07</small>
+                <div>Access review<em>JavaScript · Identity governance</em></div></a
+              >
+              <a href="#reliability"
+                ><small>08</small>
+                <div>Uptime calculator<em>JavaScript · Reliability</em></div></a
+              >
+            </div>
+          </div>
+          <div id="cases">
+            <article id="race" data-color="#ff7564" style="--accent: #ff7564" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>01 / 08</small>
+                  <h3>F1 Race Intelligence</h3>
+                  <em>Python · Racing analytics</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>The fastest lap was under yellow.</h4>
+                <p>
+                  The four-lap test averages 101.25 seconds. That number hides a 91-second lap under
+                  a yellow flag and a 130-second outlier.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I excluded flagged laps and laps slower than 115% of the median, then reported the
+                  remaining sample size with the median.
+                </p>
+                <div class="snippet">
+                  <a
+                    href="https://github.com/Vivekp088/f1-race-intelligence/blob/main/tests/test_race_insights.py"
+                    >tests/test_race_insights.py →</a
+                  >
+                  <pre
+                    tabindex="0"
+                  ><code><mark>self</mark>.assertEqual(pace.loc[0, &quot;Clean laps&quot;], 2)
+<mark>self</mark>.assertAlmostEqual(pace.loc[0, &quot;Median (s)&quot;], 92.0)</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  Two 92-second laps remain. Disabling the flag filter brings lap two back into the
+                  comparison. These are synthetic laps, separate from the Melbourne replay.
+                </p>
+                <div class="laps">
+                  <span>92 s<br />Clean</span><span>91 s<br />Yellow flag</span
+                  ><span>130 s<br />Outlier</span><span>92 s<br />Clean</span>
+                </div>
+                <div class="links">
+                  <a
+                    href="https://vivekp088.github.io/f1-race-intelligence/app/?race=2025%7CAustralia&amp;drivers=NOR%2CVER&amp;lap=57&amp;open=1#moment-heading"
+                    >Explore Melbourne →</a
+                  ><a href="https://github.com/Vivekp088/f1-race-intelligence">Source →</a>
+                </div>
+              </div>
+              <a class="next" href="#soc">Next / SOC detection lab →</a>
+            </article>
+            <article id="soc" data-color="#69e5bc" style="--accent: #69e5bc" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>02 / 08</small>
+                  <h3>SOC detection lab</h3>
+                  <em>Python · Alert triage</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>A missing field looked like a clean result.</h4>
+                <p>
+                  A baseline rule disagreed with five of eight labeled events. Incomplete records
+                  could slip through as clear.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I checked the event type before the process name and gave missing evidence its own
+                  outcome.
+                </p>
+                <div class="snippet">
+                  <a href="https://github.com/Vivekp088/soc-detection-lab/blob/main/validate.py"
+                    >validate.py →</a
+                  >
+                  <pre tabindex="0"><code>image = row.get(&quot;image&quot;)
+<mark>if</mark> <mark>not</mark> isinstance(image, str) or <mark>not</mark> image.strip():
+    <mark>return</mark> &quot;unknown&quot;</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  Two reviews, three clear results and three unknowns match the eight fixtures.
+                  These tests cover normalized events. Wazuh ingestion is a separate lab.
+                </p>
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/soc-detection-lab">Review test events →</a>
+                </div>
+              </div>
+              <a class="next" href="#tools">Next / IT automation toolkit →</a>
+            </article>
+            <article id="tools" data-color="#90bdff" style="--accent: #90bdff" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>03 / 08</small>
+                  <h3>IT automation toolkit</h3>
+                  <em>PowerShell · Endpoint support</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>Rounding hid a storage warning.</h4>
+                <p>
+                  A drive with 14.999% free space displays as 15.00% at two decimals. Using the
+                  display value would let a warning disappear.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I compare raw capacity with the threshold before formatting the ticket summary.
+                  Invalid readings return an unknown state.
+                </p>
+                <div class="snippet">
+                  <a
+                    href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/Support.psm1"
+                    >Support.psm1 →</a
+                  >
+                  <pre tabindex="0"><code>$percent = 100 * $FreeBytes / $TotalBytes
+$state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <mark>else</mark> {&#x27;OK&#x27;}</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  Try 14.999 and 15 below. Only the first triggers a review. The module also
+                  distinguishes stopped services from missing observations.
+                </p>
+                <label
+                  >Free space (%)
+                  <input id="space" type="number" min="0" max="100" step="0.001" value="14.999"
+                /></label>
+                <p id="result" aria-live="polite">
+                  14.999% is below the 15% threshold. Review storage.
+                </p>
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/it-automation-toolkit"
+                    >View the toolkit →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#network">Next / Network infrastructure →</a>
+            </article>
+            <article id="network" data-color="#6fe1ff" style="--accent: #6fe1ff" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>04 / 08</small>
+                  <h3>Network infrastructure</h3>
+                  <em>IPv4 · VLANs & routing</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>A route matched the wrong destination.</h4>
+                <p>
+                  I removed the Services route in a four-subnet model. The default route still
+                  matched, concealing the missing local path.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I checked the longest matching prefix against the intended subnet and tested a
+                  second fault by removing VLAN 30 from the trunk.
+                </p>
+                <div class="snippet">
+                  <a href="https://github.com/Vivekp088/network-infrastructure-lab/blob/main/lab.py"
+                    >lab.py →</a
+                  >
+                  <pre
+                    tabindex="0"
+                  ><code>expected = &quot;0.0.0.0/0&quot; <mark>if</mark> external <mark>else</mark> dest[&quot;network&quot;]
+<mark>if</mark> str(route) != expected:
+    <mark>return</mark> &quot;unexpected route&quot;</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  With the route and VLAN restored, staff and management can reach Services. Guests
+                  stay isolated. The selector below models the restored policy offline.
+                </p>
+                <div id="lab">
+                  <b>Who can reach Services?</b>
+                  <div class="choose" hidden role="group" aria-label="Choose a source network">
+                    <button aria-pressed="true">Staff</button
+                    ><button aria-pressed="false">Guest</button
+                    ><button aria-pressed="false">Management</button>
+                  </div>
+                  <div id="path" aria-live="polite">
+                    <strong>Allowed</strong> · Staff VLAN 10 → Services VLAN 30
+                  </div>
+                </div>
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/network-infrastructure-lab"
+                    >See the topology →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#bi">Next / Service desk analytics →</a>
+            </article>
+            <article id="bi" data-color="#ffca63" style="--accent: #ffca63" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>05 / 08</small>
+                  <h3>Service desk analytics</h3>
+                  <em>Power BI · SQL & DAX</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>The denominator changed the story.</h4>
+                <p>
+                  421 tickets met their target. Counting all 600 tickets as eligible produced 70.2%
+                  compliance, even though 55 were still open.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I used the non-null resolution hours to count resolved tickets. I checked the
+                  inputs in SQLite and reconciled the four queues against the total.
+                </p>
+                <div class="snippet">
+                  <a href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/audit.sql"
+                    >audit.sql →</a
+                  >
+                  <pre
+                    tabindex="0"
+                  ><code><mark>SELECT</mark> COALESCE(Queue, &#x27;All&#x27;) <mark>AS</mark> Team, count(*) <mark>AS</mark> Tickets,
+       count(Hours) <mark>AS</mark> Resolved, count(*)-count(Hours) <mark>AS</mark> Open,
+       sum(Hours &lt;= TargetHours) <mark>AS</mark> WithinTarget,
+       round(100.0*sum(Hours &lt;= TargetHours)/count(Hours),1) <mark>AS</mark> CompliancePct,
+       round(100.0*sum(Reopened)/count(Hours),1) <mark>AS</mark> ReopenedPct
+<mark>FROM</mark> tickets <mark>GROUP BY</mark> Queue <mark>ORDER BY</mark> CompliancePct;</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  421 of 545 resolved tickets met the target, or 77.2%. Devices had the lowest rate
+                  in this synthetic dataset. The query below verifies the model inputs.
+                </p>
+                <div class="chart" aria-label="Resolved tickets within target by queue">
+                  <label>Devices<meter min="0" max="100" value="58.7"></meter>58.7%</label>
+                  <label>Connectivity<meter min="0" max="100" value="81.3"></meter>81.3%</label>
+                  <label>Identity<meter min="0" max="100" value="82.5"></meter>82.5%</label>
+                  <label>Applications<meter min="0" max="100" value="84.6"></meter>84.6%</label>
+                </div>
+
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/power-bi-service-desk"
+                    >Explore the model →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#rutgers">Next / Rutgers security lab →</a>
+            </article>
+            <article id="rutgers" data-color="#ff91ac" style="--accent: #ff91ac" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>06 / 08</small>
+                  <h3>Rutgers security lab</h3>
+                  <em>GoPhish · Incident review</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>Fewer reports can mean a higher reporting rate.</h4>
+                <p>
+                  At Rutgers I supported a phishing awareness exercise and reviewed Windows and
+                  Linux logs. A raw report count can be misleading across groups of different sizes.
+                </p>
+                <h5>Approach</h5>
+                <p>
+                  For this illustrative comparison I count each reporter once, divide by deliveries
+                  and keep the observation window consistent.
+                </p>
+                <div class="snippet">
+                  <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
+                    >Incident handoff · fictional example →</a
+                  >
+                  <pre tabindex="0"><code>09:04  Unexpected message reported
+09:06  Failed sign-in under the same alias
+09:08  Successful sign-in · network evidence incomplete
+NEXT   Confirm the session with the account owner</code></pre>
+                </div>
+                <h5>Illustrative outcome</h5>
+                <p>
+                  In two fictional rounds, reporting rises from 12 of 80 to 10 of 50. That is a
+                  five-point increase. Different audiences could explain the change.
+                </p>
+                <div class="links">
+                  <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
+                    >View lab notes →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#access">Next / Access review →</a>
+            </article>
+            <article id="access" data-color="#bd9aff" style="--accent: #bd9aff" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>07 / 08</small>
+                  <h3>Access review</h3>
+                  <em>JavaScript · Identity governance</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>One duplicate created an extra finding.</h4>
+                <p>
+                  An access export contains five grants. Counting every row would flag the same
+                  inactive owner twice. Automatically removing unmatched grants would also put
+                  legitimate users at risk.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I matched on account ID, deduplicated each account and role pair, then split
+                  exceptions by cause for human review.
+                </p>
+                <div class="snippet">
+                  <a
+                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs"
+                    >access-review.mjs →</a
+                  >
+                  <pre tabindex="0"><code><mark>const</mark> key = JSON.stringify([id, role]);
+<mark>if</mark> (seen.has(key)) <mark>continue</mark>;
+seen.add(key);</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  One valid grant and one duplicate leave three exceptions. Use the filter to
+                  separate missing owners from unexpected roles. All records are synthetic.
+                </p>
+                <div class="demo" hidden>
+                  <label
+                    >Review queue
+                    <select id="finding">
+                      <option value="">All exceptions</option>
+                      <option>Inactive owner</option>
+                      <option>Outside role</option>
+                      <option>Missing owner</option>
+                    </select></label
+                  >
+                  <ul aria-live="polite" id="findings"></ul>
+                </div>
+
+                <div class="links">
+                  <a
+                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs"
+                    >View source →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#reliability">Next / Uptime calculator →</a>
+            </article>
+            <article id="reliability" data-color="#a9dc78" style="--accent: #a9dc78" tabindex="-1">
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>08 / 08</small>
+                  <h3>Uptime calculator</h3>
+                  <em>JavaScript · Reliability</em>
+                </div>
+              </div>
+              <div class="notes">
+                <h4>Two outages overlapped by ten minutes.</h4>
+                <p>
+                  Adding a 30-minute incident to a 20-minute incident gave 50 minutes of downtime.
+                  Both affected the same service for ten of those minutes.
+                </p>
+                <h5>The fix</h5>
+                <p>
+                  I sorted outage intervals, clipped them to the observation window and counted only
+                  time beyond the last covered minute.
+                </p>
+                <div class="snippet">
+                  <a
+                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs"
+                    >reliability.mjs →</a
+                  >
+                  <pre
+                    tabindex="0"
+                  ><code><mark>const</mark> stop = <mark>Math</mark>.min(minutes, end);
+outage += <mark>Math</mark>.max(0, stop - <mark>Math</mark>.max(covered, start));
+covered = <mark>Math</mark>.max(covered, stop);</code></pre>
+                </div>
+                <h5>Result</h5>
+                <p>
+                  40 minutes down leaves 3.2 minutes to spare at 99.9% over 30 days. Change the
+                  target to see where the same outages exceed the budget.
+                </p>
+                <div class="demo" hidden>
+                  <label
+                    >Availability target
+                    <select id="target">
+                      <option value="99.5">99.5%</option>
+                      <option selected value="99.9">99.9%</option>
+                      <option value="99.99">99.99%</option>
+                    </select></label
+                  >
+                  <p role="status" id="budget"></p>
+                </div>
+
+                <div class="links">
+                  <a
+                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs"
+                    >View source →</a
+                  >
+                </div>
+              </div>
+              <a class="next" href="#race">Next / F1 Race Intelligence →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="skills">
+        <h2><span>~/</span>skills</h2>
+        <div class="skills">
+          <a href="#soc"
+            ><b>Detection engineering →</b>
+            <p>
+              Compare Windows event classifications, flag incomplete evidence and document Wazuh and
+              Sigma lab work.
+            </p></a
+          ><a href="#network"
+            ><b>Network design →</b>
+            <p>
+              Plan IPv4 subnets, trace VLAN paths and test route selection after a configuration
+              change.
+            </p></a
+          ><a href="#tools"
+            ><b>Endpoint support →</b>
+            <p>
+              Use PowerShell to check storage and service health, then turn the results into a
+              ticket summary.
+            </p></a
+          ><a href="#bi"
+            ><b>Business intelligence →</b>
+            <p>
+              Define service targets with DAX, prepare data in Power Query and reconcile totals in
+              SQL.
+            </p></a
+          ><a href="#race"
+            ><b>Interface design →</b>
+            <p>
+              Make lap comparisons usable on a phone with responsive layouts, clear labels and
+              predictable controls.
+            </p></a
+          ><a href="#race"
+            ><b>Software delivery →</b>
+            <p>
+              Build Python and JavaScript workflows with Git, Docker and automated checks in GitHub
+              Actions.
+            </p></a
+          >
+        </div>
+      </section>
+      <section id="about">
+        <h2><span>~/</span>about</h2>
+        <div class="columns">
+          <div>
+            <h4>Operations &amp; support</h4>
+            <p>
+              My work covers Microsoft 365, Windows support, access changes, connectivity issues and
+              clear handoffs. At Amazon I worked on fulfillment quality. During a Rutgers externship
+              with Infragistics, I built interactive data views in Python and Streamlit.
+            </p>
+            <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/support.md"
+              >Read a sample ticket →</a
+            >
+          </div>
+          <div>
+            <h4>Education &amp; credentials</h4>
+            <p>
+              Rutgers University–New Brunswick, B.A. in Information Technology and Informatics, with
+              a minor in Critical Intelligence Studies.
+            </p>
+            <p>CompTIA A+ · CompTIA Network+<br />IBM Cybersecurity Analyst · Google IT Support</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a>
+      <a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
