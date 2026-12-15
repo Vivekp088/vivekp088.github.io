@@ -28,6 +28,8 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [**Network Infrastructure Studio v2.0**](https://vivekp088.github.io/work/network/) — interactive VLAN, VLSM and static routing labs, local PCAP header explorer and reproducibility evidence.
 
+[**Service Desk Intelligence v2.0**](https://vivekp088.github.io/work/bi/) — interactive KPI analysis, validated CSV import and export, database and Power BI learning resources, and reproducible test evidence.
+
 ## Workspace 3.5
 
 [Professional profile](https://vivekp088.github.io/profile/) · [Labs](https://vivekp088.github.io/#labs) · [Engineering journal](https://vivekp088.github.io/journal/) · [Browser checks](tests/browser.cjs)
