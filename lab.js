@@ -5,6 +5,10 @@ const picker = one("#picker");
 const getCard = (id) => cards.find((card) => card.id === id);
 const aliases = {
   f1: "race",
+  validation: "samples",
+  laboratory: "samples",
+  onboarding: "onboarding",
+  onboard: "onboarding",
   gophish: "rutgers",
   cookies: "consent",
   wordpress: "consent",
@@ -49,6 +53,7 @@ function route(jump = true) {
   )
     list.scrollTop = selected.offsetTop - list.clientHeight / 2;
   if (!jump || !raw) return;
+  if (raw === "guide") one("#guide").hidden = false;
   if (raw === "connection") one("#connection").open = true;
   let target = raw === "lab" ? one("#lab") : requested ? one("#work") : document.getElementById(id);
   if (target) target.scrollIntoView({ block: "start" });
@@ -76,22 +81,64 @@ const input = one("#command"),
   output = one("#output");
 const palette = one("#palette");
 const palettes = ["auto", "green", "amber", "ice"];
+const consolePane = one("#consolePane");
 function setPalette(name) {
   if (!palettes.includes(name)) return false;
-  document.body.dataset.palette = name;
+  consolePane.dataset.palette = name;
   palette.value = name;
-  try {
-    localStorage.setItem("vp.palette", name);
-  } catch {}
   return true;
 }
-try {
-  setPalette(localStorage.getItem("vp.palette") || "auto");
-} catch {
-  setPalette("auto");
-}
+setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
+const commands = [
+  ["ls", "List all twelve project folders"],
+  ["cd samples", "Open a project by name"],
+  ["cat onboarding", "Read a project in the terminal"],
+  ["find python", "Search the project text"],
+  ["random", "Explore a different project"],
+  ["contact", "Open the contact form"],
+  ["skills", "Browse the skills index"],
+  ["about", "Read my background"],
+  ["speed", "Open the internet speed panel"],
+  ["subnet 10.20.0.97/28", "Calculate an IPv4 range locally"],
+  ["sha256 hello", "Compute a SHA-256 text digest"],
+  ["date", "Print local time"],
+  ["pwd", "Print the current section"],
+  ["history", "Show commands from this tab"],
+  ["theme green", "Green console only"],
+  ["theme auto", "Restore the default console"],
+  ["clear", "Clear the output"],
+  ["home", "Return to the top"],
+];
+const guide = one("#guide");
+for (const [example, info] of commands) {
+  const row = document.createElement("button");
+  const label = document.createElement("b");
+  label.textContent = example;
+  row.append(label, document.createTextNode(info));
+  row.onclick = () => {
+    guide.hidden = true;
+    input.focus({ preventScroll: true });
+    run(example);
+  };
+  one("#examples").append(row);
+}
+one("#dismiss").onclick = () => {
+  guide.hidden = true;
+  input.focus();
+};
+function resolveCard(key) {
+  return getCard(Object.hasOwn(aliases, key) ? aliases[key] : key);
+}
+async function digest(value) {
+  try {
+    const data = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+    write(Array.from(new Uint8Array(data), (b) => b.toString(16).padStart(2, "0")).join(""));
+  } catch {
+    write("This browser requires a secure context to hash text.");
+  }
+}
 function subnet(input) {
   const match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(input);
   if (!match || match.slice(1, 5).some((x) => +x > 255 || String(+x) !== x) || +match[5] > 32)
@@ -126,7 +173,7 @@ function search(term) {
       .join("\n") || "No matches. Use ls for all projects."
   );
 }
-function extra(words) {
+function extra(words, valueText) {
   const [cmd, arg] = words;
   switch (cmd) {
     case "green":
@@ -136,7 +183,7 @@ function extra(words) {
     case "color": {
       const name = ["theme", "color"].includes(cmd) ? arg : "green";
       return setPalette(name)
-        ? "Theme set to " + name + ". Use theme auto to restore project colors."
+        ? "Theme set to " + name + ". Use theme auto to restore the console."
         : "Choose theme green, theme amber, theme ice or theme auto.";
     }
     case "find":
@@ -148,7 +195,27 @@ function extra(words) {
     case "pwd":
       return "~/" + (location.hash.slice(1) || "home");
     case "contact":
-      return "LinkedIn · linkedin.com/in/vivekp08/\nGitHub · github.com/Vivekp088";
+    case "mail":
+      input.blur();
+      go("contact");
+      one("#sender").focus({ preventScroll: true });
+      return "Opening the contact form. Your email app handles delivery.";
+    case "cat": {
+      const card = resolveCard((arg || "").replace(/^\.\//, "").replace(/\/$/, ""));
+      return card
+        ? card.querySelector("h3").textContent +
+            "\n" +
+            [...card.querySelectorAll(".notes > p")]
+              .map((p) => p.textContent.replace(/\s+/g, " ").trim())
+              .join("\n")
+        : "Choose a project from ls. Example: cat monitor";
+    }
+    case "history":
+      return historyLines.map((line, i) => String(i + 1).padStart(2, " ") + "  " + line).join("\n");
+    case "sha256":
+      if (!arg) return "Use sha256 followed by a short piece of public text.";
+      digest(valueText);
+      return "Calculating locally…";
     case "random": {
       const pool = cards.filter((c) => c.hidden);
       const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -183,7 +250,8 @@ function run(value) {
   const text = value.trim();
   input.value = "";
   if (!text) return;
-  historyLines.push(text);
+  guide.hidden = true;
+  historyLines.push(/^sha256\s/i.test(text) ? "sha256" : text);
   if (historyLines.length > 30) historyLines.shift();
   cursor = historyLines.length;
   const words = text.toLowerCase().split(/\s+/);
@@ -192,15 +260,16 @@ function run(value) {
     output.replaceChildren();
     return;
   }
-  write("$ " + text);
-  const answer = extra(words);
+  write("$ " + (cmd === "sha256" ? "sha256" : text));
+  const answer = extra(words, text.replace(/^\S+\s+/, ""));
   if (answer !== null) write(answer);
   else if (["hello", "hi", "whoami"].includes(cmd)) {
     write("Hello! I’m Vivek. Try “open f1” for race data or “open network” for the VLAN lab.");
-  } else if (cmd === "help") {
-    write(
-      "Explore   ls · open f1 · find python · random · skills · about · contact\nTools     speed · subnet 10.20.0.97/28 · date · pwd\nDisplay   theme green / amber / ice / auto · clear\nKeys      / focus · ↑ ↓ history · Ctrl+L clear · Esc leave",
-    );
+  } else if (cmd === "help" || cmd === "?") {
+    guide.hidden = false;
+    write("Select any example below to run it. Tab completes commands.");
+    guide.scrollIntoView({ block: "nearest" });
+    return;
   } else if (cmd === "ls") {
     write("Open a project with open <name>\n" + cards.map((c) => c.id).join(" · "));
   } else {
@@ -220,9 +289,9 @@ function run(value) {
   }
   if (document.activeElement === input) input.scrollIntoView({ block: "nearest" });
 }
-one("form").hidden = false;
+one("#prompt").hidden = false;
 one(".hints").hidden = false;
-one("form").onsubmit = (e) => {
+one("#prompt").onsubmit = (e) => {
   e.preventDefault();
   run(input.value);
 };
@@ -232,11 +301,32 @@ for (const hint of document.querySelectorAll(".hints button"))
   };
 input.onkeydown = (e) => {
   if (e.key === "l" && e.ctrlKey) {
+    guide.hidden = true;
     e.preventDefault();
     output.replaceChildren();
     return;
   }
+  if (e.key === "Tab" && !e.shiftKey && input.value.trim()) {
+    const prefix = input.value.toLowerCase();
+    const options = [
+      ...new Set([
+        ...commands.map(([x]) => x.split(" ")[0]),
+        "open",
+        "help",
+        "theme amber",
+        "theme green",
+        "theme ice",
+        "theme auto",
+        ...cards.flatMap((c) => ["open ", "cd ", "cat "].map((k) => k + c.id)),
+      ]),
+    ].filter((c) => c.startsWith(prefix) && c !== prefix);
+    if (options.length === 1) {
+      e.preventDefault();
+      input.value = options[0];
+    } else if (options.length > 1) write(options.join(" · "));
+  }
   if (e.key === "Escape") {
+    guide.hidden = true;
     input.blur();
     return;
   }
@@ -285,3 +375,67 @@ for (const source of sources) {
     pathView.replaceChildren(badge, " · " + name + " VLAN " + id + " → Services VLAN 30");
   });
 }
+
+const contactForm = one("#messageForm");
+const address = one("#mailAddress").textContent.trim();
+function mailFields() {
+  const name = one("#sender").value.trim();
+  const reply = one("#reply").value.trim();
+  const topic = one("#topic").value;
+  const message = one("#message").value.trim();
+  return { subject: "Portfolio | " + topic, body: message + "\r\n\r\n" + name + "\r\n" + reply };
+}
+contactForm.oninput = () => {
+  one("#draftStatus").textContent = "";
+  one("#fallback").hidden = true;
+  for (const field of [one("#sender"), one("#message")])
+    field.setCustomValidity(field.value.trim() ? "" : "Please enter text.");
+};
+contactForm.onsubmit = (e) => {
+  e.preventDefault();
+  const { subject, body } = mailFields();
+  one("#draftStatus").textContent =
+    "Finish in your email app by pressing Send. If it didn’t open, copy the draft below.";
+  location.href =
+    "mailto:" +
+    address +
+    "?subject=" +
+    encodeURIComponent(subject) +
+    "&body=" +
+    encodeURIComponent(body);
+};
+one("#copyMessage").onclick = async () => {
+  if (!contactForm.reportValidity()) return;
+  const { subject, body } = mailFields();
+  const text = "To: " + address + "\nSubject: " + subject + "\n\n" + body;
+  try {
+    await navigator.clipboard.writeText(text);
+    one("#draftStatus").textContent = "Draft copied. Paste it into your email app to send.";
+  } catch {
+    const box = one("#fallback");
+    box.hidden = false;
+    box.value = text;
+    box.select();
+    one("#draftStatus").textContent = "Copy the selected draft into your email app.";
+  }
+};
+contactForm.hidden = false;
+const checks = ["Approval", "Account", "Device", "MFA", "Access", "Orientation"];
+const practice = one("#readiness");
+function updatePractice() {
+  const left = [...practice.querySelectorAll("input:not(:checked)")].map((el) => el.value);
+  one("#blockers").textContent = left.length
+    ? "Pending · " + left.join(", ")
+    : "All six checks passed. Ready for handoff.";
+}
+for (const name of checks) {
+  const item = document.createElement("label"),
+    box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = name !== "Device";
+  box.value = name;
+  item.append(box, " " + name);
+  practice.append(item);
+}
+practice.onchange = updatePractice;
+updatePractice();

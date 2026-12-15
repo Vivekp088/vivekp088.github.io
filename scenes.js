@@ -205,7 +205,32 @@ function paint(canvas, kind, color) {
     disk(x, y, 4, color);
     disk(x, y, 2, white);
   }
-  if (kind === "monitor") {
+  if (kind === "samples") {
+    for (let i = 0; i < 3; i++) {
+      const x = 225 + i * 46,
+        y = 65 + i * 12;
+      box(x - 4, y - 8, 38, 8, night);
+      box(x, y, 30, 70, night);
+      disk(x + 15, y + 69, 14, night);
+      box(x + 4, y + 22, 22, 48, color);
+      disk(x + 15, y + 69, 10, color);
+      box(x + 9, y + 3, 3, 54, white);
+      for (let j = 0; j < 4; j++) box(x + 19, y + 8 + 12 * j, 8, 2, white);
+    }
+  } else if (kind === "onboarding") {
+    box(214, 43, 132, 116, night);
+    box(219, 48, 122, 106, color);
+    box(251, 37, 58, 18, night);
+    for (let j = 0; j < 3; j++) {
+      const y = 68 + j * 29;
+      box(234, y, 19, 19, night);
+      box(264, y + 6, 62 - j * 6, 6, night);
+      if (j < 2) {
+        line(237, y + 9, 243, y + 14, white);
+        line(243, y + 14, 250, y + 3, white);
+      }
+    }
+  } else if (kind === "monitor") {
     for (let j = 0; j < 3; j++) {
       const y = 57 + j * 33;
       box(212, y, 133, 30, night);

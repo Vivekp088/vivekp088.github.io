@@ -52,7 +52,7 @@ footer,
 .title,
 .sectionHead,
 .hints,
-form,
+#prompt,
 .choose,
 .links {
   display: flex;
@@ -99,7 +99,7 @@ strong {
 }
 .git,
 .hints button,
-form button,
+#prompt button,
 .choose button {
   border: 1px solid #383d4b;
   border-radius: 6px;
@@ -225,20 +225,20 @@ h1 {
   color: #111;
   background: white;
 }
-form,
+#prompt,
 #output,
 .hints {
   padding: 0 4.9%;
   gap: 12px;
 }
-form {
+#prompt {
   border-top: 1px solid var(--edge);
   padding-block: 15px;
 }
 label {
   font-weight: 600;
 }
-form b {
+#prompt b {
   color: var(--accent);
 }
 input,
@@ -251,17 +251,17 @@ select {
   font-size: 16px;
   max-width: 100%;
 }
-form input {
+#prompt input {
   flex: 1;
   min-width: 0;
   background: none;
   border: none;
   padding: 8px 0;
 }
-form input:focus {
+#prompt input:focus {
   outline: 0;
 }
-form:focus-within {
+#prompt:focus-within {
   box-shadow: inset 3px 0 var(--accent);
 }
 input::placeholder {
@@ -631,17 +631,17 @@ footer a:last-child {
   .cover h3 {
     margin: 4px 0;
   }
-  form {
+  #prompt {
     gap: 6px;
     padding: 10px 4%;
   }
-  form label {
+  #prompt label {
     font-size: 0;
   }
-  form b {
+  #prompt b {
     font-size: 15px;
   }
-  form button {
+  #prompt button {
     padding: 8px;
   }
   .hints {
@@ -760,62 +760,209 @@ h4 {
   min-height: 30px;
   min-width: 80px;
 }
-body[data-palette="green"] {
-  --tone: #73fa95;
-  --bg: #040e09;
-  --filter: grayscale(1) sepia(1) saturate(4) hue-rotate(78deg) brightness(0.83);
+#consolePane[data-palette="green"] {
+  --tone: #75ff90;
+  --paper: #031008;
 }
-body[data-palette="amber"] {
+#consolePane[data-palette="amber"] {
   --tone: #ffca65;
-  --bg: #130e05;
-  --filter: grayscale(1) sepia(1) saturate(3.2) brightness(0.92);
+  --paper: #150e03;
 }
-body[data-palette="ice"] {
+#consolePane[data-palette="ice"] {
   --tone: #7ee5ff;
-  --bg: #03101a;
-  --filter: grayscale(1) sepia(1) saturate(3) hue-rotate(148deg);
+  --paper: #041622;
 }
-body[data-palette]:not([data-palette="auto"]) {
-  --accent: var(--tone) !important;
-  --edge: color-mix(in srgb, var(--tone) 22%, var(--bg));
-  --ink: color-mix(in srgb, var(--tone) 30%, white);
-  --sub: color-mix(in srgb, var(--tone) 35%, #ccc);
-}
-body[data-palette]:not([data-palette="auto"])
-  :is(
-    .shell,
-    .hero,
-    .cover,
-    header,
-    .title,
-    .skills a,
-    .list,
-    article,
-    select,
-    .hints button,
-    .snippet,
-    form button,
-    .index label
-  ) {
-  background-color: color-mix(in srgb, var(--tone) 4%, var(--bg));
-  border-color: var(--edge);
-}
-body[data-palette]:not([data-palette="auto"]) article {
-  --accent: var(--tone) !important;
-}
-body[data-palette]:not([data-palette="auto"]) canvas {
-  filter: var(--filter);
-}
-body[data-palette]:not([data-palette="auto"]) .hero:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent 0 3px, #0002 3px 4px);
-}
-body[data-palette]:not([data-palette="auto"]) :is(h1, .cmd, form input, #output) {
+#consolePane:not([data-palette="auto"]) {
+  --accent: var(--tone);
+  --ink: var(--tone);
+  --sub: color-mix(in srgb, var(--tone) 80%, white);
+  --edge: color-mix(in srgb, var(--tone) 27%, var(--paper));
   color: var(--tone);
-  text-shadow: 0 0 26px color-mix(in srgb, var(--tone) 23%, transparent);
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #0003 3px 4px), var(--paper);
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--tone) 6%, transparent);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--tone) 35%, transparent);
+}
+#consolePane:not([data-palette="auto"]) :is(input, button, #output) {
+  color: var(--tone);
+  border-color: var(--edge);
+  background-color: transparent;
+}
+#consolePane:not([data-palette="auto"]) button:hover {
+  background: var(--tone);
+  color: var(--paper);
+}
+#guide {
+  border-top: 1px solid var(--edge);
+  padding: 18px 5% 24px;
+  font: 13px/1.6 var(--mono);
+}
+.guideTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+#guide button,
+#copyMessage {
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: #ffffff06;
+  padding: 10px 12px;
+  font: 13px/1.5 var(--mono);
+  text-align: left;
+}
+#examples b {
+  display: block;
+  color: var(--accent);
+}
+#examples button:hover b {
+  color: inherit;
+}
+#consolePane:has(#guide:not([hidden])) #output {
+  max-height: 130px;
+}
+#readiness {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+}
+#readiness input {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+#readiness label {
+  font-size: 13px;
+}
+.toolMark {
+  width: 26px;
+  height: 26px;
+  fill: var(--accent);
+  display: block;
+  margin-bottom: 14px;
+}
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font: 14px var(--mono);
+}
+.languages span {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  color: var(--ink);
+}
+#contact {
+  margin-top: 60px;
+  padding-top: 32px;
+  border-top: 1px solid var(--edge);
+}
+.reach {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 6%;
+  margin-top: 32px;
+}
+.reach p {
+  margin: 12px 0;
+  color: #c0c6ce;
+}
+.reach a {
+  color: var(--accent);
+}
+#messageForm {
+  border: 1px solid var(--edge);
+  background: #11141e;
+  border-radius: 14px;
+  padding: 24px;
+}
+#messageForm label {
+  display: block;
+  margin-bottom: 14px;
+}
+#messageForm :is(input, select, textarea) {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #484b5c;
+  border-radius: 6px;
+  color: var(--ink);
+  background: #0b0d14;
+  font: 16px system-ui;
+  resize: vertical;
+}
+#messageForm [hidden] {
+  display: none;
+}
+#messageForm p {
+  font-size: 14px;
+}
+#messageForm button {
+  margin: 6px 8px 0 0;
+}
+#messageForm .primary {
+  border: none;
+}
+@media (max-width: 800px) {
+  #examples {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reach {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #messageForm {
+    padding: 16px;
+    min-width: 0;
+  }
+}
+@media (max-width: 550px) {
+  #examples {
+    grid-template-columns: 1fr;
+  }
+  #guide {
+    max-height: 50vh;
+    overflow: auto;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav .brand {
+    font-size: 0;
+  }
+  nav .brand b {
+    display: inline;
+    font-size: 18px;
+  }
+  .languages strong {
+    width: 100%;
+  }
+  #readiness {
+    padding: 8px;
+    gap: 6px;
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 375px) {
+  nav {
+    gap: 8px;
+  }
+  nav a {
+    font-size: 12px;
+  }
 }
 #connection {
   border-top: 1px solid var(--edge);
@@ -1066,9 +1213,19 @@ progress {
     gap: 6px;
   }
 }
-@media(max-width:650px){
-  .hints:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hints button{padding:7px 2px;font-size:clamp(10px,2.9vw,12px)}
-  .hero{padding-bottom:48%}
-  .hero:after{z-index:-1}
+@media (max-width: 650px) {
+  .hints:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hints button {
+    padding: 7px 2px;
+    font-size: clamp(10px, 2.9vw, 12px);
+  }
+  .hero {
+    padding-bottom: 48%;
+  }
+  .hero:after {
+    z-index: -1;
+  }
 }

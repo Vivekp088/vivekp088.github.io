@@ -13,3 +13,9 @@
 | [Service reliability](https://vivekp088.github.io/#reliability) | [Outage intervals and availability](projects/reliability.mjs) |
 
 [Interface](index.html) · [Styles](design.css) · [Project tests](tests/projects.test.mjs)
+
+[Sample validation](https://github.com/Vivekp088/laboratory-sample-validation) · [IT onboarding](https://github.com/Vivekp088/it-onboarding-simulator) · [Contact](https://vivekp088.github.io/#contact)
+
+Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belong to their respective owners.
+
+[Contact](https://vivekp088.github.io/#contact) · [Interactive command guide](https://vivekp088.github.io/#guide)
