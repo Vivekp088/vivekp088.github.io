@@ -2,21 +2,7 @@
   {
     "slug": "soc",
     "repo": "soc-detection-lab",
-    "sha": "2ba117b52d9a3e6653051b90e698311ecda04d01",
-    "dir": "site",
-    "files": [
-      "index.html",
-      "style.css",
-      "engine.js",
-      "app.js",
-      "guide.html"
-    ],
-    "test": "soc-site-smoke.cjs"
-  },
-  {
-    "slug": "tools",
-    "repo": "it-automation-toolkit",
-    "sha": "12ff786ef2428152004a57fbd42abbcc89cb32b3",
+    "sha": "e8300cffe6e61364303c8415f107f17f0d44dc37",
     "dir": "site",
     "files": [
       "index.html",
@@ -24,7 +10,27 @@
       "engine.js",
       "app.js",
       "guide.html",
-      "guide.js"
+      "datasets.html",
+      "samples.js",
+      "datasets.js"
+    ],
+    "test": "soc-site-smoke.cjs"
+  },
+  {
+    "slug": "tools",
+    "repo": "it-automation-toolkit",
+    "sha": "15425affea9c3d17728da8590be5705f975a487d",
+    "dir": "site",
+    "files": [
+      "index.html",
+      "style.css",
+      "engine.js",
+      "app.js",
+      "guide.html",
+      "guide.js",
+      "datasets.html",
+      "samples.js",
+      "datasets.js"
     ],
     "test": "endpoint-site-smoke.cjs"
   },
@@ -47,7 +53,7 @@
   {
     "slug": "bi",
     "repo": "power-bi-service-desk",
-    "sha": "3a56a05616af0ea2a62a5c1b3ede3682dd99adf5",
+    "sha": "78c9d68a33c85ae89731276a0d89ea7af7ab765b",
     "dir": "site",
     "files": [
       "index.html",
@@ -55,7 +61,10 @@
       "engine.js",
       "app.js",
       "guide.html",
-      "data.js"
+      "data.js",
+      "datasets.html",
+      "samples.js",
+      "datasets.js"
     ],
     "test": "bi-site-smoke.cjs"
   }
