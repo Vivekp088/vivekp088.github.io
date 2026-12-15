@@ -40,6 +40,7 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) BI_URL=http://127.0.0.1:8921/work/bi/ node tests/bi-site-smoke.cjs
+          LOCAL_CHROME=$(which google-chrome) node tests/dataset-libraries.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: soc-project-browser-screenshots
@@ -68,13 +69,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/soc-detection-lab
-          ref: 2ba117b52d9a3e6653051b90e698311ecda04d01
+          ref: e8300cffe6e61364303c8415f107f17f0d44dc37
           path: .sources/soc
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/it-automation-toolkit
-          ref: 12ff786ef2428152004a57fbd42abbcc89cb32b3
+          ref: 15425affea9c3d17728da8590be5705f975a487d
           path: .sources/tools
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -86,7 +87,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/power-bi-service-desk
-          ref: 3a56a05616af0ea2a62a5c1b3ede3682dd99adf5
+          ref: 78c9d68a33c85ae89731276a0d89ea7af7ab765b
           path: .sources/bi
           persist-credentials: false
       - run: python tools/sync_workspaces.py --check
@@ -113,6 +114,7 @@ jobs:
           IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
           BI_URL=http://127.0.0.1:8921/work/bi/ node tests/bi-site-smoke.cjs
+          node tests/dataset-libraries.cjs
 
   connection-live:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-edge]')

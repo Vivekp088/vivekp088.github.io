@@ -20,6 +20,10 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [Contact](https://vivekp088.github.io/#contact) · [Interactive command guide](https://vivekp088.github.io/#guide)
 
+## Practice datasets
+
+[Security evidence library](work/soc/datasets.html) · [Endpoint practice tickets and fleet data](work/tools/datasets.html) · [Analytics CSV library](work/bi/datasets.html). Each library provides downloadable teaching files, direct loading and a bring-your-own-data workflow. Public sources are identified separately from synthetic examples.
+
 ## Engineering workspaces
 
 [**SOC Analyst Command Center v2.2**](https://vivekp088.github.io/work/soc/) — investigation queue, normalized evidence imports, per-alert drafts. [Field notes](work/soc/guide.html).
