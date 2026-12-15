@@ -114,11 +114,11 @@ export async function locate(signal,request=fetch,extended=false){
   return {ip:fields.ip,country:fields.loc,colo:fields.colo,protocol:fields.http}
  }
  const lookup=async()=>{
-  const res=await request('https://ipapi.co/json/',options(signal))
+  const res=await request('https://api.ipapi.is/',options(signal))
   if(!res.ok)throw Error()
   const data=await res.json()
   if(!data.ip||data.error)throw Error()
-  return {ip:data.ip,city:data.city,region:data.region,country:data.country,asn:data.asn,asOrganization:data.org}
+  return {ip:data.ip,city:data.location?.city,region:data.location?.state,country:data.location?.country_code,asn:data.asn?.asn,asOrganization:data.asn?.org||data.company?.name}
  }
  const [meta,details]=await Promise.all([trace().catch(()=>({})),extended?lookup().catch(()=>null):null])
  if(!details)return {meta}

@@ -1,5 +1,5 @@
 import {cities} from "./edges.mjs"
-import { measure, profiles, locate, describe, median } from "./connection.mjs?edge";
+import { measure, profiles, locate, describe, median } from "./connection.mjs?edge2";
 const $ = (id) => document.getElementById(id),
   put = (id, v) => ($(id).textContent = v);
 const svg = (parent, tag, attrs) => {
@@ -132,7 +132,7 @@ function route(data, observed, protocol) {
   put("carrier", info.isp || (data.mismatch?"IP paths differ · details withheld":$("providerLookup").checked?"Provider unavailable":"ISP lookup off"));
   put("edgeCity", info.server || cities[info.code] || info.code || "Edge unavailable");
   put("edgeCode", info.code ? "Cloudflare · " + info.code : "No edge code returned");
-  put("protocol", { h2: "HTTP/2", h3: "HTTP/3", "http/1.1": "HTTP/1.1" }[protocol] || "HTTPS");
+  protocol=protocol||data.meta?.protocol; put("protocol", {"http/2":"HTTP/2","http/3":"HTTP/3", h2: "HTTP/2", h3: "HTTP/3", "http/1.1": "HTTP/1.1" }[protocol] || "HTTPS");
   return info.code;
 }
 function renderHistory() {
@@ -260,6 +260,7 @@ $("startTest").onclick = async () => {
             ". Check your connection or try Cloudflare below.",
     );
     for (const key of ["down", "up"]) {
+      if(key==="down"&&phase==="up")continue;
       gauges[key](null);
       put(key + "Info", "Incomplete run");
     }

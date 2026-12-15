@@ -4,9 +4,10 @@ const assert = require("node:assert/strict");
 (async () => {
   try {
     const rows = await (await fetch("https://speed.cloudflare.com/locations",{signal:AbortSignal.timeout(8000)})).json()
-    if(Array.isArray(rows)) for(const r of rows){
-     if(/^[A-Z]{3}$/.test(r.iata)&&typeof r.city==='string'&&/^[A-Z]{2}$/.test(r.cca2))
-     console.log("POP",r.iata,JSON.stringify(r.city.slice(0,70)),r.cca2)
+    console.log("edge list format",Object.keys(Array.isArray(rows)?rows[0]:rows).slice(0,15))
+    for(const r of Array.isArray(rows)?rows:Object.values(rows).flat()){
+     if(/^[A-Z]{3}$/.test(r.iata)&&typeof r.city==='string')
+     console.log("POP",r.iata,JSON.stringify(r.city.slice(0,70)),r.cca2||r.country||'')
     }
   }catch{console.log('Edge list unavailable')}
   const browser = await chromium.launch({
@@ -15,9 +16,10 @@ const assert = require("node:assert/strict");
   });
   try {
     const p = await browser.newPage();
+    p.on("requestfailed",r=>console.log("unavailable",new URL(r.url()).hostname,r.failure()?.errorText))
     p.on("response", async (r) => {
       const url = new URL(r.url());
-      if (url.hostname !== "speed.cloudflare.com") return;
+      if (!["speed.cloudflare.com","api.ipapi.is"].includes(url.hostname)) return;
       console.log(url.pathname, r.status());
       if (["/locations", "/meta"].includes(url.pathname)) {
         try {

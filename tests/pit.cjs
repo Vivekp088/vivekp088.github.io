@@ -11,7 +11,7 @@ const { chromium } = require("playwright"),
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(6500);
     let hits = 0,
-      offline = false,
+      lookups = 0,
       broken = false;
     await p.route("https://speed.cloudflare.com/**", async (r) => {
       hits++;
@@ -23,24 +23,13 @@ const { chromium } = require("playwright"),
         };
       const answer = (body) => r.fulfill({ body, headers }).catch(() => {});
       if(u.pathname==="/cdn-cgi/trace")return answer("ip=192.0.2.4\ncolo=EWR\nloc=US\n");
-      if (u.pathname === "/meta")
-        return answer(
-          JSON.stringify({
-            colo: "EWR",
-            city: "Newark",
-            region: "New Jersey",
-            country: "US",
-            asn: 64500,
-            asOrganization: "Example Network",
-            clientIp: "192.0.2.4",
-          }),
-        );
-      if (u.pathname === "/locations")
-        return answer(JSON.stringify([{ iata: "EWR", city: "Newark", cca2: "US" }]));
-      if (offline) return r.abort();
       await new Promise((resolve) => setTimeout(resolve, 24));
       return answer(Buffer.alloc(broken ? 1 : Number(u.searchParams.get("bytes"))));
     });
+    await p.route("https://api.ipapi.is/**",r=>{
+      lookups++
+      return r.fulfill({headers:{"Access-Control-Allow-Origin":"*"},json:{ip:"192.0.2.4",location:{city:"Example City",country_code:"US"},asn:{asn:64500,org:"Example Network"}}})
+    })
     await p.goto("http://127.0.0.1:8921/");
     await p.fill("#command", "speed");
     await p.press("#command", "Enter");
@@ -61,12 +50,23 @@ const { chromium } = require("playwright"),
       if (process.env.SHOTS)
         await p.locator("#pit").screenshot({ path: "/tmp/pit" + width + ".png" });
     }
+    assert.equal(lookups,0)
+    await p.check("#providerLookup")
+    await p.click("#startTest")
+    await p.waitForSelector("#runs tr:nth-child(2)")
+    assert.equal(lookups,1)
+    assert.match(await p.innerText("#carrier"),/Example Network/)
+    const pending=p.waitForEvent("download")
+    await p.click("#pitSave")
+    const csv=require("node:fs").readFileSync(await (await pending).path(),"utf8")
+    assert(!csv.includes("192.0.2.4")&&!csv.includes("Example City"))
+    assert.equal(csv.split("\r\n").length,3)
     await p.click("#revealIp");
     assert.equal(await p.innerText("#publicIp"), "192.0.2.4");
     await p.click("#startTest");
     await p.click("#startTest");
     await p.waitForSelector('#phase:text("STOPPED")');
-    assert.equal(await p.locator("#runs tr").count(), 1);
+    assert.equal(await p.locator("#runs tr").count(), 2);
     assert.equal(await p.innerText("#revealIp"), "Reveal");
     broken = true;
     await p.click("#startTest");
