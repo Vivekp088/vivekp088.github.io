@@ -498,15 +498,15 @@ function extension(cmd, text) {
   if (cmd === "uuid") return crypto.randomUUID();
   if (cmd === "neofetch")
     return (
-      ">_  vivek@patel\nOS     VivekOS 3.5 · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
+      ">_  vivek@patel\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
       cards.length +
       " case studies · 8 labs\nStack  Python / PowerShell / SQL / JavaScript"
     );
-  if (cmd === "coffee") return "  ( (  \n  |__|)   Coffee break. Try racegame when you’re back.";
-  if (cmd === "matrix" || cmd === "racegame") {
-    arcade(cmd);
-    return "Esc closes " + cmd;
-  }
+  if(cmd==='scenes'){chooseWorld();return "Choose a scene."}
+ const world=({cozy:"coffee",snow:"winter",asciiquarium:"aquarium",radar:"hacker",default:"classic"})[cmd]||cmd;
+ if(Object.hasOwn(worldNames,world)){setWorld(world);return worldNames[world]+" · Type classic to reset."}
+ if(cmd==="games"||cmd==="arcade"){chooseGame();return "Choose a game."}
+ if(["racegame","pong","tennis","pingpong","golf","grandprix","formula"].includes(cmd)){launchGame(cmd);return "Esc closes the game."}
   if (text.toLowerCase() === "sudo hire vivek") {
     if (shell.classList.contains("expanded")) expand(false);
     go("contact");

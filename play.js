@@ -401,7 +401,7 @@ function arcade(kind) {
     if (!reduced.matches && animate) toggle.click();
   } else drawGame();
 }
-one("#racer").onclick = () => arcade("racegame");
+
 function mapNodes() {
   const holder = one("#nodes"),
     items = [...holder.children],

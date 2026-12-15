@@ -70,13 +70,20 @@ const { chromium } = require("playwright"),
       document.querySelector("#inside pre").textContent.includes("2cf24dba"),
     );
     await close();
-    for (const c of ["matrix", "racegame"]) {
+    for (const c of ["racegame", "pong", "golf", "grandprix"]) {
       await cmd(c);
       await p.click("#inside button:last-child");
       await p.keyboard.press("ArrowLeft");
       await close();
     }
-    await p.setViewportSize({ width: 320, height: 650 });
+    for(const world of ["matrix","aquarium","hacker","coffee","winter","aurora"]){
+ await cmd(world)
+ assert.equal(await p.getAttribute("body","data-world"),world)
+ assert(await p.isVisible("#skyline"))
+}
+await cmd("classic")
+assert(!await p.isVisible("#skyline"))
+await p.setViewportSize({ width: 320, height: 650 });
     for (let i = 0; i < 8; i++) {
       await p.locator("#exercises button").nth(i).click();
       await fits("exercise " + i);
