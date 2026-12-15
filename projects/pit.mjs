@@ -1,5 +1,5 @@
 import { cities } from "./edges.mjs?route3";
-import { measure, profiles, locate, describe, median } from "./connection.mjs?route3";
+import { measure, profiles, locate, describe, median } from "./connection.mjs?route4";
 const $ = (id) => document.getElementById(id),
   put = (id, v) => ($(id).textContent = v);
 const svg = (parent, tag, attrs) => {
@@ -116,6 +116,10 @@ function reset() {
   put("originCity", "IP location pending");
   put("carrier", "Internet provider");
   put("protocol", "HTTPS");
+  $("edgeHelp").hidden = true;
+  $("edgeHelp").open = false;
+  $("edgeInput").value = "";
+  put("edgeMatch", "");
   put("edgeCity", "Server pending");
   put("edgeCode", "Automatic selection");
   put("elapsed", "00.0 s");
@@ -124,6 +128,10 @@ function reset() {
   $("progressText").className = "";
   put("progressText", "Choose a test length and start the test. No account needed.");
 }
+$("edgeInput").addEventListener("input", (event) => {
+  const code = event.target.value.toUpperCase();
+  put("edgeMatch", code.length < 3 ? "" : cities[code] || "Unknown code. Check the trace.");
+});
 function route(data, observed, protocol) {
   const info = describe(data.meta, data.locations, observed);
   ip = info.ip;
@@ -138,8 +146,12 @@ function route(data, observed, protocol) {
           ? "Provider unavailable"
           : "ISP lookup off"),
   );
-  put("edgeCity", info.server || cities[info.code] || info.code || "Edge unavailable");
-  put("edgeCode", info.code ? "Cloudflare · " + info.code : "No edge code returned");
+  $("edgeHelp").hidden = Boolean(info.code);
+  put("edgeCity", info.server || cities[info.code] || info.code || "Automatic routing");
+  put(
+    "edgeCode",
+    info.code ? "Cloudflare · " + info.code : "Location hidden · speed test still works",
+  );
   protocol = protocol || data.meta?.protocol;
   put(
     "protocol",

@@ -59,9 +59,20 @@ function chooseWorld() {
     ),
   );
 }
+let pulses = 0;
+function pulse() {
+  pulses++;
+  advance.textContent = "Pulse " + (pulses % 100);
+  drawWorld();
+}
+const advance = btn("Pulse", pulse);
+advance.id = "pulse";
+advance.hidden = true;
+one("#viewBar").append(advance);
 function focusSky(on) {
   document.body.classList.toggle("immersive", on);
   one("#viewBar").hidden = !on;
+  scheduleSky();
   if (on) one("#backDesk").focus();
   else if (world !== "classic") full.focus({ preventScroll: true });
 }
@@ -95,6 +106,9 @@ function fitSky() {
 }
 function setWorld(value) {
   world = value;
+  pulses = 0;
+  advance.hidden = world !== "hacker";
+  advance.textContent = "Pulse";
   frozen = reduced.matches || !animate;
   skyTime = 0;
   stopSky.textContent = one("#stopSky").textContent = frozen ? "Play" : "Pause";
@@ -105,7 +119,8 @@ function setWorld(value) {
     cancelAnimationFrame(skyId);
     return;
   }
-  full.textContent = worldNames[value] + " · Show scenery ↗";
+  full.textContent =
+    value === "hacker" ? "Enter Signal room ↗" : worldNames[value] + " · Show scenery ↗";
   document.body.dataset.world = value;
   document.body.style.setProperty("--tone", tones[Object.keys(worldNames).indexOf(value)]);
   fitSky();
@@ -123,6 +138,8 @@ document.addEventListener(
   "keydown",
   (e) => {
     if (document.body.classList.contains("immersive")) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (world === "hacker" && !e.repeat && /^[a-z0-9]$/i.test(e.key)) pulse();
       if (e.key === "Escape") focusSky(false);
       if (!["Tab", "Enter", " "].includes(e.key)) {
         e.preventDefault();
@@ -262,32 +279,153 @@ function drawWorld() {
     return;
   }
   if (world === "hacker") {
-    grad("#041612", "#020b0c");
-    for (let x = 0; x < w; x += 32) rect(x, 0, 1, h, "#49eea615");
-    for (let y = 0; y < h; y += 32) rect(0, y, w, 1, "#49eea615");
-    const r = Math.min(w * 0.19, h * 0.29);
-    rings(w * 0.75, h * 0.33, r);
-    rings(w * 0.25, h * 0.74, r * 0.76);
-    text(w * 0.055, h * 0.08, "SIMULATED  /  SIGNAL ROOM", "#a8ffda", 14);
-    for (let i = 0; i < 12; i++)
-      text(
-        w * 0.055,
-        h * 0.12 + i * 17,
-        "SIM-" +
-          String(i + 1).padStart(2, "0") +
-          "  " +
-          Array.from({ length: 11 }, (_, k) =>
-            "•*#0X7".charAt(Math.floor(seed(k + Math.floor(t * 3) + i * 10) * 6)),
-          ).join(""),
-        i === Math.floor(t * 2) % 12 ? "#afffe6" : "#2f9f73",
-        12,
-      );
-    for (let i = 0; i < 62; i++) {
-      const y = h * 0.72 + sin(i * 0.32 + t * 3) * 14 + sin(i * 0.83 + t) * 9;
-      rect(w * 0.54 + i * w * 0.006, y, 3, 3, "#55ecab");
-      rect(w * 0.54 + i * w * 0.006, h * 0.89, 3, -seed(i + Math.floor(t * 3)) * h * 0.08, "#54f7a977");
+    const mint = "#79ffc4",
+      dim = "#368971",
+      cyan = "#78e1ff",
+      amber = "#ffca79";
+    grad("#061a17", "#020a0c");
+    const compact = w < 650,
+      gap = compact ? 8 : 16,
+      top = compact ? 48 : 65;
+    const bottom = h - (document.body.classList.contains("immersive") ? 96 : gap);
+    const row = Math.max(50, (bottom - top - gap) / 2),
+      left = Math.floor(w * 0.56);
+    const n = Math.floor(t * 2) + pulses * 4;
+    function windowBox(x, y, width, height, label, render) {
+      g.save();
+      g.translate(x, y);
+      g.beginPath();
+      g.rect(0, 0, width, height);
+      g.clip();
+      rect(0, 0, width, height, "#031513");
+      rect(0, 0, width, 26, "#0d322a");
+      g.strokeStyle = "#246252";
+      g.strokeRect(0.5, 0.5, width - 1, height - 1);
+      text(10, 17, label, mint, 11);
+      for (let i = 0; i < 3; i++) circle(width - 12 - i * 9, 13, 2, i === 0 ? mint : dim);
+      g.translate(0, 26);
+      g.beginPath();
+      g.rect(0, 0, width, height - 26);
+      g.clip();
+      render(width, height - 26);
+      g.restore();
     }
-    rect(0, h * ((t / 8) % 1), w, 2, "#59f5b358");
+    text(gap, 26, "NIGHTSHIFT   /   SIMULATION", mint, compact ? 13 : 18);
+    text(
+      gap,
+      compact ? 40 : 47,
+      "Type or tap Pulse to advance fictional signals",
+      dim,
+      compact ? 10 : 13,
+    );
+    if (!compact)
+      text(w - 183, 31, "●  LOCAL  /  NODE " + String(pulses % 100).padStart(2, "0"), cyan, 13);
+    const span = compact ? w - 2 * gap : left - 2 * gap,
+      second = top + row + gap;
+    windowBox(gap, top, span, row, "01   RELAY CONSOLE", (a, b) => {
+      const log = [
+        "link > ORBIT-07",
+        "sync clock ... ready",
+        "signal +24 dB",
+        "route > POLARIS",
+        "read relay buffer",
+        "checksum ... OK",
+        "awaiting beacon",
+        "frame locked",
+        "relay > CASSINI",
+        "handshake ... OK",
+        "update orbital map",
+        "end transmission",
+      ];
+      const count = Math.floor((b - 15) / 19);
+      for (let i = 0; i < count; i++) {
+        const j = i + n,
+          line = log[j % log.length];
+        text(12, 20 + i * 19, String(j % 10000).padStart(4, "0"), dim, 12);
+        text(
+          58,
+          20 + i * 19,
+          i === count - 1 ? line.slice(0, Math.floor(t * 46) % 23) + "▌" : line,
+          i === count - 1 ? "white" : j % 3 ? mint : cyan,
+          13,
+        );
+        if (a > 390)
+          text(
+            a - 100,
+            20 + i * 19,
+            "0x" +
+              Math.floor(seed(j) * 1e9)
+                .toString(16)
+                .toUpperCase(),
+            dim,
+            12,
+          );
+      }
+    });
+    function scope(a, b) {
+      for (let x = 0; x < a; x += 22) rect(x, 0, 1, b, "#49eea615");
+      for (let y = 0; y < b; y += 22) rect(0, y, a, 1, "#49eea615");
+      const r = Math.min(a, b) * 0.41;
+      rings(a / 2, b / 2, r);
+      const u = pulses * 0.73 + t * 0.1;
+      circle(a / 2 + cos(u) * r * 0.7, b / 2 + sin(u) * r * 0.7, 4, amber);
+      if (a > 300) text(12, b - 12, "AZ " + Math.floor(((u * 360) / pi) % 360) + "°", amber, 12);
+    }
+    if (!compact) windowBox(left, top, w - left - gap, row, "02   TRACKING", scope);
+    else windowBox(gap, second, (span - gap) / 2, row, "02   SCOPE", scope);
+    windowBox(
+      compact ? gap + (span + gap) / 2 : gap,
+      second,
+      compact ? (span - gap) / 2 : span,
+      row,
+      "03   CIPHER",
+      (a, b) => {
+        const cols = Math.max(1, Math.floor((a - 16) / 11)),
+          rows = Math.floor((b - 45) / 18);
+        for (let j = 0; j < rows; j++) {
+          const hit = (j + n) % rows === 0;
+          text(
+            10,
+            20 + 18 * j,
+            Array.from(
+              { length: cols },
+              (_, k) => "0123456789ABCDEF"[Math.floor(seed(k + j * 79 + Math.floor(n / 2)) * 16)],
+            ).join(""),
+            hit ? amber : dim,
+            15,
+          );
+        }
+        text(10, b - 21, ["STANDBY", "LINK OPEN", "RELAY BUSY", "LOCKED"][pulses % 4], mint, 12);
+        rect(10, b - 14, a - 20, 4, "#123c36");
+        rect(10, b - 14, ((a - 20) * (n % 40)) / 40, 4, mint);
+      },
+    );
+    if (!compact)
+      windowBox(left, second, w - left - gap, row, "04   ORBITAL FEED", (a, b) => {
+        const r = Math.min(a * 0.32, b * 0.41);
+        for (let lat = -8; lat <= 8; lat++)
+          for (let lon = 0; lon < 42; lon++) {
+            const q = (pi * lon) / 42 + t * 0.33 + pulses * 0.1,
+              y = (lat * pi) / 36;
+            const z = cos(q) * cos(y);
+            circle(
+              a * 0.42 + sin(q) * cos(y) * r,
+              b * 0.5 + sin(y) * r,
+              1.3 + z * 0.85,
+              z < 0 ? "#125046" : seed(lon + lat) > 0.88 ? mint : "#338fa2",
+            );
+          }
+        for (let i = 0; i < 22; i++)
+          rect(
+            a * 0.76 + i * a * 0.009,
+            b * 0.83,
+            2,
+            -b * (0.09 + 0.47 * seed(n + i)),
+            i % 4 ? mint : cyan,
+          );
+        text(a * 0.76, b * 0.93, "RX / 07", cyan, 11);
+      });
+    for (let y = 0; y < h; y += 4) rect(0, y, w, 1, "#00000027");
     return;
   }
   const cafe = world === "coffee",
@@ -356,7 +494,10 @@ function drawWorld() {
   for (let j = 0; j < 3; j++) {
     let pts = [[0, h]];
     for (let x = 0; x <= w + 5; x += 5)
-      pts.push([x, h * (0.51 + j * 0.12 + 0.085 * sin(x * 0.011 + j) + 0.024 * cos(x * 0.031 + j))]);
+      pts.push([
+        x,
+        h * (0.51 + j * 0.12 + 0.085 * sin(x * 0.011 + j) + 0.024 * cos(x * 0.031 + j)),
+      ]);
     poly([...pts, [w, h]], ["#375277", "#213657", "#101f37"][j]);
   }
   for (let j = 0; j < 56; j++) {

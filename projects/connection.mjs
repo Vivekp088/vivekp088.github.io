@@ -23,6 +23,16 @@ export const profiles = {
   quick: { probes: 7, count: 3, down: 2000000, up: 500000 },
   full: { probes: 15, count: 5, down: 10000000, up: 2000000 },
 };
+function edgeCode(value) {
+  const code = String(value ?? "")
+    .trim()
+    .toUpperCase();
+  return /^[A-Z]{3}$/.test(code) ? code : "";
+}
+function responseEdge(response) {
+  const header = (key) => response.headers?.get(key);
+  return edgeCode(header("cf-meta-colo")) || edgeCode(header("cf-ray")?.split("-").pop());
+}
 export async function measure({
   signal,
   report = () => {},
@@ -48,7 +58,7 @@ export async function measure({
     const body = await response.arrayBuffer();
     const elapsed = clock() - start;
     if (!upload && body.byteLength !== bytes) throw Error("Incomplete transfer");
-    const code = response.headers?.get("cf-ray")?.split("-").pop();
+    const code = responseEdge(response);
     if (/^[A-Z]{3}$/.test(code)) edge = code;
     protocol = globalThis.performance?.getEntriesByName?.(url)?.at(-1)?.nextHopProtocol || protocol;
     return elapsed;
@@ -107,14 +117,38 @@ export function describe(meta = {}, locations = [], observed = "") {
   };
 }
 export async function locate(signal, request = fetch, extended = false) {
-  const trace = async () => {
-    const res = await request(host + "cdn-cgi/trace", options(signal));
-    if (!res.ok) throw Error();
-    const fields = Object.fromEntries(
-      (await res.text()).split("\n").map((line) => line.split("=")),
-    );
-    return { ip: fields.ip, country: fields.loc, colo: fields.colo, protocol: fields.http };
-  };
+  async function trace() {
+    let primary = {};
+    try {
+      const res = await request(host + "cdn-cgi/trace", options(signal));
+      if (res.ok) {
+        const fields = Object.fromEntries(
+          (await res.text()).split("\n").map((line) => line.trim().split("=")),
+        );
+        primary = {
+          ip: fields.ip,
+          country: fields.loc,
+          colo: edgeCode(fields.colo) || responseEdge(res),
+          protocol: fields.http,
+        };
+      }
+    } catch {
+      /* Some browser networks filter trace requests. */
+    }
+    if (primary.colo || signal?.aborted) return primary;
+    try {
+      const res = await request(host + "meta", options(signal));
+      if (res.ok) {
+        const data = await res.json();
+        primary.colo = edgeCode(data.colo) || responseEdge(res);
+        primary.ip ||= data.clientIp || data.clientIP;
+        primary.country ||= data.country;
+      }
+    } catch {
+      /* Transfers can still report their own edge. */
+    }
+    return primary;
+  }
   const lookup = async () => {
     const res = await request("https://api.ipapi.is/", options(signal));
     if (!res.ok) throw Error();

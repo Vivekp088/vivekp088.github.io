@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="studio.css?v=evening1" />
     <script defer src="studio.js?v=evening1"></script>
     <script defer src="play.js?v=evening1"></script>
-  <link rel="stylesheet" href="evening.css"><script defer src="evening.js"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route3"></script></head>
+  <link rel="stylesheet" href="evening.css?room"><script defer src="evening.js?room"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#work" class="skip">Skip to projects</a>
@@ -143,7 +143,8 @@
 <div class="pit-route">
 <div><div class="pit-cap">YOUR NETWORK</div><b id="originCity">IP location pending</b><p id="carrier">Internet provider</p><div><span id="publicIp">•••.•••.•••.•••</span> <button id="revealIp" hidden>Reveal</button></div></div>
 <div class="pit-track"><svg aria-hidden="true" viewBox="0 0 180 50"><path d="M6 36 Q90 -18 174 36"/><circle cx="6" cy="36" r="4"/><circle cx="174" cy="36" r="4"/></svg><span id="protocol">HTTPS</span></div>
-<div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p>speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span></div>
+<div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p id="edgeHost">speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span>
+<details id="edgeHelp" hidden><summary>Find the edge manually</summary><p><a href="https://speed.cloudflare.com/cdn-cgi/trace" target="_blank" rel="noreferrer">Open Cloudflare trace ↗</a> and enter only the three letters after <code>colo=</code>. The trace also shows your IP. Keep it private.</p><label>Edge code <input id="edgeInput" size="4" maxlength="3" autocomplete="off" placeholder="EWR"></label><p id="edgeMatch" aria-live="polite"></p></details></div>
 </div>
 <p class="pit-notice" id="geoNote">Locations are approximate. VPNs and proxies can change the network shown.</p>
 <div class="pit-history" hidden><div class="pit-cap">SESSION &nbsp; / &nbsp; LAST FIVE RUNS</div>
@@ -343,9 +344,9 @@
                 </div>
               </div>
               <div class="project-trial">
-                <div><h5>Try it yourself</h5><p>Choose “Missing account metadata” and check Data quality. What can you still conclude without an account name?</p></div>
+                <div><h5>Try it yourself</h5><p>Read the four sign-ins in the first lesson. What evidence would you need before calling the account compromised?</p></div>
                 <div class="trial-actions">
-                  <a href="work/soc/" aria-label="Open Analyst Command Center">Investigate events ↗</a>
+                  <a href="work/soc/" aria-label="Open Signal Review">Investigate events ↗</a>
                   <a href="work/soc/guide.html">Field guide →</a>
                 </div>
               </div><a class="next" href="#tools">Next / IT automation toolkit →</a>
@@ -400,9 +401,9 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="project-trial">
-                <div><h5>Try it yourself</h5><p>Select “Missing telemetry” and compare the Unknown and OK counts before writing a handoff.</p></div>
+                <div><h5>Try it yourself</h5><p>Start with the printer ticket. Compare the two services and decide what to check before changing anything.</p></div>
                 <div class="trial-actions">
-                  <a href="work/tools/" aria-label="Open Technician Workbench">Triage an endpoint ↗</a>
+                  <a href="work/tools/" aria-label="Open Endpoint Assist">Triage an endpoint ↗</a>
                   <a href="work/tools/guide.html">Field guide →</a>
                 </div>
               </div><a class="next" href="#network">Next / Network infrastructure →</a>
@@ -467,7 +468,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
               <div class="project-trial">
                 <div><h5>Try it yourself</h5><p>Choose “Missing connected route” and trace Staff to Services. Restore “Reference design”, then switch to Guest. How does the result change?</p></div>
                 <div class="trial-actions">
-                  <a href="work/network/" aria-label="Open Infrastructure Design Studio">Trace a path ↗</a>
+                  <a href="work/network/" aria-label="Open Route Studio">Trace a path ↗</a>
                   <a href="work/network/guide.html">Field guide →</a>
                 </div>
               </div><a class="next" href="#bi">Next / Service desk analytics →</a>
@@ -530,7 +531,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
               <div class="project-trial">
                 <div><h5>Try it yourself</h5><p>Open “SLA &amp; priority” and move the target multiplier to 1.25×. Compare the estimate with the original resolved rate.</p></div>
                 <div class="trial-actions">
-                  <a href="work/bi/" aria-label="Open Analytics Report Book">Explore the report ↗</a>
+                  <a href="work/bi/" aria-label="Open Service Desk Insights">Explore the report ↗</a>
                   <a href="work/bi/guide.html">Field guide →</a>
                 </div>
               </div><a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>

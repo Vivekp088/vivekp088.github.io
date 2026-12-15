@@ -205,3 +205,9 @@ body.immersive > :is(header, main, footer, .skip) {
     margin: 3px 0;
   }
 }
+body[data-world="hacker"] #viewBar {background:#031513;border:1px solid #357860}
+#viewBar #pulse {background:#79ffc4;color:#051811;font-weight:700}
+@media(max-width:480px){
+  body[data-world="hacker"] #viewBar{display:grid;grid-template-columns:1fr 1fr;bottom:max(6px,env(safe-area-inset-bottom))}
+  body[data-world="hacker"] #viewBar[hidden]{display:none}
+}

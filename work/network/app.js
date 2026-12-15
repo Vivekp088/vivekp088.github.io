@@ -1,16 +1,17 @@
 "use strict";
 const $=id=>document.getElementById(id), N=NetStudio;
+let baselineAudit=null, baselineLabel="";
 let plan=null,custom=null;
 function active(){return $("scenario").value==="custom"?custom:N.scenario($("scenario").value);}
 function editor(){const p=active();$("edit-trunk").value=p.trunk.join(",");$("edit-routes").value=p.routes.join("\n");$("edit-policy").value=p.policy.map(x=>x.join(",")).join("\n");}
 function workspace(name){for(const v of document.querySelectorAll("[data-view]"))v.hidden=v.dataset.view!==name;for(const b of document.querySelectorAll("[data-workspace]"))b.setAttribute("aria-pressed",String(b.dataset.workspace===name));}
 function useCustom(p){custom=p;$("scenario").value="custom";editor();render();}
-function invalidate(){plan=null;$("download").disabled=true;$("apply-plan").disabled=true;$("apply-plan").disabled=true;$("plan").replaceChildren();$("plan-status").textContent="Inputs changed. Recalculate before exporting or applying.";}
+function invalidate(){plan=null;$("download").disabled=true;$("apply-plan").disabled=true;$("plan").replaceChildren();$("plan-status").textContent="Inputs changed. Recalculate before exporting or applying.";}
 
 function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text??"";if(cls)n.className=cls;return n;}
 function row(values){const r=el("tr");for(const v of values)r.append(el("td",v));return r;}
 const notes={reference:"All reference VLANs, connected routes and intended permits are present.","missing-vlan":"VLAN 30 has been removed from the trunk.","missing-route":"The connected Services route is absent; a default route remains.","guest-leak":"An unintended Guest → Services permit has been inserted.","source-vlan":"VLAN 10 has been removed from the trunk."};
-function render(){const p=active(),audit=N.audit(p);
+function render(){const p=active(),audit=N.audit(p);comparePaths(audit);
 $("segments").replaceChildren();for(const s of p.segments){const b=el("div","",p.trunk.includes(s.vlan)?"segment":"segment missing");b.append(el("strong",s.name),el("small","VLAN "+s.vlan),el("small",s.network),el("small",p.trunk.includes(s.vlan)?"Allowed":"Missing trunk tag"));$("segments").append(b);}
 $("scenario-note").textContent=notes[$("scenario").value]||"Custom configuration applied to the model.";$("vlans").textContent=p.trunk.length+"/4";$("routes").textContent=p.routes.length;$("passed").textContent=audit.filter(a=>a.pass).length+"/"+audit.length;
 $("config").replaceChildren(el("h3","Routes"),el("p",p.routes.join(" · ")),el("h3","Explicit permits"),el("p",p.policy.map(x=>x.join(" → ")).join(" · ")));
@@ -53,3 +54,32 @@ $("export-config").addEventListener("click",()=>{const u=URL.createObjectURL(new
   setTimeout(()=>URL.revokeObjectURL(link.href),5000);
  });
 })();
+
+function comparePaths(audit){
+ const changes=$("differences")
+ changes.replaceChildren()
+ $("release").hidden=!baselineAudit
+ if(!baselineAudit){
+  changes.hidden=true
+  $("baseline-label").textContent="Pin the reference checks, then choose a fault below to compare paths."
+  return
+ }
+ for(const path of audit){
+  const prior=baselineAudit.find(r=>r.source===path.source&&r.target===path.target)
+  if(prior?.outcome===path.outcome)continue
+  const button=el("button",path.source+" → "+path.target+" · "+(prior?.outcome||"new")+" → "+path.outcome)
+  button.onclick=()=>{
+   $("source").value=path.source;$("target").value=path.target;render()
+   $("run").focus()
+  }
+  const li=el("li");li.append(button);changes.append(li)
+ }
+ const n=changes.children.length
+ changes.hidden=!n
+ $("baseline-label").textContent=baselineLabel+" · "+n+" of "+audit.length+" paths changed. "+(n?"Choose a change to trace it.":"Choose a different fault scenario below.")
+}
+$("pin").onclick=()=>{
+ baselineAudit=N.audit(active());baselineLabel=$("scenario").selectedOptions[0].textContent
+ comparePaths(baselineAudit)
+}
+$("release").onclick=()=>{baselineAudit=null;comparePaths([])}

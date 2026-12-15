@@ -10,7 +10,8 @@ const { chromium } = require("playwright"),
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(6500);
-    let hits = 0,
+    let fallback = false,
+      hits = 0,
       lookups = 0,
       broken = false;
     await p.route("https://speed.cloudflare.com/**", async (r) => {
@@ -21,6 +22,15 @@ const { chromium } = require("playwright"),
           "Access-Control-Expose-Headers": "cf-ray",
           "cf-ray": "fake-EWR",
         };
+      if (fallback) {
+        delete headers["cf-ray"];
+        if (u.pathname === "/cdn-cgi/trace") return r.abort();
+        if (u.pathname === "/meta")
+          return r.fulfill({
+            headers,
+            json: fallback === 1 ? { colo: "ewr", clientIp: "192.0.2.4" } : {},
+          });
+      }
       const answer = (body) => r.fulfill({ body, headers }).catch(() => {});
       if (u.pathname === "/cdn-cgi/trace") return answer("ip=192.0.2.4\ncolo=EWR\nloc=US\n");
       await new Promise((resolve) => setTimeout(resolve, 24));
@@ -58,10 +68,12 @@ const { chromium } = require("playwright"),
         await p.locator("#pit").screenshot({ path: "/tmp/pit" + width + ".png" });
     }
     assert.equal(lookups, 0);
+    fallback = 1;
     await p.check("#providerLookup");
     await p.click("#startTest");
     await p.waitForSelector("#runs tr:nth-child(2)");
     assert.equal(lookups, 1);
+    assert.match(await p.innerText("#edgeCode"), /EWR/);
     assert.match(await p.innerText("#carrier"), /Example Network/);
     const pending = p.waitForEvent("download");
     await p.click("#pitSave");
@@ -81,6 +93,14 @@ const { chromium } = require("playwright"),
     assert.equal(await p.innerText("#down"), "—");
     await p.click("#pitClear");
     assert.equal(await p.locator("#runs tr").count(), 0);
+    fallback = 2;
+    broken = false;
+    await p.click("#startTest");
+    await p.waitForSelector("#runs tr");
+    await p.click("#edgeHelp summary");
+    await p.fill("#edgeInput", "ewr");
+    assert.match(await p.innerText("#edgeMatch"), /Newark/);
+    assert.equal(await p.innerText("#edgeCity"), "Automatic routing");
     assert.deepEqual(errors, []);
     console.log("Passed telemetry, redaction, cancellation, incomplete transfers and layout");
   } finally {

@@ -95,6 +95,16 @@ const { chromium } = require("playwright"),
       await cmd(world);
       assert.equal(await p.getAttribute("body", "data-world"), world);
       assert(await p.isVisible("#skyline"));
+      if (world === "hacker") {
+        await p.click("#skyTools button:first-child");
+        await p.keyboard.press("a");
+        await p.click("#pulse");
+        assert.equal(await p.innerText("#pulse"), "Pulse 2");
+        await p.setViewportSize({width:320,height:650});
+        await fits("Signal room");
+        await p.keyboard.press("Escape");
+        await p.setViewportSize({width:1280,height:720});
+      }
     }
     await p.click("#skyTools button:first-child");
     assert(await p.isVisible("#backDesk"));
@@ -139,9 +149,13 @@ const { chromium } = require("playwright"),
     }
     // Follow each project card in a narrow viewport using only its built-in scenarios.
     await p.goto(base + "work/soc/");
+    await p.waitForSelector("#lesson-title");
+    await p.click('nav a[href="workspace.html"]');
     await p.selectOption("#scenario", "missing-account");
     assert.match(await p.innerText("#issues"), /Missing account/);
     await p.goto(base + "work/tools/");
+    await p.waitForSelector("#lesson-title");
+    await p.click('nav a[href="workspace.html"]');
     await p.selectOption("#scenario", "missing");
     assert(Number(await p.innerText("#unknown")) > 0);
     assert.equal(await p.innerText("#ok"), "0");
