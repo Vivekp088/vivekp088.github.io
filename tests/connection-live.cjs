@@ -2,6 +2,13 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
+  try {
+    const rows = await (await fetch("https://speed.cloudflare.com/locations",{signal:AbortSignal.timeout(8000)})).json()
+    if(Array.isArray(rows)) for(const r of rows){
+     if(/^[A-Z]{3}$/.test(r.iata)&&typeof r.city==='string'&&/^[A-Z]{2}$/.test(r.cca2))
+     console.log("POP",r.iata,JSON.stringify(r.city.slice(0,70)),r.cca2)
+    }
+  }catch{console.log('Edge list unavailable')}
   const browser = await chromium.launch({
     executablePath: process.env.LOCAL_CHROME,
     args: ["--no-sandbox"],
@@ -20,6 +27,7 @@ const assert = require("node:assert/strict");
       }
     });
     await p.goto("http://127.0.0.1:8921/#connection");
+    await p.check("#providerLookup")
     await p.click("#startTest", { timeout: 5000 });
     await p.waitForFunction(
       () => ["STOPPED", "FINISH"].includes(document.getElementById("phase").textContent),

@@ -1,4 +1,5 @@
-import { measure, profiles, locate, describe, median } from "./connection.mjs";
+import {cities} from "./edges.mjs"
+import { measure, profiles, locate, describe, median } from "./connection.mjs?edge";
 const $ = (id) => document.getElementById(id),
   put = (id, v) => ($(id).textContent = v);
 const svg = (parent, tag, attrs) => {
@@ -128,8 +129,8 @@ function route(data, observed, protocol) {
   ip = info.ip;
   mask();
   put("originCity", info.client || "Location unavailable");
-  put("carrier", info.isp || "Provider unavailable");
-  put("edgeCity", info.server || info.code || "Edge unavailable");
+  put("carrier", info.isp || (data.mismatch?"IP paths differ · details withheld":$("providerLookup").checked?"Provider unavailable":"ISP lookup off"));
+  put("edgeCity", info.server || cities[info.code] || info.code || "Edge unavailable");
   put("edgeCode", info.code ? "Cloudflare · " + info.code : "No edge code returned");
   put("protocol", { h2: "HTTP/2", h3: "HTTP/3", "http/1.1": "HTTP/1.1" }[protocol] || "HTTPS");
   return info.code;
@@ -184,14 +185,14 @@ $("startTest").onclick = async () => {
   const updateTime = () => put("elapsed", ((performance.now() - start) / 1000).toFixed(1) + " s");
   const tick = setInterval(updateTime, 100);
   $("pit").classList.add("running");
-  $("distance").disabled = $("pitClear").disabled = true;
+  $("providerLookup").disabled = $("distance").disabled = $("pitClear").disabled = true;
   $("testProgress").max = plan.probes + plan.count * 2;
   put("startTest", "Cancel");
   let phase = "idle";
   try {
     put("phase", "ROUTE");
     put("progressText", "Checking the Cloudflare edge…");
-    const data = await locate(meta.signal).catch(() => ({}));
+    const data = await locate(meta.signal,fetch,$("providerLookup").checked).catch(() => ({}));
     signal.throwIfAborted();
     route(data);
     const result = await measure({
@@ -269,7 +270,7 @@ $("startTest").onclick = async () => {
     clearTimeout(metaTimeout);
     meta.abort();
     $("pit").classList.remove("running");
-    $("distance").disabled = $("pitClear").disabled = false;
+    $("providerLookup").disabled = $("distance").disabled = $("pitClear").disabled = false;
     put("startTest", "Run again");
     controller = null;
   }

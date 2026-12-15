@@ -106,28 +106,22 @@ export function describe(meta = {}, locations = [], observed = "") {
     server: [place?.city, place?.cca2 || place?.country].map(clean).filter(Boolean).join(", "),
   };
 }
-export async function locate(signal, request = fetch) {
-  async function json(path) {
-    const r = await request(host + path, options(signal));
-    if (!r.ok) throw Error("No metadata");
-    return r.json();
-  }
-  const [meta, locations] = await Promise.all([
-    json("meta").catch(() => null),
-    json("locations").catch(() => []),
-  ]);
-  if (meta?.colo || meta?.clientIp) return { meta, locations };
-  try {
-    const r = await request(host + "cdn-cgi/trace", options(signal));
-    if (r.ok) {
-      const fields = Object.fromEntries(
-        (await r.text()).split("\n").map((line) => line.split("=")),
-      );
-      return {
-        meta: { ...meta, ip: fields.ip, country: fields.loc, colo: fields.colo },
-        locations,
-      };
-    }
-  } catch {}
-  return { meta: meta || {}, locations };
+export async function locate(signal,request=fetch,extended=false){
+ const trace=async()=>{
+  const res=await request(host+'cdn-cgi/trace',options(signal))
+  if(!res.ok)throw Error()
+  const fields=Object.fromEntries((await res.text()).split('\n').map(line=>line.split('=')))
+  return {ip:fields.ip,country:fields.loc,colo:fields.colo,protocol:fields.http}
+ }
+ const lookup=async()=>{
+  const res=await request('https://ipapi.co/json/',options(signal))
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  if(!data.ip||data.error)throw Error()
+  return {ip:data.ip,city:data.city,region:data.region,country:data.country,asn:data.asn,asOrganization:data.org}
+ }
+ const [meta,details]=await Promise.all([trace().catch(()=>({})),extended?lookup().catch(()=>null):null])
+ if(!details)return {meta}
+ if(meta.ip&&meta.ip!==details.ip)return {meta,mismatch:true}
+ return {meta:{...meta,...details}}
 }

@@ -1,0 +1,2 @@
+// Metro labels for known Cloudflare edge codes. Unknown sites display their code.
+export const cities={EWR:"Newark, US",IAD:"Ashburn, US",ORD:"Chicago, US",DFW:"Dallas, US",ATL:"Atlanta, US",LAX:"Los Angeles, US",SJC:"San Jose, US",SEA:"Seattle, US",MIA:"Miami, US",PHX:"Phoenix, US",DEN:"Denver, US",BOS:"Boston, US",JFK:"New York, US",LHR:"London, GB",FRA:"Frankfurt, DE",AMS:"Amsterdam, NL",CDG:"Paris, FR",BOM:"Mumbai, IN",DEL:"New Delhi, IN",SIN:"Singapore, SG",NRT:"Tokyo, JP",SYD:"Sydney, AU",YYZ:"Toronto, CA",YUL:"Montréal, CA",YVR:"Vancouver, CA"}

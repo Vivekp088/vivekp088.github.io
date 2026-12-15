@@ -498,3 +498,5 @@
     margin-top: 6px;
   }
 }
+.pit-opt{display:flex;align-items:center;gap:10px;color:#c4d0df;cursor:pointer;font:14px/1.45 system-ui}
+.pit-opt input{flex:none;width:18px;height:18px;accent-color:var(--ice);cursor:pointer}

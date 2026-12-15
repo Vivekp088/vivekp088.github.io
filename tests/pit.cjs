@@ -22,6 +22,7 @@ const { chromium } = require("playwright"),
           "cf-ray": "fake-EWR",
         };
       const answer = (body) => r.fulfill({ body, headers }).catch(() => {});
+      if(u.pathname==="/cdn-cgi/trace")return answer("ip=192.0.2.4\ncolo=EWR\nloc=US\n");
       if (u.pathname === "/meta")
         return answer(
           JSON.stringify({
