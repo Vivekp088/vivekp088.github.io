@@ -34,3 +34,8 @@ jobs:
           python -m http.server 8921 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
+          LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soc-project-browser-screenshots
+          path: soc-*.png
