@@ -205,7 +205,7 @@ function extra(words, valueText) {
       return card
         ? card.querySelector("h3").textContent +
             "\n" +
-            [...card.querySelectorAll(".notes > p")]
+            [...card.querySelectorAll(".notes > div > p")]
               .map((p) => p.textContent.replace(/\s+/g, " ").trim())
               .join("\n")
         : "Choose a project from ls. Example: cat monitor";

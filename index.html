@@ -10,8 +10,8 @@
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
     <title>Vivek Patel | IT operations, security &amp; analytics</title>
-    <link rel="icon" href="mark.svg?v=term3" />
-    <link rel="stylesheet" href="design.css?v=term3" />
+    <link rel="icon" href="mark.svg?v=fluid4" />
+    <link rel="stylesheet" href="design.css?v=fluid4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -29,7 +29,7 @@
       }
     </script>
     <script src="scenes.js?v=3" defer></script>
-    <script src="lab.js?v=term3" defer></script>
+    <script src="lab.js?v=fluid4" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs"></script>
   </head>
@@ -225,40 +225,44 @@
                 </div>
               </div>
               <div class="notes">
-                <h4>The fastest lap was under yellow.</h4>
-                <p>
-                  The four-lap test averages 101.25 seconds. That number hides a 91-second lap under
-                  a yellow flag and a 130-second outlier.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I excluded flagged laps and laps slower than 115% of the median, then reported the
-                  remaining sample size with the median.
-                </p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/f1-race-intelligence/blob/main/tests/test_race_insights.py"
-                    >tests/test_race_insights.py →</a
-                  >
-                  <pre
-                    tabindex="0"
-                  ><code><mark>self</mark>.assertEqual(pace.loc[0, &quot;Clean laps&quot;], 2)
+                <div class="analysis">
+                  <h4>The fastest lap was under yellow.</h4>
+                  <p>
+                    The four-lap test averages 101.25 seconds. That number hides a 91-second lap
+                    under a yellow flag and a 130-second outlier.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I excluded flagged laps and laps slower than 115% of the median, then reported
+                    the remaining sample size with the median.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/f1-race-intelligence/blob/main/tests/test_race_insights.py"
+                      >tests/test_race_insights.py →</a
+                    >
+                    <pre
+                      tabindex="0"
+                    ><code><mark>self</mark>.assertEqual(pace.loc[0, &quot;Clean laps&quot;], 2)
 <mark>self</mark>.assertAlmostEqual(pace.loc[0, &quot;Median (s)&quot;], 92.0)</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  Two 92-second laps remain. Disabling the flag filter brings lap two back into the
-                  comparison. These are synthetic laps, separate from the Melbourne replay.
-                </p>
-                <div class="laps">
-                  <span>92 s<br />Clean</span><span>91 s<br />Yellow flag</span
-                  ><span>130 s<br />Outlier</span><span>92 s<br />Clean</span>
-                </div>
-                <div class="links">
-                  <a
-                    href="https://vivekp088.github.io/f1-race-intelligence/app/?race=2025%7CAustralia&amp;drivers=NOR%2CVER&amp;lap=57&amp;open=1#moment-heading"
-                    >Explore Melbourne →</a
-                  ><a href="https://github.com/Vivekp088/f1-race-intelligence">Source →</a>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    Two 92-second laps remain. Disabling the flag filter brings lap two back into
+                    the comparison. These are synthetic laps, separate from the Melbourne replay.
+                  </p>
+                  <div class="laps">
+                    <span>92 s<br />Clean</span><span>91 s<br />Yellow flag</span
+                    ><span>130 s<br />Outlier</span><span>92 s<br />Clean</span>
+                  </div>
+                  <div class="links">
+                    <a
+                      href="https://vivekp088.github.io/f1-race-intelligence/app/?race=2025%7CAustralia&amp;drivers=NOR%2CVER&amp;lap=57&amp;open=1#moment-heading"
+                      >Explore Melbourne →</a
+                    ><a href="https://github.com/Vivekp088/f1-race-intelligence">Source →</a>
+                  </div>
                 </div>
               </div>
               <a class="next" href="#soc">Next / SOC detection lab →</a>
@@ -273,31 +277,37 @@
                 </div>
               </div>
               <div class="notes">
-                <h4>A missing field looked like a clean result.</h4>
-                <p>
-                  A baseline rule disagreed with five of eight labeled events. Incomplete records
-                  could slip through as clear.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I checked the event type before the process name and gave missing evidence its own
-                  outcome.
-                </p>
-                <div class="snippet">
-                  <a href="https://github.com/Vivekp088/soc-detection-lab/blob/main/validate.py"
-                    >validate.py →</a
-                  >
-                  <pre tabindex="0"><code>image = row.get(&quot;image&quot;)
+                <div class="analysis">
+                  <h4>A missing field looked like a clean result.</h4>
+                  <p>
+                    A baseline rule disagreed with five of eight labeled events. Incomplete records
+                    could slip through as clear.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I checked the event type before the process name and gave missing evidence its
+                    own outcome.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a href="https://github.com/Vivekp088/soc-detection-lab/blob/main/validate.py"
+                      >validate.py →</a
+                    >
+                    <pre tabindex="0"><code>image = row.get(&quot;image&quot;)
 <mark>if</mark> <mark>not</mark> isinstance(image, str) or <mark>not</mark> image.strip():
     <mark>return</mark> &quot;unknown&quot;</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  Two reviews, three clear results and three unknowns match the eight fixtures.
-                  These tests cover normalized events. Wazuh ingestion is a separate lab.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/soc-detection-lab">Review test events →</a>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    Two reviews, three clear results and three unknowns match the eight fixtures.
+                    These tests cover normalized events. Wazuh ingestion is a separate lab.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/soc-detection-lab"
+                      >Review test events →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#tools">Next / IT automation toolkit →</a>
@@ -312,40 +322,44 @@
                 </div>
               </div>
               <div class="notes">
-                <h4>Rounding hid a storage warning.</h4>
-                <p>
-                  A drive with 14.999% free space displays as 15.00% at two decimals. Using the
-                  display value would let a warning disappear.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I compare raw capacity with the threshold before formatting the ticket summary.
-                  Invalid readings return an unknown state.
-                </p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/Support.psm1"
-                    >Support.psm1 →</a
-                  >
-                  <pre tabindex="0"><code>$percent = 100 * $FreeBytes / $TotalBytes
-$state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <mark>else</mark> {&#x27;OK&#x27;}</code></pre>
+                <div class="analysis">
+                  <h4>Rounding hid a storage warning.</h4>
+                  <p>
+                    A drive with 14.999% free space displays as 15.00% at two decimals. Using the
+                    display value would let a warning disappear.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I compare raw capacity with the threshold before formatting the ticket summary.
+                    Invalid readings return an unknown state.
+                  </p>
                 </div>
-                <h5>Result</h5>
-                <p>
-                  Try 14.999 and 15 below. Only the first triggers a review. The module also
-                  distinguishes stopped services from missing observations.
-                </p>
-                <label
-                  >Free space (%)
-                  <input id="space" type="number" min="0" max="100" step="0.001" value="14.999"
-                /></label>
-                <p id="result" aria-live="polite">
-                  14.999% is below the 15% threshold. Review storage.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/it-automation-toolkit"
-                    >View the toolkit →</a
-                  >
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/Support.psm1"
+                      >Support.psm1 →</a
+                    >
+                    <pre tabindex="0"><code>$percent = 100 * $FreeBytes / $TotalBytes
+$state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <mark>else</mark> {&#x27;OK&#x27;}</code></pre>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    Try 14.999 and 15 below. Only the first triggers a review. The module also
+                    distinguishes stopped services from missing observations.
+                  </p>
+                  <label
+                    >Free space (%)
+                    <input id="space" type="number" min="0" max="100" step="0.001" value="14.999"
+                  /></label>
+                  <p id="result" aria-live="polite">
+                    14.999% is below the 15% threshold. Review storage.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/it-automation-toolkit"
+                      >View the toolkit →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#network">Next / Network infrastructure →</a>
@@ -360,46 +374,51 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="notes">
-                <h4>A route matched the wrong destination.</h4>
-                <p>
-                  I removed the Services route in a four-subnet model. The default route still
-                  matched, concealing the missing local path.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I checked the longest matching prefix against the intended subnet and tested a
-                  second fault by removing VLAN 30 from the trunk.
-                </p>
-                <div class="snippet">
-                  <a href="https://github.com/Vivekp088/network-infrastructure-lab/blob/main/lab.py"
-                    >lab.py →</a
-                  >
-                  <pre
-                    tabindex="0"
-                  ><code>expected = &quot;0.0.0.0/0&quot; <mark>if</mark> external <mark>else</mark> dest[&quot;network&quot;]
+                <div class="analysis">
+                  <h4>A route matched the wrong destination.</h4>
+                  <p>
+                    I removed the Services route in a four-subnet model. The default route still
+                    matched, concealing the missing local path.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I checked the longest matching prefix against the intended subnet and tested a
+                    second fault by removing VLAN 30 from the trunk.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/network-infrastructure-lab/blob/main/lab.py"
+                      >lab.py →</a
+                    >
+                    <pre
+                      tabindex="0"
+                    ><code>expected = &quot;0.0.0.0/0&quot; <mark>if</mark> external <mark>else</mark> dest[&quot;network&quot;]
 <mark>if</mark> str(route) != expected:
     <mark>return</mark> &quot;unexpected route&quot;</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  With the route and VLAN restored, staff and management can reach Services. Guests
-                  stay isolated. The selector below models the restored policy offline.
-                </p>
-                <div id="lab">
-                  <b>Who can reach Services?</b>
-                  <div class="choose" hidden role="group" aria-label="Choose a source network">
-                    <button aria-pressed="true">Staff</button
-                    ><button aria-pressed="false">Guest</button
-                    ><button aria-pressed="false">Management</button>
                   </div>
-                  <div id="path" aria-live="polite">
-                    <strong>Allowed</strong> · Staff VLAN 10 → Services VLAN 30
+                  <h5>Result</h5>
+                  <p>
+                    With the route and VLAN restored, staff and management can reach Services.
+                    Guests stay isolated. The selector below models the restored policy offline.
+                  </p>
+                  <div id="lab">
+                    <b>Who can reach Services?</b>
+                    <div class="choose" hidden role="group" aria-label="Choose a source network">
+                      <button aria-pressed="true">Staff</button
+                      ><button aria-pressed="false">Guest</button
+                      ><button aria-pressed="false">Management</button>
+                    </div>
+                    <div id="path" aria-live="polite">
+                      <strong>Allowed</strong> · Staff VLAN 10 → Services VLAN 30
+                    </div>
                   </div>
-                </div>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/network-infrastructure-lab"
-                    >See the topology →</a
-                  >
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/network-infrastructure-lab"
+                      >See the topology →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#bi">Next / Service desk analytics →</a>
@@ -414,45 +433,49 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="notes">
-                <h4>The denominator changed the story.</h4>
-                <p>
-                  421 tickets met their target. Counting all 600 tickets as eligible produced 70.2%
-                  compliance, even though 55 were still open.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I used the non-null resolution hours to count resolved tickets. I checked the
-                  inputs in SQLite and reconciled the four queues against the total.
-                </p>
-                <div class="snippet">
-                  <a href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/audit.sql"
-                    >audit.sql →</a
-                  >
-                  <pre
-                    tabindex="0"
-                  ><code><mark>SELECT</mark> COALESCE(Queue, &#x27;All&#x27;) <mark>AS</mark> Team, count(*) <mark>AS</mark> Tickets,
+                <div class="analysis">
+                  <h4>The denominator changed the story.</h4>
+                  <p>
+                    421 tickets met their target. Counting all 600 tickets as eligible produced
+                    70.2% compliance, even though 55 were still open.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I used the non-null resolution hours to count resolved tickets. I checked the
+                    inputs in SQLite and reconciled the four queues against the total.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/audit.sql"
+                      >audit.sql →</a
+                    >
+                    <pre
+                      tabindex="0"
+                    ><code><mark>SELECT</mark> COALESCE(Queue, &#x27;All&#x27;) <mark>AS</mark> Team, count(*) <mark>AS</mark> Tickets,
        count(Hours) <mark>AS</mark> Resolved, count(*)-count(Hours) <mark>AS</mark> Open,
        sum(Hours &lt;= TargetHours) <mark>AS</mark> WithinTarget,
        round(100.0*sum(Hours &lt;= TargetHours)/count(Hours),1) <mark>AS</mark> CompliancePct,
        round(100.0*sum(Reopened)/count(Hours),1) <mark>AS</mark> ReopenedPct
 <mark>FROM</mark> tickets <mark>GROUP BY</mark> Queue <mark>ORDER BY</mark> CompliancePct;</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  421 of 545 resolved tickets met the target, or 77.2%. Devices had the lowest rate
-                  in this synthetic dataset. The query below verifies the model inputs.
-                </p>
-                <div class="chart" aria-label="Resolved tickets within target by queue">
-                  <label>Devices<meter min="0" max="100" value="58.7"></meter>58.7%</label>
-                  <label>Connectivity<meter min="0" max="100" value="81.3"></meter>81.3%</label>
-                  <label>Identity<meter min="0" max="100" value="82.5"></meter>82.5%</label>
-                  <label>Applications<meter min="0" max="100" value="84.6"></meter>84.6%</label>
-                </div>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    421 of 545 resolved tickets met the target, or 77.2%. Devices had the lowest
+                    rate in this synthetic dataset. The query below verifies the model inputs.
+                  </p>
+                  <div class="chart" aria-label="Resolved tickets within target by queue">
+                    <label>Devices<meter min="0" max="100" value="58.7"></meter>58.7%</label>
+                    <label>Connectivity<meter min="0" max="100" value="81.3"></meter>81.3%</label>
+                    <label>Identity<meter min="0" max="100" value="82.5"></meter>82.5%</label>
+                    <label>Applications<meter min="0" max="100" value="84.6"></meter>84.6%</label>
+                  </div>
 
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/power-bi-service-desk"
-                    >Explore the model →</a
-                  >
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/power-bi-service-desk"
+                      >Explore the model →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
@@ -467,53 +490,57 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="notes">
-                <h4>Would a familiar name change what someone trusts?</h4>
-                <p>
-                  My Rutgers team and I worked through a contained GoPhish awareness simulation. We
-                  explored how personalized details and a familiar-looking sender could influence
-                  decisions about simulated links and attachments.
-                </p>
-                <h5>What I would improve</h5>
-                <p>
-                  Make reporting easy even after someone interacts with a message. Track how long
-                  the first report takes and whether people can find the right support channel. Keep
-                  individual identities out of the debrief.
-                </p>
-                <details class="exercise">
-                  <summary>Practice a decision</summary>
+                <div class="analysis">
+                  <h4>Would a familiar name change what someone trusts?</h4>
                   <p>
-                    A message appears to come from someone you know. It asks you to review an
-                    unexpected file. What would you do first?
+                    My Rutgers team and I worked through a contained GoPhish awareness simulation.
+                    We explored how personalized details and a familiar-looking sender could
+                    influence decisions about simulated links and attachments.
                   </p>
-                  <button id="trust">Trust the display name</button>
-                  <button id="verify">Verify separately</button>
-                  <p id="feedback" role="status">Choose an answer to see the reasoning.</p>
-                </details>
-                <h5>From report to incident review</h5>
-                <p>
-                  In separate lab work I reviewed Windows and Linux logs with network context from
-                  Wireshark. Here is a fictional handoff showing why timing alone cannot establish a
-                  connection.
-                </p>
-                <div class="snippet">
-                  <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
-                    >Incident handoff · fictional example →</a
-                  >
-                  <pre tabindex="0"><code>09:04  Unexpected message reported
+                  <h5>What I would improve</h5>
+                  <p>
+                    Make reporting easy even after someone interacts with a message. Track how long
+                    the first report takes and whether people can find the right support channel.
+                    Keep individual identities out of the debrief.
+                  </p>
+                  <details class="exercise">
+                    <summary>Practice a decision</summary>
+                    <p>
+                      A message appears to come from someone you know. It asks you to review an
+                      unexpected file. What would you do first?
+                    </p>
+                    <button id="trust">Trust the display name</button>
+                    <button id="verify">Verify separately</button>
+                    <p id="feedback" role="status">Choose an answer to see the reasoning.</p>
+                  </details>
+                </div>
+                <div class="evidence">
+                  <h5>From report to incident review</h5>
+                  <p>
+                    In separate lab work I reviewed Windows and Linux logs with network context from
+                    Wireshark. Here is a fictional handoff showing why timing alone cannot establish
+                    a connection.
+                  </p>
+                  <div class="snippet">
+                    <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
+                      >Incident handoff · fictional example →</a
+                    >
+                    <pre tabindex="0"><code>09:04  Unexpected message reported
 09:06  Failed sign-in under the same alias
 09:08  Successful sign-in · network evidence incomplete
 NEXT   Confirm the session with the account owner</code></pre>
-                </div>
-                <h5>Illustrative outcome</h5>
-                <p>
-                  In two fictional rounds, the reporting rate rises from 15% (12 of 80) to 20% (10
-                  of 50). That is a five-point increase. Different audiences could explain the
-                  change.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
-                    >View lab notes →</a
-                  >
+                  </div>
+                  <h5>Illustrative outcome</h5>
+                  <p>
+                    In two fictional rounds, the reporting rate rises from 15% (12 of 80) to 20% (10
+                    of 50). That is a five-point increase. Different audiences could explain the
+                    change.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/Vivekp088/blob/main/work/rutgers.md"
+                      >View lab notes →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#access">Next / Access review →</a>
@@ -528,49 +555,53 @@ NEXT   Confirm the session with the account owner</code></pre>
                 </div>
               </div>
               <div class="notes">
-                <h4>One duplicate created an extra finding.</h4>
-                <p>
-                  An access export contains five grants. Counting every row would flag the same
-                  inactive owner twice. Automatically removing unmatched grants would also put
-                  legitimate users at risk.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I matched on account ID, deduplicated each account and role pair, then split
-                  exceptions by cause for human review.
-                </p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs"
-                    >access-review.mjs →</a
-                  >
-                  <pre tabindex="0"><code><mark>const</mark> key = JSON.stringify([id, role]);
+                <div class="analysis">
+                  <h4>One duplicate created an extra finding.</h4>
+                  <p>
+                    An access export contains five grants. Counting every row would flag the same
+                    inactive owner twice. Automatically removing unmatched grants would also put
+                    legitimate users at risk.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I matched on account ID, deduplicated each account and role pair, then split
+                    exceptions by cause for human review.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs"
+                      >access-review.mjs →</a
+                    >
+                    <pre tabindex="0"><code><mark>const</mark> key = JSON.stringify([id, role]);
 <mark>if</mark> (seen.has(key)) <mark>continue</mark>;
 seen.add(key);</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  One valid grant and one duplicate leave three exceptions. Use the filter to
-                  separate missing owners from unexpected roles. All records are synthetic.
-                </p>
-                <div class="demo" hidden>
-                  <label
-                    >Review queue
-                    <select id="finding">
-                      <option value="">All exceptions</option>
-                      <option>Inactive owner</option>
-                      <option>Outside role</option>
-                      <option>Missing owner</option>
-                    </select></label
-                  >
-                  <ul aria-live="polite" id="findings"></ul>
-                </div>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    One valid grant and one duplicate leave three exceptions. Use the filter to
+                    separate missing owners from unexpected roles. All records are synthetic.
+                  </p>
+                  <div class="demo" hidden>
+                    <label
+                      >Review queue
+                      <select id="finding">
+                        <option value="">All exceptions</option>
+                        <option>Inactive owner</option>
+                        <option>Outside role</option>
+                        <option>Missing owner</option>
+                      </select></label
+                    >
+                    <ul aria-live="polite" id="findings"></ul>
+                  </div>
 
-                <div class="links">
-                  <a
-                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs"
-                    >View source →</a
-                  >
+                  <div class="links">
+                    <a
+                      href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/access-review.mjs"
+                      >View source →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#reliability">Next / Uptime calculator →</a>
@@ -585,49 +616,53 @@ seen.add(key);</code></pre>
                 </div>
               </div>
               <div class="notes">
-                <h4>Two outages overlapped by ten minutes.</h4>
-                <p>
-                  Adding a 30-minute incident to a 20-minute incident gave 50 minutes of downtime.
-                  Both affected the same service for ten of those minutes.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  I sorted outage intervals, clipped them to the observation window and counted only
-                  time beyond the last covered minute.
-                </p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs"
-                    >reliability.mjs →</a
-                  >
-                  <pre
-                    tabindex="0"
-                  ><code><mark>const</mark> stop = <mark>Math</mark>.min(minutes, end);
+                <div class="analysis">
+                  <h4>Two outages overlapped by ten minutes.</h4>
+                  <p>
+                    Adding a 30-minute incident to a 20-minute incident gave 50 minutes of downtime.
+                    Both affected the same service for ten of those minutes.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I sorted outage intervals, clipped them to the observation window and counted
+                    only time beyond the last covered minute.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs"
+                      >reliability.mjs →</a
+                    >
+                    <pre
+                      tabindex="0"
+                    ><code><mark>const</mark> stop = <mark>Math</mark>.min(minutes, end);
 outage += <mark>Math</mark>.max(0, stop - <mark>Math</mark>.max(covered, start));
 covered = <mark>Math</mark>.max(covered, stop);</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  40 minutes down leaves 3.2 minutes to spare at 99.9% over 30 days. Change the
-                  target to see where the same outages exceed the budget.
-                </p>
-                <div class="demo" hidden>
-                  <label
-                    >Availability target
-                    <select id="target">
-                      <option value="99.5">99.5%</option>
-                      <option selected value="99.9">99.9%</option>
-                      <option value="99.99">99.99%</option>
-                    </select></label
-                  >
-                  <p role="status" id="budget"></p>
-                </div>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    40 minutes down leaves 3.2 minutes to spare at 99.9% over 30 days. Change the
+                    target to see where the same outages exceed the budget.
+                  </p>
+                  <div class="demo" hidden>
+                    <label
+                      >Availability target
+                      <select id="target">
+                        <option value="99.5">99.5%</option>
+                        <option selected value="99.9">99.9%</option>
+                        <option value="99.99">99.99%</option>
+                      </select></label
+                    >
+                    <p role="status" id="budget"></p>
+                  </div>
 
-                <div class="links">
-                  <a
-                    href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs"
-                    >View source →</a
-                  >
+                  <div class="links">
+                    <a
+                      href="https://github.com/Vivekp088/vivekp088.github.io/blob/main/projects/reliability.mjs"
+                      >View source →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#monitor">Next / Network monitoring →</a>
@@ -642,43 +677,47 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 </div>
               </div>
               <div class="notes">
-                <h4>When does a spike become an incident?</h4>
-                <p>
-                  My Rutgers project used Python to monitor network devices through SNMP and surface
-                  alerts in Flask. The repository includes a Flask dashboard, JSON API and SQLite
-                  incident journal. It accepts normalized poller exports and includes 512 synthetic
-                  readings from 64 devices. A simple threshold would flag four separate readings
-                  above 100 ms.
-                </p>
-                <h5>The fix</h5>
-                <p>
-                  Open one incident after three consecutive high readings. Wait for two normal
-                  readings before marking it resolved. Missing data breaks a streak.
-                </p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/network-monitoring-replay/blob/main/monitor.py"
-                    >monitor.py →</a
-                  >
-                  <pre><code>if self.high &gt;= 3 and not self.active:
+                <div class="analysis">
+                  <h4>When does a spike become an incident?</h4>
+                  <p>
+                    My Rutgers project used Python to monitor network devices through SNMP and
+                    surface alerts in Flask. The repository includes a Flask dashboard, JSON API and
+                    SQLite incident journal. It accepts normalized poller exports and includes 512
+                    synthetic readings from 64 devices. A simple threshold would flag four separate
+                    readings above 100 ms.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    Open one incident after three consecutive high readings. Wait for two normal
+                    readings before marking it resolved. Missing data breaks a streak.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/network-monitoring-replay/blob/main/monitor.py"
+                      >monitor.py →</a
+                    >
+                    <pre><code>if self.high &gt;= 3 and not self.active:
     self.active = True
     return "open"</code></pre>
-                </div>
-                <h5>Replay eight minutes</h5>
-                <label
-                  >Threshold <output id="limit" for="threshold">100 ms</output
-                  ><input id="threshold" type="range" min="60" max="160" value="100" step="5"
-                /></label>
-                <div id="trace" aria-label="Synthetic latency by minute, starting at zero"></div>
-                <p id="events" role="status"></p>
-                <p>
-                  At 100 ms the short spike passes without an alert. At 120 ms the streak breaks. A
-                  higher threshold can hide a real slowdown.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/network-monitoring-replay"
-                    >Source and tests →</a
-                  >
+                  </div>
+                  <h5>Replay eight minutes</h5>
+                  <label
+                    >Threshold <output id="limit" for="threshold">100 ms</output
+                    ><input id="threshold" type="range" min="60" max="160" value="100" step="5"
+                  /></label>
+                  <div id="trace" aria-label="Synthetic latency by minute, starting at zero"></div>
+                  <p id="events" role="status"></p>
+                  <p>
+                    At 100 ms the short spike passes without an alert. At 120 ms the streak breaks.
+                    A higher threshold can hide a real slowdown.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/network-monitoring-replay"
+                      >Source and tests →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#consent">Next / WordPress consent plugin →</a>
@@ -693,38 +732,43 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 </div>
               </div>
               <div class="notes">
-                <h4>What happens when someone changes their mind?</h4>
-                <p>
-                  My WordPress project paired a consent banner with an admin dashboard for reviewing
-                  cookie categories. The repository contains an installable PHP plugin with a
-                  browser preference banner and change notifications. The example below runs locally
-                  with fictional entries.
-                </p>
-                <h5>The failure case</h5>
-                <p>
-                  A single “accepted” flag could let marketing run when a visitor chose only
-                  analytics. I check each purpose independently and hold unknown entries for review.
-                </p>
-                <div class="snippet">
-                  <a href="https://github.com/Vivekp088/cookie-consent-lab/blob/main/policy.js"
-                    >policy.js →</a
-                  >
-                  <pre><code>return Object.hasOwn(choices, category) &amp;&amp;
+                <div class="analysis">
+                  <h4>What happens when someone changes their mind?</h4>
+                  <p>
+                    My WordPress project paired a consent banner with an admin dashboard for
+                    reviewing cookie categories. The repository contains an installable PHP plugin
+                    with a browser preference banner and change notifications. The example below
+                    runs locally with fictional entries.
+                  </p>
+                  <h5>The failure case</h5>
+                  <p>
+                    A single “accepted” flag could let marketing run when a visitor chose only
+                    analytics. I check each purpose independently and hold unknown entries for
+                    review.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a href="https://github.com/Vivekp088/cookie-consent-lab/blob/main/policy.js"
+                      >policy.js →</a
+                    >
+                    <pre><code>return Object.hasOwn(choices, category) &amp;&amp;
   choices[category] === true ? 'Allow' : 'Block';</code></pre>
-                </div>
-                <h5>Change a simulated preference</h5>
-                <div class="prefs">
-                  <label><input type="checkbox" id="analytics" /> Analytics</label
-                  ><label><input type="checkbox" id="marketing" /> Marketing</label>
-                </div>
-                <ul id="decisions" aria-live="polite"></ul>
-                <p>
-                  Turn analytics on, then off. Page views return to Block while marketing stays
-                  independent. This demonstrates a policy decision. Enforcing it on a site also
-                  requires controlling the scripts.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/cookie-consent-lab">Source and tests →</a>
+                  </div>
+                  <h5>Change a simulated preference</h5>
+                  <div class="prefs">
+                    <label><input type="checkbox" id="analytics" /> Analytics</label
+                    ><label><input type="checkbox" id="marketing" /> Marketing</label>
+                  </div>
+                  <ul id="decisions" aria-live="polite"></ul>
+                  <p>
+                    Turn analytics on, then off. Page views return to Block while marketing stays
+                    independent. This demonstrates a policy decision. Enforcing it on a site also
+                    requires controlling the scripts.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/cookie-consent-lab">Source and tests →</a>
+                  </div>
                 </div>
               </div>
               <a class="next" href="#samples">Next / Laboratory sample validation →</a>
@@ -739,45 +783,50 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 </div>
               </div>
               <div class="notes">
-                <h4>What happens if only half an update succeeds?</h4>
-                <p>
-                  A register can show a sample as verified while its history still says “on hold.” I
-                  built a local sample register to keep record status and review history consistent.
-                </p>
-                <h5>How it works</h5>
-                <p>
-                  Each sample starts with a unique ID, material, collection date and receipt date.
-                  Every change needs an operator and a reason. A held record must return to review
-                  before verification.
-                </p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/laboratory-sample-validation/blob/main/samples.py"
-                    >samples.py →</a
-                  >
-                  <pre><code>with db:
+                <div class="analysis">
+                  <h4>What happens if only half an update succeeds?</h4>
+                  <p>
+                    A register can show a sample as verified while its history still says “on hold.”
+                    I built a local sample register to keep record status and review history
+                    consistent.
+                  </p>
+                  <h5>How it works</h5>
+                  <p>
+                    Each sample starts with a unique ID, material, collection date and receipt date.
+                    Every change needs an operator and a reason. A held record must return to review
+                    before verification.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/laboratory-sample-validation/blob/main/samples.py"
+                      >samples.py →</a
+                    >
+                    <pre><code>with db:
     db.execute('BEGIN IMMEDIATE')
     row = db.execute('SELECT state FROM samples WHERE id=?', (sample,)).fetchone()
     if not row or target not in FLOW[row['state']]:
         raise ValueError('Unknown sample or invalid transition')</code></pre>
-                </div>
-                <h5>Failure test</h5>
-                <p>
-                  I forced the event write to fail. SQLite rolled back the change and the sample
-                  stayed in its previous state. Other tests exercise duplicate IDs, impossible dates
-                  and failed attempts to skip review.
-                </p>
-                <p>
-                  This is a recordkeeping prototype with synthetic data. It makes no clinical
-                  decisions.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/laboratory-sample-validation"
-                    >Application →</a
-                  ><a
-                    href="https://github.com/Vivekp088/laboratory-sample-validation/blob/main/test_samples.py"
-                    >16 tests →</a
-                  >
+                  </div>
+                  <h5>Failure test</h5>
+                  <p>
+                    I forced the event write to fail. SQLite rolled back the change and the sample
+                    stayed in its previous state. Other tests exercise duplicate IDs, impossible
+                    dates and failed attempts to skip review.
+                  </p>
+                  <p>
+                    This is a recordkeeping prototype with synthetic data. It makes no clinical
+                    decisions.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/laboratory-sample-validation"
+                      >Application →</a
+                    ><a
+                      href="https://github.com/Vivekp088/laboratory-sample-validation/blob/main/test_samples.py"
+                      >16 tests →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#onboarding">Next / IT support &amp; onboarding →</a>
@@ -792,41 +841,45 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 </div>
               </div>
               <div class="notes">
-                <h4>Six updates can still leave a ticket unfinished.</h4>
-                <p>
-                  Counting successful actions can hide a missed device assignment. My simulator
-                  tracks six distinct readiness decisions and remembers every exception.
-                </p>
-                <h5>What blocks handoff?</h5>
-                <p>
-                  Approval, account, device, MFA, access and orientation each need a current pass.
-                  The example starts with a device assignment missing. Change any check to
-                  recalculate readiness.
-                </p>
-                <fieldset id="readiness"><legend>Practice ticket / T1</legend></fieldset>
-                <p id="blockers" role="status"></p>
-                <div class="snippet">
-                  <a
-                    href="https://github.com/Vivekp088/it-onboarding-simulator/blob/main/onboard.py"
-                    >onboard.py →</a
-                  >
-                  <pre><code>checks = dict.fromkeys(CHECKS, 'pending')
+                <div class="analysis">
+                  <h4>Six updates can still leave a ticket unfinished.</h4>
+                  <p>
+                    Counting successful actions can hide a missed device assignment. My simulator
+                    tracks six distinct readiness decisions and remembers every exception.
+                  </p>
+                  <h5>What blocks handoff?</h5>
+                  <p>
+                    Approval, account, device, MFA, access and orientation each need a current pass.
+                    The example starts with a device assignment missing. Change any check to
+                    recalculate readiness.
+                  </p>
+                  <fieldset id="readiness"><legend>Practice ticket / T1</legend></fieldset>
+                  <p id="blockers" role="status"></p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/it-onboarding-simulator/blob/main/onboard.py"
+                      >onboard.py →</a
+                    >
+                    <pre><code>checks = dict.fromkeys(CHECKS, 'pending')
 for event in events:
     if event['item'] in checks:
         checks[event['item']] = event['outcome']</code></pre>
-                </div>
-                <h5>Result</h5>
-                <p>
-                  The SQLite application retains the device failure after correction. A successful
-                  handoff records the receiving technician and closes the ticket to further changes.
-                  No real user accounts are modified.
-                </p>
-                <div class="links">
-                  <a href="https://github.com/Vivekp088/it-onboarding-simulator">Application →</a
-                  ><a
-                    href="https://github.com/Vivekp088/it-onboarding-simulator/blob/main/test_onboard.py"
-                    >15 tests →</a
-                  >
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    The SQLite application retains the device failure after correction. A successful
+                    handoff records the receiving technician and closes the ticket to further
+                    changes. No real user accounts are modified.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/it-onboarding-simulator">Application →</a
+                    ><a
+                      href="https://github.com/Vivekp088/it-onboarding-simulator/blob/main/test_onboard.py"
+                      >15 tests →</a
+                    >
+                  </div>
                 </div>
               </div>
               <a class="next" href="#race">Next / F1 Race Intelligence →</a>

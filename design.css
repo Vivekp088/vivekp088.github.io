@@ -37,7 +37,7 @@ body:before {
 main,
 nav,
 footer {
-  width: min(1140px, 91%);
+  width: calc(100% - 2 * clamp(14px, 3vw, 88px));
   margin: auto;
 }
 header {
@@ -1227,5 +1227,248 @@ progress {
   }
   .hero:after {
     z-index: -1;
+  }
+}
+
+/* Size panels from available space and keep text independent from the artwork. */
+.analysis,
+.evidence,
+.reach > div,
+.story > div,
+#cases {
+  min-width: 0;
+}
+.evidence > h5:first-child {
+  margin-top: 0;
+}
+.analysis > p:last-child {
+  margin-bottom: 22px;
+}
+@media (min-width: 941px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(390px, min(32vw, 59svh), 900px);
+  }
+  .hero canvas {
+    width: min(74%, 124svh);
+    object-fit: cover;
+    object-position: 70% 52%;
+  }
+  .bio {
+    padding: clamp(36px, 4vw, 86px) 4%;
+    width: 56%;
+  }
+  .cover {
+    min-height: clamp(212px, min(19vw, 38svh), 520px);
+    padding: clamp(26px, 2.6vw, 64px);
+  }
+  .cover canvas {
+    width: min(65%, 80svh);
+    object-fit: cover;
+    object-position: 70% 54%;
+  }
+  .cover h3 {
+    font-size: clamp(30px, 2.72vw, 72px);
+    overflow-wrap: anywhere;
+  }
+  .shell {
+    margin: clamp(20px, 2.5vh, 46px) 0 clamp(36px, 3.4vw, 70px);
+  }
+  .layout {
+    gap: clamp(18px, 1.6vw, 46px);
+    grid-template-columns: clamp(284px, 24vw, 680px) minmax(0, 1fr);
+  }
+  .index .list a {
+    padding: clamp(12px, 0.83vw, 23px) clamp(14px, 1.1vw, 30px);
+  }
+  .notes {
+    padding: clamp(24px, 2.5vw, 66px);
+  }
+  #prompt,
+  .hints,
+  #output,
+  #connection,
+  #guide {
+    padding-inline: 4%;
+  }
+}
+@media (min-width: 1390px) {
+  body {
+    font-size: clamp(16px, 1.02vw, 23px);
+  }
+  h1 {
+    font-size: clamp(92px, 6.6vw, 180px);
+  }
+  .bio p {
+    font-size: clamp(20px, 1.4vw, 38px);
+  }
+  .bio div:not(.cmd) {
+    max-width: 48ch;
+  }
+  .bio .cmd,
+  .list a,
+  .skills p,
+  .reach label,
+  .title span,
+  nav a,
+  footer a,
+  .primary,
+  .bio > a,
+  .links a,
+  .next,
+  code,
+  .choose button,
+  summary,
+  #output,
+  #prompt input,
+  #prompt label,
+  #prompt button {
+    font-size: clamp(15px, 0.96vw, 22px);
+  }
+  .brand,
+  .skills b {
+    font-size: clamp(17px, 1.08vw, 25px);
+  }
+  .skills a {
+    padding: clamp(26px, 2.1vw, 56px);
+  }
+  .skills p {
+    max-width: 52ch;
+  }
+  .hints button,
+  small,
+  em,
+  h5,
+  .snippet a,
+  #palette,
+  .chart label {
+    font-size: clamp(12px, 0.78vw, 18px);
+  }
+  h2 {
+    font-size: clamp(34px, 2vw, 58px);
+  }
+  h4 {
+    font-size: clamp(24px, 1.5vw, 38px);
+  }
+  .notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 3vw, 86px);
+    align-items: start;
+  }
+  .notes h4 {
+    max-width: 32ch;
+  }
+  .notes p {
+    max-width: 60ch;
+  }
+  .evidence {
+    border-left: 1px solid var(--edge);
+    padding-left: clamp(20px, 2.2vw, 58px);
+  }
+  .evidence pre {
+    padding: clamp(15px, 1.2vw, 28px);
+  }
+  .laps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #messageForm {
+    padding: clamp(26px, 2vw, 55px);
+  }
+  #messageForm :is(input, textarea, select),
+  #messageForm p,
+  #copyMessage,
+  .meterBox p {
+    font-size: clamp(15px, 0.95vw, 22px);
+  }
+  .story h3,
+  .reach h3 {
+    font-size: clamp(36px, 2.7vw, 68px);
+    max-width: 28ch;
+  }
+  .reach p {
+    max-width: 55ch;
+  }
+  .reach,
+  .story {
+    gap: 5%;
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+  #examples {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1920px) {
+  .laps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .skills p {
+    max-width: 48ch;
+  }
+  .title {
+    height: 54px;
+  }
+  .list a {
+    gap: 22px;
+  }
+  .hints button {
+    padding: 7px 14px;
+  }
+  .reach {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  #messageForm:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+  }
+  #messageForm > :nth-child(n + 3) {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 2400px) {
+  .story {
+    grid-template-columns: 0.8fr 1.7fr;
+  }
+  .journey {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 48px;
+    border: none;
+  }
+  .journey div {
+    padding-left: 24px;
+    border-left: 1px solid var(--edge);
+  }
+  .journey div:before {
+    left: -5px;
+  }
+  .list a {
+    font-size: 1vw;
+  }
+}
+@media (max-height: 720px) and (min-width: 941px) {
+  .hero {
+    min-height: 0;
+  }
+  .bio {
+    padding-block: 28px;
+  }
+  .hero canvas {
+    width: 71%;
+    object-fit: contain;
+    object-position: 96% 100%;
+  }
+  .cover canvas {
+    width: 60%;
+    object-fit: contain;
+    object-position: right center;
+  }
+  .bio h1 {
+    font-size: clamp(60px, 6vw, 90px);
+  }
+  .cover {
+    min-height: 196px;
   }
 }
