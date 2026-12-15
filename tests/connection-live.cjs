@@ -2,14 +2,14 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
-  try {
-    const rows = await (await fetch("https://speed.cloudflare.com/locations",{signal:AbortSignal.timeout(8000)})).json()
-    console.log("edge list format",Object.keys(Array.isArray(rows)?rows[0]:rows).slice(0,15))
-    for(const r of Array.isArray(rows)?rows:Object.values(rows).flat()){
-     if(/^[A-Z]{3}$/.test(r.iata)&&typeof r.city==='string')
-     console.log("POP",r.iata,JSON.stringify(r.city.slice(0,70)),r.cca2||r.country||'')
-    }
-  }catch{console.log('Edge list unavailable')}
+  try{
+   const res = await fetch('https://www.cloudflarestatus.com/api/v2/components.json',{signal:AbortSignal.timeout(8000)})
+   const {components} = await res.json()
+   console.log("status entries",components.length)
+   for(const {name} of components){
+    if(/\([A-Z]{3}\)$/.test(name))console.log("METRO",JSON.stringify(name))
+   }
+  }catch{console.log("No public directory")}
   const browser = await chromium.launch({
     executablePath: process.env.LOCAL_CHROME,
     args: ["--no-sandbox"],
@@ -21,10 +21,10 @@ const assert = require("node:assert/strict");
       const url = new URL(r.url());
       if (!["speed.cloudflare.com","api.ipapi.is"].includes(url.hostname)) return;
       console.log(url.pathname, r.status());
-      if (["/locations", "/meta"].includes(url.pathname)) {
+      if(url.hostname==="api.ipapi.is") {
         try {
           const obj = await r.json();
-          console.log("Available fields", Object.keys(Array.isArray(obj) ? obj[0] : obj).join(" "));
+          console.log("Available fields",Object.keys(obj).join(" "),Object.keys(obj.location||{}).join(" "),Object.keys(obj.asn||{}).join(" "))
         } catch {}
       }
     });

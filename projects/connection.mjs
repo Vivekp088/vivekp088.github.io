@@ -118,10 +118,10 @@ export async function locate(signal,request=fetch,extended=false){
   if(!res.ok)throw Error()
   const data=await res.json()
   if(!data.ip||data.error)throw Error()
-  return {ip:data.ip,city:data.location?.city,region:data.location?.state,country:data.location?.country_code,asn:data.asn?.asn,asOrganization:data.asn?.org||data.company?.name}
+  return {ip:data.ip,city:data.location?.city,region:data.location?.state,country:data.location?.country_code,asn:data.asn?.asn,asOrganization:data.asn?.org||data.company?.name||data.isp||data.org}
  }
  const [meta,details]=await Promise.all([trace().catch(()=>({})),extended?lookup().catch(()=>null):null])
  if(!details)return {meta}
  if(meta.ip&&meta.ip!==details.ip)return {meta,mismatch:true}
- return {meta:{...meta,...details}}
+ return {meta:{...meta,...details,country:details.country||meta.country}}
 }

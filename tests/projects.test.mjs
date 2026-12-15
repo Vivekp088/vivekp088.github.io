@@ -117,3 +117,18 @@ test("abort before a run makes no requests", async () => {
   await assert.rejects(measure({ signal: AbortSignal.abort(), request: () => hits++ }));
   assert.equal(hits, 0);
 });
+
+test('ISP lookup is opt-in and a different IP is never attributed to the edge connection',async()=>{
+const urls=[]
+const mock=async url=>{
+ urls.push(url)
+ return {ok:true,text:async()=>'loc=US\ncolo=EWR\nip=192.0.2.1\n',json:async()=>({ip:'192.0.2.2',location:{city:'Elsewhere'},asn:{org:'Unrelated'}})}
+}
+const standard=await locate(undefined,mock)
+assert.deepEqual(urls,['https://speed.cloudflare.com/cdn-cgi/trace'])
+assert.equal(standard.meta.colo,'EWR')
+const extra=await locate(undefined,mock,true)
+assert(extra.mismatch)
+assert.equal(extra.meta.ip,'192.0.2.1')
+assert.equal(extra.meta.city,undefined)
+})
