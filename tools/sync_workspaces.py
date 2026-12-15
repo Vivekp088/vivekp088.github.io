@@ -18,6 +18,8 @@ def main():
             raise SystemExit(f"{p['slug']}: wrong pinned source commit {actual}")
         pairs=[(checkout/p["dir"]/f,ROOT/"work"/p["slug"]/f) for f in p["files"]]
         pairs.append((checkout/"tests/site-smoke.cjs",ROOT/"tests"/p["test"]))
+        if p.get("accessibility_test"):
+            pairs.append((checkout/"tests/accessibility.cjs",ROOT/"tests"/p["accessibility_test"]))
         for src,dst in pairs:
             expected=src.read_bytes()
             if args.check:

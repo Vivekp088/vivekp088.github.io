@@ -29,12 +29,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright@1.56.1
+      - run: npm install --no-save playwright@1.56.1 axe-core@4.10.3
       - run: |
           python -m http.server 8921 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
+          LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-accessibility.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
@@ -42,7 +43,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: soc-project-browser-screenshots
-          path: soc-*.png
+          path: |
+            soc-*.png
+            accessibility-*.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,7 +70,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/soc-detection-lab
-          ref: f183da19653a42ca1ce15a6423eb0506668f8c3a
+          ref: 2ba117b52d9a3e6653051b90e698311ecda04d01
           path: .sources/soc
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -102,12 +105,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright@1.56.1
+      - run: npm install --no-save playwright@1.56.1 axe-core@4.10.3
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python -m http.server 8921 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           export TEST_BROWSER=${{ matrix.browser }}
+          SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-accessibility.cjs
           SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
           IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
