@@ -168,10 +168,10 @@
             <label
               >Choose a project<select aria-label="Choose a project" id="picker" hidden>
                 <option value="race">F1 Race Intelligence</option>
-                <option value="soc">SOC detection lab</option>
-                <option value="tools">IT automation toolkit</option>
-                <option value="network">Network infrastructure</option>
-                <option value="bi">Service desk analytics</option>
+                <option value="soc">SOC detection &amp; response</option>
+                <option value="tools">IT automation &amp; service desk</option>
+                <option value="network">Network infrastructure lab</option>
+                <option value="bi">Service desk data lab</option>
                 <option value="rutgers">Rutgers GoPhish lab</option>
                 <option value="access">Access review</option>
                 <option value="reliability">Uptime calculator</option>
@@ -191,19 +191,19 @@
               >
               <a href="#soc"
                 ><small>02</small>
-                <div>SOC detection lab<em>Python · Sysmon · SQLite</em></div></a
+                <div>SOC detection &amp; response<em>Sysmon · Wazuh · Triage</em></div></a
               >
               <a href="#tools"
                 ><small>03</small>
-                <div>IT automation toolkit<em>PowerShell · Diagnostics</em></div></a
+                <div>IT automation &amp; service desk<em>PowerShell · Ticket automation</em></div></a
               >
               <a href="#network"
                 ><small>04</small>
-                <div>Network infrastructure<em>VLANs · VLSM · PCAP</em></div></a
+                <div>Network infrastructure lab<em>LAN · WAN · Wireshark</em></div></a
               >
               <a href="#bi"
                 ><small>05</small>
-                <div>Service desk analytics<em>Power BI · SQL · DAX</em></div></a
+                <div>Service desk data lab<em>SQL · Python · Power BI</em></div></a
               >
               <a href="#rutgers"
                 ><small>06</small>
@@ -297,15 +297,15 @@
                 </div>
               </div>
               <a class="perma" href="work/race/">Case study ↗</a
-              ><a class="next" href="#soc">Next / SOC detection lab →</a>
+              ><a class="next" href="#soc">Next / SOC detection &amp; response →</a>
             </article>
             <article id="soc" data-color="#69e5bc" style="--accent: #69e5bc" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
                   <small>02 / 15</small>
-                  <h3>SOC detection lab</h3>
-                  <em>Python · Sysmon · SQLite</em>
+                  <h3>SOC detection &amp; response</h3>
+                  <em>Sysmon · Wazuh · Triage</em>
                 </div>
               </div>
               <div class="notes">
@@ -344,20 +344,21 @@
                 </div>
               </div>
               <div class="project-trial">
-                <div><h5>Try it yourself</h5><p>Read the four sign-ins in the first lesson. What evidence would you need before calling the account compromised?</p></div>
+                <div><h5>Try it yourself</h5><p>Correlate Windows and Sysmon events, change a detection window and export a response handoff with the evidence IDs.</p></div>
                 <div class="trial-actions">
-                  <a href="work/soc/" aria-label="Open Signal Review">Investigate events ↗</a>
+                  <a href="work/soc/" aria-label="Open SOC Detection & Response Lab">Open SOC lab ↗</a>
+                  <a href="work/soc/shift.html">Work an incident →</a>
                   <a href="work/soc/guide.html">Field guide →</a>
                 </div>
-              </div><a class="next" href="#tools">Next / IT automation toolkit →</a>
+              </div><a class="next" href="#tools">Next / IT automation &amp; service desk →</a>
             </article>
             <article id="tools" data-color="#90bdff" style="--accent: #90bdff" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
                   <small>03 / 15</small>
-                  <h3>IT automation toolkit</h3>
-                  <em>PowerShell · Diagnostics</em>
+                  <h3>IT automation &amp; service desk</h3>
+                  <em>PowerShell · Ticket automation</em>
                 </div>
               </div>
               <div class="notes">
@@ -401,20 +402,21 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="project-trial">
-                <div><h5>Try it yourself</h5><p>Start with the printer ticket. Compare the two services and decide what to check before changing anything.</p></div>
+                <div><h5>Try it yourself</h5><p>Route six tickets automatically, work a case through recovery and export a PowerShell assignment plan.</p></div>
                 <div class="trial-actions">
-                  <a href="work/tools/" aria-label="Open Endpoint Assist">Triage an endpoint ↗</a>
+                  <a href="work/tools/" aria-label="Open IT Automation & Service Desk Lab">Open IT lab ↗</a>
+                  <a href="work/tools/queue.html">Open ticket queue →</a>
                   <a href="work/tools/guide.html">Field guide →</a>
                 </div>
-              </div><a class="next" href="#network">Next / Network infrastructure →</a>
+              </div><a class="next" href="#network">Next / Network infrastructure lab →</a>
             </article>
             <article id="network" data-color="#6fe1ff" style="--accent: #6fe1ff" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
                   <small>04 / 15</small>
-                  <h3>Network infrastructure</h3>
-                  <em>VLANs · VLSM · PCAP</em>
+                  <h3>Network infrastructure lab</h3>
+                  <em>LAN · WAN · Wireshark</em>
                 </div>
               </div>
               <div class="notes">
@@ -466,20 +468,21 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="project-trial">
-                <div><h5>Try it yourself</h5><p>Choose “Missing connected route” and trace Staff to Services. Restore “Reference design”, then switch to Guest. How does the result change?</p></div>
+                <div><h5>Try it yourself</h5><p>Compare DHCP, DNS and TCP in four Wireshark captures. Then interrupt a WAN link and trace an alternate path.</p></div>
                 <div class="trial-actions">
-                  <a href="work/network/" aria-label="Open Route Studio">Trace a path ↗</a>
+                  <a href="work/network/" aria-label="Open Network Infrastructure Lab">Open network lab ↗</a>
+                  <a href="work/network/wire.html">Inspect packets →</a>
                   <a href="work/network/guide.html">Field guide →</a>
                 </div>
-              </div><a class="next" href="#bi">Next / Service desk analytics →</a>
+              </div><a class="next" href="#bi">Next / Service desk data lab →</a>
             </article>
             <article id="bi" data-color="#ffca63" style="--accent: #ffca63" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
                   <small>05 / 15</small>
-                  <h3>Service desk analytics</h3>
-                  <em>Power BI · SQL · DAX</em>
+                  <h3>Service desk data lab</h3>
+                  <em>SQL · Python · Power BI</em>
                 </div>
               </div>
               <div class="notes">
@@ -529,9 +532,10 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 </div>
               </div>
               <div class="project-trial">
-                <div><h5>Try it yourself</h5><p>Open “SLA &amp; priority” and move the target multiplier to 1.25×. Compare the estimate with the original resolved rate.</p></div>
+                <div><h5>Try it yourself</h5><p>Validate a CSV, predict resolution time and compare the results in SQLite, Jupyter, Excel, Tableau and Power BI.</p></div>
                 <div class="trial-actions">
-                  <a href="work/bi/" aria-label="Open Service Desk Insights">Explore the report ↗</a>
+                  <a href="work/bi/" aria-label="Open Service Desk Data Lab">Open data lab ↗</a>
+                  <a href="work/bi/pipeline.html">Build the pipeline →</a>
                   <a href="work/bi/guide.html">Field guide →</a>
                 </div>
               </div><a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
@@ -1186,7 +1190,7 @@ added = after.keys() - before.keys()</code></pre>
               <path
                 d="m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"
               /></svg
-            ><b>Network infrastructure</b>
+            ><b>Network infrastructure lab</b>
             <p>IPv4, VLANs, DNS, DHCP, VPNs, SNMP, installation and connectivity troubleshooting</p>
             <em>Trace a routing decision →</em></a
           ><a href="#soc"

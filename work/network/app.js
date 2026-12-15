@@ -83,3 +83,13 @@ $("pin").onclick=()=>{
  comparePaths(baselineAudit)
 }
 $("release").onclick=()=>{baselineAudit=null;comparePaths([])}
+
+function openTrack(){
+ const tab=location.hash.slice(1);
+ if(["office","addressing","routed","capture"].includes(tab)){
+ workspace(tab);
+ document.querySelector(".tabs").scrollIntoView();
+ }
+}
+addEventListener("hashchange",openTrack);
+openTrack();

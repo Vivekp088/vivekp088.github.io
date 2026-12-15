@@ -2,7 +2,7 @@
   {
     "slug": "soc",
     "repo": "soc-detection-lab",
-    "sha": "5150b51c5bcc202161c3a3bcfa26b371206f5a99",
+    "sha": "451e71ba6d78a8fe04fe6ee827179de35a362855",
     "dir": "site",
     "files": [
       "index.html",
@@ -15,14 +15,17 @@
       "datasets.js",
       "learn.js",
       "learn.css",
-      "workspace.html"
+      "workspace.html",
+      "field.css",
+      "shift.html",
+      "shift.js"
     ],
     "test": "soc-site-smoke.cjs"
   },
   {
     "slug": "tools",
     "repo": "it-automation-toolkit",
-    "sha": "bbc9bb94d87c34c26a9857755abef53705202cbb",
+    "sha": "828a435210162873bc03fc3bb2404a6a229ded5d",
     "dir": "site",
     "files": [
       "index.html",
@@ -36,14 +39,17 @@
       "datasets.js",
       "learn.js",
       "learn.css",
-      "workspace.html"
+      "workspace.html",
+      "field.css",
+      "queue.html",
+      "queue.js"
     ],
     "test": "endpoint-site-smoke.cjs"
   },
   {
     "slug": "network",
     "repo": "network-infrastructure-lab",
-    "sha": "b55e9b91d389f7e5f2f386b56247e137ebfde710",
+    "sha": "714787232cc099f91eac144de5d030fd96116959",
     "dir": "studio",
     "files": [
       "index.html",
@@ -52,14 +58,18 @@
       "app.js",
       "guide.html",
       "advanced.js",
-      "advanced-app.js"
+      "advanced-app.js",
+      "field.css",
+      "wire.html",
+      "wire.js",
+      "frames.js"
     ],
     "test": "network-site-smoke.cjs"
   },
   {
     "slug": "bi",
     "repo": "power-bi-service-desk",
-    "sha": "d95ab40c6e436dbf48fc12e20840c32e8aee5184",
+    "sha": "8347ee4976361f0560df1ef031c9e5d6f055727d",
     "dir": "site",
     "files": [
       "index.html",
@@ -70,7 +80,10 @@
       "data.js",
       "datasets.html",
       "samples.js",
-      "datasets.js"
+      "datasets.js",
+      "field.css",
+      "pipeline.html",
+      "pipeline.js"
     ],
     "test": "bi-site-smoke.cjs"
   }

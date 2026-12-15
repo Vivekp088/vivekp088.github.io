@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Protocol lab · Network Infrastructure Lab</title>
+    <link rel="stylesheet" href="field.css" />
+    <script defer src="advanced.js"></script>
+    <script defer src="frames.js"></script>
+    <script defer src="wire.js"></script>
+  </head>
+  <body class="field">
+    <header>
+      <a href="index.html">← Network Infrastructure Lab</a><a href="#bench">Local lab</a
+      ><a href="guide.html#faq">FAQ</a
+      ><a href="https://github.com/Vivekp088/network-infrastructure-lab">Repository ↗</a>
+    </header>
+    <main>
+      <small>PACKET WALK / CLIENT-SIDE CAPTURE</small>
+      <h1>From LAN to WAN</h1>
+      <p>
+        A staff computer cannot open portal.example. Compare its first packets with the working
+        capture. Where does the conversation stop?
+      </p>
+      <div class="bar">
+        <label
+          >Capture
+          <select id="fault">
+            <option value="healthy">Working path</option>
+            <option value="lease">Case A · New desk</option>
+            <option value="name">Case B · Unknown name</option>
+            <option value="connect">Case C · Timeout</option>
+          </select></label
+        >
+        <label
+          >Show
+          <select id="protocol">
+            <option>All</option>
+            <option>DHCP</option>
+            <option>DNS</option>
+            <option>TCP</option>
+          </select></label
+        ><button id="download" class="primary">Download PCAP</button>
+      </div>
+      <section>
+        <h2>Staff VLAN 10 → Gateway → WAN → Web service</h2>
+        <p>10.20.0.21 /26 · Router and DNS 10.20.0.1 · Remote server 192.0.2.80</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Captured packets">
+          <table>
+            <thead>
+              <tr>
+                <th>Frame</th>
+                <th>Layer 7 / 4</th>
+                <th>Source</th>
+                <th>Destination</th>
+                <th>Ports</th>
+                <th>Exchange</th>
+              </tr>
+            </thead>
+            <tbody id="frames"></tbody>
+          </table>
+        </div>
+        <output id="detail"></output>
+      </section>
+      <div class="split">
+        <section>
+          <h2>Locate the first incomplete step</h2>
+          <label
+            >Diagnosis
+            <select id="guess">
+              <option value="healthy">Handshake complete</option>
+              <option value="lease">DHCP lease</option>
+              <option value="name">DNS resolution</option>
+              <option value="connect">TCP handshake</option>
+            </select></label
+          ><button id="check">Check diagnosis</button
+          ><output id="feedback">Select a frame number to inspect the packet.</output>
+        </section>
+        <section>
+          <h2>Test a different layer</h2>
+          <p>
+            <a href="index.html#office">LAN and VLANs</a> · Pin the working checks, remove a
+            connected route and see which default path still matches.
+          </p>
+          <p>
+            <a href="index.html#routed">WAN and failover</a> · Interrupt HQ to Branch. Compare the
+            failed link with the alternate path through DR.
+          </p>
+          <p>
+            <a href="index.html#addressing">Subnet planning</a> · Allocate a gateway and enough
+            addresses for 45 staff endpoints. Check why a /27 is too small.
+          </p>
+        </section>
+      </div>
+      <section id="bench">
+        <h2>Open the same evidence in Wireshark</h2>
+        <p>
+          Download the working PCAP and one case. Open each file in Wireshark. Apply one display
+          filter at a time and expand the matching protocol in Packet Details.
+        </p>
+        <ol>
+          <li>
+            <code>udp.port == 67</code> · Follow Discover, Offer, Request, ACK. Compare the offered
+            address and the router option.
+          </li>
+          <li><code>dns</code> · Match the query ID and inspect the response code and A record.</li>
+          <li>
+            <code>tcp.port == 443</code> · Check SYN, SYN-ACK and ACK. A repeated SYN alone cannot
+            identify where the reply was lost.
+          </li>
+        </ol>
+        <p>
+          Record the last successful step, the missing response and one check you would request
+          next. These synthetic Ethernet captures omit unrelated frames and application traffic.
+          <a href="index.html#capture">Import a local PCAP for header inspection</a> ·
+          <a
+            href="https://github.com/Vivekp088/network-infrastructure-lab/blob/main/build_protocol_lab.py"
+            >PCAP generator</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

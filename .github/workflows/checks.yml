@@ -69,25 +69,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/soc-detection-lab
-          ref: 5150b51c5bcc202161c3a3bcfa26b371206f5a99
+          ref: 451e71ba6d78a8fe04fe6ee827179de35a362855
           path: .sources/soc
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/it-automation-toolkit
-          ref: bbc9bb94d87c34c26a9857755abef53705202cbb
+          ref: 828a435210162873bc03fc3bb2404a6a229ded5d
           path: .sources/tools
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/network-infrastructure-lab
-          ref: b55e9b91d389f7e5f2f386b56247e137ebfde710
+          ref: 714787232cc099f91eac144de5d030fd96116959
           path: .sources/network
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/power-bi-service-desk
-          ref: d95ab40c6e436dbf48fc12e20840c32e8aee5184
+          ref: 8347ee4976361f0560df1ef031c9e5d6f055727d
           path: .sources/bi
           persist-credentials: false
       - run: python tools/sync_workspaces.py --check

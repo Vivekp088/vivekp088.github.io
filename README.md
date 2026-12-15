@@ -26,13 +26,13 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 ## Engineering workspaces
 
-[**Signal Review**](https://vivekp088.github.io/work/soc/) — investigation queue, normalized evidence imports, per-alert drafts. [Field notes](work/soc/guide.html).
+[**SOC Detection & Response Lab**](https://vivekp088.github.io/work/soc/) — investigation queue, normalized evidence imports, per-alert drafts. [Field notes](work/soc/guide.html).
 
-[**Endpoint Assist**](https://vivekp088.github.io/work/tools/) — symptom-based troubleshooting, snapshot comparison, technician handoff. [Field guide](work/tools/guide.html).
+[**IT Automation & Service Desk Lab**](https://vivekp088.github.io/work/tools/) — symptom-based troubleshooting, snapshot comparison, technician handoff. [Field guide](work/tools/guide.html).
 
-[**Route Studio**](https://vivekp088.github.io/work/network/) — topology editing, address planning, routing and packet exploration. [Lab notebook](work/network/guide.html).
+[**Network Infrastructure Lab**](https://vivekp088.github.io/work/network/) — topology editing, address planning, routing and packet exploration. [Lab notebook](work/network/guide.html).
 
-[**Service Desk Insights**](https://vivekp088.github.io/work/bi/) — analytical pages, target sensitivity, compatible CSV exchange. [Methods](work/bi/guide.html).
+[**Service Desk Data Lab**](https://vivekp088.github.io/work/bi/) — analytical pages, target sensitivity, compatible CSV exchange. [Methods](work/bi/guide.html).
 
 The [source manifest](tools/workspace-sources.json) pins each published workspace to an exact tested commit. The CI drift check compares the deployed files and smoke tests with those source commits. To update a release, check out the pinned source repos under `.sources/<slug>`, run `python tools/sync_workspaces.py`, and submit a tested PR. Do not edit mirrored application files directly. The earlier case-study pages remain available as historical versions.
 
