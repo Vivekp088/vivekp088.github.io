@@ -57,3 +57,57 @@ jobs:
         with:
           name: bi-project-browser-screenshots
           path: bi-*.png
+  workspace-integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/soc-detection-lab
+          ref: 76523a9c154b729f67b702d2be1bcea4951e282b
+          path: .sources/soc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/it-automation-toolkit
+          ref: f37f436ddf8e131ad0f8388fecd1cf8a134d25e8
+          path: .sources/tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/network-infrastructure-lab
+          ref: d3bf7b963a385c2115676152d21d7f75e0553628
+          path: .sources/network
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/power-bi-service-desk
+          ref: a266fae0423acda00dc6c545df03aa2a262afbab
+          path: .sources/bi
+          persist-credentials: false
+      - run: python tools/sync_workspaces.py --check
+  workspace-browser-matrix:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python -m http.server 8921 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          export TEST_BROWSER=${{ matrix.browser }}
+          SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
+          IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
+          NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
+          BI_URL=http://127.0.0.1:8921/work/bi/ node tests/bi-site-smoke.cjs

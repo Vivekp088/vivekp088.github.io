@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "soc",
+    "repo": "soc-detection-lab",
+    "sha": "76523a9c154b729f67b702d2be1bcea4951e282b",
+    "dir": "site",
+    "files": [
+      "index.html",
+      "style.css",
+      "engine.js",
+      "app.js",
+      "guide.html"
+    ],
+    "test": "soc-site-smoke.cjs"
+  },
+  {
+    "slug": "tools",
+    "repo": "it-automation-toolkit",
+    "sha": "f37f436ddf8e131ad0f8388fecd1cf8a134d25e8",
+    "dir": "site",
+    "files": [
+      "index.html",
+      "style.css",
+      "engine.js",
+      "app.js",
+      "guide.html",
+      "guide.js"
+    ],
+    "test": "endpoint-site-smoke.cjs"
+  },
+  {
+    "slug": "network",
+    "repo": "network-infrastructure-lab",
+    "sha": "d3bf7b963a385c2115676152d21d7f75e0553628",
+    "dir": "studio",
+    "files": [
+      "index.html",
+      "style.css",
+      "engine.js",
+      "app.js",
+      "guide.html",
+      "advanced.js",
+      "advanced-app.js"
+    ],
+    "test": "network-site-smoke.cjs"
+  },
+  {
+    "slug": "bi",
+    "repo": "power-bi-service-desk",
+    "sha": "a266fae0423acda00dc6c545df03aa2a262afbab",
+    "dir": "site",
+    "files": [
+      "index.html",
+      "style.css",
+      "engine.js",
+      "app.js",
+      "guide.html",
+      "data.js"
+    ],
+    "test": "bi-site-smoke.cjs"
+  }
+]
