@@ -24,6 +24,8 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [**SOC Detection Workbench v2.1**](https://vivekp088.github.io/work/soc/) — interactive offline analyst training, evidence explorer, engineering notes and local launch commands. The browser engine is mirrored from the verified SOC repository release.
 
+[**IT Automation Toolkit v2.1 — Endpoint Studio**](https://vivekp088.github.io/work/tools/) — local snapshot import, diagnostic comparison and technician exports; mirrors the tested source release.
+
 ## Workspace 3.5
 
 [Professional profile](https://vivekp088.github.io/profile/) · [Labs](https://vivekp088.github.io/#labs) · [Engineering journal](https://vivekp088.github.io/journal/) · [Browser checks](tests/browser.cjs)

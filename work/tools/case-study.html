@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IT automation toolkit · Vivek Patel</title>
+    <meta
+      name="description"
+      content="Rounding hid a storage warning. A drive with 14.999% free space displays as 15.00% at two decimals. Using the display value would let a warning disappear."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/work/tools/case-study.html" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="IT automation toolkit" />
+    <meta
+      property="og:description"
+      content="Rounding hid a storage warning. A drive with 14.999% free space displays as 15.00% at two decimals. Using the display value would let a warning disappear."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "IT automation toolkit",
+        "headline": "IT automation toolkit",
+        "url": "https://vivekp088.github.io/work/tools/case-study.html",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "Rounding hid a storage warning. A drive with 14.999% free space displays as 15.00% at two decimals. Using the display value would let a warning disappear."
+      }
+    </script>
+  </head>
+  <body style="--accent: #90bdff">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Case study / PowerShell · Endpoint support</small>
+      <h1>IT automation toolkit</h1>
+      <div class="split">
+        <div>
+          <h2>Rounding hid a storage warning.</h2>
+          <p>
+            A drive with 14.999% free space displays as 15.00% at two decimals. Using the display
+            value would let a warning disappear.
+          </p>
+          <h2>What I changed</h2>
+          <p>
+            I compare raw capacity with the threshold before formatting the ticket summary. Invalid
+            readings return an unknown state.
+          </p>
+          <h2>Check the result</h2>
+          <p>
+            Try 14.999 and 15 in the project. Only the first triggers a review. The module also
+            distinguishes stopped services from missing observations. 14.999% is below the 15%
+            threshold. Review storage.
+          </p>
+          <nav>
+            <a class="cta" href="/work/tools/">Open project →</a><a href="/work/network/">Next case →</a>
+          </nav>
+        </div>
+        <aside>
+          <canvas width="420" height="200" aria-hidden="true"></canvas
+          ><small>Implementation / tools</small>
+          <pre>
+$percent = 100 * $FreeBytes / $TotalBytes
+$state = if ($percent -lt $WarningPercent) {&#x27;Review&#x27;} else {&#x27;OK&#x27;}</pre
+          >
+          <a href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/Support.psm1"
+            >Inspect the source ↗</a
+          >
+        </aside>
+      </div>
+      <script src="/scenes.js"></script>
+      <script>
+        paint(document.querySelector("canvas"), "tools", "#90bdff");
+      </script>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>
