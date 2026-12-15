@@ -2,7 +2,7 @@
   {
     "slug": "soc",
     "repo": "soc-detection-lab",
-    "sha": "e8300cffe6e61364303c8415f107f17f0d44dc37",
+    "sha": "d6b3b09fd1010417a6d400f6f37817b2ba403dc1",
     "dir": "site",
     "files": [
       "index.html",
@@ -19,7 +19,7 @@
   {
     "slug": "tools",
     "repo": "it-automation-toolkit",
-    "sha": "15425affea9c3d17728da8590be5705f975a487d",
+    "sha": "51593ffbf4623ca4d333a43f61cb74205402e957",
     "dir": "site",
     "files": [
       "index.html",
