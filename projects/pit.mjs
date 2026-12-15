@@ -1,5 +1,5 @@
-import {cities} from "./edges.mjs"
-import { measure, profiles, locate, describe, median } from "./connection.mjs?edge2";
+import { cities } from "./edges.mjs?route3";
+import { measure, profiles, locate, describe, median } from "./connection.mjs?route3";
 const $ = (id) => document.getElementById(id),
   put = (id, v) => ($(id).textContent = v);
 const svg = (parent, tag, attrs) => {
@@ -122,17 +122,31 @@ function reset() {
   put("phase", "READY");
   $("testProgress").value = 0;
   $("progressText").className = "";
-  put("progressText", "Choose a distance and start the test. No account needed.");
+  put("progressText", "Choose a test length and start the test. No account needed.");
 }
 function route(data, observed, protocol) {
   const info = describe(data.meta, data.locations, observed);
   ip = info.ip;
   mask();
   put("originCity", info.client || "Location unavailable");
-  put("carrier", info.isp || (data.mismatch?"IP paths differ · details withheld":$("providerLookup").checked?"Provider unavailable":"ISP lookup off"));
+  put(
+    "carrier",
+    info.isp ||
+      (data.mismatch
+        ? "IP paths differ · details withheld"
+        : $("providerLookup").checked
+          ? "Provider unavailable"
+          : "ISP lookup off"),
+  );
   put("edgeCity", info.server || cities[info.code] || info.code || "Edge unavailable");
   put("edgeCode", info.code ? "Cloudflare · " + info.code : "No edge code returned");
-  protocol=protocol||data.meta?.protocol; put("protocol", {"http/2":"HTTP/2","http/3":"HTTP/3", h2: "HTTP/2", h3: "HTTP/3", "http/1.1": "HTTP/1.1" }[protocol] || "HTTPS");
+  protocol = protocol || data.meta?.protocol;
+  put(
+    "protocol",
+    { "http/2": "HTTP/2", "http/3": "HTTP/3", h2: "HTTP/2", h3: "HTTP/3", "http/1.1": "HTTP/1.1" }[
+      protocol
+    ] || "HTTPS",
+  );
   return info.code;
 }
 function renderHistory() {
@@ -192,7 +206,7 @@ $("startTest").onclick = async () => {
   try {
     put("phase", "ROUTE");
     put("progressText", "Checking the Cloudflare edge…");
-    const data = await locate(meta.signal,fetch,$("providerLookup").checked).catch(() => ({}));
+    const data = await locate(meta.signal, fetch, $("providerLookup").checked).catch(() => ({}));
     signal.throwIfAborted();
     route(data);
     const result = await measure({
@@ -260,7 +274,7 @@ $("startTest").onclick = async () => {
             ". Check your connection or try Cloudflare below.",
     );
     for (const key of ["down", "up"]) {
-      if(key==="down"&&phase==="up")continue;
+      if (key === "down" && phase === "up") continue;
       gauges[key](null);
       put(key + "Info", "Incomplete run");
     }

@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="studio.css?v=evening1" />
     <script defer src="studio.js?v=evening1"></script>
     <script defer src="play.js?v=evening1"></script>
-  <link rel="stylesheet" href="evening.css"><script defer src="evening.js"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?edge2"></script></head>
+  <link rel="stylesheet" href="evening.css"><script defer src="evening.js"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route3"></script></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#work" class="skip">Skip to projects</a>
@@ -128,7 +128,7 @@
 <div><div class="pit-id"><i></i> VP &nbsp; / &nbsp; NETWORK LAB</div><h2>Connection telemetry</h2></div>
 <div class="pit-run"><select id="distance" aria-label="Test length"><option value="quick">Sprint · 7.5 MB</option><option value="full">Grand Prix · 60 MB</option></select><button id="startTest">Start test</button></div>
 </div>
-<p class="pit-notice">Starting contacts Cloudflare, which sees your public IP. Only generated data is transferred, plus network overhead. Your public IP is hidden until you reveal it.</p>
+<p class="pit-notice">Cloudflare sees your public IP when you start. The test sends generated data, plus network overhead. Your IP stays masked on screen until you reveal it.</p>
 <label class="pit-opt"><input type="checkbox" id="providerLookup"> Include approximate city and ISP via ipapi.is, which also sees your IP.</label>
 <div class="pit-stage"><b id="phase">READY</b><progress id="testProgress" value="0" max="1" aria-label="Test progress"></progress><span id="elapsed">00.0 s</span></div>
 <div class="pit-grid">
@@ -139,10 +139,10 @@
 <div class="pit-stats">
 <div><span>Jitter</span><b id="variation">—</b> ms</div><div><span>Idle range</span><b id="rangePing">—</b> ms</div><div><span>During download</span><b id="downPing">—</b> ms</div><div><span>During upload</span><b id="upPing">—</b> ms</div>
 </div>
-<div id="progressText" role="status">Choose a distance and start the test. No account needed.</div>
+<div id="progressText" role="status">Choose a test length and start the test. No account needed.</div>
 <div class="pit-route">
 <div><div class="pit-cap">YOUR NETWORK</div><b id="originCity">IP location pending</b><p id="carrier">Internet provider</p><div><span id="publicIp">•••.•••.•••.•••</span> <button id="revealIp" hidden>Reveal</button></div></div>
-<div class="pit-track" aria-hidden="true"><svg viewBox="0 0 180 50"><path d="M6 36 Q90 -18 174 36"/><circle cx="6" cy="36" r="4"/><circle cx="174" cy="36" r="4"/></svg><span id="protocol">HTTPS</span></div>
+<div class="pit-track"><svg aria-hidden="true" viewBox="0 0 180 50"><path d="M6 36 Q90 -18 174 36"/><circle cx="6" cy="36" r="4"/><circle cx="174" cy="36" r="4"/></svg><span id="protocol">HTTPS</span></div>
 <div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p>speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span></div>
 </div>
 <p class="pit-notice" id="geoNote">Locations are approximate. VPNs and proxies can change the network shown.</p>

@@ -22,14 +22,21 @@ const { chromium } = require("playwright"),
           "cf-ray": "fake-EWR",
         };
       const answer = (body) => r.fulfill({ body, headers }).catch(() => {});
-      if(u.pathname==="/cdn-cgi/trace")return answer("ip=192.0.2.4\ncolo=EWR\nloc=US\n");
+      if (u.pathname === "/cdn-cgi/trace") return answer("ip=192.0.2.4\ncolo=EWR\nloc=US\n");
       await new Promise((resolve) => setTimeout(resolve, 24));
       return answer(Buffer.alloc(broken ? 1 : Number(u.searchParams.get("bytes"))));
     });
-    await p.route("https://api.ipapi.is/**",r=>{
-      lookups++
-      return r.fulfill({headers:{"Access-Control-Allow-Origin":"*"},json:{ip:"192.0.2.4",location:{city:"Example City",country_code:"US"},asn:{asn:64500,org:"Example Network"}}})
-    })
+    await p.route("https://api.ipapi.is/**", (r) => {
+      lookups++;
+      return r.fulfill({
+        headers: { "Access-Control-Allow-Origin": "*" },
+        json: {
+          ip: "192.0.2.4",
+          location: { city: "Example City", country_code: "US" },
+          asn: { asn: 64500, org: "Example Network" },
+        },
+      });
+    });
     await p.goto("http://127.0.0.1:8921/");
     await p.fill("#command", "speed");
     await p.press("#command", "Enter");
@@ -37,7 +44,7 @@ const { chromium } = require("playwright"),
     assert.equal(hits, 0);
     await p.click("#startTest");
     await p.waitForSelector("#runs tr");
-    assert.equal(await p.innerText("#edgeCity"), "Newark, US");
+    assert.equal(await p.innerText("#edgeCity"), "Newark, United States");
     assert(!(await p.innerText("#pit")).includes("192.0.2.4"));
     assert.equal(await p.locator("#echoes circle").count(), 7);
     assert.notEqual(await p.innerText("#downPing"), "—");
@@ -50,17 +57,17 @@ const { chromium } = require("playwright"),
       if (process.env.SHOTS)
         await p.locator("#pit").screenshot({ path: "/tmp/pit" + width + ".png" });
     }
-    assert.equal(lookups,0)
-    await p.check("#providerLookup")
-    await p.click("#startTest")
-    await p.waitForSelector("#runs tr:nth-child(2)")
-    assert.equal(lookups,1)
-    assert.match(await p.innerText("#carrier"),/Example Network/)
-    const pending=p.waitForEvent("download")
-    await p.click("#pitSave")
-    const csv=require("node:fs").readFileSync(await (await pending).path(),"utf8")
-    assert(!csv.includes("192.0.2.4")&&!csv.includes("Example City"))
-    assert.equal(csv.split("\r\n").length,3)
+    assert.equal(lookups, 0);
+    await p.check("#providerLookup");
+    await p.click("#startTest");
+    await p.waitForSelector("#runs tr:nth-child(2)");
+    assert.equal(lookups, 1);
+    assert.match(await p.innerText("#carrier"), /Example Network/);
+    const pending = p.waitForEvent("download");
+    await p.click("#pitSave");
+    const csv = require("node:fs").readFileSync(await (await pending).path(), "utf8");
+    assert(!csv.includes("192.0.2.4") && !csv.includes("Example City"));
+    assert.equal(csv.split("\r\n").length, 3);
     await p.click("#revealIp");
     assert.equal(await p.innerText("#publicIp"), "192.0.2.4");
     await p.click("#startTest");

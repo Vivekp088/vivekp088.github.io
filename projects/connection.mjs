@@ -106,22 +106,37 @@ export function describe(meta = {}, locations = [], observed = "") {
     server: [place?.city, place?.cca2 || place?.country].map(clean).filter(Boolean).join(", "),
   };
 }
-export async function locate(signal,request=fetch,extended=false){
- const trace=async()=>{
-  const res=await request(host+'cdn-cgi/trace',options(signal))
-  if(!res.ok)throw Error()
-  const fields=Object.fromEntries((await res.text()).split('\n').map(line=>line.split('=')))
-  return {ip:fields.ip,country:fields.loc,colo:fields.colo,protocol:fields.http}
- }
- const lookup=async()=>{
-  const res=await request('https://api.ipapi.is/',options(signal))
-  if(!res.ok)throw Error()
-  const data=await res.json()
-  if(!data.ip||data.error)throw Error()
-  return {ip:data.ip,city:data.location?.city,region:data.location?.state,country:data.location?.country_code,asn:data.asn?.asn,asOrganization:data.asn?.org||data.company?.name||data.isp||data.org}
- }
- const [meta,details]=await Promise.all([trace().catch(()=>({})),extended?lookup().catch(()=>null):null])
- if(!details)return {meta}
- if(meta.ip&&meta.ip!==details.ip)return {meta,mismatch:true}
- return {meta:{...meta,...details,country:details.country||meta.country}}
+export async function locate(signal, request = fetch, extended = false) {
+  const trace = async () => {
+    const res = await request(host + "cdn-cgi/trace", options(signal));
+    if (!res.ok) throw Error();
+    const fields = Object.fromEntries(
+      (await res.text()).split("\n").map((line) => line.split("=")),
+    );
+    return { ip: fields.ip, country: fields.loc, colo: fields.colo, protocol: fields.http };
+  };
+  const lookup = async () => {
+    const res = await request("https://api.ipapi.is/", options(signal));
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    if (!data.ip || data.error) throw Error();
+    // Public and extended lookup responses use different address and ASN shapes.
+    const network = typeof data.asn === "string" ? data.asn.match(/^(?:AS)?(\d+)\s*(.*)$/i) : null;
+    const company = typeof data.company === "string" ? data.company : data.company?.name;
+    return {
+      ip: data.ip,
+      city: data.location?.city || data.city,
+      region: data.location?.state || data.region,
+      country: data.location?.country_code || data.country,
+      asn: data.asn?.asn || network?.[1] || data.asn,
+      asOrganization: data.asn?.org || company || data.isp || data.org || network?.[2],
+    };
+  };
+  const [meta, details] = await Promise.all([
+    trace().catch(() => ({})),
+    extended ? lookup().catch(() => null) : null,
+  ]);
+  if (!details) return { meta };
+  if (meta.ip && meta.ip !== details.ip) return { meta, mismatch: true };
+  return { meta: { ...meta, ...details, country: details.country || meta.country } };
 }
