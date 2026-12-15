@@ -20,6 +20,10 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [Contact](https://vivekp088.github.io/#contact) · [Interactive command guide](https://vivekp088.github.io/#guide)
 
+## Project websites
+
+[**SOC Detection Workbench v2.1**](https://vivekp088.github.io/work/soc/) — interactive offline analyst training, evidence explorer, engineering notes and local launch commands. The browser engine is mirrored from the verified SOC repository release.
+
 ## Workspace 3.5
 
 [Professional profile](https://vivekp088.github.io/profile/) · [Labs](https://vivekp088.github.io/#labs) · [Engineering journal](https://vivekp088.github.io/journal/) · [Browser checks](tests/browser.cjs)
