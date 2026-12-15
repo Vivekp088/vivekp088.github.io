@@ -2,7 +2,7 @@
   {
     "slug": "soc",
     "repo": "soc-detection-lab",
-    "sha": "e8300cffe6e61364303c8415f107f17f0d44dc37",
+    "sha": "1cae12a13e4672d57a974064749264cafdd68b7b",
     "dir": "site",
     "files": [
       "index.html",
@@ -12,14 +12,17 @@
       "guide.html",
       "datasets.html",
       "samples.js",
-      "datasets.js"
+      "datasets.js",
+      "workspace.html",
+      "learn.js",
+      "learn.css"
     ],
     "test": "soc-site-smoke.cjs"
   },
   {
     "slug": "tools",
     "repo": "it-automation-toolkit",
-    "sha": "15425affea9c3d17728da8590be5705f975a487d",
+    "sha": "791464dab68409b7ea64dbcb8c9198000355ba9c",
     "dir": "site",
     "files": [
       "index.html",
@@ -30,7 +33,10 @@
       "guide.js",
       "datasets.html",
       "samples.js",
-      "datasets.js"
+      "datasets.js",
+      "workspace.html",
+      "learn.js",
+      "learn.css"
     ],
     "test": "endpoint-site-smoke.cjs"
   },

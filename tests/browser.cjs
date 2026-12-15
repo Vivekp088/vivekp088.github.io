@@ -139,9 +139,13 @@ const { chromium } = require("playwright"),
     }
     // Follow each project card in a narrow viewport using only its built-in scenarios.
     await p.goto(base + "work/soc/");
+    await p.waitForFunction(()=>document.querySelector("#lesson-title")?.textContent.includes("sign-in"));
+    await p.goto(base + "work/soc/workspace.html");
     await p.selectOption("#scenario", "missing-account");
     assert.match(await p.innerText("#issues"), /Missing account/);
     await p.goto(base + "work/tools/");
+    await p.waitForFunction(()=>document.querySelector("#lesson-title")?.textContent.includes("printer"));
+    await p.goto(base + "work/tools/workspace.html");
     await p.selectOption("#scenario", "missing");
     assert(Number(await p.innerText("#unknown")) > 0);
     assert.equal(await p.innerText("#ok"), "0");

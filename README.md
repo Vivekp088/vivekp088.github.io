@@ -47,3 +47,7 @@ The terminal runs a fixed list of browser commands. Display preferences are loca
 - [Infrastructure assurance](https://github.com/Vivekp088/infrastructure-assurance) checks restore integrity, disk space and mock cloud plans.
 
 The browser uses [sql.js 1.13.0](https://github.com/sql-js/sql.js) and [QR Code Generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator). See the local vendor directory for source notices. Weather data by [Open-Meteo](https://open-meteo.com/).
+
+## Beginner labs
+
+[SOC lessons](work/soc/) and [IT troubleshooting lessons](work/tools/) start with three short guided exercises. The full [SOC workspace](work/soc/workspace.html) and [endpoint workspace](work/tools/workspace.html) remain available for independent work and imported datasets.
