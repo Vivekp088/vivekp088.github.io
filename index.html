@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#0c0e16" />
     <title>Vivek Patel | IT operations, security &amp; analytics</title>
     <link rel="icon" href="mark.svg?v=evening1" />
-    <link rel="stylesheet" href="design.css?v=evening1" />
+    <link rel="stylesheet" href="design.css?v=project-guides" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -198,19 +198,19 @@
               >
               <a href="#soc"
                 ><small>02</small>
-                <div>SOC detection lab<em>Python · Alert triage</em></div></a
+                <div>SOC detection lab<em>Python · Sysmon · SQLite</em></div></a
               >
               <a href="#tools"
                 ><small>03</small>
-                <div>IT automation toolkit<em>PowerShell · Endpoint support</em></div></a
+                <div>IT automation toolkit<em>PowerShell · Diagnostics</em></div></a
               >
               <a href="#network"
                 ><small>04</small>
-                <div>Network infrastructure<em>IPv4 · VLANs & routing</em></div></a
+                <div>Network infrastructure<em>VLANs · VLSM · PCAP</em></div></a
               >
               <a href="#bi"
                 ><small>05</small>
-                <div>Service desk analytics<em>Power BI · SQL & DAX</em></div></a
+                <div>Service desk analytics<em>Power BI · SQL · DAX</em></div></a
               >
               <a href="#rutgers"
                 ><small>06</small>
@@ -312,7 +312,7 @@
                 <div>
                   <small>02 / 15</small>
                   <h3>SOC detection lab</h3>
-                  <em>Python · Alert triage</em>
+                  <em>Python · Sysmon · SQLite</em>
                 </div>
               </div>
               <div class="notes">
@@ -339,18 +339,24 @@
                   </div>
                   <h5>Result</h5>
                   <p>
-                    The initial eight fixtures validate the rule. The expanded training scenario includes
-                    13 events, two review signals and two quality findings. Import your own normalized evidence and preserve analyst drafts.
+                    The training case separates two review signals from two data-quality findings across 13 events.
+                    I also evaluated the Python pipeline with 518 pseudonymized OpenSSH observations from Loghub.
+                    Those records tell me what happened, but they don’t establish intent.
                   </p>
                   <div class="links">
                     <a href="https://github.com/Vivekp088/soc-detection-lab"
-                      >Review test events →</a
-                    >
+                      >Source code →</a>
+                    <a href="https://github.com/Vivekp088/soc-detection-lab/blob/main/docs/public-evidence.md">Loghub methodology →</a>
                   </div>
                 </div>
               </div>
-              <a class="perma" href="work/soc/">Open Analyst Command Center ↗</a
-              ><a class="next" href="#tools">Next / IT automation toolkit →</a>
+              <div class="project-trial">
+                <div><h5>Try it yourself</h5><p>Choose “Missing account metadata” and check Data quality. What can you still conclude without an account name?</p></div>
+                <div class="trial-actions">
+                  <a href="work/soc/" aria-label="Open Analyst Command Center">Investigate events ↗</a>
+                  <a href="work/soc/guide.html">Field guide →</a>
+                </div>
+              </div><a class="next" href="#tools">Next / IT automation toolkit →</a>
             </article>
             <article id="tools" data-color="#90bdff" style="--accent: #90bdff" tabindex="-1">
               <div class="cover">
@@ -358,7 +364,7 @@
                 <div>
                   <small>03 / 15</small>
                   <h3>IT automation toolkit</h3>
-                  <em>PowerShell · Endpoint support</em>
+                  <em>PowerShell · Diagnostics</em>
                 </div>
               </div>
               <div class="notes">
@@ -385,8 +391,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                   <h5>Result</h5>
                   <p>
-                    Try 14.999 and 15 below. Only the first triggers a review. Technician Workbench also
-                    imports actual collector snapshots, compares observations and exports technician handoffs.
+                    At 14.999% the drive needs review. At 15% it passes. I also added a check that keeps technicians from comparing snapshots of different devices or volumes.
                   </p>
                   <label
                     >Free space (%)
@@ -402,8 +407,13 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                 </div>
               </div>
-              <a class="perma" href="work/tools/">Open Technician Workbench ↗</a
-              ><a class="next" href="#network">Next / Network infrastructure →</a>
+              <div class="project-trial">
+                <div><h5>Try it yourself</h5><p>Select “Missing telemetry” and compare the Unknown and OK counts before writing a handoff.</p></div>
+                <div class="trial-actions">
+                  <a href="work/tools/" aria-label="Open Technician Workbench">Triage an endpoint ↗</a>
+                  <a href="work/tools/guide.html">Field guide →</a>
+                </div>
+              </div><a class="next" href="#network">Next / Network infrastructure →</a>
             </article>
             <article id="network" data-color="#6fe1ff" style="--accent: #6fe1ff" tabindex="-1">
               <div class="cover">
@@ -411,7 +421,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 <div>
                   <small>04 / 15</small>
                   <h3>Network infrastructure</h3>
-                  <em>IPv4 · VLANs & routing</em>
+                  <em>VLANs · VLSM · PCAP</em>
                 </div>
               </div>
               <div class="notes">
@@ -442,7 +452,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   <h5>Result</h5>
                   <p>
                     With the route and VLAN restored, staff and management can reach Services.
-                    Guests stay isolated. The Studio now distinguishes a policy denial from a broken route, and can apply a compatible subnet plan.
+                    Guest traffic stays blocked by policy. The path audit records each decision so I can distinguish an intentional block from a routing fault.
                   </p>
                   <div id="lab">
                     <b>Who can reach Services?</b>
@@ -462,8 +472,13 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                 </div>
               </div>
-              <a class="perma" href="work/network/">Open Infrastructure Design Studio ↗</a
-              ><a class="next" href="#bi">Next / Service desk analytics →</a>
+              <div class="project-trial">
+                <div><h5>Try it yourself</h5><p>Trace Staff to Services, then choose “Missing connected route”. Compare the failed path with the Guest policy decision.</p></div>
+                <div class="trial-actions">
+                  <a href="work/network/" aria-label="Open Infrastructure Design Studio">Trace a path ↗</a>
+                  <a href="work/network/guide.html">Field guide →</a>
+                </div>
+              </div><a class="next" href="#bi">Next / Service desk analytics →</a>
             </article>
             <article id="bi" data-color="#ffca63" style="--accent: #ffca63" tabindex="-1">
               <div class="cover">
@@ -471,7 +486,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                 <div>
                   <small>05 / 15</small>
                   <h3>Service desk analytics</h3>
-                  <em>Power BI · SQL & DAX</em>
+                  <em>Power BI · SQL · DAX</em>
                 </div>
               </div>
               <div class="notes">
@@ -504,7 +519,7 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   <h5>Result</h5>
                   <p>
                     421 of 545 resolved tickets met the target, or 77.2%. Devices had the lowest
-                    rate in this synthetic dataset. The report book adds priority analysis, target sensitivity and canonical CSV exchange.
+                    rate in this synthetic dataset. I checked the numbers against the SQL benchmarks and kept open tickets visible as a separate workload.
                   </p>
                   <div class="chart" aria-label="Resolved tickets within target by queue">
                     <label>Devices<meter min="0" max="100" value="58.7"></meter>58.7%</label>
@@ -520,8 +535,13 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                 </div>
               </div>
-              <a class="perma" href="work/bi/">Open Analytics Report Book ↗</a
-              ><a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
+              <div class="project-trial">
+                <div><h5>Try it yourself</h5><p>Open “SLA &amp; priority” and move the target multiplier to 1.25×. Compare the estimate with the original resolved rate.</p></div>
+                <div class="trial-actions">
+                  <a href="work/bi/" aria-label="Open Analytics Report Book">Explore the report ↗</a>
+                  <a href="work/bi/guide.html">Field guide →</a>
+                </div>
+              </div><a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
             </article>
             <article id="rutgers" data-color="#ff91ac" style="--accent: #ff91ac" tabindex="-1">
               <div class="cover">

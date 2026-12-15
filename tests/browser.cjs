@@ -119,10 +119,23 @@ const { chromium } = require("playwright"),
         assert.match(await p.innerText("#experiment pre"), /Services ✓/);
       }
     }
-    for (const id of ["desk", "inventory", "assurance"]) {
+    for (const id of ["soc", "tools", "network", "bi", "desk", "inventory", "assurance"]) {
       await p.selectOption("#picker", id);
       await p.waitForSelector("#" + id + ":visible");
+      if (["soc", "tools", "network", "bi"].includes(id)) {
+        const links = p.locator("#" + id + " .trial-actions a");
+        assert.equal(await links.first().getAttribute("href"), "work/" + id + "/");
+        assert.equal(await links.last().getAttribute("href"), "work/" + id + "/guide.html");
+        assert(await links.first().isVisible());
+      }
       await fits(id);
+    }
+    await p.goto(base + "apps/");
+    for (const slug of ["soc", "tools", "network", "bi"]) {
+      const path = "/work/" + slug + "/guide.html";
+      assert.equal(await p.locator('a[href="' + path + '"]').count(), 1);
+      const response = await p.request.get(base + path.slice(1));
+      assert(response.ok(), path);
     }
     await p.goto(base + "profile/");
     await p.getByRole("button", { name: "Security" }).click();

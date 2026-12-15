@@ -67,7 +67,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/soc-detection-lab
-          ref: f183da19653a42ca1ce15a6423eb0506668f8c3a
+          ref: 2ba117b52d9a3e6653051b90e698311ecda04d01
           path: .sources/soc
           persist-credentials: false
       - uses: actions/checkout@v4
