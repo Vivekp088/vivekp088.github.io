@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Network monitoring · Vivek Patel</title>
+    <meta
+      name="description"
+      content="When does a spike become an incident? My Rutgers project used Python to monitor network devices through SNMP and surface alerts in Flask. The repository includes a Flask dashboard, JSON API and SQLite incident journal. It accepts normalized poller exports and includes 512 synthetic readings from 64 devices. A simple threshold would flag four separate readings above 100 ms."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/work/monitor/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="Network monitoring" />
+    <meta
+      property="og:description"
+      content="When does a spike become an incident? My Rutgers project used Python to monitor network devices through SNMP and surface alerts in Flask. The repository includes a Flask dashboard, JSON API and SQLite incident journal. It accepts normalized poller exports and includes 512 synthetic readings from 64 devices. A simple threshold would flag four separate readings above 100 ms."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Network monitoring",
+        "headline": "Network monitoring",
+        "url": "https://vivekp088.github.io/work/monitor/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "When does a spike become an incident? My Rutgers project used Python to monitor network devices through SNMP and surface alerts in Flask. The repository includes a Flask dashboard, JSON API and SQLite incident journal. It accepts normalized poller exports and includes 512 synthetic readings from 64 devices. A simple threshold would flag four separate readings above 100 ms."
+      }
+    </script>
+  </head>
+  <body style="--accent: #62e7c0">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Case study / Python · SNMP · Flask</small>
+      <h1>Network monitoring</h1>
+      <div class="split">
+        <div>
+          <h2>When does a spike become an incident?</h2>
+          <p>
+            My Rutgers project used Python to monitor network devices through SNMP and surface
+            alerts in Flask. The repository includes a Flask dashboard, JSON API and SQLite incident
+            journal. It accepts normalized poller exports and includes 512 synthetic readings from
+            64 devices. A simple threshold would flag four separate readings above 100 ms.
+          </p>
+          <h2>What I changed</h2>
+          <p>
+            Open one incident after three consecutive high readings. Wait for two normal readings
+            before marking it resolved. Missing data breaks a streak.
+          </p>
+          <h2>Check the result</h2>
+          <p>
+            At 100 ms the short spike passes without an alert. At 120 ms the streak breaks. A higher
+            threshold can hide a real slowdown.
+          </p>
+          <nav>
+            <a class="cta" href="/#monitor">Open project →</a
+            ><a href="/work/consent/">Next case →</a>
+          </nav>
+        </div>
+        <aside>
+          <canvas width="420" height="200" aria-hidden="true"></canvas
+          ><small>Implementation / monitor</small>
+          <pre>
+if self.high &gt;= 3 and not self.active:
+    self.active = True
+    return &quot;open&quot;</pre
+          >
+          <a href="https://github.com/Vivekp088/network-monitoring-replay/blob/main/monitor.py"
+            >Inspect the source ↗</a
+          >
+        </aside>
+      </div>
+      <script src="/scenes.js"></script>
+      <script>
+        paint(document.querySelector("canvas"), "monitor", "#62e7c0");
+      </script>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

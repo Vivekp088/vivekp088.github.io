@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Laboratory sample validation · Vivek Patel</title>
+    <meta
+      name="description"
+      content="What happens if only half an update succeeds? A register can show a sample as verified while its history still says “on hold.” I built a local sample register to keep record status and review history consistent."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/work/samples/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="Laboratory sample validation" />
+    <meta
+      property="og:description"
+      content="What happens if only half an update succeeds? A register can show a sample as verified while its history still says “on hold.” I built a local sample register to keep record status and review history consistent."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Laboratory sample validation",
+        "headline": "Laboratory sample validation",
+        "url": "https://vivekp088.github.io/work/samples/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "What happens if only half an update succeeds? A register can show a sample as verified while its history still says “on hold.” I built a local sample register to keep record status and review history consistent."
+      }
+    </script>
+  </head>
+  <body style="--accent: #79e6db">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Case study / Python · SQLite · 16 tests</small>
+      <h1>Laboratory sample validation</h1>
+      <div class="split">
+        <div>
+          <h2>What happens if only half an update succeeds?</h2>
+          <p>
+            A register can show a sample as verified while its history still says “on hold.” I built
+            a local sample register to keep record status and review history consistent.
+          </p>
+          <h2>What I changed</h2>
+          <p>
+            Each sample starts with a unique ID, material, collection date and receipt date. Every
+            change needs an operator and a reason. A held record must return to review before
+            verification.
+          </p>
+          <h2>Check the result</h2>
+          <p>
+            I forced the event write to fail. SQLite rolled back the change and the sample stayed in
+            its previous state. Other tests exercise duplicate IDs, impossible dates and failed
+            attempts to skip review. This is a recordkeeping prototype with synthetic data. It makes
+            no clinical decisions.
+          </p>
+          <nav>
+            <a class="cta" href="/#samples">Open project →</a
+            ><a href="/work/onboarding/">Next case →</a>
+          </nav>
+        </div>
+        <aside>
+          <canvas width="420" height="200" aria-hidden="true"></canvas
+          ><small>Implementation / samples</small>
+          <pre>
+with db:
+    db.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+    row = db.execute(&#x27;SELECT state FROM samples WHERE id=?&#x27;, (sample,)).fetchone()
+    if not row or target not in FLOW[row[&#x27;state&#x27;]]:
+        raise ValueError(&#x27;Unknown sample or invalid transition&#x27;)</pre
+          >
+          <a href="https://github.com/Vivekp088/laboratory-sample-validation/blob/main/samples.py"
+            >Inspect the source ↗</a
+          >
+        </aside>
+      </div>
+      <script src="/scenes.js"></script>
+      <script>
+        paint(document.querySelector("canvas"), "samples", "#79e6db");
+      </script>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

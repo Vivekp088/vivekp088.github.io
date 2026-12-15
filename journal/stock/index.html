@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Why a shelf count can promise too much · Vivek Patel</title>
+    <meta
+      name="description"
+      content="An order for 45 units looked safe beside a balance of 60. A hold on the earliest lot changed the answer."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/journal/stock/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="Why a shelf count can promise too much" />
+    <meta
+      property="og:description"
+      content="An order for 45 units looked safe beside a balance of 60. A hold on the earliest lot changed the answer."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Why a shelf count can promise too much",
+        "headline": "Why a shelf count can promise too much",
+        "url": "https://vivekp088.github.io/journal/stock/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "An order for 45 units looked safe beside a balance of 60. A hold on the earliest lot changed the answer."
+      }
+    </script>
+  </head>
+  <body style="--accent: #ffb17b">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Field note 02 / Reproducible exercise</small>
+      <h1>Why a shelf count can promise too much</h1>
+      <p>
+        An order for 45 units looked safe beside a balance of 60. A hold on the earliest lot changed
+        the answer.
+      </p>
+      <div class="split">
+        <div>
+          <h2>The setup</h2>
+          <p>
+            In the synthetic inventory, L1 contains 20 units and L2 contains 40. L1 is under review.
+            Summing the physical balance before checking eligibility makes it appear that 15 units
+            will remain.
+          </p>
+          <h2>The decision</h2>
+          <p>
+            I filter held and expired lots first. I then allocate from the earliest remaining expiry
+            inside a write transaction. In this example L2 contributes 40 units before the allocator
+            discovers the shortage.
+          </p>
+          <h2>Reproduce it</h2>
+          <p>
+            After following the setup in the inventory README, the rejected issue leaves L2 at 40
+            and writes no issue movement. Release L1 and retry. It contributes 20, L2 contributes 25
+            and 15 remain.
+          </p>
+          <h2>What remains</h2>
+          <p>
+            A repeated reference must fail after a successful issue. Otherwise a retry following a
+            lost response could subtract the same order twice. The model covers one SKU per order.
+          </p>
+          <a href="/journal/pace/">Next field note →</a>
+        </div>
+        <aside>
+          <small>Test bench</small>
+          <pre>
+python stock.py report
+python stock.py issue BUFFER 45 ORDER7
+python stock.py history</pre
+          >
+          <nav>
+            <a href="/#inventory">Project →</a><a href="/work/inventory/">Case study →</a
+            ><a href="/#labs">Labs →</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

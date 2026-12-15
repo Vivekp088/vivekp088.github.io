@@ -1,7 +1,11 @@
 // Draw at low resolution so the illustration stays crisp on high-density displays.
+const backgrounds = new Map();
 function paint(canvas, kind, color) {
   const c = canvas.getContext("2d");
   if (!c) return;
+  const phase = performance.now() / 1000;
+  const hour = new Date().getHours();
+  const evening = hour < 6 || hour >= 20;
   let seed = 768;
   function random() {
     seed = (seed * 16807) % 2147483647;
@@ -24,146 +28,170 @@ function paint(canvas, kind, color) {
   const night = "#0b0e18",
     white = "#ffecc9";
   const home = kind === "home";
-  const sky = c.createLinearGradient(0, 0, 0, 178);
-  [
-    night,
-    home ? "#292241" : color + "40",
-    home ? "#a54b67" : color + "ad",
-    home ? "#ff995c" : color,
-    night,
-  ].forEach((s, i) => sky.addColorStop(i * 0.25, s));
-  box(0, 0, 420, 200, night);
-  box(0, 0, 420, 200, sky);
-  for (let j = 0; j < 120; j++) {
-    const x = random() * 420,
-      y = random() * 92;
-    box(x, y, 1, 1, "#ffffff85");
-    if (j % 18 === 2) {
-      box(x - 1, y, 3, 1, white);
-      box(x, y - 1, 1, 3, white);
+  const key = kind + color + hour;
+  const cached = backgrounds.get(key);
+  if (cached) {
+    c.drawImage(cached.layer, 0, 0);
+    seed = cached.seed;
+  } else {
+    const sky = c.createLinearGradient(0, 0, 0, 178);
+    [
+      night,
+      home ? "#292241" : color + "40",
+      home ? (evening ? "#385785" : hour < 15 ? "#387b99" : "#a54b67") : color + "ad",
+      home ? (evening ? "#8075ad" : hour < 15 ? "#ffdb94" : "#ff995c") : color,
+      night,
+    ].forEach((s, i) => sky.addColorStop(i * 0.25, s));
+    box(0, 0, 420, 200, night);
+    box(0, 0, 420, 200, sky);
+    for (let j = 0; j < 120; j++) {
+      const x = random() * 420,
+        y = random() * 92;
+      box(x, y, 1, 1, "#ffffff85");
+      if (j % 18 === 2) {
+        box(x - 1, y, 3, 1, white);
+        box(x, y - 1, 1, 3, white);
+      }
     }
-  }
-  const sun = c.createLinearGradient(0, 42, 0, 120);
-  sun.addColorStop(0, white);
-  sun.addColorStop(1, color);
-  disk(270, 87, 43, sun);
-  for (let i = 0; i < 76; i++)
-    box(
-      random() * 420,
-      62 + random() * 63,
-      random() * 54,
-      random() * 2,
-      home ? "#ef839344" : color + "44",
-    );
-  function hill(points, shade, trees) {
-    let rough = 0;
-    for (let x = 0; x < 420; x++) {
-      let j = 0;
-      while (points[j + 1][0] < x) j++;
-      const [a, b] = points[j],
-        [d, e] = points[j + 1];
-      rough = 0.89 * rough + (random() - 0.5) * 3;
-      const y = b + ((e - b) * (x - a)) / (d - a) + rough;
-      box(x, y, 1, 200 - y, shade);
-      if (trees && random() < 0.35) {
-        const h = 3 + random() * trees;
-        for (let k = 0; k < h; k++) {
-          let w = Math.floor(((k % 5) + k * 0.7) * 0.27);
-          box(x - w, y - h + k + 1, 2 * w + 1, 2, shade);
+    const sun = c.createLinearGradient(0, 42, 0, 120);
+    sun.addColorStop(0, white);
+    sun.addColorStop(1, color);
+    disk(270, 87, 43, sun);
+    for (let i = 0; i < 76; i++)
+      box(
+        random() * 420,
+        62 + random() * 63,
+        random() * 54,
+        random() * 2,
+        home ? "#ef839344" : color + "44",
+      );
+    function hill(points, shade, trees) {
+      let rough = 0;
+      for (let x = 0; x < 420; x++) {
+        let j = 0;
+        while (points[j + 1][0] < x) j++;
+        const [a, b] = points[j],
+          [d, e] = points[j + 1];
+        rough = 0.89 * rough + (random() - 0.5) * 3;
+        const y = b + ((e - b) * (x - a)) / (d - a) + rough;
+        box(x, y, 1, 200 - y, shade);
+        if (trees && random() < 0.35) {
+          const h = 3 + random() * trees;
+          for (let k = 0; k < h; k++) {
+            let w = Math.floor(((k % 5) + k * 0.7) * 0.27);
+            box(x - w, y - h + k + 1, 2 * w + 1, 2, shade);
+          }
         }
       }
     }
-  }
-  hill(
-    [
-      [0, 80],
-      [105, 130],
-      [180, 77],
-      [216, 106],
-      [244, 92],
-      [280, 117],
-      [340, 82],
-      [420, 106],
-    ],
-    home ? "#74405e" : "#33283e",
-    0,
-  );
-  hill(
-    [
-      [0, 112],
-      [148, 81],
-      [248, 144],
-      [270, 119],
-      [292, 124],
-      [365, 88],
-      [420, 95],
-    ],
-    home ? "#482e52" : "#202438",
-    0,
-  );
-  hill(
-    [
-      [0, 150],
-      [165, 110],
-      [264, 164],
-      [420, 106],
-    ],
-    "#201d34",
-    7,
-  );
-  hill(
-    [
-      [0, 180],
-      [177, 129],
-      [233, 160],
-      [278, 164],
-      [335, 136],
-      [420, 157],
-    ],
-    "#111323",
-    9,
-  );
-  if (home) {
-    // Relay station, antenna, cable and cabin
-    const ink = "#10111e";
-    line(323, 32, 308, 147, ink);
-    line(323, 32, 338, 147, ink);
-    for (let i = 0; i < 8; i++) {
-      const y = 42 + i * 12,
-        w = i * 1.55 + 1;
-      line(323 - w, y, 323 + w, y, ink);
-      line(323 - w, y, 325 + w, y + 12, ink);
-      line(323 + w, y, 321 - w, y + 12, ink);
-    }
-    box(322, 19, 2, 81, ink);
-    box(316, 50, 14, 2, ink);
-    box(319, 34, 8, 1, ink);
-    box(322, 18, 2, 2, "#ff7650");
-    box(323, 18, 1, 1, white);
-    for (let x = 0; x < 100; x++) box(323 + x, 61 + 1.32 * x - 0.008 * x * x, 1, 2, ink);
-    box(336, 123, 37, 18, ink);
-    for (let j = 0; j < 8; j++) box(337 + j, 122 - j, 37 - j * 2, 1, ink);
-    for (let j = 0; j < 5; j++) box(340 + j * 6, 127, 4, 5, j === 2 ? "#ae5c48" : white);
     hill(
       [
-        [0, 130],
-        [120, 177],
-        [190, 150],
-        [264, 199],
-        [343, 165],
-        [420, 150],
+        [0, 80],
+        [105, 130],
+        [180, 77],
+        [216, 106],
+        [244, 92],
+        [280, 117],
+        [340, 82],
+        [420, 106],
       ],
-      night,
-      26,
+      home ? "#74405e" : "#33283e",
+      0,
     );
+    hill(
+      [
+        [0, 112],
+        [148, 81],
+        [248, 144],
+        [270, 119],
+        [292, 124],
+        [365, 88],
+        [420, 95],
+      ],
+      home ? "#482e52" : "#202438",
+      0,
+    );
+    hill(
+      [
+        [0, 150],
+        [165, 110],
+        [264, 164],
+        [420, 106],
+      ],
+      "#201d34",
+      7,
+    );
+    hill(
+      [
+        [0, 180],
+        [177, 129],
+        [233, 160],
+        [278, 164],
+        [335, 136],
+        [420, 157],
+      ],
+      "#111323",
+      9,
+    );
+    if (home) {
+      // Relay station, antenna, cable and cabin
+      const ink = "#10111e";
+      line(323, 32, 308, 147, ink);
+      line(323, 32, 338, 147, ink);
+      for (let i = 0; i < 8; i++) {
+        const y = 42 + i * 12,
+          w = i * 1.55 + 1;
+        line(323 - w, y, 323 + w, y, ink);
+        line(323 - w, y, 325 + w, y + 12, ink);
+        line(323 + w, y, 321 - w, y + 12, ink);
+      }
+      box(322, 19, 2, 81, ink);
+      box(316, 50, 14, 2, ink);
+      box(319, 34, 8, 1, ink);
+      box(322, 18, 2, 2, "#ff7650");
+
+      box(323, 18, 1, 1, white);
+      for (let x = 0; x < 100; x++) box(323 + x, 61 + 1.32 * x - 0.008 * x * x, 1, 2, ink);
+      box(336, 123, 37, 18, ink);
+      for (let j = 0; j < 8; j++) box(337 + j, 122 - j, 37 - j * 2, 1, ink);
+      for (let j = 0; j < 5; j++) box(340 + j * 6, 127, 4, 5, j === 2 ? "#ae5c48" : white);
+      hill(
+        [
+          [0, 130],
+          [120, 177],
+          [190, 150],
+          [264, 199],
+          [343, 165],
+          [420, 150],
+        ],
+        night,
+        26,
+      );
+    } else {
+      box(0, 139, 420, 61, night);
+      for (let x = 0; x < 420; x += 14) line(x, 140, 310 + (x - 310) * 2, 199, color + "38");
+      for (let j = 1; j <= 7; j++) box(0, 139 + j * j, 420, 1, color + "33");
+    }
+    const layer = document.createElement("canvas");
+    layer.width = 420;
+    layer.height = 200;
+    layer.getContext("2d").drawImage(canvas, 0, 0);
+    if (backgrounds.size >= 16) backgrounds.delete(backgrounds.keys().next().value);
+    backgrounds.set(key, { layer, seed });
+  }
+  if (home) {
+    disk(323, 18, Math.round(1.8 + Math.sin(phase * 2)), "#ffad7066");
     return;
   }
-  box(0, 139, 420, 61, night);
-  for (let x = 0; x < 420; x += 14) line(x, 140, 310 + (x - 310) * 2, 199, color + "38");
-  for (let j = 1; j <= 7; j++) box(0, 139 + j * j, 420, 1, color + "33");
   if (kind === "race") {
     for (let i = 0; i < 32; i++)
-      box(65 + random() * 160, 87 + random() * 75, random() * 96, 1, color);
+      box(
+        65 + ((random() * 160 + 160 - ((phase * 60) % 160)) % 160),
+        87 + random() * 75,
+        random() * 96,
+        1,
+        color,
+      );
     box(132, 157, 277, 3, color);
     // Front wing, rear wing, sidepod, cockpit and slicks
     box(169, 118, 210, 26, night);
@@ -194,6 +222,7 @@ function paint(canvas, kind, color) {
       disk(x, 154 - r, 10, "#353744");
       disk(x, 154 - r, 7, night);
       disk(x, 154 - r, 3, white);
+      disk(x + Math.sin(phase * 5) * 8, 154 - r + Math.cos(phase * 5) * 8, 1, white);
     }
     for (let x = 0; x < 40; x++)
       for (let y = 0; y < 3; y++)
@@ -205,7 +234,29 @@ function paint(canvas, kind, color) {
     disk(x, y, 4, color);
     disk(x, y, 2, white);
   }
-  if (kind === "samples") {
+  if (["desk", "inventory", "assurance"].includes(kind)) {
+    for (let i = 0; i < 3; i++) {
+      const y = 50 + i * 34;
+      box(210, y, 137, 30, night);
+      box(218, y + 6, 16, 17, color);
+      for (let k = 0; k < 3; k++)
+        box(241, y + 7 + k * 6, 45 + ((k + i) % 3) * 12, 2, k === 0 ? white : color);
+      disk(331, y + 14, 4, Math.floor(phase) % 3 === i ? white : color);
+    }
+    if (kind === "inventory")
+      for (let i = 0; i < 5; i++) {
+        box(193 + i * 33, 128, 30, 24, "#ab7143");
+        box(204 + i * 33, 128, 6, 13, white);
+      }
+    if (kind === "assurance") {
+      disk(314, 121, 30, night);
+      disk(314, 121, 25, color);
+      for (let j = 0; j < 5; j++) {
+        line(300, 120 + j, 310, 129 + j, night);
+        line(310, 129 + j, 329, 107 + j, night);
+      }
+    }
+  } else if (kind === "samples") {
     for (let i = 0; i < 3; i++) {
       const x = 225 + i * 46,
         y = 65 + i * 12;
@@ -237,7 +288,7 @@ function paint(canvas, kind, color) {
       box(216, y + 4, 125, 22, color);
       box(218, y + 6, 121, 18, night);
       for (let i = 0; i < 10; i++) box(226 + i * 7, y + 11, 4, 8, color);
-      disk(324, y + 15, 4, j === 1 ? "#ffae62" : white);
+      disk(324, y + 15, 4, Math.floor(phase) % 3 === j ? "#ffae62" : white);
     }
   } else if (kind === "consent") {
     disk(277, 100, 59, night);
@@ -271,6 +322,8 @@ function paint(canvas, kind, color) {
       line(280, 96, x, y, night);
       line(280, 98, x, y, color);
       node(x, y);
+      const t = (phase * 0.36 + x) % 1;
+      disk(280 + (x - 280) * t, 98 + (y - 98) * t, 2, white);
     }
     disk(280, 96, 21, night);
     node(280, 96);
@@ -291,7 +344,7 @@ function paint(canvas, kind, color) {
       disk(277, 98, r, night);
       disk(277, 98, r - 2, "#184144");
     }
-    line(277, 98, 332, 66, white);
+    line(277, 98, 277 + Math.cos(phase) * 61, 98 + Math.sin(phase) * 61, white);
     line(214, 98, 340, 98, color);
     line(277, 35, 277, 161, color);
     node(306, 81);

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The quickest lap I left out · Vivek Patel</title>
+    <meta
+      name="description"
+      content="Four synthetic lap times made a useful test for a question that comes up whenever I watch a race. Which laps are actually comparable?"
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/journal/pace/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="The quickest lap I left out" />
+    <meta
+      property="og:description"
+      content="Four synthetic lap times made a useful test for a question that comes up whenever I watch a race. Which laps are actually comparable?"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "The quickest lap I left out",
+        "headline": "The quickest lap I left out",
+        "url": "https://vivekp088.github.io/journal/pace/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "Four synthetic lap times made a useful test for a question that comes up whenever I watch a race. Which laps are actually comparable?"
+      }
+    </script>
+  </head>
+  <body style="--accent: #ffb17b">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Field note 03 / Reproducible exercise</small>
+      <h1>The quickest lap I left out</h1>
+      <p>
+        Four synthetic lap times made a useful test for a question that comes up whenever I watch a
+        race. Which laps are actually comparable?
+      </p>
+      <div class="split">
+        <div>
+          <h2>The setup</h2>
+          <p>
+            The times are 92, 91, 130 and 92 seconds. The mean is 101.25. The 91 looks attractive,
+            but the fixture marks that lap yellow. The 130 is well away from the other times.
+          </p>
+          <h2>The decision</h2>
+          <p>
+            For this comparison I drop flagged laps and apply a threshold of 115% of the median. The
+            reference median is 92, so the cutoff is 105.8. I keep the sample count beside the
+            summary.
+          </p>
+          <h2>Reproduce it</h2>
+          <p>
+            Switch off the flag filter in the interactive project. The quickest eligible lap
+            changes, yet the median stays at 92. A single number would hide the composition of the
+            sample.
+          </p>
+          <h2>What remains</h2>
+          <p>
+            The rule is a choice for this exercise. A slow stint can carry the story of traffic or
+            tyre wear. I would keep the original laps available for strategy work.
+          </p>
+          <a href="/journal/evidence/">Next field note →</a>
+        </div>
+        <aside>
+          <small>Test bench</small>
+          <pre>
+92 + 91 + 130 + 92 = 405
+405 / 4 = 101.25 s
+Eligible laps = 2 of 4</pre
+          >
+          <nav>
+            <a href="/#race">Project →</a><a href="/work/race/">Case study →</a
+            ><a href="/#labs">Labs →</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

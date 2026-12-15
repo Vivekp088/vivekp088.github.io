@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Two files in, two files out. What went missing? · Vivek Patel</title>
+    <meta
+      name="description"
+      content="A restore can match the original file count while losing every original byte."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/journal/restore/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="Two files in, two files out. What went missing?" />
+    <meta
+      property="og:description"
+      content="A restore can match the original file count while losing every original byte."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Two files in, two files out. What went missing?",
+        "headline": "Two files in, two files out. What went missing?",
+        "url": "https://vivekp088.github.io/journal/restore/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "A restore can match the original file count while losing every original byte."
+      }
+    </script>
+  </head>
+  <body style="--accent: #ffb17b">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Field note 01 / Reproducible exercise</small>
+      <h1>Two files in, two files out. What went missing?</h1>
+      <p>A restore can match the original file count while losing every original byte.</p>
+      <div class="split">
+        <div>
+          <h2>The setup</h2>
+          <p>
+            The fixture begins with two files named a and b. I remove a, edit b and add a new file
+            c. There are still two paths in the directory, and a count-only check would be green.
+          </p>
+          <h2>The decision</h2>
+          <p>
+            I build a map from relative paths to SHA-256 digests. Subtracting the restored keys from
+            the original keys finds missing paths. Reversing the subtraction finds additions. For
+            paths in both sets I compare the digests.
+          </p>
+          <h2>Reproduce it</h2>
+          <p>
+            The expected answer has three parts. A is missing, B changed and C is new. I keep the
+            baseline separate, because replacing both the data and its reference would make a match
+            meaningless.
+          </p>
+          <h2>What remains</h2>
+          <p>
+            The test cannot tell me whether the application starts. For a real recovery I would also
+            test permissions, open the restored data in the application and complete a
+            representative task.
+          </p>
+          <a href="/journal/stock/">Next field note →</a>
+        </div>
+        <aside>
+          <small>Test bench</small>
+          <pre>python -m unittest test_verify.Restore.test_diff -v</pre>
+          <nav>
+            <a href="/#assurance">Project →</a><a href="/work/assurance/">Case study →</a
+            ><a href="/#labs">Labs →</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

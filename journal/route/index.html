@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>When a matching route is the wrong route · Vivek Patel</title>
+    <meta
+      name="description"
+      content="A default route can hide the absence of a specific entry in a model."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/journal/route/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="When a matching route is the wrong route" />
+    <meta
+      property="og:description"
+      content="A default route can hide the absence of a specific entry in a model."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "When a matching route is the wrong route",
+        "headline": "When a matching route is the wrong route",
+        "url": "https://vivekp088.github.io/journal/route/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "A default route can hide the absence of a specific entry in a model."
+      }
+    </script>
+  </head>
+  <body style="--accent: #ffb17b">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Field note 05 / Reproducible exercise</small>
+      <h1>When a matching route is the wrong route</h1>
+      <p>A default route can hide the absence of a specific entry in a model.</p>
+      <div class="split">
+        <div>
+          <h2>The setup</h2>
+          <p>
+            I removed the Services route from a four-subnet exercise. Looking only for a match still
+            produced one. The default route covered the destination, so a simple existence check
+            missed the fault.
+          </p>
+          <h2>The decision</h2>
+          <p>
+            For local destinations I compare the selected prefix with the intended subnet. For
+            external traffic the expected match is the default. I test the trunk independently to
+            avoid confusing two failure modes.
+          </p>
+          <h2>Reproduce it</h2>
+          <p>
+            In the network exercise, connect Staff to the switch, enable the trunk and leave the
+            router on its default. Restore the local route and check the path again. Then change to
+            Guest.
+          </p>
+          <h2>What remains</h2>
+          <p>
+            Restoring staff connectivity is only half the test. The guest path must remain blocked.
+            This is a simplified forwarding model, so physical connectivity and device configuration
+            still need independent verification.
+          </p>
+          <a href="/journal/queues/">Next field note →</a>
+        </div>
+        <aside>
+          <small>Test bench</small>
+          <pre>
+Destination: Services
+Expected: local subnet
+Observed after removal: default route</pre
+          >
+          <nav>
+            <a href="/#network">Project →</a><a href="/work/network/">Case study →</a
+            ><a href="/#labs">Labs →</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

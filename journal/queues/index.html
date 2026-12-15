@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What belongs in the denominator? · Vivek Patel</title>
+    <meta
+      name="description"
+      content="The service desk count stayed at 421 successful resolutions. The reported percentage moved seven points."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/journal/queues/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="What belongs in the denominator?" />
+    <meta
+      property="og:description"
+      content="The service desk count stayed at 421 successful resolutions. The reported percentage moved seven points."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "What belongs in the denominator?",
+        "headline": "What belongs in the denominator?",
+        "url": "https://vivekp088.github.io/journal/queues/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "The service desk count stayed at 421 successful resolutions. The reported percentage moved seven points."
+      }
+    </script>
+  </head>
+  <body style="--accent: #ffb17b">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Field note 06 / Reproducible exercise</small>
+      <h1>What belongs in the denominator?</h1>
+      <p>
+        The service desk count stayed at 421 successful resolutions. The reported percentage moved
+        seven points.
+      </p>
+      <div class="split">
+        <div>
+          <h2>The setup</h2>
+          <p>
+            The dataset contains 600 synthetic tickets. Fifty-five have no resolution yet. Dividing
+            by all tickets gives 70.2%, which answers a different question than compliance among
+            resolved tickets.
+          </p>
+          <h2>The decision</h2>
+          <p>
+            I count non-null resolution durations. That leaves 545 eligible tickets. I also check
+            the four queues against the grand total, because averaging percentages can give small
+            queues too much weight.
+          </p>
+          <h2>Reproduce it</h2>
+          <p>
+            I would put the 55 open cases beside the resolved-ticket measure. A team could have
+            strong closure performance and still have a growing backlog.
+          </p>
+          <h2>What remains</h2>
+          <p>
+            The next question is how many open cases are already overdue. That requires a current
+            time, a due time and an agreed SLA clock. The shift desk example uses elapsed hours.
+          </p>
+          <a href="/journal/restore/">Next field note →</a>
+        </div>
+        <aside>
+          <small>Test bench</small>
+          <pre>
+All tickets     421 / 600 = 70.2%
+Resolved only   421 / 545 = 77.2%</pre
+          >
+          <nav>
+            <a href="/#bi">Project →</a><a href="/work/bi/">Case study →</a
+            ><a href="/#labs">Labs →</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

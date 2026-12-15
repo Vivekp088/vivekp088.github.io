@@ -20,3 +20,17 @@ jobs:
       - run: node --check projects/demo.mjs
       - run: node --check projects/desk.mjs
       - run: node --test tests/projects.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.56.1
+      - run: |
+          python -m http.server 8921 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs

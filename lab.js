@@ -53,6 +53,7 @@ function route(jump = true) {
   )
     list.scrollTop = selected.offsetTop - list.clientHeight / 2;
   if (!jump || !raw) return;
+  if (raw === "after-hours") one("#after-hours").open = true;
   if (raw === "guide") one("#guide").hidden = false;
   if (raw === "connection") one("#connection").open = true;
   let target = raw === "lab" ? one("#lab") : requested ? one("#work") : document.getElementById(id);
@@ -92,7 +93,29 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
-  ["ls", "List all twelve project folders"],
+  ["menu", "Search commands and sections"],
+  ["neofetch", "Show my system card"],
+  ["profile", "Professional view"],
+  ["resume", "Open public résumé"],
+  ["labs", "Try an exercise"],
+  ["journal", "Read field notes"],
+  ["matrix", "Digital rain"],
+  ["crt", "Toggle console scan lines"],
+  ["settings", "Motion and display preferences"],
+  ["uuid", "Generate a random identifier"],
+  ["hash", "Verify a file locally"],
+  ["json", "Format JSON"],
+  ["base64", "Encode or decode text"],
+  ["diff", "Compare text by line"],
+  ["qr", "Make a QR image locally"],
+  ["timestamp", "Convert Unix seconds"],
+  ["weather", "Look up current weather"],
+  ["ip", "Check your public IP"],
+  ["dns example.com", "Look up public address records"],
+  ["coffee", "Take a break"],
+  ["racegame", "Play Night shift"],
+  ["after-hours", "Beyond the terminal"],
+  ["ls", "List all fifteen project folders"],
   ["cd samples", "Open a project by name"],
   ["cat onboarding", "Read a project in the terminal"],
   ["find python", "Search the project text"],
@@ -177,7 +200,7 @@ function extra(words, valueText) {
   const [cmd, arg] = words;
   switch (cmd) {
     case "green":
-    case "matrix":
+
     case "hacker":
     case "theme":
     case "color": {
@@ -237,7 +260,7 @@ function extra(words, valueText) {
   }
 }
 
-const historyLines = [];
+let historyLines = [];
 let cursor = 0;
 function write(message) {
   const line = document.createElement("div");
@@ -251,7 +274,10 @@ function run(value) {
   input.value = "";
   if (!text) return;
   guide.hidden = true;
-  historyLines.push(/^sha256\s/i.test(text) ? "sha256" : text);
+  const labelText = /^(sha256|qr|json|base64|diff|hash|weather|dns)\s/i.test(text)
+    ? text.split(/\s/)[0]
+    : text;
+  historyLines.push(labelText);
   if (historyLines.length > 30) historyLines.shift();
   cursor = historyLines.length;
   const words = text.toLowerCase().split(/\s+/);
@@ -260,8 +286,8 @@ function run(value) {
     output.replaceChildren();
     return;
   }
-  write("$ " + (cmd === "sha256" ? "sha256" : text));
-  const answer = extra(words, text.replace(/^\S+\s+/, ""));
+  write("$ " + labelText);
+  const answer = extension(cmd, text) ?? extra(words, text.replace(/^\S+\s+/, ""));
   if (answer !== null) write(answer);
   else if (["hello", "hi", "whoami"].includes(cmd)) {
     write("Hello! I’m Vivek. Try “open f1” for race data or “open network” for the VLAN lab.");
@@ -280,7 +306,7 @@ function run(value) {
       key === "~" || key === ".." ? "top" : Object.hasOwn(aliases, key) ? aliases[key] : key;
     const card =
       getCard(id) || cards.find((c) => c.querySelector("h3").textContent.toLowerCase() === key);
-    if (card || ["skills", "work", "about", "top"].includes(id)) {
+    if (card || ["labs", "journal", "after-hours", "skills", "work", "about", "top"].includes(id)) {
       const dest = key === "lab" ? "lab" : card ? card.id : id;
       write("Opening ~/" + dest);
       input.blur();
@@ -344,6 +370,7 @@ document.addEventListener("keydown", (e) => {
     !e.target.closest("input,select,textarea,[contenteditable]")
   ) {
     e.preventDefault();
+    restoreShell();
     input.focus();
     input.scrollIntoView({ block: "center" });
   }

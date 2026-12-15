@@ -10,8 +10,8 @@
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
     <title>Vivek Patel | IT operations, security &amp; analytics</title>
-    <link rel="icon" href="mark.svg?v=fluid4" />
-    <link rel="stylesheet" href="design.css?v=fluid4" />
+    <link rel="icon" href="mark.svg?v=v35" />
+    <link rel="stylesheet" href="design.css?v=v35" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -28,25 +28,43 @@
         }
       }
     </script>
-    <script src="scenes.js?v=3" defer></script>
-    <script src="lab.js?v=fluid4" defer></script>
+    <script src="scenes.js?v=v35" defer></script>
+    <script src="lab.js?v=v35" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs"></script>
+    <link rel="canonical" href="https://vivekp088.github.io/" />
+    <meta property="og:title" content="Vivek Patel · IT operations and security" />
+    <meta
+      property="og:description"
+      content="Investigate a synthetic alert, test a network path or explore 15 engineering case studies."
+    />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="studio.css?v=v35" />
+    <script defer src="studio.js?v=v35"></script>
+    <script defer src="play.js?v=v35"></script>
   </head>
   <body id="top">
     <a href="#work" class="skip">Skip to projects</a>
     <header>
       <nav aria-label="Main">
         <a href="#top" class="brand"><b>&gt;_</b> vivek<span>@</span>patel</a>
-        <a href="#work">Projects</a><a href="#skills">Skills</a><a href="#about">About</a
-        ><a href="#contact">Contact</a
-        ><a class="git" href="https://github.com/Vivekp088">GitHub →</a>
+        <a href="#work">Projects</a><a href="#labs">Labs</a
+        ><a class="optional" href="#journal">Journal</a><a class="optional" href="#skills">Skills</a
+        ><a class="optional" href="#about">About</a><a class="optional" href="#contact">Contact</a>
+        <a class="profileLink" href="profile/">Professional view</a
+        ><button class="key" id="launch" aria-label="Open commands and navigation">⌘ K</button>
       </nav>
     </header>
     <main>
       <section class="shell" aria-label="Portfolio terminal">
         <div class="title">
-          <i></i><i></i><i></i><span>vivek@portfolio &nbsp; ~ &nbsp; / &nbsp; home</span><kbd>/</kbd
+          <div class="lights">
+            <button title="Close terminal" aria-label="Close terminal">×</button
+            ><button title="Minimize terminal" aria-label="Minimize terminal">−</button
+            ><button title="Expand terminal" aria-label="Expand terminal">+</button>
+          </div>
+          <span>vivek@portfolio &nbsp; ~ &nbsp; / &nbsp; home</span><kbd>/</kbd
           ><select id="palette" aria-label="Terminal theme">
             <option value="auto">Auto</option>
             <option value="green">Green</option>
@@ -54,6 +72,7 @@
             <option value="ice">Ice</option>
           </select>
         </div>
+        <button id="reopen" hidden>↗ Restore terminal</button>
         <div class="hero">
           <canvas width="420" height="200" id="scene" aria-hidden="true"></canvas>
           <div class="bio">
@@ -69,6 +88,11 @@
           </div>
         </div>
         <div id="consolePane">
+          <div class="sessions">
+            <div id="tabs"></div>
+            <button id="addTab" aria-label="New terminal tab">＋</button
+            ><button id="settings">Display</button><button id="utilities">Tools ↗</button>
+          </div>
           <div id="output" role="log" aria-label="Terminal output"></div>
           <form id="prompt" hidden>
             <label for="command">vivek<span>@</span>lab <b>~ $</b></label
@@ -143,7 +167,7 @@
       <section id="work">
         <div class="sectionHead">
           <h2><span>~/</span>projects</h2>
-          <small>12 case studies</small>
+          <small>15 case studies</small>
         </div>
         <div class="layout">
           <div class="index">
@@ -161,6 +185,9 @@
                 <option value="consent">WordPress consent plugin</option>
                 <option value="samples">Laboratory sample validation</option>
                 <option value="onboarding">IT support &amp; onboarding</option>
+                <option value="desk">Shift desk</option>
+                <option value="inventory">Inventory intelligence</option>
+                <option value="assurance">Infrastructure assurance</option>
               </select></label
             >
             <div class="list">
@@ -212,6 +239,16 @@
                 ><small>12</small>
                 <div>IT support &amp; onboarding<em>Python · SQLite · Handoffs</em></div></a
               >
+              <a href="#desk"
+                ><small>13</small>
+                <div>Shift desk<em>Flask · IT operations</em></div></a
+              ><a href="#inventory"
+                ><small>14</small>
+                <div>Inventory intelligence<em>SQLite · Lot allocation</em></div></a
+              ><a href="#assurance"
+                ><small>15</small>
+                <div>Infrastructure assurance<em>PowerShell · Terraform · Python</em></div></a
+              >
             </div>
           </div>
           <div id="cases">
@@ -219,7 +256,7 @@
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>01 / 12</small>
+                  <small>01 / 15</small>
                   <h3>F1 Race Intelligence</h3>
                   <em>Python · Racing analytics</em>
                 </div>
@@ -265,13 +302,14 @@
                   </div>
                 </div>
               </div>
-              <a class="next" href="#soc">Next / SOC detection lab →</a>
+              <a class="perma" href="work/race/">Case study ↗</a
+              ><a class="next" href="#soc">Next / SOC detection lab →</a>
             </article>
             <article id="soc" data-color="#69e5bc" style="--accent: #69e5bc" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>02 / 12</small>
+                  <small>02 / 15</small>
                   <h3>SOC detection lab</h3>
                   <em>Python · Alert triage</em>
                 </div>
@@ -310,13 +348,14 @@
                   </div>
                 </div>
               </div>
-              <a class="next" href="#tools">Next / IT automation toolkit →</a>
+              <a class="perma" href="work/soc/">Case study ↗</a
+              ><a class="next" href="#tools">Next / IT automation toolkit →</a>
             </article>
             <article id="tools" data-color="#90bdff" style="--accent: #90bdff" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>03 / 12</small>
+                  <small>03 / 15</small>
                   <h3>IT automation toolkit</h3>
                   <em>PowerShell · Endpoint support</em>
                 </div>
@@ -362,13 +401,14 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                 </div>
               </div>
-              <a class="next" href="#network">Next / Network infrastructure →</a>
+              <a class="perma" href="work/tools/">Case study ↗</a
+              ><a class="next" href="#network">Next / Network infrastructure →</a>
             </article>
             <article id="network" data-color="#6fe1ff" style="--accent: #6fe1ff" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>04 / 12</small>
+                  <small>04 / 15</small>
                   <h3>Network infrastructure</h3>
                   <em>IPv4 · VLANs & routing</em>
                 </div>
@@ -421,13 +461,14 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                 </div>
               </div>
-              <a class="next" href="#bi">Next / Service desk analytics →</a>
+              <a class="perma" href="work/network/">Case study ↗</a
+              ><a class="next" href="#bi">Next / Service desk analytics →</a>
             </article>
             <article id="bi" data-color="#ffca63" style="--accent: #ffca63" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>05 / 12</small>
+                  <small>05 / 15</small>
                   <h3>Service desk analytics</h3>
                   <em>Power BI · SQL & DAX</em>
                 </div>
@@ -478,13 +519,14 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   </div>
                 </div>
               </div>
-              <a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
+              <a class="perma" href="work/bi/">Case study ↗</a
+              ><a class="next" href="#rutgers">Next / Rutgers GoPhish lab →</a>
             </article>
             <article id="rutgers" data-color="#ff91ac" style="--accent: #ff91ac" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>06 / 12</small>
+                  <small>06 / 15</small>
                   <h3>Rutgers GoPhish lab</h3>
                   <em>GoPhish · Incident review</em>
                 </div>
@@ -543,13 +585,14 @@ NEXT   Confirm the session with the account owner</code></pre>
                   </div>
                 </div>
               </div>
-              <a class="next" href="#access">Next / Access review →</a>
+              <a class="perma" href="work/rutgers/">Case study ↗</a
+              ><a class="next" href="#access">Next / Access review →</a>
             </article>
             <article id="access" data-color="#bd9aff" style="--accent: #bd9aff" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>07 / 12</small>
+                  <small>07 / 15</small>
                   <h3>Access review</h3>
                   <em>JavaScript · Identity governance</em>
                 </div>
@@ -604,13 +647,14 @@ seen.add(key);</code></pre>
                   </div>
                 </div>
               </div>
-              <a class="next" href="#reliability">Next / Uptime calculator →</a>
+              <a class="perma" href="work/access/">Case study ↗</a
+              ><a class="next" href="#reliability">Next / Uptime calculator →</a>
             </article>
             <article id="reliability" data-color="#a9dc78" style="--accent: #a9dc78" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>08 / 12</small>
+                  <small>08 / 15</small>
                   <h3>Uptime calculator</h3>
                   <em>JavaScript · Reliability</em>
                 </div>
@@ -665,13 +709,14 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                   </div>
                 </div>
               </div>
-              <a class="next" href="#monitor">Next / Network monitoring →</a>
+              <a class="perma" href="work/reliability/">Case study ↗</a
+              ><a class="next" href="#monitor">Next / Network monitoring →</a>
             </article>
             <article id="monitor" data-color="#62e7c0" style="--accent: #62e7c0" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>09 / 12</small>
+                  <small>09 / 15</small>
                   <h3>Network monitoring</h3>
                   <em>Python · SNMP · Flask</em>
                 </div>
@@ -720,13 +765,14 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                   </div>
                 </div>
               </div>
-              <a class="next" href="#consent">Next / WordPress consent plugin →</a>
+              <a class="perma" href="work/monitor/">Case study ↗</a
+              ><a class="next" href="#consent">Next / WordPress consent plugin →</a>
             </article>
             <article id="consent" data-color="#ffbd75" style="--accent: #ffbd75" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>10 / 12</small>
+                  <small>10 / 15</small>
                   <h3>WordPress consent plugin</h3>
                   <em>WordPress · PHP · JavaScript</em>
                 </div>
@@ -771,13 +817,14 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                   </div>
                 </div>
               </div>
-              <a class="next" href="#samples">Next / Laboratory sample validation →</a>
+              <a class="perma" href="work/consent/">Case study ↗</a
+              ><a class="next" href="#samples">Next / Laboratory sample validation →</a>
             </article>
             <article id="samples" data-color="#79e6db" style="--accent: #79e6db" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>11 / 12</small>
+                  <small>11 / 15</small>
                   <h3>Laboratory sample validation</h3>
                   <em>Python · SQLite · 16 tests</em>
                 </div>
@@ -829,13 +876,14 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                   </div>
                 </div>
               </div>
-              <a class="next" href="#onboarding">Next / IT support &amp; onboarding →</a>
+              <a class="perma" href="work/samples/">Case study ↗</a
+              ><a class="next" href="#onboarding">Next / IT support &amp; onboarding →</a>
             </article>
             <article id="onboarding" data-color="#b1baff" style="--accent: #b1baff" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
-                  <small>12 / 12</small>
+                  <small>12 / 15</small>
                   <h3>IT support &amp; onboarding</h3>
                   <em>Python · SQLite · 15 tests</em>
                 </div>
@@ -882,15 +930,218 @@ for event in events:
                   </div>
                 </div>
               </div>
-              <a class="next" href="#race">Next / F1 Race Intelligence →</a>
+              <a class="perma" href="work/onboarding/">Case study ↗</a
+              ><a class="next" href="#desk">Next / Shift desk →</a>
+            </article>
+            <article id="desk" data-color="#68dec8" style="--accent: #68dec8" tabindex="-1" hidden>
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>13 / 15</small>
+                  <h3>Shift desk</h3>
+                  <em>Flask · IT operations</em>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="analysis">
+                  <h4>What happens to the laptop when an account closes?</h4>
+                  <p>
+                    In a test shift, U7 still has an open VPN ticket and a laptop. Closing the
+                    account first would leave a request with no active owner.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I check for open tickets before releasing assets. After the technician records a
+                    resolution, one transaction clears the role, returns devices and records the
+                    change.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a href="https://github.com/Vivekp088/service-desk-operations/blob/main/desk.py"
+                      >desk.py →</a
+                    >
+                    <pre tabindex="0"><code>SELECT id FROM tickets
+WHERE person = ? AND closed IS NULL</code></pre>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    Try leaving before and after closing ticket 1. The first attempt leaves the
+                    device assigned. The second returns it to inventory.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/service-desk-operations"
+                      >Source and checks →</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <a class="perma" href="work/desk/">Case study ↗</a
+              ><a class="next" href="#inventory">Next project →</a>
+            </article>
+            <article
+              id="inventory"
+              data-color="#e1ba7b"
+              style="--accent: #e1ba7b"
+              tabindex="-1"
+              hidden
+            >
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>14 / 15</small>
+                  <h3>Inventory intelligence</h3>
+                  <em>SQLite · Lot allocation</em>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="analysis">
+                  <h4>Sixty units on hand. Only forty available.</h4>
+                  <p>
+                    A packaging review puts twenty units on hold. An order for 45 would pass a check
+                    against total stock and still leave a shortage of five.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I exclude held and expired lots, then allocate by earliest expiry. A shortfall
+                    rolls back the entire order. A unique order reference prevents accidental
+                    repeats.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/pharma-inventory-intelligence/blob/main/stock.py"
+                      >stock.py →</a
+                    >
+                    <pre tabindex="0"><code>WHERE sku = ? AND held = 0
+  AND expires &gt; ? AND units &gt; 0
+ORDER BY expires, lot</code></pre>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    Release the fictional lot and retry. The order takes 20 from L1 and 25 from L2,
+                    leaving 15. This exercise uses synthetic inventory.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/pharma-inventory-intelligence"
+                      >Source and checks →</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <a class="perma" href="work/inventory/">Case study ↗</a
+              ><a class="next" href="#assurance">Next project →</a>
+            </article>
+            <article
+              id="assurance"
+              data-color="#98b4ff"
+              style="--accent: #98b4ff"
+              tabindex="-1"
+              hidden
+            >
+              <div class="cover">
+                <canvas width="420" height="200" aria-hidden="true"></canvas>
+                <div>
+                  <small>15 / 15</small>
+                  <h3>Infrastructure assurance</h3>
+                  <em>PowerShell · Terraform · Python</em>
+                </div>
+              </div>
+              <div class="notes">
+                <div class="analysis">
+                  <h4>The file count stayed the same. The backup changed.</h4>
+                  <p>
+                    A restore drill removes one file, edits a second and adds a third. Comparing
+                    folder counts misses all three differences.
+                  </p>
+                  <h5>The fix</h5>
+                  <p>
+                    I compare SHA-256 digests by relative path against a separate baseline. The same
+                    repository checks drive space and tests AWS subnet plans with a mock provider.
+                  </p>
+                </div>
+                <div class="evidence">
+                  <div class="snippet">
+                    <a
+                      href="https://github.com/Vivekp088/infrastructure-assurance/blob/main/verify.py"
+                      >verify.py →</a
+                    >
+                    <pre tabindex="0"><code>missing = before.keys() - after.keys()
+added = after.keys() - before.keys()</code></pre>
+                  </div>
+                  <h5>Result</h5>
+                  <p>
+                    Run the temporary-directory tests to see the three differences reported
+                    separately. A clean hash comparison still leaves application recovery to verify.
+                  </p>
+                  <div class="links">
+                    <a href="https://github.com/Vivekp088/infrastructure-assurance"
+                      >Source and checks →</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <a class="perma" href="work/assurance/">Case study ↗</a
+              ><a class="next" href="#race">Next project →</a>
             </article>
           </div>
+        </div>
+      </section>
+      <section class="block" id="labs">
+        <div class="sectionHead">
+          <h2><span>~/</span>labs</h2>
+          <small>08 interactive exercises</small>
+        </div>
+        <div class="bench">
+          <div>
+            <small>Practice with synthetic data</small>
+            <h3>Take the controls.</h3>
+            <p>
+              Choose a problem, test a decision and see what changes. Everything stays in this
+              browser.
+            </p>
+            <div class="chips" id="exercises"></div>
+          </div>
+          <div id="experiment" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="journal" class="block">
+        <div class="sectionHead">
+          <h2><span>~/</span>journal</h2>
+          <a href="journal/">All field notes ↗</a>
+        </div>
+        <div class="dispatch">
+          <a href="journal/restore/"
+            ><small>01 / Infrastructure</small>
+            <h3>Two files in, two files out. What went missing?</h3>
+            <p>Reproduce a restore that passes a file count and fails three integrity checks.</p></a
+          >
+          <a href="journal/stock/"
+            ><small>02 / Operations</small>
+            <h3>Why a shelf count can promise too much</h3>
+            <p>
+              Walk through a five-unit shortage and the transaction that prevents a partial order.
+            </p></a
+          >
+          <a href="journal/pace/"
+            ><small>03 / Race data</small>
+            <h3>The quickest lap I left out</h3>
+            <p>Find out what a yellow flag and a slow lap do to a four-lap average.</p></a
+          >
         </div>
       </section>
       <section id="skills">
         <div class="sectionHead">
           <h2><span>~/</span>skills</h2>
           <small>Tools &amp; practice</small>
+        </div>
+        <div id="skillMap" class="bench">
+          <div>
+            <small>Explore by discipline</small>
+            <div id="nodes"></div>
+          </div>
+          <div id="proof" aria-live="polite"></div>
         </div>
         <div class="skills">
           <a href="#onboarding"
@@ -1163,8 +1414,47 @@ for event in events:
           </form>
         </div>
       </section>
+      <details class="block" id="after-hours">
+        <summary>~/after-hours <small>Off the clock +</small></summary>
+        <div class="dispatch">
+          <div>
+            <small>In the field</small>
+            <h3>Wildlife photography</h3>
+            <p>
+              I like the wait before a photograph. A change in light or the turn of an animal’s head
+              can make a different picture. One place I’ve taken my camera is the Maasai Mara.
+            </p>
+          </div>
+          <div>
+            <small>Community</small>
+            <h3>A room full of questions</h3>
+            <p>
+              At BAPS I help plan weekly activities for 50 to 100 children. One of my favorite
+              exercises asks students to put a price on everything in their bedroom and decide what
+              they’d keep on a budget.
+            </p>
+          </div>
+          <div>
+            <small>Track time</small>
+            <h3>Night shift</h3>
+            <p>
+              I play tennis and golf, and I follow F1. Try a three-lane pixel racer built for this
+              terminal.
+            </p>
+            <button id="racer">Start a run →</button>
+          </div>
+        </div>
+      </details>
     </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="bar">
+        <h3 id="panelTitle">Commands</h3>
+        <button id="closePanel" aria-label="Close panel">Esc ×</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
     <footer>
+      <a href="#after-hours">After hours</a>
       <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a
       ><a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a>
     </footer>

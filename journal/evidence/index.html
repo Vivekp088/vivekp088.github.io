@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>An empty field is a decision · Vivek Patel</title>
+    <meta
+      name="description"
+      content="A small alert fixture exposed a confusing distinction between no match and insufficient evidence."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/journal/evidence/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="An empty field is a decision" />
+    <meta
+      property="og:description"
+      content="A small alert fixture exposed a confusing distinction between no match and insufficient evidence."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "An empty field is a decision",
+        "headline": "An empty field is a decision",
+        "url": "https://vivekp088.github.io/journal/evidence/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "A small alert fixture exposed a confusing distinction between no match and insufficient evidence."
+      }
+    </script>
+  </head>
+  <body style="--accent: #ffb17b">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Field note 04 / Reproducible exercise</small>
+      <h1>An empty field is a decision</h1>
+      <p>
+        A small alert fixture exposed a confusing distinction between no match and insufficient
+        evidence.
+      </p>
+      <div class="split">
+        <div>
+          <h2>The setup</h2>
+          <p>
+            The first rule disagreed with five of eight labeled examples. If an event has no usable
+            image field, a comparison against a process name can return false without ever
+            inspecting a valid name.
+          </p>
+          <h2>The decision</h2>
+          <p>
+            I separated event type from evidence quality. On relevant events, I check whether the
+            image is text and still has content after trimming. Missing information gets its own
+            outcome.
+          </p>
+          <h2>Reproduce it</h2>
+          <p>
+            Try the SOC exercise. The command resembles maintenance but has no verified owner.
+            Asking for context preserves uncertainty without labeling the event as a confirmed
+            incident.
+          </p>
+          <h2>What remains</h2>
+          <p>
+            Eight synthetic events can catch a regression. They cannot establish real-world
+            detection efficacy. I would want a representative event stream and independently
+            reviewed labels before drawing that conclusion.
+          </p>
+          <a href="/journal/route/">Next field note →</a>
+        </div>
+        <aside>
+          <small>Test bench</small>
+          <pre>
+image = row.get(&quot;image&quot;)
+if not isinstance(image, str) or not image.strip():
+    return &quot;unknown&quot;</pre
+          >
+          <nav>
+            <a href="/#soc">Project →</a><a href="/work/soc/">Case study →</a
+            ><a href="/#labs">Labs →</a>
+          </nav>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

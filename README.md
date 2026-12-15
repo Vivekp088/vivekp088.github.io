@@ -19,3 +19,15 @@
 Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belong to their respective owners.
 
 [Contact](https://vivekp088.github.io/#contact) · [Interactive command guide](https://vivekp088.github.io/#guide)
+
+## Workspace 3.5
+
+[Professional profile](https://vivekp088.github.io/profile/) · [Labs](https://vivekp088.github.io/#labs) · [Engineering journal](https://vivekp088.github.io/journal/) · [Browser checks](tests/browser.cjs)
+
+The terminal runs a fixed list of browser commands. Display preferences are local. The SQLite exercise loads a disposable worker on demand. File digests and QR generation run on the device. Weather, public address, DNS and connection measurements require a separate action to contact the named provider.
+
+- [Shift desk](https://github.com/Vivekp088/service-desk-operations) connects tickets, assets and directory changes.
+- [Inventory intelligence](https://github.com/Vivekp088/pharma-inventory-intelligence) reconciles usable stock by lot.
+- [Infrastructure assurance](https://github.com/Vivekp088/infrastructure-assurance) checks restore integrity, disk space and mock cloud plans.
+
+The browser uses [sql.js 1.13.0](https://github.com/sql-js/sql.js) and [QR Code Generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator). See the local vendor directory for source notices. Weather data by [Open-Meteo](https://open-meteo.com/).

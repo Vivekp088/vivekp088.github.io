@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>F1 Race Intelligence · Vivek Patel</title>
+    <meta
+      name="description"
+      content="The fastest lap was under yellow. The four-lap test averages 101.25 seconds. That number hides a 91-second lap under a yellow flag and a 130-second outlier."
+    />
+    <link rel="canonical" href="https://vivekp088.github.io/work/race/" />
+    <meta property="og:image" content="https://vivekp088.github.io/social.png" />
+    <meta property="og:title" content="F1 Race Intelligence" />
+    <meta
+      property="og:description"
+      content="The fastest lap was under yellow. The four-lap test averages 101.25 seconds. That number hides a 91-second lap under a yellow flag and a 130-second outlier."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/reading.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "F1 Race Intelligence",
+        "headline": "F1 Race Intelligence",
+        "url": "https://vivekp088.github.io/work/race/",
+        "author": {
+          "@type": "Person",
+          "name": "Vivek Patel",
+          "url": "https://vivekp088.github.io/"
+        },
+        "description": "The fastest lap was under yellow. The four-lap test averages 101.25 seconds. That number hides a 91-second lap under a yellow flag and a 130-second outlier."
+      }
+    </script>
+  </head>
+  <body style="--accent: #ff7564">
+    <header>
+      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
+      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+    </header>
+    <main>
+      <small>Case study / Python · Racing analytics</small>
+      <h1>F1 Race Intelligence</h1>
+      <div class="split">
+        <div>
+          <h2>The fastest lap was under yellow.</h2>
+          <p>
+            The four-lap test averages 101.25 seconds. That number hides a 91-second lap under a
+            yellow flag and a 130-second outlier.
+          </p>
+          <h2>What I changed</h2>
+          <p>
+            I excluded flagged laps and laps slower than 115% of the median, then reported the
+            remaining sample size with the median.
+          </p>
+          <h2>Check the result</h2>
+          <p>
+            Two 92-second laps remain. Disabling the flag filter brings lap two back into the
+            comparison. These are synthetic laps, separate from the Melbourne replay.
+          </p>
+          <nav>
+            <a class="cta" href="/#race">Open project →</a><a href="/work/soc/">Next case →</a>
+          </nav>
+        </div>
+        <aside>
+          <canvas width="420" height="200" aria-hidden="true"></canvas
+          ><small>Implementation / race</small>
+          <pre>
+self.assertEqual(pace.loc[0, &quot;Clean laps&quot;], 2)
+self.assertAlmostEqual(pace.loc[0, &quot;Median (s)&quot;], 92.0)</pre
+          >
+          <a
+            href="https://github.com/Vivekp088/f1-race-intelligence/blob/main/tests/test_race_insights.py"
+            >Inspect the source ↗</a
+          >
+        </aside>
+      </div>
+      <script src="/scenes.js"></script>
+      <script>
+        paint(document.querySelector("canvas"), "race", "#ff7564");
+      </script>
+    </main>
+    <footer>
+      <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a
+      ><a href="https://github.com/Vivekp088">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
+    </footer>
+  </body>
+</html>

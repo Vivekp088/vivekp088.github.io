@@ -1,0 +1,120 @@
+const { chromium } = require("playwright"),
+  assert = require("node:assert/strict"),
+  fs = require("node:fs");
+(async () => {
+  const launch = process.env.LOCAL_CHROME
+    ? { executablePath: process.env.LOCAL_CHROME, args: ["--no-sandbox", "--disable-gpu"] }
+    : {};
+  const b = await chromium.launch(launch);
+  try {
+    const p = await b.newPage({ reducedMotion: "reduce" });
+    const base = "http://127.0.0.1:8921/";
+    p.setDefaultTimeout(4000);
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.url());
+    });
+    await p.goto(base);
+    const cmd = async (v) => {
+      await p.fill("#command", v);
+      await p.press("#command", "Enter");
+    };
+    const close = () => p.click("#closePanel");
+    const fits = async (label) =>
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label);
+    await p.click(".lights button:first-child");
+    await p.click("#reopen");
+    await p.click(".lights button:nth-child(2)");
+    assert(!(await p.isVisible(".hero")));
+    await p.click(".lights button:nth-child(2)");
+    await p.click(".lights button:last-child");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator(".expanded").count(), 0);
+    await cmd("hello");
+    await p.click("#addTab");
+    await cmd("history");
+    assert.doesNotMatch(await p.innerText("#output"), /hello/);
+    await p.click("#tabs button:first-child");
+    assert.match(await p.innerText("#output"), /hello/);
+    await p.keyboard.press("Control+k");
+    await p.fill("#inside input", "json");
+    await p.press("#inside input", "Enter");
+    await p.fill("#inside textarea", '{"a":5}');
+    await p.click("#inside button");
+    assert.match(await p.innerText("#inside pre"), /"a": 5/);
+    await close();
+    for (const [c, value, expected] of [
+      ["qr", "hello", "Download"],
+      ["timestamp", "0", "1970-01-01"],
+      ["base64", "ABC", "QUJD"],
+      ["diff", "A", "− A"],
+    ]) {
+      await cmd(c);
+      await p.locator("#inside textarea").first().fill(value);
+      await p.locator("#inside button").first().click();
+      await p.waitForFunction(
+        (s) => document.querySelector("#inside pre").textContent.includes(s),
+        expected,
+      );
+      await close();
+    }
+    await cmd("hash");
+    await p.setInputFiles("#inside input", {
+      name: "hello.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("hello"),
+    });
+    await p.click("#inside button");
+    await p.waitForFunction(() =>
+      document.querySelector("#inside pre").textContent.includes("2cf24dba"),
+    );
+    await close();
+    for (const c of ["matrix", "racegame"]) {
+      await cmd(c);
+      await p.click("#inside button:last-child");
+      await p.keyboard.press("ArrowLeft");
+      await close();
+    }
+    await p.setViewportSize({ width: 320, height: 650 });
+    for (let i = 0; i < 8; i++) {
+      await p.locator("#exercises button").nth(i).click();
+      await fits("exercise " + i);
+      if (i === 4) {
+        await p.click("#experiment button");
+        await p.waitForFunction(() =>
+          document.querySelector("#experiment pre").textContent.includes("65"),
+        );
+        console.log(await p.innerText("#experiment pre"));
+      }
+      if (i === 1) {
+        for (const select of await p.locator("#experiment select").all())
+          await select.selectOption({ index: 1 });
+        assert.match(await p.innerText("#experiment pre"), /Services ✓/);
+      }
+    }
+    for (const id of ["desk", "inventory", "assurance"]) {
+      await p.selectOption("#picker", id);
+      await p.waitForSelector("#" + id + ":visible");
+      await fits(id);
+    }
+    await p.goto(base + "profile/");
+    await p.getByRole("button", { name: "Security" }).click();
+    assert.match(await p.innerText(".focus:visible"), /detection lab/);
+    const urls = [
+      ...fs
+        .readFileSync("sitemap.xml", "utf8")
+        .matchAll(/<loc>https:\/\/vivekp088.github.io\/(.*?)<\/loc>/g),
+    ].map((m) => m[1]);
+    assert.equal(urls.length, 24);
+    for (const url of urls) {
+      await p.goto(base + url);
+      await fits(url);
+      assert.equal(await p.locator("h1").count(), 1);
+    }
+    assert.deepEqual(errors, []);
+    console.log("Passed utilities, tabs, controls, labs, profile and all 24 pages.");
+  } finally {
+    await b.close();
+  }
+})();
