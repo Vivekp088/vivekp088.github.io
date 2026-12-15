@@ -20,15 +20,17 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [Contact](https://vivekp088.github.io/#contact) · [Interactive command guide](https://vivekp088.github.io/#guide)
 
-## Project websites
+## Engineering workspaces
 
-[**SOC Detection Workbench v2.1**](https://vivekp088.github.io/work/soc/) — interactive offline analyst training, evidence explorer, engineering notes and local launch commands. The browser engine is mirrored from the verified SOC repository release.
+[**SOC Analyst Command Center v2.2**](https://vivekp088.github.io/work/soc/) — investigation queue, normalized evidence imports, per-alert drafts. [Field notes](work/soc/guide.html).
 
-[**IT Automation Toolkit v2.1 — Endpoint Studio**](https://vivekp088.github.io/work/tools/) — local snapshot import, diagnostic comparison and technician exports; mirrors the tested source release.
+[**IT Technician Workbench v2.2**](https://vivekp088.github.io/work/tools/) — symptom-based troubleshooting, snapshot comparison, technician handoff. [Field guide](work/tools/guide.html).
 
-[**Network Infrastructure Studio v2.0**](https://vivekp088.github.io/work/network/) — interactive VLAN, VLSM and static routing labs, local PCAP header explorer and reproducibility evidence.
+[**Infrastructure Design Studio v2.1**](https://vivekp088.github.io/work/network/) — topology editing, address planning, routing and packet exploration. [Lab notebook](work/network/guide.html).
 
-[**Service Desk Intelligence v2.0**](https://vivekp088.github.io/work/bi/) — interactive KPI analysis, validated CSV import and export, database and Power BI learning resources, and reproducible test evidence.
+[**Service Desk Analytics Report Book v2.1**](https://vivekp088.github.io/work/bi/) — analytical pages, target sensitivity, compatible CSV exchange. [Methods](work/bi/guide.html).
+
+The [source manifest](tools/workspace-sources.json) pins each published workspace to an exact tested commit. The CI drift check compares the deployed files and smoke tests with those source commits. To update a release, check out the pinned source repos under `.sources/<slug>`, run `python tools/sync_workspaces.py`, and submit a tested PR. Do not edit mirrored application files directly. The earlier case-study pages remain available as historical versions.
 
 ## Workspace 3.5
 
