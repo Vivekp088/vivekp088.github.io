@@ -1,46 +1,5 @@
-import { measure } from "./connection.mjs";
 import { classify } from "./policy.mjs";
 const el = (id) => document.getElementById(id);
-let controller;
-const start = el("startTest"),
-  status = el("progressText");
-start.onclick = async () => {
-  if (controller) {
-    controller.abort();
-    return;
-  }
-  controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort("timeout"), 45000);
-  for (const name of ["down", "up", "latency", "variation"]) el(name).textContent = "—";
-  start.textContent = "Cancel";
-  status.textContent = "Sampling round trips…";
-  const progress = el("testProgress");
-  progress.hidden = false;
-  progress.value = 0;
-  try {
-    await measure({
-      signal: controller.signal,
-      report: (key, value) => {
-        el(key).textContent = value.toFixed(1);
-        progress.value++;
-        if (key === "variation") status.textContent = "Measuring download…";
-        if (key === "down") status.textContent = "Measuring upload…";
-      },
-    });
-    status.textContent = "Complete. Try another room or switch connections to compare.";
-  } catch {
-    status.textContent = controller.signal.aborted
-      ? controller.signal.reason === "timeout"
-        ? "Timed out. Try again on a stable connection."
-        : "Cancelled. Only completed measurements are shown."
-      : "Test incomplete. The connection or test provider may be unavailable. Try the external test below.";
-  } finally {
-    clearTimeout(timeout);
-    start.textContent = "Run again";
-    progress.hidden = true;
-    controller = null;
-  }
-};
 const inventory = [
   { name: "Session", category: "essential" },
   { name: "Page views", category: "analytics" },

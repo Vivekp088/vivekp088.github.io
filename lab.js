@@ -134,7 +134,7 @@ const commands = [
   ["contact", "Open the contact form"],
   ["skills", "Browse the skills index"],
   ["about", "Read my background"],
-  ["speed", "Open the internet speed panel"],
+  ["speed", "Measure speed, jitter and Cloudflare edge location"],
   ["subnet 10.20.0.97/28", "Calculate an IPv4 range locally"],
   ["sha256 hello", "Compute a SHA-256 text digest"],
   ["date", "Print local time"],
@@ -257,6 +257,7 @@ function extra(words, valueText) {
       go(pick.id);
       return "Opening ~/" + pick.id;
     }
+    case "telemetry":
     case "speed":
     case "wifi":
     case "speedtest":
@@ -264,7 +265,7 @@ function extra(words, valueText) {
       input.blur();
       one("#connection").open = true;
       one("#startTest").focus({ preventScroll: true });
-      one("#connection").scrollIntoView({ block: "center" });
+      one("#connection").scrollIntoView({ block: "start" });
       return "Choose Start test to measure this connection.";
     default:
       return null;

@@ -72,3 +72,48 @@ test("failed or incomplete downloads do not produce speed scores", async () => {
       }),
     );
 });
+
+import { describe, locate } from "../projects/connection.mjs";
+test("separate the client city and the responding edge", () => {
+  const info = describe(
+    { clientIp: "2001:db8::1", city: "Boston", colo: "BOS", asn: 64500 },
+    [{ iata: "EWR", city: "Newark", cca2: "US" }],
+    "EWR",
+  );
+  assert.equal(info.client, "Boston");
+  assert.equal(info.server, "Newark, US");
+  assert.equal(info.ip, "2001:db8::1");
+  assert.equal(info.isp, "AS64500");
+  assert.equal(describe({ ip: "not an address" }).ip, "");
+});
+test("metadata can fail without inventing a location", async () => {
+  const { meta, locations } = await locate(undefined, async () => {
+    throw Error();
+  });
+  assert.equal(describe(meta, locations).server, "");
+});
+test("long profile has bounded transfers with loaded probes", async () => {
+  let bytes = 0,
+    clock = 0;
+  const { samples } = await measure({
+    mode: "full",
+    loaded: true,
+    clock: () => clock,
+    request: async (url, options) => {
+      const size = options.body?.length ?? Number(new URL(url).searchParams.get("bytes"));
+      bytes += size;
+      if (size) await new Promise((resolve) => setTimeout(resolve, 25));
+      clock += 50;
+      return { ok: true, arrayBuffer: async () => ({ byteLength: size }) };
+    },
+  });
+  assert.equal(bytes, 60000000);
+  assert.equal(samples.idle.length, 15);
+  assert.equal(samples.downPing.length, 5);
+  assert.equal(samples.upPing.length, 5);
+});
+test("abort before a run makes no requests", async () => {
+  let hits = 0;
+  await assert.rejects(measure({ signal: AbortSignal.abort(), request: () => hits++ }));
+  assert.equal(hits, 0);
+});

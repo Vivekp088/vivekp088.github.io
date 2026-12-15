@@ -33,6 +33,7 @@ jobs:
       - run: |
           python -m http.server 8921 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
+          LOCAL_CHROME=$(which google-chrome) node tests/pit.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
@@ -112,3 +113,20 @@ jobs:
           IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
           BI_URL=http://127.0.0.1:8921/work/bi/ node tests/bi-site-smoke.cjs
+
+  connection-live:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-edge]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.56.1
+      - run: |
+          python -m http.server 8921 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          LOCAL_CHROME=$(which google-chrome) node tests/connection-live.cjs

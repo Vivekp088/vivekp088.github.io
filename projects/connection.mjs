@@ -9,40 +9,125 @@ export function mbps(bytes, ms) {
   if (![bytes, ms].every((x) => Number.isFinite(x) && x > 0)) throw Error("Invalid transfer");
   return (bytes * 8) / ms / 1000;
 }
+const host = "https://speed.cloudflare.com/";
+function options(signal) {
+  return {
+    signal,
+    cache: "no-store",
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
+  };
+}
+export const profiles = {
+  quick: { probes: 7, count: 3, down: 2000000, up: 500000 },
+  full: { probes: 15, count: 5, down: 10000000, up: 2000000 },
+};
 export async function measure({
   signal,
-  report,
+  report = () => {},
+  sampled = () => {},
+  phase = () => {},
   request = fetch,
   clock = () => performance.now(),
+  mode = "quick",
+  loaded = false,
 }) {
-  async function sample(bytes, upload = false) {
-    const path = upload ? "__up" : "__down?bytes=" + bytes;
-    const options = {
-      signal,
-      cache: "no-store",
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      redirect: "error",
-    };
-    if (upload) Object.assign(options, { method: "POST", body: new Uint8Array(bytes) });
-    const start = clock();
-    const response = await request("https://speed.cloudflare.com/" + path, options);
+  const config = profiles[mode];
+  const samples = { idle: [], down: [], up: [], downPing: [], upPing: [] };
+  let edge = "",
+    protocol = "";
+  async function transfer(bytes, upload = false) {
+    signal?.throwIfAborted();
+    const url = host + (upload ? "__up" : "__down?bytes=" + bytes);
+    const init = options(signal);
+    if (upload) Object.assign(init, { method: "POST", body: new Uint8Array(bytes) });
+    const start = clock(),
+      response = await request(url, init);
     if (!response.ok) throw Error("Service unavailable");
-    const payload = await response.arrayBuffer();
-    if (!upload && payload.byteLength !== bytes) throw Error("Incomplete transfer");
-    return clock() - start;
+    const body = await response.arrayBuffer();
+    const elapsed = clock() - start;
+    if (!upload && body.byteLength !== bytes) throw Error("Incomplete transfer");
+    const code = response.headers?.get("cf-ray")?.split("-").pop();
+    if (/^[A-Z]{3}$/.test(code)) edge = code;
+    protocol = globalThis.performance?.getEntriesByName?.(url)?.at(-1)?.nextHopProtocol || protocol;
+    return elapsed;
   }
-  const delays = [];
-  await sample(0);
-  for (let i = 0; i < 5; i++) delays.push(await sample(0));
-  report("latency", median(delays));
-  report("variation", median(delays.slice(1).map((v, i) => Math.abs(v - delays[i]))));
-  for (const [name, size] of [
-    ["down", 2000000],
-    ["up", 500000],
-  ]) {
-    const rates = [];
-    for (let i = 0; i < 3; i++) rates.push(mbps(size, await sample(size, name === "up")));
-    report(name, median(rates));
+  phase("idle");
+  await transfer(0);
+  for (let i = 0; i < config.probes; i++) {
+    const ms = await transfer(0);
+    samples.idle.push(ms);
+    sampled("idle", samples);
   }
+  report("latency", median(samples.idle));
+  report("variation", median(samples.idle.slice(1).map((v, i) => Math.abs(v - samples.idle[i]))));
+  for (const k of ["down", "up"]) {
+    phase(k);
+    for (let i = 0; i < config.count; i++) {
+      const size = config[k];
+      let done = false;
+      const work = transfer(size, k === "up").finally(() => {
+        done = true;
+      });
+      // Skip a loaded probe if the transfer has already ended.
+      const probe = loaded
+        ? new Promise((resolve) => setTimeout(resolve, 12))
+            .then(() => (done ? null : transfer(0)))
+            .catch(() => null)
+        : null;
+      const [elapsed, ping] = await Promise.all([work, probe]);
+      signal?.throwIfAborted();
+      if (ping !== null) samples[k + "Ping"].push(ping);
+      samples[k].push(mbps(size, elapsed));
+      sampled(k, samples);
+    }
+    report(k, median(samples[k]));
+  }
+  return { samples, edge, protocol };
+}
+const clean = (x) => (typeof x === "string" ? x.trim().slice(0, 95) : "");
+export function describe(meta = {}, locations = [], observed = "") {
+  const code = [observed, meta.colo].find((v) => /^[A-Z]{3}$/.test(v)) || "";
+  const place = Array.isArray(locations)
+    ? locations.find((row) => row?.iata === code && code)
+    : null;
+  const addr = clean(meta.clientIp || meta.clientIP || meta.ip);
+  const asn = String(meta.asn || "").replace(/^AS/i, "");
+  return {
+    code,
+    ip: /^[a-f\d:.]{3,45}$/i.test(addr) ? addr : "",
+    client: [...new Set([meta.city, meta.region, meta.country].map(clean).filter(Boolean))].join(
+      ", ",
+    ),
+    isp: [clean(meta.asOrganization || meta.asOrg), /^\d+$/.test(asn) ? "AS" + asn : ""]
+      .filter(Boolean)
+      .join(" · "),
+    server: [place?.city, place?.cca2 || place?.country].map(clean).filter(Boolean).join(", "),
+  };
+}
+export async function locate(signal, request = fetch) {
+  async function json(path) {
+    const r = await request(host + path, options(signal));
+    if (!r.ok) throw Error("No metadata");
+    return r.json();
+  }
+  const [meta, locations] = await Promise.all([
+    json("meta").catch(() => null),
+    json("locations").catch(() => []),
+  ]);
+  if (meta?.colo || meta?.clientIp) return { meta, locations };
+  try {
+    const r = await request(host + "cdn-cgi/trace", options(signal));
+    if (r.ok) {
+      const fields = Object.fromEntries(
+        (await r.text()).split("\n").map((line) => line.split("=")),
+      );
+      return {
+        meta: { ...meta, ip: fields.ip, country: fields.loc, colo: fields.colo },
+        locations,
+      };
+    }
+  } catch {}
+  return { meta: meta || {}, locations };
 }
