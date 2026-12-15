@@ -204,9 +204,7 @@ function animateScene(time) {
   for (const canvas of visible) {
     const card = canvas.closest("article");
     const kind = card?.id || document.body.dataset.theme || "home";
-    if (
-      ["race", "network", "soc", "monitor", "home", "inventory", "desk", "assurance"].includes(kind)
-    )
+    if (["race", "network", "soc", "monitor", "home", "inventory", "desk", "assurance"].includes(kind))
       draw(canvas, kind, card?.dataset.color || document.body.style.getPropertyValue("--accent"));
   }
 }
@@ -359,9 +357,8 @@ function utility(cmd, initial) {
         if (!f || f.size > 33554432) throw Error("Select a file up to 32 MiB.");
         answer =
           "SHA-256\n" +
-          Array.from(
-            new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer())),
-            (x) => x.toString(16).padStart(2, "0"),
+          Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer())), (x) =>
+            x.toString(16).padStart(2, "0"),
           ).join("");
       }
       if (cmd === "qr") {
@@ -502,11 +499,30 @@ function extension(cmd, text) {
       cards.length +
       " case studies · 8 labs\nStack  Python / PowerShell / SQL / JavaScript"
     );
-  if(cmd==='scenes'){chooseWorld();return "Choose a scene."}
- const world=({cozy:"coffee",snow:"winter",asciiquarium:"aquarium",radar:"hacker",default:"classic"})[cmd]||cmd;
- if(Object.hasOwn(worldNames,world)){setWorld(world);return worldNames[world]+" · Type classic to reset."}
- if(cmd==="games"||cmd==="arcade"){chooseGame();return "Choose a game."}
- if(["racegame","pong","tennis","pingpong","golf","grandprix","formula"].includes(cmd)){launchGame(cmd);return "Esc closes the game."}
+  if (cmd === "apps") {
+    location.href = "apps/";
+    return "Opening applications.";
+  }
+  if (cmd === "scenes") {
+    chooseWorld();
+    return "Choose a scene.";
+  }
+  const world =
+    { cozy: "coffee", snow: "winter", asciiquarium: "aquarium", radar: "hacker", default: "classic" }[
+      cmd
+    ] || cmd;
+  if (Object.hasOwn(worldNames, world)) {
+    setWorld(world);
+    return worldNames[world] + " · Type classic to reset.";
+  }
+  if (cmd === "games" || cmd === "arcade") {
+    chooseGame();
+    return "Choose a game.";
+  }
+  if (["racegame", "pong", "tennis", "pingpong", "golf", "grandprix", "formula"].includes(cmd)) {
+    launchGame(cmd);
+    return "Esc closes the game.";
+  }
   if (text.toLowerCase() === "sudo hire vivek") {
     if (shell.classList.contains("expanded")) expand(false);
     go("contact");

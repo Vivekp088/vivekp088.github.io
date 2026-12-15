@@ -99,7 +99,18 @@ const commands = [
   ["resume", "Open public résumé"],
   ["labs", "Try an exercise"],
   ["journal", "Read field notes"],
-  ["scenes","Choose a full-page background"],["matrix","Green digital rain"],["aquarium","An ASCII reef"],["winter","Snow in the mountains"],["hacker","Simulated radar and instruments"],["aurora","Northern lights"],["classic","Restore the original background"],["games","Browse the arcade"],["pong","Table tennis against the computer"],["golf","Play three putting greens"],["grandprix","Three-lap open-wheel race"],
+  ["apps", "Launch the application directory"],
+  ["scenes", "Choose a full-page background"],
+  ["matrix", "Green digital rain"],
+  ["aquarium", "An ASCII reef"],
+  ["winter", "Snow in the mountains"],
+  ["hacker", "Simulated radar and instruments"],
+  ["aurora", "Northern lights"],
+  ["classic", "Restore the original background"],
+  ["games", "Browse the arcade"],
+  ["pong", "Table tennis against the computer"],
+  ["golf", "Play three putting greens"],
+  ["grandprix", "Three-lap open-wheel race"],
   ["crt", "Toggle console scan lines"],
   ["settings", "Motion and display preferences"],
   ["uuid", "Generate a random identifier"],
@@ -302,8 +313,7 @@ function run(value) {
     const key = (["open", "cd"].includes(cmd) ? words.slice(1).join(" ") : words.join(" "))
       .replace(/^\.\//, "")
       .replace(/\/$/, "");
-    const id =
-      key === "~" || key === ".." ? "top" : Object.hasOwn(aliases, key) ? aliases[key] : key;
+    const id = key === "~" || key === ".." ? "top" : Object.hasOwn(aliases, key) ? aliases[key] : key;
     const card =
       getCard(id) || cards.find((c) => c.querySelector("h3").textContent.toLowerCase() === key);
     if (card || ["labs", "journal", "after-hours", "skills", "work", "about", "top"].includes(id)) {

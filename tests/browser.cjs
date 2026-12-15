@@ -96,6 +96,10 @@ const { chromium } = require("playwright"),
       assert.equal(await p.getAttribute("body", "data-world"), world);
       assert(await p.isVisible("#skyline"));
     }
+    await p.click("#skyTools button:first-child");
+    assert(await p.isVisible("#backDesk"));
+    await p.keyboard.press("Escape");
+    assert(!(await p.isVisible("#backDesk")));
     await cmd("classic");
     assert(!(await p.isVisible("#skyline")));
     await p.setViewportSize({ width: 320, height: 650 });

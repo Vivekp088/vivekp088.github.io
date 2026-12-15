@@ -23,3 +23,33 @@ $("download").addEventListener("click",()=>{if(!plan)return;const data=[["Segmen
 $("apply-config").addEventListener("click",()=>{try{const raw=$("edit-trunk").value.trim(),trunk=raw?raw.split(",").map(s=>{if(!/^\s*\d+\s*$/.test(s))throw Error("VLAN IDs must be integers");return Number(s);}):[],routes=$("edit-routes").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),policy=$("edit-policy").value.split(/\r?\n/).filter(s=>s.trim()).map(s=>s.split(",").map(x=>x.trim()));useCustom(N.edit(active(),trunk,routes,policy));$("config-status").textContent="Configuration applied to the model.";}catch(e){$("config-status").textContent=e.message+"; previous configuration retained.";}});
 $("apply-plan").addEventListener("click",()=>{if(!plan)return;try{useCustom(N.officeFromPlan(plan));workspace("office");$("config-status").textContent="Address plan applied; connected routes and reference policy rebuilt.";}catch(e){$("plan-status").textContent=e.message;}});
 $("export-config").addEventListener("click",()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(active(),null,2)],{type:"application/json"}));const a=el("a");a.href=u;a.download="office-topology.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});editor();render();calculate();
+
+
+// Export a point-in-time brief from the same values currently displayed.
+(() => {
+ const trigger = document.createElement('button');
+ trigger.type='button';
+ trigger.id='brief-download';
+ trigger.textContent='Path audit · TXT';
+ trigger.className='secondary';
+ document.getElementById('run').after(trigger);
+ const sections=[["scenario-note", "Configuration"], ["source", "From"], ["target", "To"], ["outcome", "Result"], ["steps", "Forward path"], ["passed", "Checks passed"], ["audit", "From / To / Expected / Observed / Check"]];
+ function read(id) {
+  const node=document.getElementById(id);
+  if(node instanceof HTMLSelectElement)return node.selectedOptions[0]?.textContent;
+  if(node.matches('textarea,input'))return node.value;
+  if(node.matches('ol,ul'))return Array.from(node.children,li=>'- '+li.textContent).join('\n');
+  if(node.matches('tbody'))return Array.from(node.rows,row=>Array.from(row.cells,c=>c.textContent).join(' / ')).join('\n');
+  return node.textContent;
+ }
+ trigger.addEventListener('click',()=>{
+  const now=new Date().toISOString();
+  const lines=['Path audit',now,'This report uses the applied office model. The return path and real network state are outside its scope.'];
+  for(const [id,label] of sections)lines.push('',label.toUpperCase(),read(id)?.trim()||'—');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+  link.download='network-'+now.slice(0,10)+'.txt';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+ });
+})();

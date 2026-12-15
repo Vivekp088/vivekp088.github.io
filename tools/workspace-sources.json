@@ -2,7 +2,7 @@
   {
     "slug": "soc",
     "repo": "soc-detection-lab",
-    "sha": "96a1dc8641a0ee7f11a4c4927a46d9777e2da148",
+    "sha": "f183da19653a42ca1ce15a6423eb0506668f8c3a",
     "dir": "site",
     "files": [
       "index.html",
@@ -16,7 +16,7 @@
   {
     "slug": "tools",
     "repo": "it-automation-toolkit",
-    "sha": "daebaab79f91ae3ef4b7ea4660dcd8e26105fc1f",
+    "sha": "12ff786ef2428152004a57fbd42abbcc89cb32b3",
     "dir": "site",
     "files": [
       "index.html",
@@ -31,7 +31,7 @@
   {
     "slug": "network",
     "repo": "network-infrastructure-lab",
-    "sha": "2df7857e13dc876f1e3eb9389d63bda5e7284c77",
+    "sha": "fc9c6d931138ad300f384d226eba0eca1d090770",
     "dir": "studio",
     "files": [
       "index.html",
@@ -47,7 +47,7 @@
   {
     "slug": "bi",
     "repo": "power-bi-service-desk",
-    "sha": "73055fccaaaca8fecd7d79297968388cfee6aaf5",
+    "sha": "3a56a05616af0ea2a62a5c1b3ede3682dd99adf5",
     "dir": "site",
     "files": [
       "index.html",

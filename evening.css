@@ -1,31 +1,207 @@
-#skyline{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;mask:none;image-rendering:pixelated}
-body[data-world]{isolation:isolate;background:#080e14;--accent:var(--tone)!important}
-body[data-world]:before{display:none}
-body[data-world] .shell{background:#080d1888;border-color:color-mix(in srgb,var(--tone) 50%,transparent)}
-body[data-world] .hero{background:linear-gradient(90deg,#070e18fa,#08111be6 33%,#080d1812 66%);isolation:auto}
-body[data-world] .hero #scene{visibility:hidden}
-body[data-world] :is(header,.title,.sessions,.list,.skills,.dispatch,.bench,.notes,footer,.reach,.story,#after-hours){background:color-mix(in srgb,var(--tone) 5%,#090d17f2)}
-body[data-world] :is(.sectionHead,#about>h2,#skills>h2,#contact>h2){background:#080e18e6;border-radius:10px;padding:12px 18px}
-body[data-world] :is(#connection,#consolePane){background-color:#070d18eb}
-body[data-world] :is(.story,.reach,footer){padding:2%;border-radius:14px}
-#viewBar{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#080e18ee;display:flex;padding:6px;border-radius:12px;gap:6px;z-index:30;white-space:nowrap}
-#viewBar button{padding:10px;background:#18202c;border-radius:7px;color:var(--tone);border:1px solid #ffffff30}
-body.immersive{overflow:hidden}
-body.immersive>:is(header,main,footer,.skip){visibility:hidden}
-.worldGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.worldGrid button{text-align:left;padding:16px;color:var(--chip);background:linear-gradient(110deg,#111621,color-mix(in srgb,var(--chip) 12%,#111621));border-color:#ffffff22}
-.worldGrid button:hover,.worldGrid button[aria-pressed=true]{border-color:var(--chip)}
-.worldGrid small{display:block;color:#c3ccda;font:14px/1.4 system-ui;margin-top:5px}
-#panel:has(#inside canvas){width:min(1120px,96vw);max-height:96dvh}
-#panel:has(canvas) #inside{padding:1% 2% 2%}
-#panel #inside canvas{display:block;max-height:63dvh;width:auto;max-width:100%;margin:auto;aspect-ratio:16/9;touch-action:none;image-rendering:auto}
-#panel #inside canvas[width="320"]{width:min(100%,112dvh);image-rendering:pixelated}
-#panel:has(canvas) p{margin:8px 0;font-size:15px}
-#panel:has(canvas) .chips{margin-top:6px;justify-content:center}
-#panel:has(canvas) .chips button{touch-action:none;user-select:none;min-height:42px}
-#panel:has(canvas) .bar{padding:4px 2%}
-#skyTools{display:flex;gap:6px;align-items:center;padding:7px 4%;background:#070d18dc}
-#skyTools button{background:none;border:none;color:var(--tone);font-size:13px;padding:7px}
-#skyTools button:first-child{margin-right:auto}
-@media(max-width:780px){body[data-world] .hero{background:linear-gradient(#080d18 0%,#080d18da 53%,transparent 90%)}.sessions{gap:4px}.sessions button{font-size:12px;padding:5px}#settings{margin-left:0}#viewBar button{padding:8px;font-size:12px}.worldGrid button{padding:11px}#panel:has(canvas) .chips button{font-size:13px;padding:8px 11px}}
-@media(max-height:520px){#panel:has(canvas){max-height:100dvh}#panel:has(canvas) .bar{position:absolute;right:0;background:none;border:0}#panel:has(canvas) .bar h3{display:none}#panel #inside canvas{max-height:60dvh}#panel:has(canvas) p{font-size:12px;margin:3px 0}}
+#skyline {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask: none;
+  image-rendering: pixelated;
+}
+body[data-world] {
+  isolation: isolate;
+  background: #080e14;
+  --accent: var(--tone) !important;
+}
+body[data-world]:before {
+  display: none;
+}
+body[data-world] .shell {
+  background: #080d1888;
+  border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+}
+body[data-world] .hero {
+  background: linear-gradient(90deg, #070e18fa, #08111be6 33%, #080d1812 66%);
+  isolation: auto;
+}
+body[data-world] .hero #scene {
+  visibility: hidden;
+}
+body[data-world]
+  :is(
+    header,
+    .title,
+    .sessions,
+    .list,
+    .skills,
+    .dispatch,
+    .bench,
+    .notes,
+    footer,
+    .reach,
+    .story,
+    #after-hours
+  ) {
+  background: color-mix(in srgb, var(--tone) 5%, #090d17f2);
+}
+body[data-world] :is(.sectionHead, #about > h2, #skills > h2, #contact > h2) {
+  background: #080e18e6;
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+body[data-world] :is(#connection, #consolePane) {
+  background-color: #070d18eb;
+}
+body[data-world] :is(.story, .reach, footer) {
+  padding: 2%;
+  border-radius: 14px;
+}
+#viewBar {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #080e18ee;
+  display: flex;
+  padding: 6px;
+  border-radius: 12px;
+  gap: 6px;
+  z-index: 30;
+  white-space: nowrap;
+}
+#viewBar button {
+  padding: 10px;
+  background: #18202c;
+  border-radius: 7px;
+  color: var(--tone);
+  border: 1px solid #ffffff30;
+}
+body.immersive {
+  overflow: hidden;
+}
+body.immersive > :is(header, main, footer, .skip) {
+  visibility: hidden;
+}
+.worldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.worldGrid button {
+  text-align: left;
+  padding: 16px;
+  color: var(--chip);
+  background: linear-gradient(110deg, #111621, color-mix(in srgb, var(--chip) 12%, #111621));
+  border-color: #ffffff22;
+}
+.worldGrid button:hover,
+.worldGrid button[aria-pressed="true"] {
+  border-color: var(--chip);
+}
+.worldGrid small {
+  display: block;
+  color: #c3ccda;
+  font: 14px/1.4 system-ui;
+  margin-top: 5px;
+}
+#panel:has(#inside canvas) {
+  width: min(1120px, 96vw);
+  max-height: 96dvh;
+}
+#panel:has(canvas) #inside {
+  padding: 1% 2% 2%;
+}
+#panel #inside canvas {
+  display: block;
+  max-height: 63dvh;
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+  aspect-ratio: 16/9;
+  touch-action: none;
+  image-rendering: auto;
+}
+#panel #inside canvas[width="320"] {
+  width: min(100%, 112dvh);
+  image-rendering: pixelated;
+}
+#panel:has(canvas) p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+#panel:has(canvas) .chips {
+  margin-top: 6px;
+  justify-content: center;
+}
+#panel:has(canvas) .chips button {
+  touch-action: none;
+  user-select: none;
+  min-height: 42px;
+}
+#panel:has(canvas) .bar {
+  padding: 4px 2%;
+}
+#skyTools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 4%;
+  background: #070d18dc;
+}
+#skyTools button {
+  background: none;
+  border: none;
+  color: var(--tone);
+  font-size: 13px;
+  padding: 7px;
+}
+#skyTools button:first-child {
+  margin-right: auto;
+}
+@media (max-width: 780px) {
+  body[data-world] .hero {
+    background: linear-gradient(#080d18 0%, #080d18da 53%, transparent 90%);
+  }
+  .sessions {
+    gap: 4px;
+  }
+  .sessions button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  #settings {
+    margin-left: 0;
+  }
+  #viewBar button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .worldGrid button {
+    padding: 11px;
+  }
+  #panel:has(canvas) .chips button {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+}
+@media (max-height: 520px) {
+  #panel:has(canvas) {
+    max-height: 100dvh;
+  }
+  #panel:has(canvas) .bar {
+    position: absolute;
+    right: 0;
+    background: none;
+    border: 0;
+  }
+  #panel:has(canvas) .bar h3 {
+    display: none;
+  }
+  #panel #inside canvas {
+    max-height: 60dvh;
+  }
+  #panel:has(canvas) p {
+    font-size: 12px;
+    margin: 3px 0;
+  }
+}
