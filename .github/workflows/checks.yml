@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/it-automation-toolkit
-          ref: 828a435210162873bc03fc3bb2404a6a229ded5d
+          ref: 6dc200138b6c48c69e700f4f1f1cb59f68a51814
           path: .sources/tools
           persist-credentials: false
       - uses: actions/checkout@v4
