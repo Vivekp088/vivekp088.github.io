@@ -137,6 +137,24 @@ const { chromium } = require("playwright"),
       const response = await p.request.get(base + path.slice(1));
       assert(response.ok(), path);
     }
+    // Follow each project card in a narrow viewport using only its built-in scenarios.
+    await p.goto(base + "work/soc/");
+    await p.selectOption("#scenario", "missing-account");
+    assert.match(await p.innerText("#issues"), /Missing account/);
+    await p.goto(base + "work/tools/");
+    await p.selectOption("#scenario", "missing");
+    assert(Number(await p.innerText("#unknown")) > 0);
+    assert.equal(await p.innerText("#ok"), "0");
+    await p.goto(base + "work/network/");
+    await p.selectOption("#scenario", "missing-route");
+    assert.equal(await p.innerText("#outcome"), "unexpected route");
+    await p.selectOption("#scenario", "reference");
+    await p.selectOption("#source", { label: "Guest" });
+    assert.equal(await p.innerText("#outcome"), "policy denied");
+    await p.goto(base + "work/bi/");
+    await p.click('[data-page="sla"]');
+    await p.press("#factor", "ArrowRight");
+    assert.match(await p.innerText("#whatif"), /1\.25× targets: 91\.9%/);
     await p.goto(base + "profile/");
     await p.getByRole("button", { name: "Security" }).click();
     assert.match(await p.innerText(".focus:visible"), /detection lab/);
