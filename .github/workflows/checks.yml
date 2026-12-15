@@ -36,6 +36,7 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
+          LOCAL_CHROME=$(which google-chrome) NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: soc-project-browser-screenshots
@@ -45,3 +46,8 @@ jobs:
         with:
           name: endpoint-project-browser-screenshots
           path: endpoint-*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: network-project-browser-screenshots
+          path: network-*.png
