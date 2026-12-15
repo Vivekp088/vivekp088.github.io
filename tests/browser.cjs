@@ -3,7 +3,10 @@ const { chromium } = require("playwright"),
   fs = require("node:fs");
 (async () => {
   const launch = process.env.LOCAL_CHROME
-    ? { executablePath: process.env.LOCAL_CHROME, args: ["--no-sandbox", "--disable-gpu"] }
+    ? {
+        executablePath: process.env.LOCAL_CHROME,
+        args: ["--no-sandbox", "--disable-gpu"],
+      }
     : {};
   const b = await chromium.launch(launch);
   try {
@@ -22,7 +25,12 @@ const { chromium } = require("playwright"),
     };
     const close = () => p.click("#closePanel");
     const fits = async (label) =>
-      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label);
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        label,
+      );
     await p.click(".lights button:first-child");
     await p.click("#reopen");
     await p.click(".lights button:nth-child(2)");
@@ -76,14 +84,21 @@ const { chromium } = require("playwright"),
       await p.keyboard.press("ArrowLeft");
       await close();
     }
-    for(const world of ["matrix","aquarium","hacker","coffee","winter","aurora"]){
- await cmd(world)
- assert.equal(await p.getAttribute("body","data-world"),world)
- assert(await p.isVisible("#skyline"))
-}
-await cmd("classic")
-assert(!await p.isVisible("#skyline"))
-await p.setViewportSize({ width: 320, height: 650 });
+    for (const world of [
+      "matrix",
+      "aquarium",
+      "hacker",
+      "coffee",
+      "winter",
+      "aurora",
+    ]) {
+      await cmd(world);
+      assert.equal(await p.getAttribute("body", "data-world"), world);
+      assert(await p.isVisible("#skyline"));
+    }
+    await cmd("classic");
+    assert(!(await p.isVisible("#skyline")));
+    await p.setViewportSize({ width: 320, height: 650 });
     for (let i = 0; i < 8; i++) {
       await p.locator("#exercises button").nth(i).click();
       await fits("exercise " + i);
@@ -113,14 +128,16 @@ await p.setViewportSize({ width: 320, height: 650 });
         .readFileSync("sitemap.xml", "utf8")
         .matchAll(/<loc>https:\/\/vivekp088.github.io\/(.*?)<\/loc>/g),
     ].map((m) => m[1]);
-    assert.equal(urls.length, 24);
+    assert.equal(urls.length, 32);
     for (const url of urls) {
       await p.goto(base + url);
       await fits(url);
       assert.equal(await p.locator("h1").count(), 1);
     }
     assert.deepEqual(errors, []);
-    console.log("Passed utilities, tabs, controls, labs, profile and all 24 pages.");
+    console.log(
+      "Passed utilities, tabs, controls, labs, profile and all 32 pages.",
+    );
   } finally {
     await b.close();
   }

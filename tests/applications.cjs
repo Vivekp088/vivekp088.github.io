@@ -1,0 +1,92 @@
+const { chromium } = require("playwright"),
+  a = require("node:assert/strict");
+(async () => {
+  const b = await chromium.launch({
+    executablePath: process.env.LOCAL_CHROME || undefined,
+    args: ["--no-sandbox", "--disable-gpu"],
+  });
+  try {
+    const p = await b.newPage();
+    p.setDefaultTimeout(2500);
+    let errors = [];
+    p.on("pageerror", (e) => errors.push(e));
+    p.on("dialog", (d) => d.accept());
+    for (let w of [320, 1400]) {
+      await p.setViewportSize({ width: w, height: 790 });
+      await p.goto("http://127.0.0.1:8921/apps/");
+      const links = await p
+        .locator("h2 a")
+        .evaluateAll((nodes) => nodes.map((n) => n.href));
+      a.equal(links.length, 11);
+      for (const link of links.slice(4)) {
+        await p.goto(link);
+        await p.click("#example");
+        await p.reload();
+        a.match(await p.innerText("#location"), /[1-9]\d* \/ 10/);
+        for (const btn of await p.locator("#actions button").all()) {
+          await btn.click();
+          a.ok(
+            await p.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            link + w,
+          );
+        }
+        for (const btn of await p.locator("#tabs button").all()) {
+          await btn.click();
+          a.ok(
+            await p.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            link + w,
+          );
+        }
+        const save = async (id) => {
+          const pending = p.waitForEvent("download");
+          await p.click(id);
+          return (await pending).path();
+        };
+        const file = await save("#save");
+        const csv = await save("#template");
+        await p.click("#reset");
+        await p.click("#load");
+        await p.setInputFiles("#file", csv);
+        await p.waitForFunction(() =>
+          document.querySelector("#location").textContent.includes("1 / 10"),
+        );
+        await p.click("#restore");
+        await p.setInputFiles("#file", file);
+        await p.waitForFunction(() =>
+          document.querySelector("#location").textContent.match(/[2-9] \/ 10/),
+        );
+        if (link.includes("assurance")) {
+          await p
+            .getByRole("button", { name: "Baseline files", exact: true })
+            .click();
+          await p.setInputFiles("#entry input", {
+            name: "test.txt",
+            mimeType: "text/plain",
+            buffer: Buffer.from("abc"),
+          });
+          await p.click("#entry button");
+          await p.waitForFunction(() =>
+            document.body.innerText.includes("ba7816bf"),
+          );
+        }
+        if (link.includes("inventory")) {
+          await p
+            .getByRole("button", { name: "Allocate", exact: true })
+            .click();
+          await p.fill("[name=units]", "45");
+          await p.fill("[name=order]", "S1");
+          await p.click("#entry button");
+          a.match(await p.innerText("#notice"), /Short by 5/);
+        }
+        console.log(w, link);
+      }
+      a.deepEqual(errors, []);
+    }
+  } finally {
+    await b.close();
+  }
+})();
