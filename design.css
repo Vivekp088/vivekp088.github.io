@@ -1493,3 +1493,12 @@ progress {
 .trial-actions a:first-child { background: var(--accent); color: #09101a; border-radius: 8px; }
 .trial-actions a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .trial-actions { width: 100%; } }
+
+.modules {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px;border-bottom:1px solid #303947}
+.modules a {font:600 13px/1.4 monospace;color:#cbd3df;padding:10px 12px;border-radius:6px}
+.modules a[aria-current],.modules a:hover {background:var(--accent);color:#080e18}
+#cases .cover h3 {overflow-wrap:anywhere}
+
+.launchLab {display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:6px 12px;background:var(--accent);color:#0b1018;border-radius:6px;font:650 13px monospace}
+.launchLab:hover {color:#0b1018;text-decoration:underline}
+@media(max-width:680px){#cases .cover:has(.launchLab){min-height:350px}}

@@ -110,7 +110,7 @@
   {
     "slug": "monitor",
     "repo": "network-monitoring-replay",
-    "sha": "7b94309c4c224c87bc6ed3305b4efba2fd465ba4",
+    "sha": "328cdb00f3e1c881b264133ea5bb489d8901dc72",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -142,6 +142,78 @@
       "runtime.js",
       "test.cjs",
       "vp-cookie-preferences.zip"
+    ]
+  },
+  {
+    "slug": "samples",
+    "repo": "laboratory-sample-validation",
+    "sha": "c90a0a63e25b8d121ee268e09e74c582950a681d",
+    "dir": "web",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "browser.cjs",
+      "index.html",
+      "model.js",
+      "practice.csv",
+      "runtime.js",
+      "test.cjs",
+      "workspace.css",
+      "workspace.js"
+    ]
+  },
+  {
+    "slug": "onboarding",
+    "repo": "it-onboarding-simulator",
+    "sha": "9bd95dcfdb1fc1fb547fbd6b304915767e8291b1",
+    "dir": "web",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "browser.cjs",
+      "index.html",
+      "model.js",
+      "runtime.js",
+      "test.cjs",
+      "workspace.css",
+      "workspace.js"
+    ]
+  },
+  {
+    "slug": "assurance",
+    "repo": "infrastructure-assurance",
+    "sha": "b232d8c84c5b22d993edd3c51ad6f6852d2033dc",
+    "dir": "web",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "browser.cjs",
+      "index.html",
+      "model.js",
+      "runtime.js",
+      "test.cjs",
+      "workspace.css",
+      "workspace.js"
+    ]
+  },
+  {
+    "slug": "desk",
+    "repo": "service-desk-operations",
+    "sha": "19ce84e69db1ef6d8d635e43701dea243dee9e60",
+    "dir": "web",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "browser.cjs",
+      "index.html",
+      "intake.js",
+      "model.js",
+      "runtime.js",
+      "test.cjs"
     ]
   }
 ]

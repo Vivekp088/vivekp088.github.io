@@ -541,7 +541,7 @@ if (!location.hash && animate && !reduced.matches) {
   boot.append(message, skip);
   one(".title").append(boot);
   setTimeout(() => {
-    message.textContent = "✓ 15 projects · 8 labs";
+    message.textContent = "✓ 8 projects · 8 labs";
   }, 340);
   setTimeout(() => boot.remove(), 900);
   document.addEventListener("keydown", () => boot.remove(), { once: true });

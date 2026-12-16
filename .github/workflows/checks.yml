@@ -36,6 +36,7 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) node tests/pit.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
+          LOCAL_CHROME=$(which google-chrome) node tests/handoffs.cjs
           LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/consent/ node apps/consent/browser.cjs
           LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/monitor/ node apps/monitor/browser.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
@@ -95,7 +96,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/network-monitoring-replay
-          ref: 7b94309c4c224c87bc6ed3305b4efba2fd465ba4
+          ref: 328cdb00f3e1c881b264133ea5bb489d8901dc72
           path: .sources/monitor
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -103,6 +104,30 @@ jobs:
           repository: Vivekp088/cookie-consent-lab
           ref: 78501b72d7cc7e7a046991759f0eb420d11f143c
           path: .sources/consent
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/laboratory-sample-validation
+          ref: c90a0a63e25b8d121ee268e09e74c582950a681d
+          path: .sources/samples
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/it-onboarding-simulator
+          ref: 9bd95dcfdb1fc1fb547fbd6b304915767e8291b1
+          path: .sources/onboarding
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/infrastructure-assurance
+          ref: b232d8c84c5b22d993edd3c51ad6f6852d2033dc
+          path: .sources/assurance
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/service-desk-operations
+          ref: 19ce84e69db1ef6d8d635e43701dea243dee9e60
+          path: .sources/desk
           persist-credentials: false
       - run: python tools/sync_workspaces.py --check
   workspace-browser-matrix:

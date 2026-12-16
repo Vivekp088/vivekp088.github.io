@@ -24,23 +24,24 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [Security evidence library](work/soc/datasets.html) · [Endpoint practice tickets and fleet data](work/tools/datasets.html) · [Analytics CSV library](work/bi/datasets.html). Each library provides downloadable teaching files, direct loading and a bring-your-own-data workflow. Public sources are identified separately from synthetic examples.
 
-## Engineering workspaces
+## Eight projects
 
-[**SOC Detection & Response Lab**](https://vivekp088.github.io/work/soc/) — investigation queue, normalized evidence imports, per-alert drafts. [Field notes](work/soc/guide.html).
+[Open the project directory](https://vivekp088.github.io/apps/)
 
-[**IT Automation & Service Desk Lab**](https://vivekp088.github.io/work/tools/) — symptom-based troubleshooting, snapshot comparison, technician handoff. [Field guide](work/tools/guide.html).
-
-[**Network Infrastructure Lab**](https://vivekp088.github.io/work/network/) — topology editing, address planning, routing and packet exploration. [Lab notebook](work/network/guide.html).
-
-[**Service Desk Data Lab**](https://vivekp088.github.io/work/bi/) — interactive charts, [SQL and Python exercises](https://vivekp088.github.io/work/bi/code.html), [Power BI, Tableau and Excel files](https://vivekp088.github.io/work/bi/#files).
-
-[**Latency Watch**](https://vivekp088.github.io/apps/monitor/) — replay latency spikes, outages and gaps, compare alert policies and export a shift report.
-
-[**Consent Studio**](https://vivekp088.github.io/apps/consent/) — rehearse opt-in and withdrawal, check policy exceptions and download the WordPress plugin.
+| Project | Practical workflow |
+| --- | --- |
+| [F1 Race Intelligence](https://vivekp088.github.io/f1-race-intelligence/) | Explore historical races and driver performance |
+| [SOC detection and response](work/soc/) | Triage events and review [Rutgers incident reporting](work/rutgers/) |
+| [IT automation and service desk](work/tools/) | Complete [onboarding](apps/onboarding/) and import staff into [Shift Desk](apps/desk/) |
+| [Network infrastructure and monitoring](work/network/) | Replay an incident in [Latency Watch](apps/monitor/) and draft a Shift Desk ticket |
+| [Service desk data lab](work/bi/) | Compare SQL and Python results with native BI files |
+| [Consent Studio](apps/consent/) | Test withdrawal and export a WordPress policy |
+| [Laboratory Sample Tracking & Validation](apps/samples/) | Check fictional records, transfer to SQLite and explore the separate [lot ledger](apps/inventory/) |
+| [Infrastructure assurance](apps/assurance/) | Verify a recovered workspace against its SHA-256 manifest |
 
 The [source manifest](tools/workspace-sources.json) pins each published workspace to an exact tested commit. The CI drift check compares the deployed files and smoke tests with those source commits. To update a release, check out the pinned source repos under `.sources/<slug>`, run `python tools/sync_workspaces.py`, and submit a tested PR. Do not edit mirrored application files directly. The earlier case-study pages remain available as historical versions.
 
-## Workspace 3.5
+## Terminal and local tools
 
 [Professional profile](https://vivekp088.github.io/profile/) · [Labs](https://vivekp088.github.io/#labs) · [Engineering journal](https://vivekp088.github.io/journal/) · [Browser checks](tests/browser.cjs)
 

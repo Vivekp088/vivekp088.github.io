@@ -129,7 +129,16 @@ const { chromium } = require("playwright"),
         assert.match(await p.innerText("#experiment pre"), /Services ✓/);
       }
     }
-    for (const id of ["soc", "tools", "network", "bi", "desk", "inventory", "assurance"]) {
+    assert.equal(await p.locator("#picker option").count(),8);
+    for(const [group,child] of [["tools","desk"],["samples","inventory"],["network","monitor"],["soc","rutgers"],["tools","onboarding"],["tools","access"],["network","reliability"]]){
+      await p.selectOption("#picker",group);
+      await p.click("#"+group+' .modules a[href="#'+child+'"]');
+      await p.waitForSelector("#"+child+":visible");
+      assert.equal(await p.inputValue("#picker"),group);
+      await fits(child);
+      await p.click("#"+child+' .modules a[href="#'+group+'"]');
+    }
+    for (const id of ["race","soc", "tools", "network", "bi", "consent","samples","assurance"]) {
       await p.selectOption("#picker", id);
       await p.waitForSelector("#" + id + ":visible");
       if (["soc", "tools", "network", "bi"].includes(id)) {

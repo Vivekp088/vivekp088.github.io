@@ -3,26 +3,65 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Restore Check · Vivek Patel</title>
+    <title>Restore Check</title>
     <meta
       name="description"
-      content="Hash files on this device and compare a restored folder against a baseline."
+      content="Compare original and recovered files by relative path and content. Use a saved lab workspace or try the built-in recovery drill."
     />
-    <link rel="stylesheet" href="../app.css" />
-    <script defer src="../runtime.js"></script>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script defer src="runtime.js"></script>
     <script defer src="model.js"></script>
-    <script defer src="../app.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="workspace.js"></script>
   </head>
-  <body style="--a: #ffa8c9">
+  <body class="assurance">
     <header>
-      <a href="https://vivekp088.github.io/apps/">❯_ &nbsp; Applications</a
-      ><span> / &nbsp; Restore Check</span
-      ><a href="https://github.com/Vivekp088/infrastructure-assurance">Source ↗</a>
+      <a href="./">Restore Check</a><a href="#records">Records</a><a href="#files">Files</a
+      ><a href="#help">Guide &amp; FAQ</a
+      ><a href="https://github.com/Vivekp088/infrastructure-assurance">GitHub ↗</a>
     </header>
     <main>
-      <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
+      <small>INFRASTRUCTURE ASSURANCE &nbsp; / &nbsp; SHA-256</small>
       <h1>Restore Check</h1>
-      <p id="desc">Hash files on this device and compare a restored folder against a baseline.</p>
+      <p>
+        Compare original and recovered files by relative path and content. Use a saved lab workspace
+        or try the built-in recovery drill.
+      </p>
+      <div class="bar launch">
+        <button id="example" class="primary">Open practice data</button
+        ><a href="#records">Enter my own records ↓</a><a href="#help">First exercise ↓</a>
+      </div>
+
+      <div class="pair">
+        <section>
+          <small>01 / TRUSTED ORIGINAL</small>
+          <h2 id="baseCount">Baseline</h2>
+          <label>Original files<input id="originals" multiple type="file" /></label>
+          <div class="bar"><button id="saveManifest">Save baseline JSON ↓</button></div>
+          <label
+            >Or load a trusted verify.py manifest<input id="manifest" type="file" accept=".json"
+          /></label>
+        </section>
+        <section>
+          <small>02 / RECOVERED COPY</small>
+          <h2 id="copyCount">Restored files</h2>
+          <label>Recovered files<input id="copies" multiple type="file" /></label>
+          <p>
+            Use the same filenames on both sides. For nested paths choose Baseline folder and
+            Restore folder in Actions below.
+          </p>
+        </section>
+      </div>
+      <section class="report">
+        <small>03 / EXCEPTIONS</small>
+        <h2 id="verdict"></h2>
+        <p id="advice"></p>
+        <div class="bar" id="filter"></div>
+        <ul id="diff"></ul>
+        <button id="exceptionReport">Download comparison ↓</button><output id="message"></output>
+      </section>
+      <h2 id="records">Records &amp; history</h2>
       <div id="stats"></div>
       <div class="layout">
         <aside>
@@ -54,21 +93,58 @@
           </div>
         </section>
       </div>
-      <details open>
+      <details open id="files">
         <summary>Workspace &amp; file tools</summary>
         <p id="guide"></p>
         <div class="bar">
           <button id="template">CSV template</button><button id="load">Import records</button
-          ><button id="example">Open practice data</button><button id="save">Save workspace ↓</button
-          ><button id="restore">Restore JSON</button><button id="reset">Clear workspace</button>
+          ><button id="save">Save workspace ↓</button><button id="restore">Restore JSON</button
+          ><button id="reset">Clear workspace</button>
         </div>
-        <input type="file" hidden id="file" />
+        <input type="file" hidden id="file" aria-label="Choose CSV or JSON" />
         <p id="location"></p>
         <p>
-          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep a
-          JSON backup before clearing site data or changing devices. Times use UTC.
+          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep
+          a JSON backup before clearing site data or changing devices. Times use UTC.
         </p>
       </details>
+      <h2 id="help">Field guide</h2>
+      <div class="guide">
+        <details open>
+          <summary>How do I test a real backup?</summary>
+          <p>
+            Download a workspace from
+            <a href="https://vivekp088.github.io/apps/samples/">Sample Tracking</a> or
+            <a href="https://vivekp088.github.io/apps/onboarding/">IT onboarding</a>. Select it
+            under Original files. Save baseline JSON somewhere separate. Select a recovered copy
+            with the same name. Change one character in a throwaway copy and repeat to see the
+            difference.
+          </p>
+        </details>
+        <details>
+          <summary>What does the exercise show?</summary>
+          <p>
+            Open practice data for one match, one changed file, one missing file and one unexpected
+            addition. The exercise uses artificial digests. File selection computes real SHA-256
+            values locally. Selecting files replaces that side only. Paths and digests remain in
+            local history.
+          </p>
+        </details>
+        <details>
+          <summary>Can I verify this offline?</summary>
+          <p>
+            Save the JSON outside your restored directory. In the source project run
+            <code>python3 verify.py verify restored assurance-baseline.json</code> with Python 3.12.
+            Exit codes 0, 1 and 2 indicate match, differences and input errors. This comparison does
+            not test permissions, signatures or whether a backup can start an application.
+          </p>
+        </details>
+      </div>
+      <footer>
+        <a href="https://github.com/Vivekp088/infrastructure-assurance/archive/refs/heads/main.zip"
+          >Download full project ZIP ↓</a
+        >
+      </footer>
     </main>
   </body>
 </html>

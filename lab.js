@@ -1,8 +1,9 @@
 "use strict";
 const one = (s) => document.querySelector(s);
-const cards = [...document.querySelectorAll("article")];
+const panels = [...document.querySelectorAll("#cases article")];
+const cards = panels.filter(c=>c.id===c.dataset.group);
 const picker = one("#picker");
-const getCard = (id) => cards.find((card) => card.id === id);
+const getCard = (id) => panels.find((card) => card.id === id);
 const aliases = {
   f1: "race",
   validation: "samples",
@@ -30,13 +31,12 @@ function route(jump = true) {
   const id = Object.hasOwn(aliases, raw) ? aliases[raw] : raw;
   const requested = getCard(id);
   const card = requested || getCard(picker.value) || cards[0];
-  for (const item of cards) {
-    item.hidden = item !== card;
-    const link = one('.list a[href="#' + item.id + '"]');
-    if (item === card) link.setAttribute("aria-current", "true");
+  for (const item of panels) item.hidden = item !== card;
+  for (const link of document.querySelectorAll(".list a")) {
+    if (link.hash === "#" + card.dataset.group) link.setAttribute("aria-current","true");
     else link.removeAttribute("aria-current");
   }
-  picker.value = card.id;
+  picker.value = card.dataset.group;
   const active = requested || (id === "work" && document.body.dataset.theme);
   const color = active ? card.dataset.color : "#ffac72";
   const theme = active ? card.id : "home";
@@ -126,7 +126,7 @@ const commands = [
   ["coffee", "Rainy café at dusk"],
   ["racegame", "Play Night shift"],
   ["after-hours", "Beyond the terminal"],
-  ["ls", "List all fifteen project folders"],
+  ["ls", "List all eight project folders"],
   ["cd samples", "Open a project by name"],
   ["cat onboarding", "Read a project in the terminal"],
   ["find python", "Search the project text"],

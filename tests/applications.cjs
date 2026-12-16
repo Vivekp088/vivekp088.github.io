@@ -17,8 +17,11 @@ const { chromium } = require("playwright"),
       const links = await p
         .locator("h2 a")
         .evaluateAll((nodes) => nodes.map((n) => n.href));
-      a.equal(links.length, 11);
-      for (const link of links.slice(4)) {
+      a.equal(links.length, 8);
+      const modules=await p.locator("article a").evaluateAll(nodes=>nodes.map(n=>n.href));
+      for (const slug of ["monitor","consent","samples","onboarding","assurance","inventory","desk"]) {
+        const link=new URL("/apps/"+slug+"/", p.url()).href;
+        a.ok(modules.includes(link),slug);
         await p.goto(link);
         await p.click("#example");
         await p.reload();

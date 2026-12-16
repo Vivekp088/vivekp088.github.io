@@ -8,12 +8,13 @@
       name="description"
       content="Connect staff, equipment and timed tickets in a single shift log."
     />
-    <link rel="stylesheet" href="../app.css" />
-    <script defer src="../runtime.js"></script>
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="runtime.js"></script>
     <script defer src="model.js"></script>
-    <script defer src="../app.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="intake.js"></script>
   </head>
-  <body style="--a: #68dec8">
+  <body>
     <header>
       <a href="https://vivekp088.github.io/apps/">❯_ &nbsp; Applications</a
       ><span> / &nbsp; Shift Desk</span
@@ -23,6 +24,21 @@
       <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
       <h1>Shift Desk</h1>
       <p id="desc">Connect staff, equipment and timed tickets in a single shift log.</p>
+      <section>
+        <h2>Bring work into the shift</h2>
+        <p>
+          Import the staff CSV from
+          <a href="https://vivekp088.github.io/apps/onboarding/">IT onboarding</a> or use Join to
+          add an assignee. Then export a shift brief from
+          <a href="https://vivekp088.github.io/apps/monitor/">Latency Watch</a> and select it here.
+          Review the suggested priority before opening a ticket.
+        </p>
+        <div class="bar">
+          <button id="staffImport">Import staff CSV</button
+          ><label>Network brief (.txt)<input type="file" id="networkBrief" accept=".txt" /></label>
+        </div>
+        <output id="draftStatus"></output>
+      </section>
       <div id="stats"></div>
       <div class="layout">
         <aside>
@@ -59,14 +75,15 @@
         <p id="guide"></p>
         <div class="bar">
           <button id="template">CSV template</button><button id="load">Import records</button
-          ><button id="example">Open practice data</button><button id="save">Save workspace ↓</button
-          ><button id="restore">Restore JSON</button><button id="reset">Clear workspace</button>
+          ><button id="example">Open practice data</button
+          ><button id="save">Save workspace ↓</button><button id="restore">Restore JSON</button
+          ><button id="reset">Clear workspace</button>
         </div>
-        <input type="file" hidden id="file" />
+        <input type="file" hidden id="file" aria-label="Choose CSV or JSON" />
         <p id="location"></p>
         <p>
-          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep a
-          JSON backup before clearing site data or changing devices. Times use UTC.
+          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep
+          a JSON backup before clearing site data or changing devices. Times use UTC.
         </p>
       </details>
     </main>

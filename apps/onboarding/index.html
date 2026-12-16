@@ -3,26 +3,71 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Handoff Queue · Vivek Patel</title>
+    <title>IT onboarding</title>
     <meta
       name="description"
-      content="Resolve six onboarding checks and record the transfer to another technician."
+      content="Work through a new starter’s six checks. Document what failed and give the next technician a usable handoff."
     />
-    <link rel="stylesheet" href="../app.css" />
-    <script defer src="../runtime.js"></script>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script defer src="runtime.js"></script>
     <script defer src="model.js"></script>
-    <script defer src="../app.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="workspace.js"></script>
   </head>
-  <body style="--a: #b1baff">
+  <body class="onboarding">
     <header>
-      <a href="https://vivekp088.github.io/apps/">❯_ &nbsp; Applications</a
-      ><span> / &nbsp; Handoff Queue</span
-      ><a href="https://github.com/Vivekp088/it-onboarding-simulator">Source ↗</a>
+      <a href="./">IT onboarding</a><a href="#records">Records</a><a href="#files">Files</a
+      ><a href="#help">Guide &amp; FAQ</a
+      ><a href="https://github.com/Vivekp088/it-onboarding-simulator">GitHub ↗</a>
     </header>
     <main>
-      <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
-      <h1>Handoff Queue</h1>
-      <p id="desc">Resolve six onboarding checks and record the transfer to another technician.</p>
+      <small>SERVICE DESK &nbsp; / &nbsp; SHIFT HANDOFF</small>
+      <h1>IT onboarding</h1>
+      <p>
+        Work through a new starter’s six checks. Document what failed and give the next technician a
+        usable handoff.
+      </p>
+      <div class="bar launch">
+        <button id="example" class="primary">Open practice data</button
+        ><a href="#records">Enter my own records ↓</a><a href="#help">First exercise ↓</a>
+      </div>
+
+      <div class="workbench">
+        <section>
+          <small>01 / READINESS</small>
+          <h2 id="progressTitle">Select a request</h2>
+          <label>Ticket<select id="pick"></select></label
+          ><progress id="meter" max="6" value="0" aria-label="Checks passed"></progress>
+          <p id="coach"></p>
+          <div id="checks"></div>
+          <p id="evidence"></p>
+          <button id="closeTicket" class="primary">Record handoff</button>
+        </section>
+        <section>
+          <small>02 / SHIFT DESK</small>
+          <h2>Prepare a staff record</h2>
+          <p>
+            After handoff, choose a fictional staff ID and role. Only these two fields travel to
+            Shift Desk.
+          </p>
+          <label>Staff ID<input id="staff" maxlength="64" placeholder="STAFF-07" /></label>
+          <label
+            >Role<select id="role">
+              <option>support</option>
+              <option>analyst</option>
+              <option>operations</option>
+            </select></label
+          >
+          <button id="send" disabled>Download staff CSV</button><output id="transfer"></output>
+          <p>
+            In <a href="https://vivekp088.github.io/apps/desk/">Shift Desk ↗</a>, use Import
+            records. Open Register asset and Assign to connect a device to the new staff ID.
+          </p>
+          <button id="brief">Save technician notes ↓</button>
+        </section>
+      </div>
+      <h2 id="records">Records &amp; history</h2>
       <div id="stats"></div>
       <div class="layout">
         <aside>
@@ -54,21 +99,52 @@
           </div>
         </section>
       </div>
-      <details open>
+      <details open id="files">
         <summary>Workspace &amp; file tools</summary>
         <p id="guide"></p>
         <div class="bar">
           <button id="template">CSV template</button><button id="load">Import records</button
-          ><button id="example">Open practice data</button><button id="save">Save workspace ↓</button
-          ><button id="restore">Restore JSON</button><button id="reset">Clear workspace</button>
+          ><button id="save">Save workspace ↓</button><button id="restore">Restore JSON</button
+          ><button id="reset">Clear workspace</button>
         </div>
-        <input type="file" hidden id="file" />
+        <input type="file" hidden id="file" aria-label="Choose CSV or JSON" />
         <p id="location"></p>
         <p>
-          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep a
-          JSON backup before clearing site data or changing devices. Times use UTC.
+          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep
+          a JSON backup before clearing site data or changing devices. Times use UTC.
         </p>
       </details>
+      <h2 id="help">Field guide</h2>
+      <div class="guide">
+        <details open>
+          <summary>How do I finish my first ticket?</summary>
+          <p>
+            Open practice data. T1 has five passes and a failed device assignment. Select Device,
+            record a new pass with a technician and supporting note, then choose Record handoff.
+            Enter a recipient and note. The original failure stays in History.
+          </p>
+        </details>
+        <details>
+          <summary>What if the endpoint is still failing?</summary>
+          <p>
+            Keep the decision at fail. Document the blocker. Use the
+            <a href="https://vivekp088.github.io/work/tools/">diagnostic lab</a> to investigate the
+            issue, then log a fresh decision. Only the latest decision for each check counts.
+          </p>
+        </details>
+        <details>
+          <summary>Does this provision accounts?</summary>
+          <p>
+            This is a local simulation with a separate Python and SQLite command-line workflow. It
+            creates no accounts. Use fictional IDs and leave credentials out of notes.
+          </p>
+        </details>
+      </div>
+      <footer>
+        <a href="https://github.com/Vivekp088/it-onboarding-simulator/archive/refs/heads/main.zip"
+          >Download full project ZIP ↓</a
+        >
+      </footer>
     </main>
   </body>
 </html>
