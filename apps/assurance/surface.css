@@ -1,0 +1,37 @@
+body.assurance {
+  --a: #ceb9ff;
+  background: #16161d;
+}
+body.assurance .pair section {
+  border-top: 4px solid #c2a5ff;
+  border-radius: 5px;
+}
+body.assurance .pair section + section {
+  border-color: #86dfcf;
+}
+#compare details {
+  margin: 6px 0;
+  border-left: 4px solid #ffa899;
+}
+#compare details[data-result="match"] {
+  border-color: #8ddbcc;
+}
+#compare article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+#compare code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: #bff9e4;
+}
+#compare summary {
+  cursor: pointer;
+  font-family: monospace;
+}
+@media (max-width: 720px) {
+  #compare article {
+    grid-template-columns: 1fr;
+  }
+}

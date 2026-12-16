@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Path explorer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 16px/1.55 system-ui;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      main,
+      header {
+        width: min(94%, 1180px);
+        margin: 24px auto;
+      }
+      header,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid;
+        padding-bottom: 16px;
+      }
+      header strong {
+        margin-right: auto;
+        font-size: 22px;
+      }
+      button,
+      select,
+      textarea,
+      input {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #8994a4;
+        border-radius: 6px;
+        padding: 10px;
+        background: transparent;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover,
+      a:hover {
+        text-decoration: underline;
+      }
+      .primary {
+        color: white;
+        background: var(--a);
+        border: none;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2 {
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 52px);
+      }
+      small {
+        font: 600 13px monospace;
+      }
+      main > * {
+        min-width: 0;
+      }
+      textarea {
+        width: 100%;
+      }
+      body {
+        --bg: #f1f6fd;
+        --ink: #183a60;
+        --a: #1554ce;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        max-height: 55vh;
+        background: radial-gradient(#bfcee9 1px, transparent 1px) 0 0/20px 20px;
+        touch-action: none;
+        font: bold 20px system-ui;
+      }
+      article {
+        background: #14355b;
+        color: white;
+        padding: 20px;
+      }
+      article > * {
+        margin: 4px 0;
+      }
+      g {
+        cursor: grab;
+      }
+      @media (max-width: 650px) {
+        svg {
+          font-size: 28px;
+        }
+      }
+    </style>
+    <script defer src="path.bundle.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>Path explorer</strong><a href="./">All tools</a
+      ><a href="https://vivekp088.github.io/apps/">Portfolio</a>
+    </header>
+    <main>
+      <div class="row">
+        <button class="primary" id="run">Trace request</button
+        ><button id="step">Next hop</button
+        ><select id="fault" aria-label="Network fault">
+          <option value="3">DNS timeout</option>
+          <option value="1">Link down</option>
+          <option value="2">No route</option>
+          <option value="4">Web timeout</option>
+          <option value="0">Healthy network</option></select
+        ><label><input type="checkbox" id="overlay" /> Healthy links</label
+        ><button id="reset">Reset</button>
+      </div>
+      <svg
+        id="map"
+        viewBox="0 0 800 380"
+        aria-label="Movable office network"
+      ></svg>
+      <article role="status">
+        <h2 id="where"></h2>
+        <p id="reason"></p>
+      </article>
+      <p>
+        Follow a request, then switch to a healthy network and compare the
+        paths. Drag devices to rearrange the map.
+        <a href="wire.html">Inspect packets →</a>
+      </p>
+      <div id="log" class="row"></div>
+    </main>
+  </body>
+</html>

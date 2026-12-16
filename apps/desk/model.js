@@ -10,8 +10,11 @@ const model = {
   start: () => ({ people: [], assets: [], tickets: [] }),
   options(s, k) {
     if (k === "owner") return s.people.filter((r) => r.active).map((r) => r.id);
-    if (k === "ticket") return s.tickets.filter((r) => !r.closed).map((r) => r.id);
-    return s.assets.filter((r) => Boolean(r.owner) === (k === "assigned")).map((r) => r.id);
+    if (k === "ticket")
+      return s.tickets.filter((r) => !r.closed).map((r) => r.id);
+    return s.assets
+      .filter((r) => Boolean(r.owner) === (k === "assigned"))
+      .map((r) => r.id);
   },
   actions: {
     join: {
@@ -69,10 +72,24 @@ const model = {
         active(s, d.owner);
         s.tickets.push({
           ...d,
-          due: new Date(at + (d.priority === "urgent" ? 1 : 8) * 3600000).toISOString(),
+          due: new Date(
+            at + (d.priority === "urgent" ? 1 : 8) * 3600000,
+          ).toISOString(),
           closed: "",
           resolution: "",
         });
+      },
+    },
+    progress: {
+      title: "Move ticket",
+      fields: {
+        id: "Ticket:ref:ticket",
+        lane: "Lane:pick:New|In progress|Waiting",
+      },
+      apply(s, d) {
+        const t = lookup(s.tickets, d.id);
+        check(!t.closed, "Already resolved");
+        t.lane = d.lane;
       },
     },
     close: {
@@ -90,7 +107,10 @@ const model = {
       fields: { id: "Staff:ref:owner" },
       apply(s, d) {
         const r = active(s, d.id);
-        check(!s.assets.some((a) => a.owner === d.id), "Return assigned assets first.");
+        check(
+          !s.assets.some((a) => a.owner === d.id),
+          "Return assigned assets first.",
+        );
         check(
           !s.tickets.some((t) => !t.closed && t.owner === d.id),
           "Resolve outstanding tickets first.",
@@ -103,7 +123,12 @@ const model = {
     const tickets = s.tickets
         .map((r) => ({
           ...r,
-          sla: (r.closed || new Date().toISOString()) > r.due ? "late" : r.closed ? "met" : "on track",
+          sla:
+            (r.closed || new Date().toISOString()) > r.due
+              ? "late"
+              : r.closed
+                ? "met"
+                : "on track",
         }))
         .sort((a, b) => a.due.localeCompare(b.due)),
       queue = tickets.filter((r) => !r.closed);
@@ -114,7 +139,12 @@ const model = {
         Open: queue.length,
         Overdue: queue.filter((r) => r.sla === "late").length,
       },
-      tables: { Staff: s.people, Assets: s.assets, Queue: queue, Tickets: tickets },
+      tables: {
+        Staff: s.people,
+        Assets: s.assets,
+        Queue: queue,
+        Tickets: tickets,
+      },
       chart: group(queue, "owner").map(([owner, rows]) => [owner, rows.length]),
     };
   },
@@ -126,6 +156,9 @@ const model = {
     ["join", model.template],
     ["asset", { id: "A1", type: "Laptop" }],
     ["assign", { id: "A1", owner: "T1" }],
-    ["ticket", { id: "I1", owner: "T1", priority: "urgent", subject: "Printer offline" }],
+    [
+      "ticket",
+      { id: "I1", owner: "T1", priority: "urgent", subject: "Printer offline" },
+    ],
   ],
 };
