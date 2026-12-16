@@ -307,7 +307,7 @@ function run(value) {
   const answer = extension(cmd, text) ?? extra(words, text.replace(/^\S+\s+/, ""));
   if (answer !== null) write(answer);
   else if (["hello", "hi", "whoami"].includes(cmd)) {
-    write("Hello! I’m Vivek. Try “open f1” for race data or “open network” for the VLAN lab.");
+    write("Hello! I’m Vivek. Try “atlas” for the F1 globe, “lights” for a reaction test or “launch” to list my labs.");
   } else if (cmd === "help" || cmd === "?") {
     guide.hidden = false;
     write("Select any example below to run it. Tab completes commands.");
@@ -356,6 +356,7 @@ input.onkeydown = (e) => {
         "open",
         "help",
         "scene f1",
+        "launch f1",
         ...panels.filter(c=>c.querySelector(".launchLab")).map(c=>"launch "+c.id),
         "theme amber",
         "theme green",
