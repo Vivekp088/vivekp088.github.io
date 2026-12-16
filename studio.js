@@ -455,7 +455,58 @@ function utility(cmd, initial) {
   show(name, info, ...fields, actions, result);
   fields[0]?.focus();
 }
+let bestLaunch=Infinity;
+function lightsOut(){
+  let timer,start=0,count=0;
+  const row=el("div"),msg=el("p","Wait for all five lights to go out, then tap Launch or press Space.");
+  row.className="startLights";
+  msg.setAttribute("role","status");
+  for(let i=0;i<5;i++)row.append(el("i"));
+  const button=btn("Start sequence",()=>{
+    if(count===0){
+      start=0;
+      button.textContent="Launch";
+      msg.textContent="Hold…";
+      function tick(){
+        if(count<5){
+          row.children[count++].className="lit";
+          timer=setTimeout(tick,count===5?700+Math.random()*2200:580);
+        }else{
+          row.querySelectorAll("i").forEach(n=>n.className="");
+          msg.textContent="Go!";
+          start=performance.now();
+        }
+      }
+      tick();return;
+    }
+    clearTimeout(timer);
+    const result=Math.round(performance.now()-start);
+    if(start)bestLaunch=Math.min(bestLaunch,result);
+    msg.textContent=start?result+" ms · Session best "+bestLaunch+" ms":"Jump start. Wait until the lights go dark.";
+    count=0;
+    row.querySelectorAll("i").forEach(n=>n.className="");
+    button.textContent="Try again";
+  });
+  show("Lights out / Reaction test",row,msg,button);
+  button.focus();
+  release=()=>clearTimeout(timer);
+}
 function extension(cmd, text) {
+  if(cmd==="lights"){lightsOut();return "Reaction test opened."}
+  if(cmd==="atlas"){location.href="f1-race-intelligence/#atlas";return "Opening the season globe."}
+  if(cmd==="scene"){
+    const key=text.toLowerCase().split(/\s+/)[1];
+    const name=key==="f1"?"paddock":key;
+    if(!Object.hasOwn(worldNames,name)){chooseWorld();return "Select a scene."}
+    setWorld(name);return worldNames[name]+" · Type classic to reset."
+  }
+  if(cmd==="launch"){
+    const key=text.toLowerCase().split(/\s+/)[1];
+    const card=getCard(key==="f1"?"race":key);
+    const link=card?.querySelector(".launchLab");
+    if(link){location.href=link.href;return "Opening "+card.querySelector("h3").textContent}
+    return "Try launch followed by "+panels.filter(c=>c.querySelector(".launchLab")).map(c=>c.id).join(" · ")
+  }
   if (
     [
       "work",
