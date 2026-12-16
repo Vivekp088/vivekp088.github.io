@@ -32,7 +32,11 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [**Network Infrastructure Lab**](https://vivekp088.github.io/work/network/) — topology editing, address planning, routing and packet exploration. [Lab notebook](work/network/guide.html).
 
-[**Service Desk Data Lab**](https://vivekp088.github.io/work/bi/) — analytical pages, target sensitivity, compatible CSV exchange. [Methods](work/bi/guide.html).
+[**Service Desk Data Lab**](https://vivekp088.github.io/work/bi/) — interactive charts, [SQL and Python exercises](https://vivekp088.github.io/work/bi/code.html), [Power BI, Tableau and Excel files](https://vivekp088.github.io/work/bi/#files).
+
+[**Latency Watch**](https://vivekp088.github.io/apps/monitor/) — replay latency spikes, outages and gaps, compare alert policies and export a shift report.
+
+[**Consent Studio**](https://vivekp088.github.io/apps/consent/) — rehearse opt-in and withdrawal, check policy exceptions and download the WordPress plugin.
 
 The [source manifest](tools/workspace-sources.json) pins each published workspace to an exact tested commit. The CI drift check compares the deployed files and smoke tests with those source commits. To update a release, check out the pinned source repos under `.sources/<slug>`, run `python tools/sync_workspaces.py`, and submit a tested PR. Do not edit mirrored application files directly. The earlier case-study pages remain available as historical versions.
 

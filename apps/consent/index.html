@@ -8,21 +8,68 @@
       name="description"
       content="Classify cookie names, test opt-in choices and export a WordPress policy."
     />
-    <link rel="stylesheet" href="../app.css" />
-    <script defer src="../runtime.js"></script>
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="runtime.js"></script>
     <script defer src="model.js"></script>
-    <script defer src="../app.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="lab.js"></script>
   </head>
-  <body style="--a: #ffbd75">
+  <body>
     <header>
-      <a href="https://vivekp088.github.io/apps/">❯_ &nbsp; Applications</a
-      ><span> / &nbsp; Consent Studio</span
-      ><a href="https://github.com/Vivekp088/cookie-consent-lab">Source ↗</a>
+      <a href="./" class="brand">Consent Studio</a><a href="#records">Inventory</a
+      ><a href="#files">Files</a><a href="#learn">Guide &amp; FAQ</a
+      ><a href="https://github.com/Vivekp088/cookie-consent-lab">GitHub ↗</a>
     </header>
     <main>
-      <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
+      <small>PRIVACY ENGINEERING / WORDPRESS</small>
       <h1>Consent Studio</h1>
-      <p id="desc">Classify cookie names, test opt-in choices and export a WordPress policy.</p>
+      <p>
+        Design a cookie inventory, try the visitor experience and compare what a feature does with
+        what the visitor allowed.
+      </p>
+      <div class="labgrid">
+        <section class="preview">
+          <div class="mocktop"><b>Harbor Journal</b><span>Visitor preview</span></div>
+          <div class="mock">
+            <small>WEEKEND EDITION</small>
+            <h2>A walk along the coast</h2>
+            <div class="land" aria-hidden="true"></div>
+            <div class="banner">
+              <h3>Choose what this page can use</h3>
+              <p>
+                Essential features stay on. Choose whether we can measure visits or personalize
+                marketing.
+              </p>
+              <label><input type="checkbox" id="analysis" /> Analytics</label>
+              <label><input type="checkbox" id="marketing" /> Marketing</label>
+              <div class="bar">
+                <button id="apply" class="cta">Save choices</button
+                ><button id="reject">Reject optional</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="live">
+          <small id="mode">PREVIEW</small>
+          <h2>Feature decisions</h2>
+          <p id="decision"></p>
+          <div id="features"></div>
+          <div class="bar">
+            <button id="review">Review next name</button
+            ><button id="auditReport">Download review</button>
+          </div>
+          <output id="actionStatus"></output>
+        </section>
+      </div>
+      <p class="explain">
+        This preview uses fictional names until you add inventory. It never reads cookie values or
+        loads tracking scripts. Save choices records a practice decision in your local workspace.
+      </p>
+
+      <h2 id="records">Cookie inventory</h2>
+      <div class="bar">
+        <button id="example">Open practice data</button><a href="#files">Import my own file ↓</a>
+      </div>
       <div id="stats"></div>
       <div class="layout">
         <aside>
@@ -42,7 +89,7 @@
             /><button id="export">Export CSV ↓</button><button id="print">Print</button>
           </div>
           <div id="chart"></div>
-          <div class="scroll">
+          <div class="scroll" tabindex="0" role="region" aria-label="Report table">
             <table>
               <thead></thead>
               <tbody></tbody>
@@ -54,21 +101,80 @@
           </div>
         </section>
       </div>
-      <details open>
-        <summary>Workspace &amp; file tools</summary>
+      <details open id="files">
+        <summary>Import, export &amp; backups</summary>
         <p id="guide"></p>
         <div class="bar">
           <button id="template">CSV template</button><button id="load">Import records</button
-          ><button id="example">Open practice data</button><button id="save">Save workspace ↓</button
-          ><button id="restore">Restore JSON</button><button id="reset">Clear workspace</button>
+          ><button id="save">Save workspace ↓</button><button id="restore">Restore JSON</button
+          ><button id="reset">Clear workspace</button>
         </div>
-        <input type="file" hidden id="file" />
+        <input type="file" hidden id="file" aria-label="Choose workspace or CSV file" />
         <p id="location"></p>
         <p>
-          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep a
-          JSON backup before clearing site data or changing devices. Times use UTC.
+          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep
+          a JSON backup before clearing site data or changing devices. Times use UTC.
         </p>
       </details>
+      <h2 id="learn">From inventory to integration</h2>
+      <div class="guide">
+        <details open>
+          <summary>01 · Classify the unknown entry</summary>
+          <p>
+            Open practice data, then choose Review next name. Verify the provider and intended
+            purpose first. In this exercise, assume legacy counts page views. Assign Analytics and
+            record your reason. Never enter cookie values or visitor identifiers.
+          </p>
+        </details>
+        <details open>
+          <summary>02 · Test withdrawal</summary>
+          <p>
+            Save Analytics alone. In Record observation, select view_count and record Active. Reject
+            optional features, then record an Active result again to reproduce a mismatch. Find it
+            in Evidence. The second observation needs investigation even if the current inventory
+            looks correct.
+          </p>
+        </details>
+        <details>
+          <summary>How do I use my inventory?</summary>
+          <p>
+            Start with the <a href="inventory.csv" download>sample inventory CSV</a>. Import appends
+            to existing records. Export your current workspace before resetting. Review all unknown
+            names and use WordPress policy to download the plugin’s name and purpose list.
+          </p>
+        </details>
+        <details>
+          <summary>How do I install it?</summary>
+          <p>
+            <a href="vp-cookie-preferences.zip" download>Download the plugin ZIP</a> and install it
+            on a WordPress 6.5+ staging site using PHP 8+. Activate VP Cookie Preferences. Under
+            Settings → Cookie preferences paste your policy. Integrate the
+            <a href="https://github.com/Vivekp088/cookie-consent-lab#installation-and-verification"
+              >decision API</a
+            >
+            before optional features run and on preference changes.
+          </p>
+        </details>
+        <details>
+          <summary>Does this block every tracker?</summary>
+          <p>
+            No. Only integrated features respect the plugin. Test on a staging site before and after
+            withdrawal. Verify network activity and storage separately. This exercise does not
+            certify legal compliance.
+          </p>
+        </details>
+        <details>
+          <summary>What is saved?</summary>
+          <p>
+            Names, notes and practice decisions remain in this browser profile until cleared.
+            Download review is a point-in-time test summary. Save workspace preserves the full
+            editable history.
+            <a href="https://github.com/Vivekp088/cookie-consent-lab/archive/refs/heads/main.zip"
+              >Download all project files</a
+            >.
+          </p>
+        </details>
+      </div>
     </main>
   </body>
 </html>

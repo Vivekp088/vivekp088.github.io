@@ -177,7 +177,7 @@ const { chromium } = require("playwright"),
         .readFileSync("sitemap.xml", "utf8")
         .matchAll(/<loc>https:\/\/vivekp088.github.io\/(.*?)<\/loc>/g),
     ].map((m) => m[1]);
-    assert.equal(urls.length, 32);
+    assert.equal(urls.length, 33);
     for (const url of urls) {
       await p.goto(base + url);
       await fits(url);
@@ -185,7 +185,7 @@ const { chromium } = require("playwright"),
     }
     assert.deepEqual(errors, []);
     console.log(
-      "Passed utilities, tabs, controls, labs, profile and all 32 pages.",
+      "Passed utilities, tabs, controls, labs, profile and all 33 pages.",
     );
   } finally {
     await b.close();

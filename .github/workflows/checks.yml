@@ -36,6 +36,8 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) node tests/pit.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
+          LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/consent/ node apps/consent/browser.cjs
+          LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/monitor/ node apps/monitor/browser.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
@@ -87,8 +89,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/power-bi-service-desk
-          ref: 8347ee4976361f0560df1ef031c9e5d6f055727d
+          ref: 4c8acdabac537caa850d6a05d685c9d53385847a
           path: .sources/bi
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/network-monitoring-replay
+          ref: 7b94309c4c224c87bc6ed3305b4efba2fd465ba4
+          path: .sources/monitor
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Vivekp088/cookie-consent-lab
+          ref: 78501b72d7cc7e7a046991759f0eb420d11f143c
+          path: .sources/consent
           persist-credentials: false
       - run: python tools/sync_workspaces.py --check
   workspace-browser-matrix:

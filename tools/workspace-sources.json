@@ -69,7 +69,7 @@
   {
     "slug": "bi",
     "repo": "power-bi-service-desk",
-    "sha": "8347ee4976361f0560df1ef031c9e5d6f055727d",
+    "sha": "4c8acdabac537caa850d6a05d685c9d53385847a",
     "dir": "site",
     "files": [
       "index.html",
@@ -83,8 +83,65 @@
       "datasets.js",
       "field.css",
       "pipeline.html",
-      "pipeline.js"
+      "pipeline.js",
+      "visuals.js",
+      "ocean.css",
+      "code.html",
+      "code.js",
+      "sandbox.html",
+      "execute.js",
+      "lib/skulpt-stdlib.js",
+      "lib/sql-wasm.wasm",
+      "lib/sql-wasm.js",
+      "lib/skulpt.min.js",
+      "lib/sql.js-LICENSE.txt",
+      "lib/skulpt-LICENSE.txt",
+      "files/ServiceDesk.twbx",
+      "files/warehouse.sqlite",
+      "files/tickets.csv",
+      "files/PowerBI.zip",
+      "files/03_resolution_model.ipynb",
+      "files/operations.xlsx",
+      "files/ServiceDesk.twb",
+      "files/tableau.csv"
     ],
     "test": "bi-site-smoke.cjs"
+  },
+  {
+    "slug": "monitor",
+    "repo": "network-monitoring-replay",
+    "sha": "7b94309c4c224c87bc6ed3305b4efba2fd465ba4",
+    "dir": "web",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "browser.cjs",
+      "fleet.csv",
+      "index.html",
+      "lab.js",
+      "model.js",
+      "runtime.js",
+      "test.cjs"
+    ]
+  },
+  {
+    "slug": "consent",
+    "repo": "cookie-consent-lab",
+    "sha": "78501b72d7cc7e7a046991759f0eb420d11f143c",
+    "dir": "web",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "browser.cjs",
+      "index.html",
+      "inventory.csv",
+      "lab.js",
+      "model.js",
+      "runtime.js",
+      "test.cjs",
+      "vp-cookie-preferences.zip"
+    ]
   }
 ]
