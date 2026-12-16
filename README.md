@@ -20,6 +20,10 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 [Contact](https://vivekp088.github.io/#contact) · [Interactive command guide](https://vivekp088.github.io/#guide)
 
+## Terminal shortcuts
+
+Type `scene f1` for the sunset straight or `summit` for the observatory. `lights` starts a reaction test. `atlas` opens the season globe. Use `launch` to see direct app shortcuts such as `launch inventory` and `launch soc`.
+
 ## Practice datasets
 
 [Security evidence library](work/soc/datasets.html) · [Endpoint practice tickets and fleet data](work/tools/datasets.html) · [Analytics CSV library](work/bi/datasets.html). Each library provides downloadable teaching files, direct loading and a bring-your-own-data workflow. Public sources are identified separately from synthetic examples.
@@ -30,13 +34,13 @@ Technology marks from [Simple Icons](https://simpleicons.org/). Trademarks belon
 
 | Project | Practical workflow |
 | --- | --- |
-| [F1 Race Intelligence](https://vivekp088.github.io/f1-race-intelligence/) | Explore historical races and driver performance |
+| [F1 Race Intelligence](https://vivekp088.github.io/f1-race-intelligence/) | [Tour the globe](https://vivekp088.github.io/f1-race-intelligence/#atlas), inspect sector guides and [replay a lap](https://vivekp088.github.io/f1-race-intelligence/replay.html) |
 | [SOC detection and response](work/soc/) | Triage events and review [Rutgers incident reporting](work/rutgers/) |
 | [IT automation and service desk](work/tools/) | Complete [onboarding](apps/onboarding/) and import staff into [Shift Desk](apps/desk/) |
 | [Network infrastructure and monitoring](work/network/) | Replay an incident in [Latency Watch](apps/monitor/) and draft a Shift Desk ticket |
 | [Service desk data lab](work/bi/) | Compare SQL and Python results with native BI files |
 | [Consent Studio](apps/consent/) | Test withdrawal and export a WordPress policy |
-| [Laboratory Sample Tracking & Validation](apps/samples/) | Check fictional records, transfer to SQLite and explore the separate [lot ledger](apps/inventory/) |
+| [Laboratory Sample Tracking & Validation](apps/samples/) | Check fictional records, transfer to SQLite and explore the [warehouse label station](apps/inventory/) for assigning and scanning Code 128 barcodes |
 | [Infrastructure assurance](apps/assurance/) | Verify a recovered workspace against its SHA-256 manifest |
 
 The [source manifest](tools/workspace-sources.json) pins each published workspace to an exact tested commit. The CI drift check compares the deployed files and smoke tests with those source commits. To update a release, check out the pinned source repos under `.sources/<slug>`, run `python tools/sync_workspaces.py`, and submit a tested PR. Do not edit mirrored application files directly. The earlier case-study pages remain available as historical versions.

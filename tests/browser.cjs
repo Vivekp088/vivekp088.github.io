@@ -187,6 +187,14 @@ const { chromium } = require("playwright"),
     await p.click('[data-page="sla"]');
     await p.press("#factor", "ArrowRight");
     assert.match(await p.innerText("#whatif"), /1\.25× targets: 91\.9%/);
+    for (const slug of ["inventory","monitor","consent","desk","samples","assurance","onboarding"]) {
+      await p.goto(base + "work/" + slug + "/");
+      const launch = p.locator("a.cta").first();
+      assert.equal(await launch.getAttribute("href"), "/apps/" + slug + "/");
+      assert((await p.request.get(base + "apps/" + slug + "/")).ok());
+    }
+    await p.goto(base + "work/race/");
+    assert.equal(await p.locator('a[href="/f1-race-intelligence/#atlas"]').count(), 1);
     await p.goto(base + "profile/");
     await p.getByRole("button", { name: "Security" }).click();
     assert.match(await p.innerText(".focus:visible"), /detection lab/);
