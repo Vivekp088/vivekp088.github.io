@@ -211,3 +211,9 @@ body[data-world="hacker"] #viewBar {background:#031513;border:1px solid #357860}
   body[data-world="hacker"] #viewBar{display:grid;grid-template-columns:1fr 1fr;bottom:max(6px,env(safe-area-inset-bottom))}
   body[data-world="hacker"] #viewBar[hidden]{display:none}
 }
+.startLights,.trackshelf{display:flex;flex-wrap:wrap;gap:10px;margin-block:16px}
+.startLights i{width:min(10vw,52px);aspect-ratio:1;border-radius:50%;background:#28252a;border:2px solid #555}
+.startLights .lit{background:#ff2116;box-shadow:0 0 18px #ff201888}
+.trackshelf a{font:600 14px/1.4 monospace;color:var(--tone,#ffac72);padding:10px 13px;border:1px solid #ffffff38;background:#11131d;border-radius:6px}
+.trackshelf a:hover{border-color:currentColor}
+@media(max-width:520px){.worldGrid{grid-template-columns:1fr}}

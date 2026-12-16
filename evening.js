@@ -1,6 +1,8 @@
 "use strict";
 const worldNames = {
   classic: "Classic",
+  paddock: "F1 · Sunset straight",
+  summit: "Summit observatory",
   matrix: "Digital rain",
   aquarium: "ASCII aquarium",
   hacker: "Signal room",
@@ -8,7 +10,7 @@ const worldNames = {
   winter: "Alpine winter",
   aurora: "Northern lights",
 };
-const tones = ["#ffac72", "#70ff97", "#5ae5ff", "#71f9b6", "#ffbb80", "#b3defe", "#95edd8"];
+const tones = ["#ffac72", "#ff8276", "#d2c5ff", "#70ff97", "#5ae5ff", "#71f9b6", "#ffbb80", "#b3defe", "#95edd8"];
 const sky = one("#skyline"),
   paintSky = sky.getContext("2d", { alpha: false });
 const toolsSky = el("div");
@@ -38,13 +40,15 @@ function chooseWorld() {
       el(
         "small",
         [
-          "Restore project artwork",
-          "Falling green glyphs",
-          "Shoals, bubbles and kelp",
-          "Fictional instruments only",
-          "Rain on the window",
-          "Snowfall over a cabin",
-          "Moving ribbons of light",
+          "Restore the original artwork for each project.",
+          "Watch three open-wheel cars race past floodlights and a chequered line. Type paddock.",
+          "Follow a telescope across a mountain sky and look for shooting stars. Type summit.",
+          "Green symbols fall in columns behind the terminal. Type matrix.",
+          "Fish swim between strands of kelp and trails of bubbles. Type aquarium.",
+          "Type to send a pulse through the simulated radar. Type hacker.",
+          "Watch rain streak down a warm café window. Type coffee.",
+          "Snow drifts across a cabin in the mountains. Type winter.",
+          "Bands of green light move across the night sky. Type aurora.",
         ][i],
       ),
     );
@@ -221,6 +225,54 @@ function drawWorld() {
         1.6 + sin(t * 2 + i),
         "#83ffd6",
       );
+  }
+  if (world === "paddock" || world === "summit") {
+    const racing=world==="paddock",u=Math.max(1,Math.floor(Math.min(w/240,h/142)));
+    const W=Math.ceil(w/u),H=Math.ceil(h/u),y=Math.floor(H*.58);
+    grad(...(racing?["#090922","#503568","#fa8061","#1b1231"]:["#050922","#222a58","#9b7198","#1f2038"]));
+    g.save();g.scale(u,u);
+    for(let i=0;i<165;i++)rect(Math.floor(seed(i)*W),Math.floor(seed(i+300)*y),1,1,sin(i+t)>.4?"#fff":"#ffffff60");
+    const mx=Math.floor(W*.76),my=Math.floor(y*.45);
+    circle(mx,my,17,"#ffdfae");
+    if(racing)for(let j=0;j<6;j++)rect(mx-18,my+j*3,36,1,"#b76562");
+    for(let l=0;l<3;l++){
+      for(let x=0;x<=W;x+=2){
+        const z=y-Math.floor(10+12*sin(x*.038+l*3)+5*sin(x*.13)+seed(x)*3)+l*10;
+        rect(x,z,2,H,["#463058","#322346","#16152e"][l]);
+      }
+    }
+    if(!racing){
+      const x=Math.floor(W*.35),z=y+12;
+      rect(x-19,z-12,38,28,"#7b6683");circle(x,z-13,19,"#c1b3c3");
+      rect(x-20,z-14,40,6,"#35344c");rect(x-14,z,7,5,"#ffc36b");
+      g.save();g.translate(x,z-17);g.rotate(-.65+sin(t*.3)*.25);rect(0,-4,35,8,"#cbcde1");rect(30,-6,6,12,"#414572");g.restore();
+      const streak=(t%6)*.9;
+      if(streak<1)for(let j=0;j<18;j++)rect(Math.floor(W*.62-78*streak+j),Math.floor(6+43*streak-j*.55),1,1,j<4?"white":"#fbcdaa88");
+      for(let i=0;i<W;i+=5){
+        const top=H*.81+sin(i*.045)*9;
+        poly([[i-9,H],[i,top-seed(i)*17],[i+9,H]],"#090f22")
+      }
+    }else{
+      for(let i=0;i<W;i+=13){
+        const top=y-Math.floor(seed(i)*y*.42);
+        rect(i,top,12,H,"#201933");
+        for(let a=top+3;a<y;a+=4)for(let b=1;b<11;b+=4)if(seed(a+b+i)>.49)rect(i+b,a,2,2,"#ffb576")
+      }
+      for(let i=9;i<W;i+=58){
+        rect(i,y-37,1,44,"#100f20");rect(i-6,y-37,13,3,"#fffbcb");
+        poly([[i-6,y-34],[i+7,y-34],[i+24,y],[i-22,y]],"#fff7bd20")
+      }
+      rect(0,y,W,7,"#f64331");rect(0,y+7,W,H,"#292738");
+      for(let i=0;i<W;i+=20){rect(i,y,10,7,"white");rect(i,y+22,9,1,"#9393a3")}
+      for(let a=0;a<3;a++)for(let b=0;b<Math.ceil((H-y)/3);b++)rect(mx+a*3,y+7+b*3,3,3,(a+b)%2?"#eee":"#0d0e14");
+      for(const [i,c] of ["#1dbbd1","#ffbc27","#ff3024"].entries()){
+        const z=y+14+i*Math.floor((H-y-19)/3),x=Math.floor(((t*.24+i*.32)%1)*(W+70))-40;
+        rect(x-25,z,56,2,c+"4a");rect(x,z-6,4,8,c);rect(x-1,z-7,7,2,c);rect(x,z,36,3,c);rect(x+7,z-3,14,4,c);rect(x+14,z-5,6,3,"white");rect(x+31,z+1,6,2,"white");
+        for(const a of [6,27]){circle(x+a,z+1,4,"#070711");circle(x+a,z+1,1,"#888")}
+      }
+      rect(0,H-6,W,6,"#161425")
+    }
+    g.restore();return;
   }
   if (world === "matrix") {
     rect(0, 0, w, h, "#010d09");

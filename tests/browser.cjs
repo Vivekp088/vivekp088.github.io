@@ -84,7 +84,16 @@ const { chromium } = require("playwright"),
       await p.keyboard.press("ArrowLeft");
       await close();
     }
+    await cmd("scene f1");
+    assert.equal(await p.getAttribute("body", "data-world"), "paddock");
+    await cmd("lights");
+    await p.click("#inside button");
+    await p.click("#inside button");
+    assert.match(await p.innerText("#inside"), /Jump start/);
+    await close();
     for (const world of [
+      "paddock",
+      "summit",
       "matrix",
       "aquarium",
       "hacker",

@@ -29,7 +29,7 @@
       }
     </script>
     <script src="scenes.js?v=evening1" defer></script>
-    <script src="lab.js?v=eight" defer></script>
+    <script src="lab.js?v=grid1" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs?pit"></script>
     <link rel="canonical" href="https://vivekp088.github.io/" />
@@ -41,9 +41,9 @@
     <meta property="og:image" content="https://vivekp088.github.io/social.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="studio.css?v=evening1" />
-    <script defer src="studio.js?v=eight"></script>
+    <script defer src="studio.js?v=grid1"></script>
     <script defer src="play.js?v=evening1"></script>
-  <link rel="stylesheet" href="evening.css?room"><script defer src="evening.js?room"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script></head>
+  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?grid1"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#work" class="skip">Skip to projects</a>
@@ -178,7 +178,7 @@
               </select></label
             >
             <div class="list">
-              <a href="#race"><small>01</small><div>F1 Race Intelligence<em>Python · Racing analytics</em></div></a>
+              <a href="#race"><small>01</small><div>F1 Race Intelligence<em>Canvas · Web Workers · OpenF1</em></div></a>
               <a href="#soc"><small>02</small><div>SOC detection &amp; response<em>Sysmon · Wazuh · Triage</em></div></a>
               <a href="#tools"><small>03</small><div>IT automation &amp; service desk<em>PowerShell · Onboarding · Tickets</em></div></a>
               <a href="#network"><small>04</small><div>Network infrastructure &amp; monitoring<em>Routing · PCAP · Latency</em></div></a>
@@ -195,7 +195,7 @@
                 <div>
                   <small>01 / 08</small>
                   <h3>F1 Race Intelligence</h3>
-                  <em>Python · Racing analytics</em><a class="launchLab" href="f1-race-intelligence/replay.html">Replay a lap ↗</a>
+                  <em>Canvas · Web Workers · OpenF1</em><a class="launchLab" href="f1-race-intelligence/replay.html">Replay a lap ↗</a> <a class="launchLab" href="f1-race-intelligence/#atlas">Tour the globe ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -687,7 +687,7 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 <div>
                   <small>04 / 08 · MODULE</small>
                   <h3>Network monitoring</h3>
-                  <em>Python · SNMP · Flask</em><a class="launchLab" href="apps/monitor/">Launch app ↗</a>
+                  <em>Python · SNMP · Flask</em><a class="launchLab" href="apps/monitor/">Replay latency ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -743,7 +743,7 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 <div>
                   <small>06 / 08</small>
                   <h3>Consent Studio</h3>
-                  <em>WordPress · PHP · JavaScript</em><a class="launchLab" href="apps/consent/">Launch app ↗</a>
+                  <em>WordPress · PHP · JavaScript</em><a class="launchLab" href="apps/consent/">Inspect requests ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -796,7 +796,7 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 <div>
                   <small>07 / 08</small>
                   <h3>Laboratory Sample Tracking &amp; Validation</h3>
-                  <em>Python · SQLite · 2026 · 16 core tests</em><a class="launchLab" href="apps/samples/">Launch app ↗</a>
+                  <em>Python · SQLite · 2026 · 16 core tests</em><a class="launchLab" href="apps/samples/">Validate a batch ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -855,7 +855,7 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 <div>
                   <small>03 / 08 · MODULE</small>
                   <h3>IT support &amp; onboarding</h3>
-                  <em>Python · SQLite · 15 core tests</em><a class="launchLab" href="apps/onboarding/">Launch app ↗</a>
+                  <em>Python · SQLite · 15 core tests</em><a class="launchLab" href="apps/onboarding/">Set up an employee ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -910,7 +910,7 @@ for event in events:
                 <div>
                   <small>03 / 08 · MODULE</small>
                   <h3>Shift desk</h3>
-                  <em>Flask · IT operations</em><a class="launchLab" href="apps/desk/">Launch app ↗</a>
+                  <em>Flask · IT operations</em><a class="launchLab" href="apps/desk/">Manage the shift ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -961,7 +961,7 @@ WHERE person = ? AND closed IS NULL</code></pre>
                 <div>
                   <small>07 / 08 · MODULE</small>
                   <h3>Inventory intelligence</h3>
-                  <em>SQLite · Lot allocation</em><a class="launchLab" href="apps/inventory/">Launch app ↗</a>
+                  <em>SQLite · Lot allocation</em><a class="launchLab" href="apps/inventory/">Assign a barcode ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -1014,7 +1014,7 @@ ORDER BY expires, lot</code></pre>
                 <div>
                   <small>08 / 08</small>
                   <h3>Infrastructure assurance</h3>
-                  <em>PowerShell · Terraform · Python</em><a class="launchLab" href="apps/assurance/">Launch app ↗</a>
+                  <em>PowerShell · Terraform · Python</em><a class="launchLab" href="apps/assurance/">Compare files ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -1062,6 +1062,9 @@ added = after.keys() - before.keys()</code></pre>
           <h2><span>~/</span>labs</h2>
           <small>08 interactive exercises</small>
         </div>
+        <nav class="trackshelf" aria-label="Extended labs">
+          <a href="work/soc/case.html">Collect evidence</a><a href="work/tools/inbox.html">Resolve a ticket</a><a href="work/network/path.html">Trace a packet</a><a href="work/bi/review.html">Audit a service target</a><a href="apps/inventory/">Warehouse ERP</a><a href="work/rutgers/">Rutgers case study</a>
+        </nav>
         <div class="bench">
           <div>
             <small>Practice with synthetic data</small>
