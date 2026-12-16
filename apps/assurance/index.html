@@ -14,7 +14,7 @@
     <script defer src="model.js"></script>
     <script defer src="app.js"></script>
     <script defer src="workspace.js"></script>
-  </head>
+  <link rel="stylesheet" href="surface.css"><script defer src="surface.js"></script></head>
   <body class="assurance">
     <header>
       <a href="./">Restore Check</a><a href="#records">Records</a><a href="#files">Files</a
@@ -57,7 +57,7 @@
         <small>03 / EXCEPTIONS</small>
         <h2 id="verdict"></h2>
         <p id="advice"></p>
-        <div class="bar" id="filter"></div>
+        <div class="bar" id="filter"></div><div id="compare"></div><output id="hashNote"></output><button id="cancel" hidden>Cancel verification</button>
         <ul id="diff"></ul>
         <button id="exceptionReport">Download comparison ↓</button><output id="message"></output>
       </section>

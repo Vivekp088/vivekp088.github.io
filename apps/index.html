@@ -5,184 +5,250 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Applications · Vivek Patel</title>
     <link rel="stylesheet" href="app.css" />
-    <style>
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-        gap: 18px;
-        margin: 36px 0 72px;
-      }
-      article {
-        background: linear-gradient(140deg, color-mix(in srgb, var(--a) 7%, #101724), #0d1522);
-        border: 1px solid #28374b;
-        padding: 26px;
-        border-radius: 16px;
-        display: flex;
-        flex-direction: column;
-      }
-      article:hover {
-        border-color: var(--a);
-      }
-      h2 {
-        margin: 20px 0 12px;
-        line-height: 1.16;
-        letter-spacing: -0.04em;
-        font-size: clamp(22px,1.8vw,28px);
-      }
-      h2 a {
-        color: white;
-      }
-      nav {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: auto;
-        padding-top: 18px;
-        font: 600 14px monospace;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      nav a:last-child {
-        color: #bcc9dc;
-      }
-
-      .related {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        font-size: 15px;
-      }
-      .grid article {
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-      @media (min-width: 1280px) {
-        .grid {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="directory.css" />
+    <script defer src="/scenes.js"></script>
+    <script defer src="directory.js"></script>
   </head>
   <body>
-    <header><a href="/">❮_ &nbsp; Vivek Patel</a><a href="/#work">Case studies</a></header>
+    <header>
+      <a href="/">❯_ vivek@patel</a><a href="/#work">Case studies</a
+      ><a href="/profile/">Profile</a>
+    </header>
     <main>
-      <small>~/work &nbsp; / &nbsp; 8 PROJECTS</small>
+      <small>~/projects &nbsp; / &nbsp; 08 APPLICATIONS</small>
       <h1>Choose a project.</h1>
-      <p>
-        Investigate an alert, trace a network fault or run a shift. Each tool opens in your browser. Use
-        fictional or sanitized records and save your work before switching devices.
-      </p>
-      <div class="grid">
-        <article style="--a: #ff8979">
-          <small>01 / Python · Racing analytics</small>
-          <h2><a href="/f1-race-intelligence/">F1 Race Intelligence</a></h2>
-          <p>Open a historical race, compare lap times and explore strategy in the browser.</p>
-          <div class="related"></div>
-          <nav>
-            <a href="/f1-race-intelligence/">Launch</a
-            ><a href="/f1-race-intelligence/app/">Workspace</a
-            ><a href="https://github.com/Vivekp088/f1-race-intelligence">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #69e5bc">
-          <small>02 / Sysmon · Wazuh · Triage</small>
-          <h2><a href="/work/soc/">SOC detection &amp; response</a></h2>
-          <p>
-            Investigate alerts and document a response. Practice incident review using the Rutgers
-            case study.
-          </p>
-          <div class="related"><a href="/#rutgers">Rutgers incident review</a></div>
-          <nav>
-            <a href="/work/soc/">Launch</a><a href="/work/soc/guide.html">Guide</a
-            ><a href="https://github.com/Vivekp088/soc-detection-lab">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #90bdff">
-          <small>03 / PowerShell · Onboarding · Tickets</small>
-          <h2><a href="/work/tools/">IT automation &amp; service desk</a></h2>
-          <p>
-            Diagnose an endpoint, complete six onboarding checks and import cleared staff into Shift
-            Desk.
-          </p>
-          <div class="related">
-            <a href="/apps/onboarding/">Onboarding</a><a href="/apps/desk/">Shift Desk</a
-            ><a href="/#access">Access review</a>
-          </div>
-          <nav>
-            <a href="/work/tools/">Launch</a><a href="/work/tools/guide.html">Guide</a
-            ><a href="https://github.com/Vivekp088/it-automation-toolkit">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #6fe1ff">
-          <small>04 / Routing · PCAP · Latency</small>
-          <h2><a href="/work/network/">Network infrastructure &amp; monitoring</a></h2>
-          <p>
-            Trace a packet, replay a latency incident and bring the shift brief into a support
-            ticket.
-          </p>
-          <div class="related">
-            <a href="/apps/monitor/">Network monitoring</a
-            ><a href="/#reliability">Uptime calculator</a><a href="/apps/desk/">Shift Desk</a>
-          </div>
-          <nav>
-            <a href="/work/network/">Launch</a><a href="/work/network/guide.html">Guide</a
-            ><a href="https://github.com/Vivekp088/network-infrastructure-lab">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #ffca63">
-          <small>05 / SQL · Python · Power BI</small>
-          <h2><a href="/work/bi/">Service desk data lab</a></h2>
-          <p>
-            Query 600 tickets in SQL and Python. Compare the charts with the Power BI and Tableau
-            files.
-          </p>
-          <div class="related"><a href="/work/bi/code.html">Run SQL &amp; Python</a></div>
-          <nav>
-            <a href="/work/bi/">Launch</a><a href="/work/bi/guide.html">Guide</a
-            ><a href="https://github.com/Vivekp088/power-bi-service-desk">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #ffbd75">
-          <small>06 / WordPress · Privacy</small>
-          <h2><a href="/apps/consent/">Consent Studio</a></h2>
-          <p>
-            Test preference changes and compare the observed behavior with your WordPress policy.
-          </p>
-          <div class="related"></div>
-          <nav>
-            <a href="/apps/consent/">Launch</a><a href="/apps/consent/#learn">Guide</a
-            ><a href="https://github.com/Vivekp088/cookie-consent-lab">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #79e6db">
-          <small>07 / Python · SQLite · 2026</small>
-          <h2><a href="/apps/samples/">Laboratory Sample Tracking &amp; Validation</a></h2>
-          <p>
-            Check a batch, trace missing paperwork and import a verified history into SQLite.
-            Explore stock records in Lot Ledger.
-          </p>
-          <div class="related"><a href="/apps/inventory/">Lot Ledger</a></div>
-          <nav>
-            <a href="/apps/samples/">Launch</a><a href="/apps/samples/#help">Guide</a
-            ><a href="https://github.com/Vivekp088/laboratory-sample-validation">Source</a>
-          </nav>
-        </article>
-        <article style="--a: #ffa8c9">
-          <small>08 / SHA-256 · PowerShell · Terraform</small>
-          <h2><a href="/apps/assurance/">Infrastructure assurance</a></h2>
-          <p>
-            Compare files against a trusted baseline and investigate changes to a saved register or
-            handoff.
-          </p>
-          <div class="related"><a href="/apps/samples/">Sample register</a></div>
-          <nav>
-            <a href="/apps/assurance/">Launch</a><a href="/apps/assurance/#help">Guide</a
-            ><a href="https://github.com/Vivekp088/infrastructure-assurance">Source</a>
-          </nav>
-        </article>
+      <div class="desk">
+        <div id="switcher" aria-label="Project shortcuts"></div>
+        <div id="screens">
+          <article style="--a: #ff8979">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="race"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>01 / Canvas · SVG · OpenF1</small>
+              <h2>
+                <a href="/f1-race-intelligence/replay.html"
+                  >F1 Race Intelligence</a
+                >
+              </h2>
+              <p>
+                Compare two drivers on one lap. Scrub through speed, brake and
+                throttle readings on a synchronized clock.
+              </p>
+              <div class="related">
+                <a href="/f1-race-intelligence/">Race calendar</a>
+              </div>
+              <nav>
+                <a class="open" href="/f1-race-intelligence/replay.html"
+                  >Replay a lap ↗</a
+                ><a href="/f1-race-intelligence/app/">Workspace</a
+                ><a href="https://github.com/Vivekp088/f1-race-intelligence"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #69e5bc">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="soc"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>02 / React · TypeScript · Wazuh</small>
+              <h2><a href="/work/soc/case.html">SOC Detection</a></h2>
+              <p>
+                Reconstruct a suspicious sign-in, pin the evidence and write a
+                handoff for the next analyst.
+              </p>
+              <div class="related">
+                <a href="/work/rutgers/">Rutgers incident review</a>
+              </div>
+              <nav>
+                <a class="open" href="/work/soc/case.html"
+                  >Investigate a sign-in ↗</a
+                ><a href="/work/soc/guide.html">Guide</a
+                ><a href="https://github.com/Vivekp088/soc-detection-lab"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #90bdff">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="tools"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>03 / Vue · PowerShell</small>
+              <h2><a href="/work/tools/inbox.html">IT Automation</a></h2>
+              <p>
+                Talk to a simulated employee. Compare endpoint checks and verify
+                a fix before closing the ticket.
+              </p>
+              <div class="related">
+                <a href="/apps/onboarding/">Onboarding</a
+                ><a href="/apps/desk/">Shift Desk</a
+                ><a href="/#access">Access review</a>
+              </div>
+              <nav>
+                <a class="open" href="/work/tools/inbox.html"
+                  >Take a support ticket ↗</a
+                ><a href="/work/tools/guide.html">Guide</a
+                ><a href="https://github.com/Vivekp088/it-automation-toolkit"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #6fe1ff">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="network"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>04 / D3 · SVG · PCAP</small>
+              <h2>
+                <a href="/work/network/path.html">Network Infrastructure</a>
+              </h2>
+              <p>
+                Move devices on a network map. Follow a packet to the point
+                where a link or service fails.
+              </p>
+              <div class="related">
+                <a href="/apps/monitor/">Latency Watch</a
+                ><a href="/#reliability">Uptime calculator</a
+                ><a href="/apps/desk/">Shift Desk</a>
+              </div>
+              <nav>
+                <a class="open" href="/work/network/path.html"
+                  >Trace a request ↗</a
+                ><a href="/work/network/guide.html">Guide</a
+                ><a
+                  href="https://github.com/Vivekp088/network-infrastructure-lab"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #ffca63">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="bi"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>05 / SQL · Python · Power BI</small>
+              <h2><a href="/work/bi/review.html">Service Desk Data Lab</a></h2>
+              <p>
+                Find the queue behind a missed target. Drill into 600 practice
+                tickets and verify your findings in SQL.
+              </p>
+              <div class="related">
+                <a href="/work/bi/code.html">Run SQL &amp; Python</a>
+              </div>
+              <nav>
+                <a class="open" href="/work/bi/review.html"
+                  >Inspect missed targets ↗</a
+                ><a href="/work/bi/guide.html">Guide</a
+                ><a href="https://github.com/Vivekp088/power-bi-service-desk"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #ffbd75">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="consent"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>06 / Web Components · WordPress</small>
+              <h2><a href="/apps/consent/">Consent Studio</a></h2>
+              <p>
+                Try a magazine’s privacy controls. See how simulated requests
+                change when you withdraw permission.
+              </p>
+              <div class="related"></div>
+              <nav>
+                <a class="open" href="/apps/consent/">Test visitor choices ↗</a
+                ><a href="/apps/consent/#learn">Guide</a
+                ><a href="https://github.com/Vivekp088/cookie-consent-lab"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #79e6db">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="samples"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>07 / AG Grid · SQLite · Python</small>
+              <h2><a href="/apps/samples/">Laboratory Validation</a></h2>
+              <p>
+                Edit sample records in a grid. Resolve duplicate IDs and date
+                errors, then export a traceable history.
+              </p>
+              <div class="related">
+                <a href="/apps/inventory/">Warehouse ERP</a>
+              </div>
+              <nav>
+                <a class="open" href="/apps/samples/">Review a batch ↗</a
+                ><a href="/apps/samples/#help">Guide</a
+                ><a
+                  href="https://github.com/Vivekp088/laboratory-sample-validation"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+          <article style="--a: #ffa8c9">
+            <canvas
+              width="420"
+              height="200"
+              data-kind="assurance"
+              aria-hidden="true"
+            ></canvas>
+            <div class="info">
+              <small>08 / Web Crypto · Workers</small>
+              <h2><a href="/apps/assurance/">Infrastructure Assurance</a></h2>
+              <p>
+                Compare original and recovered files locally. Review missing
+                paths and changed SHA-256 digests.
+              </p>
+              <div class="related">
+                <a href="/apps/samples/">Sample register</a>
+              </div>
+              <nav>
+                <a class="open" href="/apps/assurance/">Verify files ↗</a
+                ><a href="/apps/assurance/#help">Guide</a
+                ><a href="https://github.com/Vivekp088/infrastructure-assurance"
+                  >Source</a
+                >
+              </nav>
+            </div>
+          </article>
+        </div>
       </div>
+      <footer>
+        <span>Use fictional or sanitized records only.</span
+        ><a href="/">Return to terminal ↵</a>
+      </footer>
     </main>
   </body>
 </html>

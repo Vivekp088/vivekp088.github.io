@@ -1,0 +1,35 @@
+body.onboarding {
+  --a: #cac6ff;
+  --panel: #282642;
+  --control: #393659;
+  --line: #555473;
+  background: #17162b;
+}
+#wizard {
+  padding: clamp(16px, 3vw, 40px);
+  border-radius: 22px;
+  background: #f3f0ff;
+  color: #241f48;
+  margin-bottom: 22px;
+}
+#wizard :is(p, small, label, output) {
+  color: #443f69;
+}
+#wizard h2 {
+  font-size: 28px;
+}
+#wizard button {
+  background: #4b3da8;
+  color: white;
+}
+#wizard input {
+  background: white;
+  color: #241f48;
+  width: 100%;
+}
+#wizard progress {
+  accent-color: #4b3da8;
+}
+#wizard [hidden] {
+  display: none;
+}

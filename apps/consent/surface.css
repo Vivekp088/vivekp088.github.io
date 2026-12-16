@@ -1,0 +1,52 @@
+body {
+  background: #faf4e8;
+}
+main > h1,
+main > small,
+main > p:first-of-type {
+  display: none;
+}
+main .labgrid {
+  gap: 0;
+}
+main .labgrid section {
+  border-radius: 0;
+  border: none;
+  padding: clamp(14px, 3vw, 36px);
+}
+main .live {
+  background: #133d35;
+  color: white;
+}
+main .live :is(p, small, label) {
+  color: #dbf3ed;
+}
+main .mocktop b,
+main .mock h2 {
+  font: 700 clamp(23px, 3vw, 39px) Georgia;
+}
+main .land {
+  height: 150px;
+  background:
+    radial-gradient(circle at 70% 24%, #ffc674 0 8%, transparent 8.2%),
+    linear-gradient(20deg, #1e503e 30%, transparent 30.2%),
+    linear-gradient(
+      155deg,
+      transparent 60%,
+      #599980 60.2% 72%,
+      transparent 72.3%
+    ),
+    linear-gradient(#ceece8 60%, #2f8a81 60%);
+}
+request-log {
+  display: block;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #76958d;
+  padding-bottom: 20px;
+}
+request-log pre {
+  white-space: pre-wrap;
+  max-height: 155px;
+  overflow: auto;
+  color: #d3ffed;
+}

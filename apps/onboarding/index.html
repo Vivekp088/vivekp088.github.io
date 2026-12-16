@@ -14,7 +14,7 @@
     <script defer src="model.js"></script>
     <script defer src="app.js"></script>
     <script defer src="workspace.js"></script>
-  </head>
+  <link rel="stylesheet" href="surface.css"><script defer src="surface.js"></script></head>
   <body class="onboarding">
     <header>
       <a href="./">IT onboarding</a><a href="#records">Records</a><a href="#files">Files</a
@@ -23,7 +23,7 @@
     </header>
     <main>
       <small>SERVICE DESK &nbsp; / &nbsp; SHIFT HANDOFF</small>
-      <h1>IT onboarding</h1>
+      <h1>IT onboarding</h1><section id="wizard"><small>Setup assistant</small><h2 id="stepTitle"></h2><p id="stepHelp"></p><progress max="6" id="progress" aria-label="Passed"></progress><form id="decisionForm"><label>Technician<input id="tech" required></label><label>Evidence<input id="proof" required></label><div class="bar"><button value="pass">Pass & continue</button><button value="fail">Flag blocker</button></div></form><button id="startNew">Start a request</button><output id="wizStatus"></output></section>
       <p>
         Work through a new starter’s six checks. Document what failed and give the next technician a
         usable handoff.

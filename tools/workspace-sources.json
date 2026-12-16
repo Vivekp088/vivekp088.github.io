@@ -2,7 +2,7 @@
   {
     "slug": "soc",
     "repo": "soc-detection-lab",
-    "sha": "451e71ba6d78a8fe04fe6ee827179de35a362855",
+    "sha": "192b58d71885469368c77cc3973f85b0aee2ae94",
     "dir": "site",
     "files": [
       "index.html",
@@ -18,14 +18,18 @@
       "workspace.html",
       "field.css",
       "shift.html",
-      "shift.js"
+      "shift.js",
+      "case.html",
+      "case.tsx",
+      "case.js",
+      "react-licenses.txt"
     ],
     "test": "soc-site-smoke.cjs"
   },
   {
     "slug": "tools",
     "repo": "it-automation-toolkit",
-    "sha": "6dc200138b6c48c69e700f4f1f1cb59f68a51814",
+    "sha": "6a9ff4f7fc457c3fda4b22902c209d309fc00674",
     "dir": "site",
     "files": [
       "index.html",
@@ -42,14 +46,18 @@
       "workspace.html",
       "field.css",
       "queue.html",
-      "queue.js"
+      "queue.js",
+      "inbox.html",
+      "inbox.js",
+      "inbox.bundle.js",
+      "vue-license.txt"
     ],
     "test": "endpoint-site-smoke.cjs"
   },
   {
     "slug": "network",
     "repo": "network-infrastructure-lab",
-    "sha": "714787232cc099f91eac144de5d030fd96116959",
+    "sha": "8081ad8328d139a3f592308675ef50cfe9f82ddc",
     "dir": "studio",
     "files": [
       "index.html",
@@ -62,14 +70,18 @@
       "field.css",
       "wire.html",
       "wire.js",
-      "frames.js"
+      "frames.js",
+      "path.html",
+      "path.js",
+      "path.bundle.js",
+      "d3-license.txt"
     ],
     "test": "network-site-smoke.cjs"
   },
   {
     "slug": "bi",
     "repo": "power-bi-service-desk",
-    "sha": "4c8acdabac537caa850d6a05d685c9d53385847a",
+    "sha": "3d58450644b7fd27e8feb97d652ec6b5a6314f9f",
     "dir": "site",
     "files": [
       "index.html",
@@ -103,14 +115,19 @@
       "files/03_resolution_model.ipynb",
       "files/operations.xlsx",
       "files/ServiceDesk.twb",
-      "files/tableau.csv"
+      "files/tableau.csv",
+      "review.html",
+      "review.js",
+      "duck-entry.js",
+      "duck-client.js",
+      "arrow-license.txt"
     ],
     "test": "bi-site-smoke.cjs"
   },
   {
     "slug": "monitor",
     "repo": "network-monitoring-replay",
-    "sha": "328cdb00f3e1c881b264133ea5bb489d8901dc72",
+    "sha": "bcc66f8a05ed42d0643ba7fcf07fbf2077b15b9e",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -122,13 +139,15 @@
       "lab.js",
       "model.js",
       "runtime.js",
-      "test.cjs"
+      "test.cjs",
+      "surface.js",
+      "surface.css"
     ]
   },
   {
     "slug": "consent",
     "repo": "cookie-consent-lab",
-    "sha": "78501b72d7cc7e7a046991759f0eb420d11f143c",
+    "sha": "6e914d4bf3f271f3d400660c3b80f5d1b95e0281",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -141,13 +160,15 @@
       "model.js",
       "runtime.js",
       "test.cjs",
-      "vp-cookie-preferences.zip"
+      "vp-cookie-preferences.zip",
+      "surface.js",
+      "surface.css"
     ]
   },
   {
     "slug": "samples",
     "repo": "laboratory-sample-validation",
-    "sha": "c90a0a63e25b8d121ee268e09e74c582950a681d",
+    "sha": "4c38459768ab48ceeaa44f26b92555e438546dec",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -160,13 +181,17 @@
       "runtime.js",
       "test.cjs",
       "workspace.css",
-      "workspace.js"
+      "workspace.js",
+      "grid.bundle.js",
+      "grid-license.txt",
+      "grid.js",
+      "surface.css"
     ]
   },
   {
     "slug": "onboarding",
     "repo": "it-onboarding-simulator",
-    "sha": "9bd95dcfdb1fc1fb547fbd6b304915767e8291b1",
+    "sha": "9cff25fc90d5eed482bb9594d0ae6c67a525beb1",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -178,13 +203,15 @@
       "runtime.js",
       "test.cjs",
       "workspace.css",
-      "workspace.js"
+      "workspace.js",
+      "surface.js",
+      "surface.css"
     ]
   },
   {
     "slug": "assurance",
     "repo": "infrastructure-assurance",
-    "sha": "b232d8c84c5b22d993edd3c51ad6f6852d2033dc",
+    "sha": "ba920f9fb7a07a54d337eea8ad40e063b09aaaea",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -196,13 +223,35 @@
       "runtime.js",
       "test.cjs",
       "workspace.css",
-      "workspace.js"
+      "workspace.js",
+      "surface.js",
+      "surface.css",
+      "hash.js"
     ]
+  },
+  {
+    "repo": "pharma-inventory-intelligence",
+    "dir": "web",
+    "slug": "inventory",
+    "destination": "apps",
+    "files": [
+      "app.css",
+      "app.js",
+      "runtime.js",
+      "index.html",
+      "test.cjs",
+      "model.js",
+      "surface.js",
+      "surface.css",
+      "barcode.js",
+      "barcode-license.txt"
+    ],
+    "sha": "23c9c8d99e26beb33b9a945dc8352bb452ca80f3"
   },
   {
     "slug": "desk",
     "repo": "service-desk-operations",
-    "sha": "19ce84e69db1ef6d8d635e43701dea243dee9e60",
+    "sha": "59806b25e4941d62ec0cca6d3fddee7d1a845ca3",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -213,7 +262,9 @@
       "intake.js",
       "model.js",
       "runtime.js",
-      "test.cjs"
+      "test.cjs",
+      "surface.js",
+      "surface.css"
     ]
   }
 ]
