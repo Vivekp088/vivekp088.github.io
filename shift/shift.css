@@ -143,6 +143,25 @@ iframe {
     font-size: 2rem;
   }
 }
+#carry,
+#task > div {
+  padding: 12px 18px;
+  background: #e6efe4;
+  overflow-wrap: anywhere;
+  border-left: 4px solid #368265;
+  max-height: 18dvh;
+  overflow: auto;
+}
+form {
+  padding: 8px 12px;
+  gap: 6px;
+}
+form button {
+  font-size: 14px;
+}
+iframe {
+  min-height: 0;
+}
 @media print {
   nav,
   #actions,

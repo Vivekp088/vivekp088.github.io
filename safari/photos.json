@@ -1,5 +1,4 @@
 ---
 layout: null
 ---
-{% assign photos = site.static_files | where: "extname", ".jpg" %}
 [{% assign comma = false %}{% for f in site.static_files %}{% assign dir = f.path | slice: 0, 8 %}{% if dir == '/safari/' %}{% if comma %},{% endif %}{{ f.name | jsonify }}{% assign comma = true %}{% endif %}{% endfor %}]
