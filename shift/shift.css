@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f6ef;
+  color: #192f2c;
+  font: 16px/1.52 system-ui;
+}
+header,
+form {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1.15rem 4%;
+  background: #123832;
+  color: white;
+}
+header span {
+  margin-left: auto;
+  font-size: 0.88rem;
+}
+a {
+  color: inherit;
+}
+main {
+  display: grid;
+  max-width: 1220px;
+  margin: 5vh auto;
+  padding: 0 4%;
+  grid-template-columns: 26% 1fr;
+  gap: 6%;
+}
+section,
+aside {
+  min-width: 0;
+}
+section {
+  padding: clamp(16px, 4vw, 52px);
+  background: white;
+  border: 1px solid #d0dcd3;
+  box-shadow: 0 12px 36px #2133230b;
+  align-self: start;
+  border-radius: 14px;
+}
+h1,
+h2 {
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0.4em auto;
+}
+h1 {
+  font-size: 3rem;
+}
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+small {
+  font: bold 12px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+button,
+textarea {
+  font: inherit;
+  padding: 0.7em;
+  border: 1px solid #b8cbc6;
+  border-radius: 7px;
+  color: #123832;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  margin: 3px 4px 3px 0;
+}
+textarea {
+  width: 100%;
+  cursor: text;
+}
+nav button,
+#task button {
+  width: 100%;
+}
+button[aria-current="true"],
+button:hover,
+#task button:first-of-type {
+  background: #16483d;
+  color: white;
+}
+#task button:hover {
+  background: #216959;
+}
+#response {
+  color: #a02e09;
+}
+#log {
+  border-left: 3px solid #62b299;
+  padding-left: 16px;
+  margin-top: 28px;
+  overflow-wrap: anywhere;
+}
+#actions {
+  margin-top: 22px;
+}
+dialog {
+  width: 96vw;
+  height: 95dvh;
+  border: none;
+  padding: 0;
+  background: #fff;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #102725bb;
+}
+iframe {
+  width: 100%;
+  flex: 1;
+  border: none;
+}
+@media (max-width: 740px) {
+  main {
+    display: block;
+    margin: 20px auto;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    margin-bottom: 12px;
+  }
+  nav button {
+    min-width: 154px;
+    font-size: 14px;
+  }
+  header span,
+  aside p {
+    display: none;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+@media print {
+  nav,
+  #actions,
+  #task,
+  header,
+  aside {
+    display: none;
+  }
+  main {
+    display: block;
+  }
+}

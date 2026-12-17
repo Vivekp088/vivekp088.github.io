@@ -93,6 +93,7 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
+  ["tour","Pick a route through my work"],["shift","Take over a warehouse shift"],["career","My work and training"],["projects --security","Explore by role"],["race next","Check the next lights out"],["race replay","Join race control"],["photo safari","Open the field journal"],["theme ferrari","Visit the paddock"],["git log","Recent builds"],["status","Browser status"],["uptime","Time at the terminal"],["achievements","Places you’ve visited"],["changelog","What I shipped"],
   ["menu", "Search commands and sections"],
   ["neofetch", "Show my system card"],
   ["profile", "Professional view"],
@@ -304,7 +305,7 @@ function run(value) {
     return;
   }
   write("$ " + labelText);
-  const answer = extension(cmd, text) ?? extra(words, text.replace(/^\S+\s+/, ""));
+  const answer = window.floorCommand?.(text.toLowerCase()) ?? extension(cmd, text) ?? extra(words, text.replace(/^\S+\s+/, ""));
   if (answer !== null) write(answer);
   else if (["hello", "hi", "whoami"].includes(cmd)) {
     write("Hello! I’m Vivek. Try “atlas” for the F1 globe, “lights” for a reaction test or “launch” to list my labs.");

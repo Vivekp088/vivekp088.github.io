@@ -9,8 +9,9 @@ const worldNames = {
   coffee: "Midnight café",
   winter: "Alpine winter",
   aurora: "Northern lights",
+  city:"Night city", watchfloor:"SOC · Night watch", depot:"Warehouse", backbone:"Network exchange", bench:"The lab", campus:"Rutgers", links:"Back nine", mara:"Maasai Mara",
 };
-const tones = ["#ffac72", "#ff8276", "#d2c5ff", "#70ff97", "#5ae5ff", "#71f9b6", "#ffbb80", "#b3defe", "#95edd8"];
+const tones = ["#ffac72", "#ff8276", "#d2c5ff", "#70ff97", "#5ae5ff", "#71f9b6", "#ffbb80", "#b3defe", "#95edd8","#ffb29b","#7bddfe","#fec484","#9bfed2","#81edfc","#ff9999","#9ae49d","#fdc879"];
 const sky = one("#skyline"),
   paintSky = sky.getContext("2d", { alpha: false });
 const toolsSky = el("div");
@@ -40,15 +41,23 @@ function chooseWorld() {
       el(
         "small",
         [
-          "Restore the original artwork for each project.",
-          "Watch three open-wheel cars race past floodlights and a chequered line. Type paddock.",
-          "Follow a telescope across a mountain sky and look for shooting stars. Type summit.",
-          "Green symbols fall in columns behind the terminal. Type matrix.",
-          "Fish swim between strands of kelp and trails of bubbles. Type aquarium.",
-          "Type to send a pulse through the simulated radar. Type hacker.",
-          "Watch rain streak down a warm café window. Type coffee.",
-          "Snow drifts across a cabin in the mountains. Type winter.",
-          "Bands of green light move across the night sky. Type aurora.",
+           "Back to familiar ground.",
+          "One last lap before dark.",
+          "Stay up for a shooting star.",
+          "Let the world scroll by.",
+          "Take five below the surface.",
+          "Send a pulse into the dark.",
+          "A window seat on a rainy night.",
+          "Come in from the cold.",
+          "Look up. You caught them.",
+          "The city’s still awake.",
+          "Something just lit up.",
+          "Beat the last truck out.",
+          "Follow a signal home.",
+          "One more check before release.",
+          "Back on the banks.",
+          "Nine holes before sundown.",
+          "First light. Camera ready.",
         ][i],
       ),
     );
@@ -59,7 +68,7 @@ function chooseWorld() {
     grid,
     el(
       "p",
-      "Choose a background for the entire page. Use Show scenery to hide the interface and Esc to return.",
+      "Show scenery for a full view. Esc brings you back.",
     ),
   );
 }
@@ -109,7 +118,7 @@ function fitSky() {
   scheduleSky();
 }
 function setWorld(value) {
-  world = value;
+  world = value;window.visitFloor?.(value);
   pulses = 0;
   advance.hidden = world !== "hacker";
   advance.textContent = "Pulse";
@@ -226,6 +235,7 @@ function drawWorld() {
         "#83ffd6",
       );
   }
+  if(window.pixelFloor?.(world,g,w,h,t,seed))return;
   if (world === "paddock" || world === "summit") {
     const racing=world==="paddock",u=Math.max(1,Math.floor(Math.min(w/240,h/142)));
     const W=Math.ceil(w/u),H=Math.ceil(h/u),y=Math.floor(H*.58);

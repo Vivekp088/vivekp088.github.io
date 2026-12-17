@@ -1,0 +1,126 @@
+#panel .worldGrid small {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0.35em 0 0;
+}
+#panel .worldGrid button {
+  padding: 12px;
+}
+.floor,
+.insideRow {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.floor {
+  padding: 10px 4%;
+  background: #ffffff08;
+  font: 600 14px/1.6 system-ui;
+}
+.floor a,
+.floor button,
+.insideRow a,
+.insideRow button {
+  font: inherit;
+  color: var(--accent, #ffb682);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.insideRow button,
+.insideRow a {
+  padding: 8px 0;
+}
+.floor :hover,
+.insideRow :hover {
+  text-decoration: underline;
+}
+.built,
+#cases .buildBody {
+  max-width: 76ch;
+  line-height: 1.65;
+  color: #bdcada;
+  margin: 14px 0;
+  font: 16px/1.6 system-ui;
+}
+.diagram {
+  border-top: 1px solid #ffffff2a;
+  padding-top: 15px;
+  margin: 20px 0;
+}
+.diagram summary {
+  cursor: pointer;
+  font: bold 15px system-ui;
+  color: var(--accent);
+}
+.diagram pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diagram svg {
+  width: min(100%, 390px);
+  display: block;
+  background: #101321;
+  margin-top: 12px;
+  border-radius: 14px;
+}
+.album {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+.album img,
+#photoStrip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.album figure {
+  margin: 0;
+}
+#photoStrip button {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+#panelTitle {
+  cursor: move;
+  touch-action: none;
+}
+.insideRow a {
+  font: 600 15px system-ui;
+}
+.insideRow {
+  overflow-wrap: anywhere;
+}
+#skyTools {
+  flex-wrap: wrap;
+}
+.roomLink {
+  color: white;
+  align-self: center;
+  font: 600 14px system-ui;
+}
+#cases .buildBody a {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .floor {
+    gap: 5px 14px;
+  }
+  .floor button,
+  .floor a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+}
