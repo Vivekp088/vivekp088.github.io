@@ -2,6 +2,8 @@
 
 [Portfolio](https://vivekp088.github.io/) · [LinkedIn](https://www.linkedin.com/in/vivekp08/) · [GitHub](https://github.com/Vivekp088)
 
+[Work a shift](https://vivekp088.github.io/shift/) · [Recruiter view](https://vivekp088.github.io/profile/) · [Race Studio](https://vivekp088.github.io/f1-race-intelligence/studio.html) · [Photo uploads](safari/)
+
 | Interactive project | Implementation |
 | --- | --- |
 | [Portfolio terminal](https://vivekp088.github.io/) | [Commands](lab.js) · [Pixel art](scenes.js) |

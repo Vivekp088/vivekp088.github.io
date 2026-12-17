@@ -63,7 +63,7 @@
           <p><b>10</b> User segments identified with the Slingshot team</p>
         </div>
       </div>
-      <h2>Selected work</h2>
+      <h2>Selected work</h2><p id="toolset"></p><p><a href="/shift/">On shift · Work through a warehouse incident →</a></p>
       <p>Try a task in the browser or read the case study behind it. For a break, open the <a href="/#guide">terminal guide</a> and try <code>scene f1</code>, <code>summit</code> or <code>lights</code>.</p>
       <nav aria-label="Filter selected work">
         <button aria-pressed="true">All</button><button aria-pressed="false">IT support</button
@@ -87,10 +87,10 @@
             <h3>SOC detection lab</h3>
             <p>I built a searchable event timeline and tested how missing evidence changes a review. The research pipeline also processes 518 pseudonymized OpenSSH observations from Loghub.</p>
             <strong>Investigate events ↗</strong></a
-          ><a href="/f1-race-intelligence/#atlas"
+          ><a href="/f1-race-intelligence/studio.html"
             ><small>Canvas · SVG · OpenF1</small>
             <h3>F1 Race Intelligence</h3>
-            <p>Fly between 24 circuits or compare two drivers on a synchronized lap replay.</p>
+            <p>Direct a race, follow a pit battle or compare five drivers on one clock.</p>
             <strong>View work ↗</strong></a
           >
         </div>
@@ -291,13 +291,18 @@
       </div>
       <script>
         const buttons = document.querySelectorAll("nav button");
+        const roles=['all','it-support','security','networking','analytics','automation'];
+        const focus=['Support · Security · Networks · Analytics','Microsoft 365 · Windows · Access management · Ticket resolution','Wazuh · Sysmon · Sigma · Incident triage','DNS · DHCP · Wireshark · Routing','Power BI · DAX · SQL · Python · D3 · Three.js','PowerShell · SQLite · GitHub Actions · Playwright'];
         buttons.forEach(
           (b, i) =>
             (b.onclick = () => {
+              document.getElementById('toolset').textContent=focus[i];
+              history.replaceState(null,'',i?'?role='+roles[i]:location.pathname);
               buttons.forEach((x) => x.setAttribute("aria-pressed", x === b));
               document.querySelectorAll(".focus").forEach((s, k) => (s.hidden = k !== i));
             }),
         );
+        buttons[Math.max(0,roles.indexOf(new URLSearchParams(location.search).get('role')))].click()
       </script>
     </main>
     <footer>

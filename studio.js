@@ -546,9 +546,9 @@ function extension(cmd, text) {
   if (cmd === "uuid") return crypto.randomUUID();
   if (cmd === "neofetch")
     return (
-      ">_  vivek@patel\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
+      "▟██▙   vivek@patel\n▌••▐   NJ · Rutgers\n ▀▀\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
       cards.length +
-      " case studies · 8 labs\nStack  Python / PowerShell / SQL / JavaScript"
+      " case studies · 8 labs\nStack  Python / PowerShell / SQL / JavaScript / D3 / Three.js"
     );
   if (cmd === "apps") {
     location.href = "apps/";

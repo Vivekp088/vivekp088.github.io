@@ -9,7 +9,7 @@
     />
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
-    <title>Vivek Patel | IT operations, security &amp; analytics</title>
+    <script>if(['it-support','security','networking','analytics','automation'].includes(new URLSearchParams(location.search).get('role')))location.replace('profile/'+location.search)</script><title>Vivek Patel | IT operations, security &amp; analytics</title>
     <link rel="icon" href="mark.svg?v=evening1" />
     <link rel="stylesheet" href="design.css?v=modules" />
     <script type="application/ld+json">
@@ -29,7 +29,7 @@
       }
     </script>
     <script src="scenes.js?v=evening1" defer></script>
-    <script src="lab.js?v=grid2" defer></script>
+    <script src="lab.js?night" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs?pit"></script>
     <link rel="canonical" href="https://vivekp088.github.io/" />
@@ -41,9 +41,9 @@
     <meta property="og:image" content="https://vivekp088.github.io/social.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="studio.css?v=evening1" />
-    <script defer src="studio.js?v=grid1"></script>
+    <script defer src="studio.js?night"></script>
     <script defer src="play.js?v=evening1"></script>
-  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?grid1"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script></head>
+  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?night"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css"><script defer src="floor.js"></script></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#work" class="skip">Skip to projects</a>
@@ -87,6 +87,7 @@
             ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn →</a>
           </div>
         </div>
+        <div role="navigation" class="floor" aria-label="Quick paths"><a href="profile/">Recruiter view →</a><a href="shift/">On shift ↗</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
         <div id="consolePane">
           <div class="sessions">
             <div id="tabs"></div>
@@ -194,7 +195,7 @@
                 <div>
                   <small>01 / 08</small>
                   <h3>F1 Race Intelligence</h3>
-                  <em>Canvas · Web Workers · OpenF1</em><a class="launchLab" href="f1-race-intelligence/replay.html">Replay a lap ↗</a> <a class="launchLab" href="f1-race-intelligence/#atlas">Tour the globe ↗</a>
+                  <em>Canvas · Web Workers · OpenF1</em><a class="launchLab" href="f1-race-intelligence/replay.html">Replay a lap ↗</a> <a class="launchLab" href="f1-race-intelligence/#atlas">Tour the globe ↗</a> <a class="launchLab" href="f1-race-intelligence/studio.html">Race director ↗</a> <a class="launchLab" href="f1-race-intelligence/replay.html?mode=ghost">Ghost race ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -1114,6 +1115,7 @@ added = after.keys() - before.keys()</code></pre>
           </div>
           <div id="proof" aria-live="polite"></div>
         </div>
+        <p class="built">Recent work · I use D3 for map projections, Three.js for circuit views and Web Workers to keep telemetry responsive. I test browser flows with Playwright and run checks in GitHub Actions. <a href="shift/">Try a shift →</a></p>
         <div class="skills">
           <a href="#onboarding"
             ><svg
@@ -1390,7 +1392,7 @@ added = after.keys() - before.keys()</code></pre>
         <div class="dispatch">
           <div>
             <small>In the field</small>
-            <h3>Wildlife photography</h3>
+            <h3>Wildlife photography</h3><div id="photoStrip"></div>
             <p>
               I like the wait before a photograph. A change in light or the turn of an animal’s head
               can make a different picture. One place I’ve taken my camera is the Maasai Mara.
