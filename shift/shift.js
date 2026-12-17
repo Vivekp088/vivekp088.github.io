@@ -232,17 +232,94 @@ function render() {
     note.placeholder = "What should the next shift know? (optional)";
     note.maxLength = 280;
     note.setAttribute("aria-label", "Handoff note");
+    const previous = rows.at(-1);
+    const receipt = previous
+      ? previous.team +
+        " → " +
+        label +
+        " · " +
+        previous.choice +
+        " " +
+        previous.note
+      : "JD-0" + (active + 1) + " · " + fact;
+    const draftKey = "juniper-draft-" + active + "-" + n;
+    try {
+      note.value = sessionStorage.getItem(draftKey) || "";
+    } catch {}
+    note.oninput = () => {
+      try {
+        sessionStorage.setItem(draftKey, note.value);
+      } catch {}
+    };
+    if (previous) task.append(make("div", receipt));
     task.append(
       make("h3", label),
       make("p", fact),
       button("Practice in " + label + " ↗", () => {
         $("direct").href = "../" + url;
-        document.querySelector("iframe").src = "../" + url;
+        const frame = document.querySelector("iframe");
+        const carry = $("carry"),
+          draft = $("draft"),
+          clip = $("clip");
+        carry.textContent = receipt;
+        draft.hidden = id !== "ticket";
+        draft.disabled = clip.disabled = true;
+        frame.onload = () => {
+          const doc = frame.contentDocument;
+          if (
+            !doc ||
+            doc.location.pathname !== new URL(url, location.origin).pathname
+          )
+            return;
+          draft.disabled = clip.disabled = false;
+          if (id === "on" && active === 0 && doc.querySelector("#staff"))
+            doc.querySelector("#staff").value = "J17";
+          draft.onclick = () => {
+            const open = [...doc.querySelectorAll("#actions button")].find(
+              (b) => b.textContent === "Open ticket",
+            );
+            if (!open) {
+              carry.textContent =
+                "Return to Shift Desk to prepare this incident.";
+              return;
+            }
+            open.click();
+            const form = doc.querySelector("#entry"),
+              f = form.elements;
+            f.id.value = "JD-0" + (active + 1) + "-" + (n + 1);
+            f.subject.value = (fact + " · " + receipt).slice(0, 400);
+            f.priority.value = active === 0 ? "urgent" : "normal";
+            f.owner.selectedIndex = -1;
+            carry.textContent =
+              "Draft only. Choose an assignee or join a staff member first. Check the priority before submitting.";
+            form.scrollIntoView({ block: "center" });
+          };
+          clip.onclick = () => {
+            const text = doc.getSelection()?.toString().trim();
+            if (!text) {
+              carry.textContent =
+                "Select text in the tool, then attach it to your handoff.";
+              return;
+            }
+            const excerpt = "[" + label + "] " + text;
+            const draftText = [note.value, excerpt].filter(Boolean).join(" ");
+            if (draftText.length > 280) {
+              carry.textContent =
+                "Choose a shorter passage. The note holds 280 characters.";
+              return;
+            }
+            note.value = draftText;
+            note.oninput();
+            carry.textContent =
+              "Attached. You can edit the note back in the case.";
+          };
+        };
+        frame.src = "../" + url;
         document.querySelector("dialog").showModal();
       }),
       make(
         "p",
-        "The practice tool uses its own sample data. Record your decision here.",
+        "Select text in the practice tool to attach evidence. Use fictional data only.",
       ),
       note,
     );
@@ -253,6 +330,9 @@ function render() {
             $("response").textContent = hint;
             return;
           }
+          try {
+            sessionStorage.removeItem(draftKey);
+          } catch {}
           rows.push({
             team: label,
             fact,
@@ -298,6 +378,10 @@ function render() {
     button("Print / PDF", () => print()),
     button("Restart case", () => {
       if (!n || confirm("Clear this case and its notes?")) {
+        try {
+          for (let j = 0; j < steps.length; j++)
+            sessionStorage.removeItem("juniper-draft-" + active + "-" + j);
+        } catch {}
         records[active] = [];
         save();
         render();
@@ -305,7 +389,14 @@ function render() {
     }),
   );
 }
-document.querySelector("dialog").onclose = () =>
-  (document.querySelector("iframe").src = "about:blank");
-window.onhashchange = render;
+document.querySelector("dialog").onclose = () => {
+  const frame = document.querySelector("iframe");
+  frame.onload = null;
+  frame.src = "about:blank";
+  $("draft").onclick = $("clip").onclick = null;
+};
+window.onhashchange = () => {
+  document.querySelector("dialog").close();
+  render();
+};
 render();

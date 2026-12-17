@@ -50,6 +50,31 @@ const { chromium } = require("playwright"),
       await p.waitForFunction((i) => active === i, i);
       for (let n = 0; n < 10 && (await p.locator("textarea").count()); n++) {
         const choices = p.locator("#task button");
+        if (i === 0 && n < 2) {
+          await choices.first().click();
+          const frame = p.frameLocator("iframe");
+          if (n === 0) {
+            await p.waitForSelector("#clip:enabled");
+            assert.equal(await frame.locator("#staff").inputValue(), "J17");
+            await frame.locator("h1").evaluate((e) => {
+              const s = getSelection();
+              s.selectAllChildren(e);
+            });
+            await p.click("#clip");
+            assert.match(await p.innerText("#carry"), /Attached/);
+          } else {
+            await p.click("#draft");
+            assert.match(
+              await frame.locator("[name=subject]").inputValue(),
+              /SC8.*Employee setup.*J17|SC8.*Employee setup.*IT onboarding/i,
+            );
+            assert.equal(
+              await frame.locator("[name=priority]").inputValue(),
+              "urgent",
+            );
+          }
+          await p.locator("dialog form button").first().click();
+        }
         await choices.nth((n + i) % 2 ? 1 : 2).click();
         assert(await p.innerText("#response"));
         await choices.nth((n + i) % 2 ? 2 : 1).click();
