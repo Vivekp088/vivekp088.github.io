@@ -124,3 +124,7 @@
     align-items: center;
   }
 }
+#cases .diagram{margin:10px 0 22px;border:1px solid #ffffff26;padding:0 15px;border-radius:9px;background:#ffffff06}
+#cases .diagram summary{padding:14px 0;font-size:16px;color:var(--accent)}
+#cases .diagram[open]{border-color:var(--accent)}
+#cases .diagram .buildBody{margin-top:0}

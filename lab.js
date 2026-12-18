@@ -93,6 +93,7 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
+  ["build","Behind the current project"],["enterprise","Open the simulated company"],["audit","Test an access control"],
   ["tour","Pick a route through my work"],["shift","Take over a warehouse shift"],["career","My work and training"],["projects --security","Explore by role"],["race next","Check the next lights out"],["race replay","Join race control"],["photo safari","Open the field journal"],["theme ferrari","Visit the paddock"],["git log","Recent builds"],["status","Browser status"],["uptime","Time at the terminal"],["achievements","Places you’ve visited"],["changelog","What I shipped"],
   ["menu", "Search commands and sections"],
   ["neofetch", "Show my system card"],

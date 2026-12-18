@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Juniper · Enterprise Lab</title>
+    <meta
+      name="description"
+      content="Run an access review, test policy and audit the result at a fictional distributor."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="company.css" />
+    <script defer src="company.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/">← Portfolio</a><strong>✳ Juniper Distribution</strong
+      ><span>IT simulation · NJ</span><a href="./">Guided cases ↗</a>
+    </header>
+    <main>
+      <aside>
+        <small>juniper.test</small>
+        <nav aria-label="Departments"></nav>
+        <p id="local">Fictional data · Saved locally</p>
+      </aside>
+      <section>
+        <div class="row">
+          <h1 id="name"></h1>
+          <label
+            >Acting as
+            <select id="role">
+              <option>IT operator</option>
+              <option>Data owner</option>
+              <option>Auditor</option>
+            </select></label
+          >
+        </div>
+        <p role="status" id="status"></p>
+        <div id="page"></div>
+      </section>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <h2>Start a fresh company?</h2>
+        <p>
+          This clears directory changes, approvals and audit records on this
+          browser. The eight guided cases stay saved.
+        </p>
+        <button>Cancel</button
+        ><button value="reset" class="danger">Reset company</button>
+      </form>
+    </dialog>
+  </body>
+</html>
