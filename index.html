@@ -52,15 +52,12 @@
     window.__vpAnalyticsStarted = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){window.dataLayer.push(arguments);};
-    gtag("js", new Date());
-    gtag("config", "G-NNEPWDRP66", {allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+    gtag("consent", "default", {analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+    gtag("set", {allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+    window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
     var tag = document.createElement("script");
-    tag.async = true; tag.src = "https://www.googletagmanager.com/gtag/js?id=G-NNEPWDRP66";
+    tag.async = true; tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TP3RPNCS";
     document.head.appendChild(tag);
-    window.clarity = window.clarity || function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
-    var cl = document.createElement("script");
-    cl.async = true; cl.src = "https://www.clarity.ms/tag/zv3bggscm2";
-    document.head.appendChild(cl);
   }
   document.addEventListener("DOMContentLoaded", function(){
     var saved; try {saved=localStorage.getItem(key);} catch(e){}
