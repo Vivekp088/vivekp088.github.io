@@ -353,9 +353,14 @@
       );
     }
     d.append(el("summary", "Behind the build"), body);
-    const anchor = card.querySelector(".perma, .next");
-    if (anchor) anchor.before(d);
-    else card.append(d);
+    const cover=card.querySelector(".cover")
+    if(cover)cover.after(d);else card.prepend(d)
+    function reveal(){
+      if(location.hash==="#"+id&&new URLSearchParams(location.search).get("build")==="open"){
+       d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:"center"}))
+      }
+    }
+    addEventListener("hashchange",reveal);reveal()
   }
   function shelf() {
     const list = (keys) =>
@@ -470,6 +475,11 @@
   });
   if (one("#after-hours").open) loadPhotos();
   window.floorCommand = (s) => {
+    if(s==="build"||s==="builds"){
+      const card=panels.find(c=>!c.hidden)||panels[0]
+      go(card.id);const d=card.querySelector(".diagram");d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:"center"}));return "Behind the build"
+    }
+    if(s==="enterprise"||s==="audit"){location.href="shift/company.html"+(s==="audit"?"#audit":"");return "Opening Juniper"}
     if (s === "tour") {
       tour();
       return "";

@@ -33,11 +33,11 @@
         "description": "Experience, project evidence, training and résumé for Vivek Patel."
       }
     </script>
-  </head>
+  <style>.juniper{display:flex;flex-wrap:wrap;gap:16px;align-items:center;border:1px solid #35564f;background:#112425;padding:clamp(18px,3vw,36px);border-radius:12px;margin:20px 0}.juniper div{flex:1 1 300px}.juniper h3,.juniper p{margin:.35rem 0}.juniper a{color:#98edd4}main{width:min(92%,1650px);max-width:none;margin:auto}header,footer{flex-wrap:wrap}nav{gap:10px}.intro{gap:clamp(18px,4vw,75px)}@media(max-width:620px){.intro,.grid{grid-template-columns:1fr}.juniper a{font-size:14px}}</style></head>
   <body style="--accent: #ffb17b">
     <header>
-      <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
-      ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
+      <a href="/">&gt;_ vivek@patel</a><a href="/journal/">Journal</a
+      ><a href="/#contact">Contact ↗</a>
     </header>
     <main>
       <div class="intro">
@@ -45,15 +45,13 @@
           <small>IT operations / Cybersecurity / Analytics</small>
           <h1>Vivek Patel</h1>
           <p>
-            Rutgers IT graduate working across systems support and business operations. I like
-            tracing a recurring problem to its source and leaving the next person a clear way to
-            verify the fix.
+            I work in IT support and pharmaceutical operations. I like finding out why a problem came back and giving the next shift a way to verify the fix.
           </p>
           <nav>
             <a class="cta" href="/Vivek-Patel.pdf" download>Download résumé ↓</a
             ><a href="mailto:vp376826@gmail.com">Email me ↗</a
             ><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a
-            ><a href="/apps/">Project directory →</a><a href="/#skills">Technical skills →</a>
+            ><a href="/#skills">Skills →</a>
           </nav>
         </div>
         <div class="facts">
@@ -63,8 +61,8 @@
           <p><b>10</b> User segments identified with the Slingshot team</p>
         </div>
       </div>
-      <h2>Selected work</h2><p id="toolset"></p><p><a href="/shift/">On shift · Work through a warehouse incident →</a></p>
-      <p>Try a task in the browser or read the case study behind it. For a break, open the <a href="/#guide">terminal guide</a> and try <code>scene f1</code>, <code>summit</code> or <code>lights</code>.</p>
+      <h2>Selected work</h2><p id="toolset"></p><section class="juniper"><div><small>Enterprise lab · Simulation</small><h3>Who still has access?</h3><p>Review a directory, trace a policy exception and sign off on the fix.</p></div><a href="/shift/company.html">Enter Juniper →</a><a href="/shift/company.html#audit">IT audit ↗</a></section>
+
       <nav aria-label="Filter selected work">
         <button aria-pressed="true">All</button><button aria-pressed="false">IT support</button
         ><button aria-pressed="false">Security</button
@@ -292,7 +290,7 @@
       <script>
         const buttons = document.querySelectorAll("nav button");
         const roles=['all','it-support','security','networking','analytics','automation'];
-        const focus=['Support · Security · Networks · Analytics','Microsoft 365 · Windows · Access management · Ticket resolution','Wazuh · Sysmon · Sigma · Incident triage · React · TypeScript','DNS · DHCP · Wireshark · Routing','Power BI · DAX · SQL · Python · DuckDB-WASM · D3 · Three.js','PowerShell · SQLite · Vue · GitHub Actions · Playwright'];
+        const focus=['Support · Security · GRC · Networks · Analytics','Microsoft 365 · Windows · Access management · Ticket resolution','Wazuh · Sysmon · Access reviews · IT audit · GRC','DNS · DHCP · Wireshark · Routing','Power BI · DAX · SQL · Python · DuckDB-WASM · D3 · Three.js','PowerShell · SQLite · Vue · GitHub Actions · Playwright'];
         buttons.forEach(
           (b, i) =>
             (b.onclick = () => {
