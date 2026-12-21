@@ -1,0 +1,112 @@
+// Home and the professional profile share a choice. F1 has a separate scope.
+(function () {
+  if (location.hostname !== "vivekp088.github.io" || location.pathname.startsWith("/f1-race-intelligence/")) return;
+  const key = "vp-analytics-consent-portfolio-v3";
+  const oldKey = "vp-analytics-consent";
+  function read() {
+    try {
+      // An outstanding profile rejection takes precedence during migration.
+      if (localStorage.getItem(oldKey) === "no") localStorage.setItem(key, "no");
+      localStorage.removeItem(oldKey);
+      return localStorage.getItem(key);
+    } catch { return null; }
+  }
+
+  function start() {
+    if (window.__vpAnalyticsStarted) return;
+    window.__vpAnalyticsStarted = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){window.dataLayer.push(arguments);};
+    gtag("consent", "default", {analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+    gtag("set", {allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+    window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+    var tag = document.createElement("script");
+    tag.async = true; tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TP3RPNCS";
+    document.head.appendChild(tag);
+  }
+
+  const host = document.createElement("div");
+  host.id = "vp-privacy-host";
+  const root = host.attachShadow({mode:"open"});
+  root.innerHTML = `
+    <style>
+      :host { all:initial }
+      section,button { font:14px/1.45 system-ui,sans-serif; color:#fff; box-sizing:border-box }
+      section,#settings { position:fixed; bottom:12px; right:12px; z-index:9999 }
+      section { width:min(320px,calc(100vw - 24px)); max-height:calc(100% - 24px);
+        overflow:auto; background:#151923; border:1px solid #697080; border-radius:12px;
+        padding:16px; box-shadow:0 4px 18px #0004 }
+      p { margin:6px 0 12px; color:#d5d9e2 }
+      div { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+      summary { cursor:pointer; padding:12px 0 8px }
+      button { min-height:44px; font-weight:600; cursor:pointer;
+        border:1px solid #858b99; background:#242936; border-radius:7px }
+      button:focus-visible,summary:focus-visible { outline:2px solid white; outline-offset:2px }
+      #settings { width:44px; border-radius:50%; font-size:20px }
+    </style>
+    <button id="settings" aria-label="Privacy settings" title="Privacy settings" hidden>⚙</button>
+    <section aria-label="Privacy preferences" hidden>
+      <strong>Optional analytics</strong>
+      <p>Allow Google Analytics and Microsoft Clarity on this portfolio and profile? Everything works either way.</p>
+      <div><button id="no">No thanks</button><button id="yes">Allow</button></div>
+      <details><summary>Privacy details</summary>
+        <p>Analytics measure visits, approximate location and engagement. Clarity provides heatmaps. Change your choice anytime in Privacy settings.</p>
+      </details>
+      <span role="status"></span>
+    </section>`;
+  document.body.appendChild(host);
+  const panel = root.querySelector("section");
+  const status = root.querySelector("span");
+  const settings = root.getElementById("settings");
+  let choice = read();
+  function render(focus = false) {
+    const known = choice === "yes" || choice === "no";
+    panel.hidden = known;
+    settings.hidden = !known;
+    if (focus) (known ? settings : root.getElementById("no")).focus();
+  }
+  function stop() {
+    window["ga-disable-G-NNEPWDRP66"] = true;
+    if (window.gtag) window.gtag("consent", "update", {analytics_storage:"denied"});
+    if (typeof window.clarity === "function") window.clarity("consent", false);
+  }
+  function choose(value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      if (window.__vpAnalyticsStarted) stop();
+      status.textContent = "Can’t save preferences. Analytics are off on this page.";
+      return;
+    }
+    choice = value;
+    if (value === "yes") start();
+    else if (window.__vpAnalyticsStarted) {
+      stop();
+      location.reload();
+      return;
+    }
+    render(true);
+  }
+  settings.onclick = () => {
+    panel.hidden = false;
+    settings.hidden = true;
+    status.textContent = choice === "yes" ? "Analytics are on." : "Analytics are off.";
+    root.getElementById("no").focus();
+  };
+  panel.onkeydown = event => { if (event.key === "Escape") render(true); };
+  for (const value of ["yes","no"]) root.getElementById(value).onclick = () => choose(value);
+  function sync() {
+    choice = read();
+    if (choice !== "yes" && window.__vpAnalyticsStarted) {
+      stop();
+      location.reload();
+      return;
+    }
+    if (choice === "yes") start();
+    render();
+  }
+  window.addEventListener("storage", event => { if (!event.key || event.key === key) sync(); });
+  window.addEventListener("pageshow", event => { if (event.persisted) sync(); });
+  if (choice === "yes") start();
+  render();
+})();
