@@ -35,6 +35,7 @@ jobs:
           trap 'kill $!' EXIT
           LOCAL_CHROME=$(which google-chrome) node tests/pit.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/browser.cjs
+          LOCAL_CHROME=$(which google-chrome) node tests/privacy.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/handoffs.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/experiences.cjs
