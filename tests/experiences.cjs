@@ -80,9 +80,10 @@ const { chromium } = require("playwright"),
       );
       await go("apps/monitor/");
       await p.selectOption("#trace", "office");
+      assert.equal(await text("#position"), "1 / 120");
       await click("#step");
       await click("#mark");
-      assert.match(await text("#marked"), /T\+0/);
+      assert.match(await text("#marked"), /T\+1/);
       await go("apps/consent/");
       await click("#analysis");
       await click("#apply");
