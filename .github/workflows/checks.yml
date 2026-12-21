@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/soc-detection-lab
-          ref: ae5daacefe31fda2c030d3a2d745fb5d297396c0
+          ref: e38377141b53aa3465d9048185b4114b567bffba
           path: .sources/soc
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/network-monitoring-replay
-          ref: bcc66f8a05ed42d0643ba7fcf07fbf2077b15b9e
+          ref: 43af7ad46ec6651f7076519b4311ea2b4a9e5e16
           path: .sources/monitor
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -109,7 +109,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/laboratory-sample-validation
-          ref: 4c38459768ab48ceeaa44f26b92555e438546dec
+          ref: 0d5122408565ddb79a5a3e7bb76bc8a309919376
           path: .sources/samples
           persist-credentials: false
       - uses: actions/checkout@v4
