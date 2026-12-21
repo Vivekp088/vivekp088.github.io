@@ -42,6 +42,7 @@
               </p>
               <label><input type="checkbox" id="analysis" /> Analytics</label>
               <label><input type="checkbox" id="marketing" /> Marketing</label>
+              <p id="effect"></p>
               <div class="bar">
                 <button id="apply" class="cta">Save choices</button
                 ><button id="reject">Reject optional</button>
@@ -52,7 +53,7 @@
         <section class="live"><request-log></request-log>
           <small id="mode">PREVIEW</small>
           <h2>Feature decisions</h2>
-          <p id="decision"></p>
+          <p id="decision" role="status"></p>
           <div id="features"></div>
           <div class="bar">
             <button id="review">Review next name</button
@@ -62,11 +63,11 @@
         </section>
       </div>
       <p class="explain">
-        This preview uses fictional names until you add inventory. It never reads cookie values or
-        loads tracking scripts. Save choices records a practice decision in your local workspace.
+        The inspector models three request types. Test actual enforcement on a staging site using the browser network panel.
       </p>
 
       <h2 id="records">Cookie inventory</h2>
+      <p id="inventoryScope"></p>
       <div class="bar">
         <button id="example">Open practice data</button><a href="#files">Import my own file ↓</a>
       </div>

@@ -1,48 +1,52 @@
 (() => {
-  customElements.define(
-    "request-log",
-    class extends HTMLElement {
-      connectedCallback() {
-        const log = element("pre"),
-          rows = [],
-          show = () => {
-            const pref = current.state.choice;
-            rows.unshift(
-              "Choice · " +
-                pref +
-                "\n" +
-                [
-                  ["essential", "/session"],
-                  ["analytics", "/pageview"],
-                  ["marketing", "/campaign"],
-                ]
-                  .map(
-                    ([key, path]) =>
-                      (allow(key, pref) ? "ALLOW " : "BLOCK ") + path,
-                  )
-                  .join("\n"),
-            );
-            log.textContent = rows.slice(0, 30).join("\n\n");
-            log.scrollTop = 0;
-          };
-        this.append(
-          element("small", "Simulated browser · No traffic"),
-          element("h2", "Request inspector"),
-          log,
-          button("Replay page view", show),
-          button("Export log", () =>
-            saveFile("requests.txt", rows.join("\n\n")),
-          ),
-        );
-        let prev = current;
-        new MutationObserver(() => {
-          if (current !== prev) {
-            prev = current;
-            show();
-          }
-        }).observe($("#features"), { childList: true });
-        show();
-      }
-    },
-  );
+  const paths = [
+    ["essential", "/session"],
+    ["analytics", "/pageview"],
+    ["marketing", "/campaign"],
+  ];
+  const snapshot = choice => [
+    "Choice · " + choice,
+    ...paths.map(([category, path]) => (allow(category, choice) ? "ALLOW " : "BLOCK ") + path),
+  ].join("\n");
+
+  customElements.define("request-log", class extends HTMLElement {
+    connectedCallback() {
+      const now = element("pre");
+      now.setAttribute("role", "status");
+      now.setAttribute("aria-atomic", "true");
+      const past = element("details");
+      const heading = element("summary");
+      const history = element("pre");
+      const replay = element("small");
+      past.append(heading, history);
+      const update = () => {
+        now.textContent = snapshot(current.state.choice);
+        replay.textContent = "";
+        const decisions = current.events.filter(e => e.action === "choose");
+        const previous = decisions.slice(-31, -1).reverse();
+        past.hidden = previous.length === 0;
+        heading.textContent = "Earlier decisions · " + previous.length + (decisions.length > 31 ? " most recent" : "");
+        history.textContent = previous.map(e =>
+          new Date(e.at).toISOString() + "\n" + snapshot(e.data.choice)
+        ).join("\n\n");
+      };
+      this.replaceChildren(
+        element("small", "Simulation · No requests sent"),
+        element("h2", "Current requests"),
+        now,
+        button("Replay page view", () => {
+          update();
+          replay.textContent = "Replayed at " + new Date().toLocaleTimeString();
+        }),
+        button("Export log", () => saveFile("requests.txt", [
+          "SIMULATION · " + new Date().toISOString(), now.textContent,
+          ...(past.hidden ? [] : [heading.textContent, history.textContent]),
+        ].join("\n\n"))),
+        replay,
+        past,
+      );
+      this.refresh = update;
+      update();
+    }
+  });
 })();

@@ -2,7 +2,17 @@
 function labUpdate(s) {
   const preview = !s.rows.length;
   const rows = preview ? model.example().map((x) => x[1]) : s.rows;
-  $("#mode").textContent = preview ? "EXAMPLE INVENTORY" : "YOUR INVENTORY";
+  const count = s.rows.length;
+  const location = memory ? "this tab" : "this browser";
+  $("#mode").textContent = preview ? "PREVIEW · 4 EXAMPLES" : "WORKSPACE · " + count + " NAMES";
+  $("#effect").textContent = preview
+    ? "Either choice adds the four examples to your inventory in " + location + "."
+    : "Changes apply to this exercise in " + location + " only.";
+  $("#inventoryScope").textContent = preview
+    ? "Empty. The four preview names have not been added."
+    : count + (count === 1 ? " name" : " names") + " in " + location + ".";
+  $("#reject").textContent = s.choice === "neither" ? "Reject optional" : "Withdraw optional";
+  $("request-log").refresh?.();
   $("#analysis").checked = ["analytics", "both"].includes(s.choice);
   $("#marketing").checked = ["marketing", "both"].includes(s.choice);
   const blocked = rows.filter((r) => !allow(r.category, s.choice)).length;
@@ -30,14 +40,14 @@ function labUpdate(s) {
       element("p", "Showing the first 80 names. See Inventory for all entries."),
     );
   $("#review").disabled = !pending.length;
-  $("#actionStatus").textContent = preview
-    ? "Save choices to start with the four examples."
-    : "Saved preference · " + s.choice;
+  const latest = current.events.findLast(e => e.action === "choose");
+  $("#actionStatus").textContent = latest
+    ? "Applied · " + s.choice + " · " + new Date(latest.at).toLocaleString()
+    : "Default · Essential only";
   const seed = () => (preview ? model.example().map(([k, d]) => stamp(k, d)) : []);
   function save(choice) {
     try {
       commit([...seed(), stamp("choose", { choice })]);
-      $("#actionStatus").textContent = "Saved preference · " + choice;
     } catch (e) {
       $("#actionStatus").textContent = e.message;
     }
@@ -64,6 +74,7 @@ function labUpdate(s) {
     const lines = [
       "CONSENT TEST / " + (preview ? "EXAMPLE" : "LOCAL INVENTORY"),
       "Preference · " + s.choice,
+      $("#actionStatus").textContent,
       $("#decision").textContent,
       "",
       "Decisions",

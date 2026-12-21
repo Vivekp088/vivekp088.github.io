@@ -147,7 +147,7 @@
   {
     "slug": "consent",
     "repo": "cookie-consent-lab",
-    "sha": "6e914d4bf3f271f3d400660c3b80f5d1b95e0281",
+    "sha": "cf4f417ea7b566be71337c28ac67a1260d3ca128",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -168,7 +168,7 @@
   {
     "slug": "samples",
     "repo": "laboratory-sample-validation",
-    "sha": "0d5122408565ddb79a5a3e7bb76bc8a309919376",
+    "sha": "d3e1c150ec3737727b324299a7f1ea968d3234f4",
     "dir": "web",
     "destination": "apps",
     "files": [
