@@ -1,3 +1,27 @@
+function relativePath(name) {
+  return typeof name === "string" && name === name.trim() &&
+    !/^[a-z]:|[\\\x00-\x1f]/i.test(name) &&
+    !name.split("/").some(part => !part || part === "." || part === "..");
+}
+function parseBaseline(text) {
+  const obj = JSON.parse(text);
+  check(obj && typeof obj === "object" && !Array.isArray(obj), "Expected a path to digest map.");
+  const pairs = Object.entries(obj);
+  check(pairs.length && pairs.length <= 4000, "Expected 1–4,000 paths.");
+  // JSON.parse collapses duplicate keys, including differently escaped spellings.
+  // A flat manifest must have one unquoted colon per distinct path.
+  let quoted = false, count = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (quoted && text[i] === "\\") i++;
+    else if (text[i] === '"') quoted = !quoted;
+    else if (!quoted && text[i] === ":") count++;
+  }
+  for (const [path, digest] of pairs)
+    check(relativePath(path) && typeof digest === "string" && /^[a-f0-9]{64}$/i.test(digest),
+      "Use relative file paths and SHA-256 hex digests.");
+  check(count === pairs.length, "Duplicate manifest path. Use one entry per file.");
+  return pairs;
+}
 function scan(side, folder) {
   return {
     title: (side === "baseline" ? "Baseline" : "Restore") + (folder ? " folder" : " files"),
@@ -14,7 +38,7 @@ function scan(side, folder) {
       for (const f of files) {
         check(f.size <= 33554432, "File exceeds 32 MiB.");
         const path = folder ? f.webkitRelativePath.split("/").slice(1).join("/") : f.name;
-        check(path && path === path.trim(), "Use paths without leading or trailing spaces.");
+        check(relativePath(path), "Use relative paths with forward slashes.");
         const hash = await crypto.subtle.digest("SHA-256", await f.arrayBuffer());
         rows.push({
           action: "item",
@@ -46,6 +70,7 @@ const model = {
       title: "Enter digest",
       fields: { side, path: "Relative path", sha256: "SHA-256" },
       apply(s, d) {
+        check(relativePath(d.path), "Use relative paths with forward slashes.");
         check(/^[a-f0-9]{64}$/i.test(d.sha256), "Use a 64-character SHA-256 hex digest");
         check(!s[d.side].has(d.path), "Duplicate path. Clear the set first.");
         s[d.side].set(d.path, d.sha256.toLowerCase());

@@ -40,3 +40,16 @@ test("hash bytes and match paths", async () => {
   assert.equal(rows[1].data.sha256, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
   assert.throws(() => batch(m, [], [...rows, rows[1]]), /Duplicate/);
 });
+
+test("baseline path identity and quoted punctuation", () => {
+  const digest = "a".repeat(64);
+  const path = 'logs/a:b"file';
+  const pairs = env.parseBaseline(JSON.stringify({ [path]: digest }));
+  assert.equal(pairs[0][0], path);
+  const duplicate = '{"a":"' + digest + '","\\u0061":"' + digest + '"}';
+  assert.throws(() => env.parseBaseline(duplicate), /Duplicate manifest/);
+  for (const k of ["C:/a", "dir\\a", "../a", "dir//a", "/a", "./a", "a\u0000b"]) {
+    assert.throws(() => env.parseBaseline(JSON.stringify({[k]: digest})), /relative/i);
+    assert.throws(() => next(["item", {side:"baseline", path:k, sha256:digest}]), /relative/i);
+  }
+});
