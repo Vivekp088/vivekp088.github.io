@@ -10,6 +10,26 @@ const $ = (id) => document.getElementById(id),
   ],
   names = ["Client", "Switch", "Router", "DNS", "Web"],
   hops = [0, 1, 2, 3, 2, 1, 0, 1, 2, 4, 2, 1, 0];
+const original = points.map(pair => pair.slice());
+for (const name of names) $("device").add(new Option(name));
+document.querySelectorAll("[data-move]").forEach(button => {
+  button.onclick = () => {
+    stop();
+    const index = $("device").selectedIndex;
+    const point = points[index];
+    const [dx,dy] = button.dataset.move.split(",").map(Number);
+    point[0] = Math.max(58, Math.min(742, point[0] + dx));
+    point[1] = Math.max(38, Math.min(342, point[1] + dy));
+    $("moved").textContent = names[index] + " at " + point.map(Math.round).join(", ");
+    draw();
+  };
+});
+$("restore").onclick = () => {
+  stop();
+  points.splice(0, points.length, ...original.map(pair => pair.slice()));
+  $("moved").textContent = "Original positions restored.";
+  draw();
+};
 let i = 0,
   timer,
   drag;
@@ -92,8 +112,7 @@ function draw() {
     );
   $("where").textContent =
     "Hop " + (i + 1) + " / " + (end() + 1) + " · " + names[hops[i]];
-  $("reason").textContent =
-    i === end()
+  const stage = index => index === end()
       ? [
           "HTTP response delivered",
           "Link down before the switch",
@@ -102,24 +121,33 @@ function draw() {
           "Web service timed out",
         ][+$("fault").value]
       : ["DNS lookup", "DNS reply", "Web request", "Web response"][
-          Math.floor(i / 3)
+          Math.floor(index / 3)
         ];
+  $("reason").textContent = stage(i);
+  $("step").disabled = i === end();
   $("log").replaceChildren(
     ...hops.slice(0, i + 1).map((n, j) => {
       let b = document.createElement("button");
-      b.textContent = j + 1 + " " + names[n];
+      const row = document.createElement("tr");
+      b.textContent = String(j + 1);
+      b.setAttribute("aria-label", "Hop " + (j + 1) + ", " + names[n] + ", " + stage(j));
+      if (j === i) b.setAttribute("aria-current", "step");
+      row.insertCell().append(b);
+      row.insertCell().textContent = names[n];
+      row.insertCell().textContent = stage(j);
       b.onclick = () => {
         stop();
         i = j;
         draw();
+        $("log").querySelector("[aria-current]").focus();
       };
-      return b;
+      return row;
     }),
   );
   if (i === end()) stop();
 }
 function step() {
-  i = (i + 1) % (end() + 1);
+  if (i < end()) i++;
   draw();
 }
 $("step").onclick = () => {
@@ -139,7 +167,12 @@ $("fault").onchange = () => {
   draw();
 };
 $("overlay").onchange = draw;
-$("reset").onclick = () => location.reload();
+$("reset").onclick = () => {
+  stop();
+  i = 0;
+  $("overlay").checked = false;
+  $("restore").click();
+};
 svg.onpointerdown = (e) => {
   const g = e.target.closest("g");
   if (g) {

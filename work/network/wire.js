@@ -26,6 +26,12 @@ function render() {
     rows = AdvancedNet.parseCapture(bytes());
   $("frames").replaceChildren();
   $("feedback").textContent = "Compare this sequence with the working capture.";
+  $("milestone").textContent = {
+    lease: "After frame 1 · No offer follows the DHCP discovery.",
+    name: "Frame 6 · DNS returned NXDOMAIN before any TCP connection.",
+    connect: "Frame 8 · The SYN repeats without a visible reply.",
+    healthy: "Frame 9 · TCP handshake complete. Application traffic is outside the capture."
+  }[fault];
   let first;
   rows.forEach((r, i) => {
     const proto = i < 4 ? "DHCP" : i < 6 ? "DNS" : "TCP";
@@ -39,13 +45,17 @@ function render() {
     const tr = $("frames").insertRow(),
       button = document.createElement("button");
     button.textContent = "#" + r.number;
+    const elapsed = "+" + (r.time - rows[0].time).toFixed(3) + " s";
+    button.setAttribute("aria-label", [
+      "Frame " + r.number, elapsed, proto, label, r.source + " to " + r.destination, r.ports,
+    ].join(", "));
     button.onclick = () => {
       $("detail").textContent =
         button.textContent + "  /  " + r.captured + " bytes · " + r.protocol + " · " + note;
     };
     first ??= button;
     tr.insertCell().append(button);
-    for (const val of [proto, r.source, r.destination, r.ports, label])
+    for (const val of [elapsed, proto, r.source, r.destination, r.ports, label])
       tr.insertCell().textContent = val;
   });
   if (first) first.click();

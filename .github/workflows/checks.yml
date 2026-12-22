@@ -86,7 +86,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/network-infrastructure-lab
-          ref: 8081ad8328d139a3f592308675ef50cfe9f82ddc
+          ref: 98fb1b1cfc8385e599b6ca80f87358b5beba7da1
           path: .sources/network
           persist-credentials: false
       - uses: actions/checkout@v4

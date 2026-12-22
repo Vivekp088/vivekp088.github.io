@@ -57,7 +57,7 @@
   {
     "slug": "network",
     "repo": "network-infrastructure-lab",
-    "sha": "8081ad8328d139a3f592308675ef50cfe9f82ddc",
+    "sha": "98fb1b1cfc8385e599b6ca80f87358b5beba7da1",
     "dir": "studio",
     "files": [
       "index.html",

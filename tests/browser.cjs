@@ -133,6 +133,11 @@ const { chromium } = require("playwright"),
         console.log(await p.innerText("#experiment pre"));
       }
       if (i === 1) {
+        const plan = await p.innerText("#experiment");
+        assert.match(plan, /SWITCH-01.*Services .*VLAN 20.*Guest .*VLAN 30/);
+        assert.match(plan, /OFFICE-01.*Guest is on VLAN 20.*Services is on VLAN 30/);
+        assert.equal(await p.getAttribute("#experiment a", "href"), "work/network/");
+        assert.match(await p.innerText("#experiment pre"), /blocked by policy/);
         for (const select of await p.locator("#experiment select").all())
           await select.selectOption({ index: 1 });
         assert.match(await p.innerText("#experiment pre"), /Services ✓/);

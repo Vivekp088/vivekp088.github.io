@@ -20,10 +20,10 @@
       ><a href="https://github.com/Vivekp088/network-infrastructure-lab">Repository ↗</a>
     </header>
     <main>
-      <small>PACKET WALK / CLIENT-SIDE CAPTURE</small>
+      <small>WIRE-01 · OFFLINE PACKET WALK</small>
       <h1>From LAN to WAN</h1>
       <p>
-        A staff computer cannot open portal.example. Compare its first packets with the working
+        These generated Ethernet captures follow a staff computer trying to open portal.example. Compare its first packets with the working
         capture. Where does the conversation stop?
       </p>
       <div class="bar">
@@ -53,7 +53,7 @@
           <table>
             <thead>
               <tr>
-                <th>Frame</th>
+                <th>Frame</th><th>Elapsed</th>
                 <th>Layer 7 / 4</th>
                 <th>Source</th>
                 <th>Destination</th>
@@ -64,7 +64,7 @@
             <tbody id="frames"></tbody>
           </table>
         </div>
-        <output id="detail"></output>
+        <p id="milestone" role="status"></p><output id="detail"></output>
       </section>
       <div class="split">
         <section>

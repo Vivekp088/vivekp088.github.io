@@ -28,6 +28,18 @@ const pw = require("playwright"),
       ]) {
         await p.selectOption("#fault", k);
         assert.equal(await p.locator("#frames tr").count(), count);
+        const final = p.locator("#frames button").last();
+        assert.match(await final.getAttribute("aria-label"), /Frame \d+, \+.* s, (DNS|DHCP|TCP), .* to /);
+        await final.press("Enter");
+        assert.match(await p.innerText("#detail"), /bytes/);
+        assert.match(await p.innerText("#milestone"), /frame/i);
+        const [pcap] = await Promise.all([p.waitForEvent("download"),p.click("#download")]);
+        const bytes = fs.readFileSync(await pcap.path());
+        const summary = await p.evaluate(arr => AdvancedNet.parseCapture(new Uint8Array(arr)), [...bytes]);
+        assert.equal(summary.length, count);
+        assert.equal(summary.at(-1).time - summary[0].time, count - 1);
+        assert.equal(summary[0].ports, "68 → 67");
+        assert.equal(summary.at(-1).protocol, count < 7 ? "UDP" : "TCP");
         await p.selectOption("#guess", k);
         await p.click("#check");
         assert.match(await p.innerText("#feedback"), /Correct/);
@@ -37,6 +49,24 @@ const pw = require("playwright"),
       await download("#download");
       await p.click('a[href="index.html#routed"]');
       await p.waitForSelector("#wan-scenario");
+      await p.goto(new URL("path.html", process.env.NET_URL || "http://127.0.0.1:8765/").href);
+      assert.equal(await p.locator("h1").count(), 1);
+      await p.locator("summary").press("Enter");
+      const original = await p.locator("g[data-i='0']").getAttribute("transform");
+      await p.getByRole("button",{name:"Right",exact:true}).press("Enter");
+      assert.notEqual(await p.locator("g[data-i='0']").getAttribute("transform"), original);
+      await p.locator("#restore").press("Enter");
+      assert.equal(await p.locator("g[data-i='0']").getAttribute("transform"), original);
+      for (const [fault, count] of [["1",2], ["2",3], ["3",4], ["4",10], ["0",13]]) {
+        await p.selectOption("#fault",fault);
+        for(let j=1;j<count;j++) await p.locator("#step").press("Enter");
+        assert.equal(await p.locator("#log tr").count(), count);
+        assert(await p.locator("#step").isDisabled());
+        assert.equal(await p.innerText("#log tr:last-child td:last-child"), await p.innerText("#reason"));
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await p.locator("#log button").first().press("Enter");
+        assert(await p.locator("#log button").first().evaluate(el=>el===document.activeElement));
+      }
       assert.deepEqual(pageErrors, []);
       await p.close();
     }
@@ -51,15 +81,23 @@ const pw = require("playwright"),
       const brief = await pending;
       const content = require("node:fs").readFileSync(await brief.path(), "utf8");
       assert.ok(content.startsWith("Path audit"));
+      assert.match(content,/OFFICE-01 \/ reference/);
+      assert.match(content,/Guest \/ VLAN 20 \/ 10\.20\.0\.64\/27/);
       assert.ok(content.includes("CHECKS PASSED\n6/6"));
     }
     await p.locator("#scenario").selectOption("missing-route");
     assert.match(await p.locator("#outcome").textContent(), /unexpected route/);
+    assert.match(await p.innerText("#explanation"),/connected prefix/);
+    assert.match(await p.innerText("#scenario-label"),/missing-route/);
     await p.locator("#scenario").selectOption("guest-leak");
     await p.locator("#source").selectOption("Guest");
     assert.match(await p.locator("#outcome").textContent(), /permitted/);
+    assert.match(await p.innerText("#explanation"), /Unexpected access/);
+    assert.equal(await p.getAttribute("#outcome","class"),"fail");
     await p.locator("#scenario").selectOption("reference");
     assert.match(await p.locator("#outcome").textContent(), /policy denied/);
+    assert.equal(await p.getAttribute("#outcome","class"),"pass");
+    assert.match(await p.innerText("#explanation"), /Isolation is working/);
     await p.locator("#source").selectOption("Staff");
     await p.click("#pin");
     await p.selectOption("#scenario", "missing-route");

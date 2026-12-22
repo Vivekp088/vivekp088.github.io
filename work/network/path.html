@@ -103,6 +103,13 @@
       g {
         cursor: grab;
       }
+      h1 { margin: 8px 0 12px; }
+      summary { padding: 12px 0; cursor: pointer; font-weight: 700; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 8px 4px; text-align: left; border-bottom: 1px solid #b6c7de; }
+      td button { min-width: 44px; }
+      tr:has([aria-current]) { background: #dbe9ff; }
+      button:disabled { cursor: default; opacity: .6; }
       @media (max-width: 650px) {
         svg {
           font-size: 28px;
@@ -113,10 +120,13 @@
   </head>
   <body>
     <header>
-      <strong>Path explorer</strong><a href="./">All tools</a
+      <strong>Network lab</strong><a href="./">All tools</a
       ><a href="https://vivekp088.github.io/apps/">Portfolio</a>
     </header>
     <main>
+      <small>PATH-01 · REQUEST SIMULATION</small>
+      <h1>Path explorer</h1>
+      <p>Follow the client’s DNS lookup and web request through the switch and router. This model tests the order of hops independently of the office VLANs.</p>
       <div class="row">
         <button class="primary" id="run">Trace request</button
         ><button id="step">Next hop</button
@@ -125,8 +135,8 @@
           <option value="1">Link down</option>
           <option value="2">No route</option>
           <option value="4">Web timeout</option>
-          <option value="0">Healthy network</option></select
-        ><label><input type="checkbox" id="overlay" /> Healthy links</label
+          <option value="0">Working request</option></select
+        ><label><input type="checkbox" id="overlay" /> Show reference links</label
         ><button id="reset">Reset</button>
       </div>
       <svg
@@ -139,11 +149,25 @@
         <p id="reason"></p>
       </article>
       <p>
-        Follow a request, then switch to a healthy network and compare the
-        paths. Drag devices to rearrange the map.
+        The dotted overlay shows reference links, even during a fault. Drag a device or use the layout controls.
         <a href="wire.html">Inspect packets →</a>
       </p>
-      <div id="log" class="row"></div>
+      <details>
+        <summary>Layout controls</summary>
+        <div class="row">
+          <label>Device <select id="device"></select></label>
+          <button data-move="-24,0">Left</button><button data-move="24,0">Right</button>
+          <button data-move="0,-24">Up</button><button data-move="0,24">Down</button>
+          <button id="restore">Restore layout</button>
+        </div>
+        <output id="moved"></output>
+      </details>
+      <h2>Hop history</h2>
+      <p>Select a visited hop to resume there.</p>
+      <table>
+        <thead><tr><th>Hop</th><th>Device</th><th>Stage</th></tr></thead>
+        <tbody id="log"></tbody>
+      </table>
     </main>
   </body>
 </html>
