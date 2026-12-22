@@ -92,7 +92,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/power-bi-service-desk
-          ref: 3d58450644b7fd27e8feb97d652ec6b5a6314f9f
+          ref: 871013f1b77bdbf736aa9908d036f72f87a40010
           path: .sources/bi
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -122,7 +122,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/infrastructure-assurance
-          ref: ba920f9fb7a07a54d337eea8ad40e063b09aaaea
+          ref: 67d3c8f7fe68e44162b61e23ced6b4b70f3a50c9
           path: .sources/assurance
           persist-credentials: false
       - uses: actions/checkout@v4

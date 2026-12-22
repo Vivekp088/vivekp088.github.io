@@ -25,8 +25,8 @@
       <small>INFRASTRUCTURE ASSURANCE &nbsp; / &nbsp; SHA-256</small>
       <h1>Restore Check</h1>
       <p>
-        Compare original and recovered files by relative path and content. Use a saved lab workspace
-        or try the built-in recovery drill.
+        Compare recovered files against a trusted baseline kept separately from the backup.
+        Each distinct path counts once, even when it appears in both sets.
       </p>
       <div class="bar launch">
         <button id="example" class="primary">Open practice data</button
@@ -104,8 +104,9 @@
         <input type="file" hidden id="file" aria-label="Choose CSV or JSON" />
         <p id="location"></p>
         <p>
-          Use non-sensitive records. Browser storage is unencrypted and shared with this site. Keep
-          a JSON backup before clearing site data or changing devices. Times use UTC.
+          The browser saves paths and digests in unencrypted site storage. It keeps file contents
+          out of the journal. Clear workspace removes this history. Exported files stay on your
+          device. Times use UTC.
         </p>
       </details>
       <h2 id="help">Field guide</h2>
@@ -134,7 +135,7 @@
           <summary>Can I verify this offline?</summary>
           <p>
             Save the JSON outside your restored directory. In the source project run
-            <code>python3 verify.py verify restored assurance-baseline.json</code> with Python 3.12.
+            <code>python3 verify.py verify restored baseline.json</code> with Python 3.12.
             Exit codes 0, 1 and 2 indicate match, differences and input errors. This comparison does
             not test permissions, signatures or whether a backup can start an application.
           </p>

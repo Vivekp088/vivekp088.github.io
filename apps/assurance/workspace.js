@@ -23,10 +23,10 @@ function refreshLab(pack) {
     : stats.Matched +
       " of " +
       tables.Comparison.length +
-      " paths matched. " +
+      " distinct paths matched across both sets. " +
       (stats.Exceptions
         ? "Check the restore source and repeat the comparison."
-        : "Check application behavior separately.");
+        : "File integrity only. Test permissions and start the application separately.");
   const group = $("#filter"),
     list = $("#diff");
   group.replaceChildren();
@@ -77,27 +77,11 @@ handle("originals", (files) => model.actions.sourceFiles.read(files));
 handle("copies", (files) => model.actions.restoredFiles.read(files));
 handle("manifest", async ([f]) => {
   check(f.size <= 4000000, "Use a manifest smaller than 4 MB");
-  const obj = JSON.parse(await f.text());
-  check(
-    obj &&
-      typeof obj === "object" &&
-      !Array.isArray(obj) &&
-      Object.keys(obj).length &&
-      Object.keys(obj).length <= 4000,
-    "Expected 1–4,000 paths.",
-  );
+  const pairs = parseBaseline(await f.text());
   const side = "baseline";
   return [
     stamp("clear", { side }),
-    ...Object.entries(obj).map(([path, sha256]) => {
-      check(
-        path === path.trim() &&
-          !path.split("/").some((k) => !k || k === "." || k === "..") &&
-          typeof sha256 === "string",
-        "Use relative file paths and hex digests.",
-      );
-      return stamp("item", { side, path, sha256 });
-    }),
+    ...pairs.map(([path, sha256]) => stamp("item", { side, path, sha256 })),
   ];
 });
 $("#saveManifest").onclick = () =>

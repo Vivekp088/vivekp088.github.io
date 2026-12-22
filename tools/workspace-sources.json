@@ -81,7 +81,7 @@
   {
     "slug": "bi",
     "repo": "power-bi-service-desk",
-    "sha": "3d58450644b7fd27e8feb97d652ec6b5a6314f9f",
+    "sha": "871013f1b77bdbf736aa9908d036f72f87a40010",
     "dir": "site",
     "files": [
       "index.html",
@@ -211,7 +211,7 @@
   {
     "slug": "assurance",
     "repo": "infrastructure-assurance",
-    "sha": "ba920f9fb7a07a54d337eea8ad40e063b09aaaea",
+    "sha": "67d3c8f7fe68e44162b61e23ced6b4b70f3a50c9",
     "dir": "web",
     "destination": "apps",
     "files": [
