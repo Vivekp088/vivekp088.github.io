@@ -54,14 +54,20 @@ const labs3 = [
       bench.append(
         el(
           "p",
-          "Connect a staff laptop on VLAN 10 to the Services subnet. Guest traffic must remain isolated.",
+          "SWITCH-01 · Connect Staff (VLAN 10) to Services (VLAN 20). Keep Guest (VLAN 30) isolated.",
         ),
       );
       const host = select3("Laptop → switch", ["Guest · VLAN 30", "Staff · VLAN 10"], trace),
         sw = select3("Switch → router", ["Disconnected", "Trunk carries 10 and 20"], trace),
         rt = select3("Router → Services", ["Default route only", "Local VLAN 20 route"], trace),
         out = el("pre");
-      bench.append(out);
+      const office = el("a", "Try the office network →");
+      office.href = "work/network/";
+      bench.append(
+        out,
+        el("p", "OFFICE-01 uses a different plan. Guest is on VLAN 20 and Services is on VLAN 30."),
+        office,
+      );
       function trace() {
         out.textContent = !host.selectedIndex
           ? "Guest → blocked by policy"
