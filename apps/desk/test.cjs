@@ -43,3 +43,16 @@ test("resolve then leave", () =>
     next(back, ["close", { id: "I1", resolution: "Reconnected" }], leave).people[0].active,
     false,
   ));
+
+test("Staff and assets require valid references through offboarding", () => {
+  const person = ["join", {id:"LAB-72", role:"support"}];
+  const device = ["asset", {id:"L-1",type:"Laptop"}];
+  const assign = ["assign", {id:"L-1",owner:"LAB-72"}];
+  const leave = ["leave", {id:"LAB-72"}];
+  for (const bad of [[person,person],[device,device],[person,assign],[device,assign],
+    [person,device,assign,assign],[person,device,assign,leave],[person,device,leave,assign]])
+    assert.throws(() => run(bad));
+  const complete = run([person,device,assign,["back",{id:"L-1",note:"Returned"}],leave]);
+  assert.equal(complete.state.people[0].active,false);
+  assert.equal(complete.state.assets[0].owner,"");
+});

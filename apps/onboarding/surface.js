@@ -1,11 +1,11 @@
 (() => {
   const tips = [
-    "Confirm documented approval",
-    "Verify the account for this role",
-    "Match the asset tag to the ticket",
-    "Verify MFA enrollment without collecting codes",
-    "Confirm least privilege",
-    "Confirm orientation and receiver",
+    "Manager · Match the approved role, start date and request.",
+    "Identity team · Check the unique user ID and standard account. Disable it on exit.",
+    "Desktop support · Match the asset tag to the request. Collect it before closing an exit.",
+    "Identity team · Confirm enrollment status without collecting codes. Revoke sessions on exit.",
+    "Data owner · Compare group membership with the minimum access for the role. Remove old access on transfer.",
+    "Service desk · Verify the starter can sign in and identify the receiving technician.",
   ];
   let gate;
   function draw() {
@@ -20,7 +20,7 @@
           ? "Handed off"
           : "Ready to hand off";
     $("#stepHelp").textContent = !r
-      ? "Create a fictional request or open practice data below."
+      ? "Create a practice request or open practice data below."
       : r.id +
         " · " +
         r.team +

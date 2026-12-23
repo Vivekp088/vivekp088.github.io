@@ -27,6 +27,7 @@ const assert = require("node:assert/strict"),
       await p.click("#example");
       assert(await p.isDisabled("#closeTicket"));
       assert(await p.isDisabled("#send"));
+      assert(await p.isDisabled("#packet"));
       await p.click("#checks .fail");
       assert.equal(await p.inputValue("[name=gate]"), "device");
       await p.fill("[name=actor]", "Tech B");
@@ -37,6 +38,15 @@ const assert = require("node:assert/strict"),
       await p.fill("[name=to]", "Tech C");
       await p.fill("[name=note]", "All six checks passed");
       await p.click("#entry button");
+      await p.fill("#staff", "LAB-72");
+      const packet = JSON.parse(await download("#packet"));
+      assert.deepEqual(Object.keys(packet), ["schema","source","mode","request","closedAt","id","role","checks"]);
+      assert.equal(packet.id, "LAB-72");
+      assert.equal(packet.schema, "staff-handoff/1");
+      assert.deepEqual(Object.values(packet.checks), Array(6).fill("pass"));
+      assert.doesNotMatch(JSON.stringify(packet), /Tech B|Reconciled/);
+      await p.fill("#staff", "invalid ID");
+      assert(await p.isDisabled("#packet"));
       await p.fill("#staff", "LAB-72");
       const staff = await download("#send");
       assert.equal(staff.toString(), '"id","role"\r\n"LAB-72","support"');

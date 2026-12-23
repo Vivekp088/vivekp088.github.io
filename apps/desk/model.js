@@ -17,6 +17,17 @@ const model = {
       .map((r) => r.id);
   },
   actions: {
+    onboarding: {
+      title: "Accepted onboarding checks",
+      internal: true,
+      fields: { id: "Staff ID:id", role, request: "Request:id", closedAt: "Closed" },
+      apply(s, d) {
+        unique(s.people, d.id);
+        check(!s.people.some(p => p.request === d.request), "Request already imported");
+        check(/^\d{13}$/.test(d.closedAt), "Invalid closure time");
+        s.people.push({ ...d, active: true });
+      },
+    },
     join: {
       title: "Join",
       fields: { id: "Staff ID:id", role },
@@ -140,7 +151,7 @@ const model = {
         Overdue: queue.filter((r) => r.sla === "late").length,
       },
       tables: {
-        Staff: s.people,
+        Staff: s.people.map(p => ({...p, request: p.request || "", closedAt: p.closedAt || ""})),
         Assets: s.assets,
         Queue: queue,
         Tickets: tickets,
@@ -149,7 +160,7 @@ const model = {
     };
   },
   guide:
-    "Import fictional staff. Register devices before assignment. Urgent tickets allow one hour and normal tickets eight hours. Return devices and resolve tickets before offboarding. Role changes stay local.",
+    "Import practice staff. Register devices before assignment. Urgent tickets allow one hour and normal tickets eight hours. Return devices and resolve tickets before offboarding. Role changes stay local.",
   template: { id: "T1", role: "support" },
   importAction: "join",
   example: () => [
@@ -162,3 +173,21 @@ const model = {
     ],
   ],
 };
+
+// Require the compact producer format so duplicate fields cannot disappear during parsing.
+function readOnboarding(text) {
+  const packet = JSON.parse(text);
+  const gates = ["approval","account","device","mfa","access","orientation"];
+  const keys = ["schema","source","mode","request","closedAt","id","role","checks"];
+  check(packet && JSON.stringify(packet) === text.trim() &&
+    Object.keys(packet).join("|") === keys.join("|") &&
+    packet.schema === "staff-handoff/1" && packet.source === "onboarding" &&
+    packet.mode === "practice", "Choose an original onboarding handoff JSON.");
+  check(packet.checks && Object.keys(packet.checks).join("|") === gates.join("|") &&
+    gates.every(key => packet.checks[key] === "pass"), "All six checks must pass.");
+  const { id, role, request, closedAt } = packet;
+  check([id, request].every(v => typeof v === "string" && /^[a-z0-9][a-z0-9_.:-]{0,63}$/i.test(v)) &&
+    Number.isSafeInteger(closedAt) && /^\d{13}$/.test(String(closedAt)) &&
+    ["support","operations","analyst"].includes(role), "Invalid staff ID, role, request or time.");
+  return { id, role, request, closedAt };
+}
