@@ -20,7 +20,7 @@ const { chromium } = require("playwright"),
     await p.goto(base + "shift/company.html");
     for (const width of [320, 768, 1536]) {
       await p.setViewportSize({ width, height: 820 });
-      for (const k of ["home", "ad", "access", "gpo", "grc", "audit", "log"]) {
+      for (const k of ["home", "lifecycle", "ad", "access", "gpo", "grc", "audit", "log"]) {
         await act("go:" + k);
         await p.waitForSelector(
           'nav button[aria-current=page][data-act="go:' + k + '"]',
@@ -77,6 +77,44 @@ const { chromium } = require("playwright"),
       data.tests[0].population.find((x) => x.id === "J38").active,
       true,
     );
+    for (const width of [320, 390, 768, 1280, 1440]) {
+      await p.setViewportSize({width, height: 810});
+      await p.goto(base);
+      for (const selector of [".bio h1", ".bio .primary", ".bio [download]", '.bio a[href="#contact"]']) {
+        const box = await p.locator(selector).boundingBox();
+        assert(box && box.y + box.height <= 810 && box.x >= 0 && box.x + box.width <= width, selector + " at " + width);
+      }
+      await p.click(".bio .primary");
+      await p.waitForSelector(".enterprise .start");
+      await p.click(".allLabs summary");
+      const paths = await p.locator(".allLabs a").evaluateAll(links => links.map(a => a.pathname));
+      assert.equal(new Set(paths).size, 13);
+      for (const path of paths.filter(x => x !== "/f1-race-intelligence/")) {
+        assert.equal((await p.request.get(base + path.slice(1))).status(), 200, path);
+      }
+      await p.goto(base + "shift/company.html#lifecycle");
+      await p.selectOption("#person", "J41");
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const change = "CHG-" + width;
+      const record = async () => {
+        await p.fill("#pilot [name=change]", change);
+        await p.selectOption("#outcome", "Rolled back");
+        await note("Pilot reverted after verification");
+        await submit();
+      };
+      await role(2);
+      await record();
+      assert.match(await p.innerText("#status"), /Switch to/);
+      await role(0);
+      await record();
+      await p.reload();
+      await p.selectOption("#person", "J41");
+      assert((await p.innerText("#page")).includes(change + " · Rolled back"));
+      await record();
+      assert.match(await p.innerText("#status"), /unused change/);
+      await p.selectOption("#person", "J38");
+      assert.equal(await p.locator("#pilot").count(), 0);
+    }
     assert.deepEqual(errors, []);
     console.log("Passed directory, policy, access review and audit lifecycle");
   } finally {

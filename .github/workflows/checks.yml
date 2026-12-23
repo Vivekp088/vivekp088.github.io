@@ -39,6 +39,8 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/handoffs.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/experiences.cjs
+          LOCAL_CHROME=$(which google-chrome) node tests/company.cjs
+          LOCAL_CHROME=$(which google-chrome) node tests/shift.cjs
           LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/consent/ node apps/consent/browser.cjs
           LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/monitor/ node apps/monitor/browser.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs

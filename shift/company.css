@@ -349,3 +349,12 @@ code {
   }
 }
 form,form label,.card>*{min-width:0}form{grid-template-columns:minmax(0,1fr)}form select,form input{width:100%}
+
+.roleTip { display:grid; gap:3px; padding:12px 15px; margin-top:1rem; border-inline-start:3px solid #227568; background:#e2efeb; line-height:1.5; }
+.roleTip span { font-size:.92rem; }
+.card .actions a, header a { display:inline-flex; align-items:center; min-height:44px; }
+.card .actions a { color:#095b51; font-weight:650; }
+button, select { min-height:44px; }
+#page, .roleTip { overflow-wrap:anywhere; }
+:focus-visible { outline:3px solid #b97619; outline-offset:3px; }
+@media(max-width:600px){header strong{flex-basis:100%;order:-1}header a:last-child{margin-left:auto}}

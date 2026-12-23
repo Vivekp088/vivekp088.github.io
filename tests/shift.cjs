@@ -49,7 +49,7 @@ const { chromium } = require("playwright"),
       await p.locator("nav button").nth(i).click();
       await p.waitForFunction((i) => active === i, i);
       for (let n = 0; n < 10 && (await p.locator("textarea").count()); n++) {
-        const choices = p.locator("#task button");
+        const choices = p.locator("#task button:not(.clear-note)");
         if (i === 0 && n < 2) {
           await choices.first().click();
           const frame = p.frameLocator("iframe");
@@ -77,15 +77,54 @@ const { chromium } = require("playwright"),
         }
         await choices.nth((n + i) % 2 ? 1 : 2).click();
         assert(await p.innerText("#response"));
-        await choices.nth((n + i) % 2 ? 2 : 1).click();
+        const correct = choices.nth((n + i) % 2 ? 2 : 1);
+        const note = p.getByLabel("Handoff note");
+        if (i === 0 && n === 0) {
+          const attached = await note.inputValue();
+          assert.match(attached, /Employee setup/);
+          await p.reload();
+          assert.equal(await note.inputValue(), attached);
+          await p.getByText("Clear note", {exact:true}).click();
+          await correct.click();
+          assert.match(await p.innerText("#response"), /Add evidence/);
+          assert.equal(await p.locator("#log p").count(), 0);
+          await note.fill(attached);
+        } else {
+          assert.equal(await note.inputValue(), "");
+          await note.fill("Practice review " + i + "/" + n);
+        }
+        await correct.click();
+        assert.equal(await p.locator("#log p").count(), n + 1);
       }
       assert.match(await p.innerText("#task"), /signed off/);
     }
+    const [file] = await Promise.all([
+      p.waitForEvent("download"),
+      p.getByText("Save handoff", { exact: false }).first().click(),
+    ]);
+    const evidence = JSON.parse(require("fs").readFileSync(await file.path()));
+    assert.equal(evidence.schema, "juniper-case/1");
+    assert.equal(evidence.mode, "practice");
+    assert.equal(evidence.complete, true);
+    assert.equal(evidence.caseId, "JD-08");
+    evidence.rows.forEach((r,i) => {
+      assert.equal(r.sourceId, "JD-08-" + (i + 1));
+      assert.equal(r.tool, evidence.tools[i]);
+      assert.equal(r.note, "Practice review 7/" + i);
+      assert(Number.isFinite(Date.parse(r.at)));
+    });
+    assert.equal(evidence.tools.length, evidence.rows.length);
+    assert(evidence.tools.every(path => path.startsWith("work/") || path.startsWith("apps/")));
     await p.reload();
     assert.equal(
       await p.locator("#cases button").filter({ hasText: "✓" }).count(),
       8,
     );
+    p.once("dialog", d => d.accept());
+    await p.getByText("Restart case", { exact: true }).click();
+    await p.reload();
+    assert.equal(await p.locator("#cases button").filter({ hasText: "✓" }).count(), 7);
+    assert.equal(await p.locator("#log p").count(), 0);
     await fit();
     assert.deepEqual(err, []);
   } finally {
