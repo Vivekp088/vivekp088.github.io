@@ -38,6 +38,7 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) node tests/privacy.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/applications.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/handoffs.cjs
+          LOCAL_CHROME=$(which google-chrome) node tests/storage.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/experiences.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/company.cjs
           LOCAL_CHROME=$(which google-chrome) node tests/shift.cjs
@@ -124,7 +125,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/it-onboarding-simulator
-          ref: 239c470779996dfd2872a9e57b1417a9fa773579
+          ref: 3451930507d5a0471400bda8318d4779c80b1603
           path: .sources/onboarding
           persist-credentials: false
       - uses: actions/checkout@v4
