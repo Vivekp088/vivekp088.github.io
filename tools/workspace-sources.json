@@ -24,7 +24,8 @@
       "case.js",
       "react-licenses.txt"
     ],
-    "test": "soc-site-smoke.cjs"
+    "test": "soc-site-smoke.cjs",
+    "accessibility_test": "soc-accessibility.cjs"
   },
   {
     "slug": "tools",

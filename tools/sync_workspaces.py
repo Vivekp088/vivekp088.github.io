@@ -19,6 +19,8 @@ def main():
         pairs=[(checkout/p["dir"]/f,ROOT/p.get("destination","work")/p["slug"]/f) for f in p["files"]]
         if p.get("test"):
             pairs.append((checkout/"tests/site-smoke.cjs",ROOT/"tests"/p["test"]))
+        if p.get("accessibility_test"):
+            pairs.append((checkout/"tests/accessibility.cjs",ROOT/"tests"/p["accessibility_test"]))
         for src,dst in pairs:
             expected=src.read_bytes()
             if args.check:
