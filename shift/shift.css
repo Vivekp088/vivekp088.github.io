@@ -183,3 +183,10 @@ header a { display:inline-flex; align-items:center; min-height:44px; }
 button, select { min-height:44px; }
 :focus-visible { outline:3px solid #c37920; outline-offset:3px; }
 @media(max-width:740px){header span{margin:0}main{margin-top:20px}}
+
+#plan { margin: 1rem 0; }
+#plan summary { cursor: pointer; font-weight: 650; padding: .7em 0; color: #16483d; }
+#task .clear-note { width: auto; padding: .5rem .8rem; margin: 0 0 1rem; }
+#expected { font-weight: 550; }
+#response:not(:empty) { padding-top: .75rem; }
+textarea { min-height: 6rem; }

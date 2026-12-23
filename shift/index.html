@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Enterprise IT Operations Lab · Shift cases</title>
     <link rel="icon" href="../mark.svg" />
-    <link rel="stylesheet" href="shift.css" />
-    <script defer src="shift.js?v=cases2"></script>
+    <link rel="stylesheet" href="shift.css?v=cases3" />
+    <script defer src="shift.js?v=cases3"></script>
   </head>
   <body>
     <header>
@@ -25,6 +25,7 @@
       <section>
         <small id="progress"></small>
         <h2 id="title"></h2>
+        <details id="plan"><summary>Case checklist</summary><ol></ol></details>
         <div id="task"></div>
         <div id="response" role="status"></div>
         <div id="log"></div>
@@ -35,7 +36,7 @@
       <form method="dialog">
         <button>Return to case ×</button>
         <button type="button" id="draft" hidden>Prepare incident</button
-        ><button type="button" id="clip">Attach selection</button
+        ><button type="button" id="clip">Attach evidence</button
         ><a id="direct" target="_blank" rel="noopener">Open separately ↗</a>
       </form>
       <div id="carry" role="status"></div>

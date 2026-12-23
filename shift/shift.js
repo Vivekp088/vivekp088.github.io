@@ -178,6 +178,17 @@ const $ = (id) => document.getElementById(id),
     Object.assign(document.createElement(tag), { textContent: text }),
   button = (label, onclick) =>
     Object.assign(make("button", label), { onclick });
+const serviceTarget = "Identify the closed tickets and explain the denominator.";
+const evidenceFor = [
+  ["Record the employee ID, device and access approval.", "Name the affected lanes and the incident priority.", "Describe the route to check and how to verify it.", "Record what the transaction ID tells you.", serviceTarget],
+  ["Note the sign-in pattern and why it matters.", "Record the verification method for the caller."],
+  ["Compare shelf count with demand and record the difference.", "Explain the difference between retained and available stock."],
+  ["Explain the release decision for each lot.", "Identify the missing evidence and the next reviewer."],
+  ["Record the integrity result and the recovery action.", "Compare the restored count with the control total."],
+  ["Record who takes the queue and what happens to the device.", "Explain how to verify the remaining session is closed."],
+  ["Identify the signal shared by all affected users.", "Name the service that must work before closure.", serviceTarget],
+  ["Compare the request time with the consent decision.", "List the calls observed and the next test without copying cookies."],
+];
 let active = 0,
   records = {},
   persist = true;
@@ -212,7 +223,12 @@ function render() {
   $("cases")
     .querySelector("[aria-current=true]")
     .scrollIntoView({ block: "nearest", inline: "nearest" });
+  const caseId = "JD-0" + (active + 1);
   $("title").textContent = name;
+  $("plan").querySelector("ol").replaceChildren(...steps.map(([id], i) =>
+    make("li", (rows[i] ? "✓ " : "") + tools[id][0] + " · " + evidenceFor[active][i])
+  ));
+  $("plan").open = false;
   $("progress").textContent =
     "JD-0" +
     (active + 1) +
@@ -229,7 +245,9 @@ function render() {
     const [id, fact, correct, wrong, hint] = steps[n],
       [label, url] = tools[id];
     const note = make("textarea", "");
-    note.placeholder = "What should the next shift know? (optional)";
+    note.placeholder = "Record your observation or attach a selection from the tool.";
+    note.required = true;
+    note.setAttribute("aria-describedby", "expected");
     note.maxLength = 280;
     note.setAttribute("aria-label", "Handoff note");
     const previous = rows.at(-1);
@@ -251,6 +269,8 @@ function render() {
         sessionStorage.setItem(draftKey, note.value);
       } catch {}
     };
+    const expected = make("p", evidenceFor[active][n] + " Keep personal data and passwords out of the brief.");
+    expected.id = "expected";
     if (previous) task.append(make("div", receipt));
     task.append(
       make("h3", label),
@@ -317,12 +337,16 @@ function render() {
         frame.src = "../" + url;
         document.querySelector("dialog").showModal();
       }),
-      make(
-        "p",
-        "Select text in the practice tool to attach evidence. Use fictional data only.",
-      ),
+      expected,
       note,
     );
+    const clearNote = button("Clear note", () => {
+      note.value = "";
+      note.oninput();
+      note.focus();
+    });
+    clearNote.className = "clear-note";
+    task.append(clearNote);
     for (const choice of (active + n) % 2 ? [wrong, correct] : [correct, wrong])
       task.append(
         button(choice, () => {
@@ -330,10 +354,18 @@ function render() {
             $("response").textContent = hint;
             return;
           }
+          if (!note.value.trim()) {
+            $("response").textContent = "Add evidence before continuing. " + evidenceFor[active][n];
+            note.focus();
+            return;
+          }
           try {
             sessionStorage.removeItem(draftKey);
           } catch {}
           rows.push({
+            expected: evidenceFor[active][n],
+            sourceId: caseId + "-" + (n + 1),
+            tool: url,
             team: label,
             fact,
             choice,
@@ -347,6 +379,9 @@ function render() {
   } else
     task.append(
       make("h3", "Shift signed off ✓"),
+      make("p", rows.every(r => r.sourceId && r.note)
+        ? "Review the decision log below, then save your handoff."
+        : "Earlier record. Some entries have no evidence reference."),
       button(
         "Next case →",
         () => (location.hash = ((active + 1) % routes.length) + 1),
@@ -356,7 +391,7 @@ function render() {
     ...rows.map((r) => {
       let p = make("p", "");
       p.append(
-        make("strong", r.team + " · " + new Date(r.at).toLocaleTimeString()),
+        make("strong", (r.sourceId ? r.sourceId + " · " : "") + r.team + " · " + new Date(r.at).toLocaleTimeString()),
         make("br", ""),
         r.choice + " " + r.note,
       );
@@ -369,7 +404,7 @@ function render() {
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify({
           schema: "juniper-case/1", mode: "practice", source: "shift",
-          caseId: "JD-0" + (active + 1), exportedAt: new Date().toISOString(),
+          caseId, complete: n === steps.length, requiredChecks: steps.length, exportedAt: new Date().toISOString(),
           name, rows, tools: steps.slice(0, rows.length).map(step => tools[step[0]][1]),
         }, null, 2)], {
           type: "application/json",
