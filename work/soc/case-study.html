@@ -56,9 +56,13 @@
           </p>
           <h2>Check the result</h2>
           <p>
-            Two reviews, three clear results and three unknowns match the eight fixtures. These
-            tests cover normalized events. Wazuh ingestion is a separate lab.
+            Two reviews, three clear results and three unknowns match the eight original fixtures. I also tested exact time boundaries and source, host and account isolation. A benign retry can still trigger a review; these are pattern checks, not a measured operational false-positive rate.
           </p>
+          <h2>Evidence beyond the training case</h2>
+          <p>I reproduced 518 sanitized authentication observations from Loghub’s published OpenSSH lab capture. CI reproduced the records and verified the SHA-256 hash. The research-use license and pseudonymization limits are documented. The correlation rule returned no review signals on this excerpt; I did not tune the rule merely to produce alerts.</p>
+          <h2>Runtime and performance</h2>
+          <p>The isolated Wazuh manager matched three individual-event rule tests. The Python pipeline built an 8,000-event synthetic investigation in 0.616 seconds with about 10.35 MiB peak traced Python allocations on one CI runner (one run, with allocation tracing enabled; not total process memory). Full agent-to-indexer ingestion and production accuracy are not claimed.</p>
+          <p><a href="https://github.com/Vivekp088/soc-detection-lab/blob/e38377141b53aa3465d9048185b4114b567bffba/docs/public-evidence.md">Data provenance</a> · <a href="https://github.com/Vivekp088/soc-detection-lab/actions/runs/49567912957">Browser and runtime evidence</a> · <a href="https://github.com/Vivekp088/soc-detection-lab/actions/runs/49567912957/job/152625126032">Measured benchmark</a></p>
           <nav>
             <a class="cta" href="/work/soc/">Open project →</a><a href="/work/tools/">Next case →</a>
           </nav>
