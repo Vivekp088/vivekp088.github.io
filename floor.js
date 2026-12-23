@@ -526,22 +526,18 @@
       );
       return "";
     }
-    if (
-      s === "career" ||
-      s === "shift" ||
-      s === "race replay" ||
-      /^projects --(security|analytics|it-support|networking)$/.test(s)
-    ) {
-      location.href =
-        s === "career"
-          ? "profile/"
-          : s === "shift"
-            ? "shift/"
-            : s === "race replay"
-              ? "f1-race-intelligence/studio.html"
-              : "profile/?role=" + s.split("--")[1];
-      return "Opening…";
+    // Route only to literal, trusted destinations; never construct a URL from command text.
+    switch (s) {
+      case "career": location.href = "profile/"; break;
+      case "shift": location.href = "shift/"; break;
+      case "race replay": location.href = "f1-race-intelligence/studio.html"; break;
+      case "projects --security": location.href = "profile/?role=security"; break;
+      case "projects --analytics": location.href = "profile/?role=analytics"; break;
+      case "projects --it-support": location.href = "profile/?role=it-support"; break;
+      case "projects --networking": location.href = "profile/?role=networking"; break;
+      default: return;
     }
+    return "Opening…";
   };
   const grip = one("#panelTitle");
   grip.onpointerdown = (e) => {
