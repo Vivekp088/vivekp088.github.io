@@ -2,6 +2,15 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const fs = require("node:fs");
+const crypto = require("node:crypto");
+// Require a new asset URL whenever the consent script changes (without resetting consent).
+const root = path.join(__dirname, "..");
+const version = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "privacy.js"))).digest("hex").slice(0, 12);
+for (const page of ["index.html", "profile/index.html"]) {
+  const html = fs.readFileSync(path.join(root, page), "utf8");
+  assert(html.includes(`src="/privacy.js?v=${version}"`), `${page}: update privacy script cache version to ${version}`);
+}
 const origin = "https://vivekp088.github.io";
 const key = "vp-analytics-consent-portfolio-v3";
 (async () => {
