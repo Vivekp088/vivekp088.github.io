@@ -425,7 +425,8 @@ for (const source of sources) {
 }
 
 const contactForm = one("#messageForm");
-const address = one("#mailAddress").textContent.trim();
+// Keep the destination independent of mutable DOM text.
+const address = "vp376826@gmail.com";
 function mailFields() {
   const name = one("#sender").value.trim();
   const reply = one("#reply").value.trim();
