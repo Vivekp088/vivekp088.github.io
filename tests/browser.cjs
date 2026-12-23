@@ -163,6 +163,32 @@ const { chromium } = require("playwright"),
       }
       await fits(id);
     }
+    // Contact destination must not depend on mutable DOM text.
+    await p.goto(base);
+    await p.evaluate(() => {
+      document.querySelector("#mailAddress").textContent = "changed@example.invalid";
+      Object.defineProperty(navigator, "clipboard", { configurable: true,
+        value: { writeText: async (value) => { window.testDraft = value; } } });
+    });
+    await p.fill("#sender", "Test User");
+    await p.fill("#reply", "test@example.invalid");
+    await p.fill("#message", "Test message");
+    await p.click("#copyMessage");
+    await p.waitForFunction(() => typeof window.testDraft === "string");
+    assert.match(await p.evaluate(() => window.testDraft), /^To: vp376826@gmail\.com\n/);
+    for (const [command, target] of [["career", "profile/"], ["projects --security", "profile/?role=security"],
+      ["projects --analytics", "profile/?role=analytics"], ["projects --it-support", "profile/?role=it-support"],
+      ["projects --networking", "profile/?role=networking"]]) {
+      await p.goto(base);
+      await cmd(command);
+      await p.waitForURL(base + target);
+    }
+    // Unknown or inherited object property names must fall back to Operations.
+    for (const [hash, name] of [["home","Operations"], ["ad","Active Directory"], ["access","Access requests"], ["gpo","Group Policy"], ["grc","Risk & compliance"], ["audit","IT audit"], ["log","Evidence log"], ["constructor","Operations"], ["__proto__","Operations"]]) {
+      await p.goto(base + "shift/company.html#" + hash);
+      await p.waitForFunction(expected => document.querySelector("#name").textContent === expected, name);
+      assert(await p.locator("nav [aria-current=page]").isVisible());
+    }
     await p.goto(base + "apps/");
     for (const slug of ["soc", "tools", "network", "bi"]) {
       const path = "/work/" + slug + "/guide.html";
