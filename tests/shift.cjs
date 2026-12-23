@@ -81,6 +81,15 @@ const { chromium } = require("playwright"),
       }
       assert.match(await p.innerText("#task"), /signed off/);
     }
+    const [file] = await Promise.all([
+      p.waitForEvent("download"),
+      p.getByText("Save handoff", { exact: false }).first().click(),
+    ]);
+    const evidence = JSON.parse(require("fs").readFileSync(await file.path()));
+    assert.equal(evidence.schema, "juniper-case/1");
+    assert.equal(evidence.mode, "practice");
+    assert.equal(evidence.tools.length, evidence.rows.length);
+    assert(evidence.tools.every(path => path.startsWith("work/") || path.startsWith("apps/")));
     await p.reload();
     assert.equal(
       await p.locator("#cases button").filter({ hasText: "✓" }).count(),

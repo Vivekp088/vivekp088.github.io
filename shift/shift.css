@@ -26,7 +26,7 @@ a {
 }
 main {
   display: grid;
-  max-width: 1220px;
+  max-width: 1640px;
   margin: 5vh auto;
   padding: 0 4%;
   grid-template-columns: 26% 1fr;
@@ -177,3 +177,9 @@ iframe {
 main{max-width:1920px;grid-template-columns:clamp(190px,22vw,340px) minmax(0,1fr);gap:clamp(20px,4vw,78px);margin:3vh auto}
 #task p{max-width:76ch}
 @media(max-width:740px){header span{display:inline;margin:0}header{gap:10px}aside{margin-bottom:15px}}
+
+header span { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+header a { display:inline-flex; align-items:center; min-height:44px; }
+button, select { min-height:44px; }
+:focus-visible { outline:3px solid #c37920; outline-offset:3px; }
+@media(max-width:740px){header span{margin:0}main{margin-top:20px}}

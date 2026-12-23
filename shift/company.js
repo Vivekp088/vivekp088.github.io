@@ -18,6 +18,7 @@
   ];
   const pages = {
     home: "Operations",
+    lifecycle: "Employee lifecycle",
     ad: "Active Directory",
     access: "Access requests",
     gpo: "Group Policy",
@@ -228,7 +229,7 @@
   const note = (text = "Reason") =>
     "<label>" +
     text +
-    '<input name=note required maxlength=180 pattern=".*\\S.*" placeholder="Use fictional details only"></label>';
+    '<input name=note required maxlength=180 pattern=".*\\S.*" placeholder="Use practice references only"></label>';
   const submit = (text) => "<button class=primary>" + text + "</button>";
   function assert(b, text) {
     if (!b) throw Error(text);
@@ -284,6 +285,42 @@
     }
     render();
     $("status").textContent = "Recorded · " + what;
+  }
+  function describeRole() {
+    $("roleHint").textContent = [
+      "IT operator · Manage devices, directory changes and requests.",
+      "Data owner · Approve access or reject it and plan remediation.",
+      "Auditor · Test controls and record independent findings.",
+    ][$("role").selectedIndex];
+  }
+  $("role").onchange = describeRole;
+  describeRole();
+
+  function lifecycle() {
+    const p = employee(person) || db.staff[0];
+    person = p.id;
+    const exceptions = check().filter(c => c.ids.includes(person));
+    const pendingAccess = pending().filter(r => r.who === person).length;
+    const cleared = p.left && !p.device && !p.active && !p.groups.length;
+    const canDeploy = p.active && !p.left && p.device && p.encrypted && policy(p) <= 10;
+    const deployment = db.deployments?.find(d => d.person === p.id && d.device === p.device);
+    return field("person", "Review employee", db.staff.map(x => [x.id, x.id + " · " + x.name]), person) +
+      '<p>Use this directory to rehearse a change. Shift cases open separate practice records. Keep credentials out of all notes.</p>' +
+      card("Identity & equipment",
+        line(p.name, p.id + " · " + p.ou + " · " + (p.active ? "Enabled" : "Disabled"), btn("Manage identity", "go:ad")) +
+        line(p.device || "No device", p.device ? (p.encrypted ? "Encrypted" : "Encryption pending") : "No active assignment", btn("Check policy", "go:gpo")) +
+        line("Access review", (p.groups.join(", ") || "No groups") + " · " + pendingAccess + " pending", btn("Review requests", "go:access"))) +
+      card("Deployment rehearsal",
+        line("Idle lock · " + policy(p) + " min", canDeploy ? "Eligible for a pilot on this device." : "Require an active employee, encrypted device and a lock time of 10 minutes or less.") +
+        (deployment ? line("Latest change", deployment.change + " · " + deployment.outcome + " · " + deployment.at) : "") +
+        (canDeploy ? '<form id="pilot"><label>Change ID<input name="change" required pattern="CHG-[0-9]{1,8}" placeholder="CHG-104"></label>' +
+          field("outcome", "Pilot result", ["Installed and checked", "Rolled back"]) +
+          note("Test result or rollback reference") + submit("Record pilot") + "</form>" : "")) +
+      card("Departure & control review",
+        line(p.left ? "Departure recorded" : "Still employed", cleared ? "Device returned and directory access cleared." : "Record departure, revoke access and recover equipment in Active Directory.", btn("Review directory", "go:ad")) +
+        line("Control exceptions", exceptions.map(c => c.id).join(", ") || "None in this snapshot", btn("View risks", "go:grc")) +
+        line("Independent test", "Switch to Auditor to test the control and retain a snapshot.", btn("Open IT audit", "go:audit"))) +
+      card("Practice a shift", '<div class="actions"><a href="./#1">Onboarding</a><a href="./#7">Network outage</a><a href="./#2">SOC investigation</a><a href="./#6">Offboarding</a><a href="../apps/desk/">Shift Desk</a></div>');
   }
   function home() {
     const controls = check(),
@@ -783,6 +820,7 @@
     // Call only explicitly named renderers, even for a malformed URL fragment.
     let content;
     switch (view) {
+      case "lifecycle": content = lifecycle(); break;
       case "ad": content = ad(); break;
       case "access": content = access(); break;
       case "gpo": content = gpo(); break;
@@ -829,7 +867,7 @@
           new Blob(
             [
               JSON.stringify(
-                { asOf: new Date().toISOString(), ...db, controls: check() },
+                { ...db, schema:"juniper-audit/1", mode:"practice", source:"juniper", asOf:new Date().toISOString(), controls:check() },
                 null,
                 2,
               ),
@@ -901,6 +939,17 @@
       const f = Object.fromEntries(new FormData(e.target)),
         k = e.target.id;
       allow(k === "test" ? 2 : k === "plan" ? 1 : 0);
+      if (k === "pilot") {
+        const p = employee(person);
+        assert(p && p.active && !p.left && p.device && p.encrypted && policy(p) <= 10, "Recheck readiness.");
+        assert(/^CHG-[0-9]{1,8}$/.test(f.change) && !db.deployments?.some(d => d.change === f.change), "Choose an unused change ID.");
+        assert(["Installed and checked", "Rolled back"].includes(f.outcome) && f.note.trim(), "Record a result and evidence.");
+        commit("Deployment rehearsal", [p.id,p.device,f.change,f.outcome].join(" · "), at => {
+          db.deployments ??= [];
+          db.deployments.unshift({person:p.id,device:p.device,change:f.change,outcome:f.outcome,note:f.note.trim(),at});
+        });
+        return;
+      }
       if (k === "hire") {
         assert(
           f.staff.trim() &&

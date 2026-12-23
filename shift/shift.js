@@ -367,7 +367,11 @@ function render() {
     button("Save handoff ↓", () => {
       let a = make("a", "");
       a.href = URL.createObjectURL(
-        new Blob([JSON.stringify({ name, rows }, null, 2)], {
+        new Blob([JSON.stringify({
+          schema: "juniper-case/1", mode: "practice", source: "shift",
+          caseId: "JD-0" + (active + 1), exportedAt: new Date().toISOString(),
+          name, rows, tools: steps.slice(0, rows.length).map(step => tools[step[0]][1]),
+        }, null, 2)], {
           type: "application/json",
         }),
       );
