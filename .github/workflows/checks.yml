@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright@1.56.1
+      - run: npm install --no-save playwright@1.56.1 axe-core@4.10.3
       - run: |
           python -m http.server 8921 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
@@ -42,6 +42,7 @@ jobs:
           LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/consent/ node apps/consent/browser.cjs
           LOCAL_CHROME=$(which google-chrome) LAB_URL=http://127.0.0.1:8921/apps/monitor/ node apps/monitor/browser.cjs
           LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
+          LOCAL_CHROME=$(which google-chrome) SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-accessibility.cjs
           LOCAL_CHROME=$(which google-chrome) IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
           LOCAL_CHROME=$(which google-chrome) BI_URL=http://127.0.0.1:8921/work/bi/ node tests/bi-site-smoke.cjs
@@ -65,6 +66,11 @@ jobs:
         with:
           name: bi-project-browser-screenshots
           path: bi-*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soc-accessibility-chromium
+          path: accessibility-chromium.json
   workspace-integrity:
     runs-on: ubuntu-24.04
     steps:
@@ -151,17 +157,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright@1.56.1
+      - run: npm install --no-save playwright@1.56.1 axe-core@4.10.3
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
           python -m http.server 8921 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           export TEST_BROWSER=${{ matrix.browser }}
           SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-site-smoke.cjs
+          SOC_URL=http://127.0.0.1:8921/work/soc/ node tests/soc-accessibility.cjs
           IT_URL=http://127.0.0.1:8921/work/tools/ node tests/endpoint-site-smoke.cjs
           NET_URL=http://127.0.0.1:8921/work/network/ node tests/network-site-smoke.cjs
           BI_URL=http://127.0.0.1:8921/work/bi/ node tests/bi-site-smoke.cjs
           node tests/dataset-libraries.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soc-accessibility-${{ matrix.browser }}
+          path: accessibility-${{ matrix.browser }}.json
 
   connection-live:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-edge]')
