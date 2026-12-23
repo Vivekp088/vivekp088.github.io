@@ -780,7 +780,18 @@
     const selected = nav.querySelector('[data-act="go:' + view + '"]');
     selected.setAttribute("aria-current", "page");
     nav.scrollLeft = selected.offsetLeft - nav.offsetLeft;
-    page.innerHTML = { home, ad, access, gpo, grc, audit, log }[view]();
+    // Call only explicitly named renderers, even for a malformed URL fragment.
+    let content;
+    switch (view) {
+      case "ad": content = ad(); break;
+      case "access": content = access(); break;
+      case "gpo": content = gpo(); break;
+      case "grc": content = grc(); break;
+      case "audit": content = audit(); break;
+      case "log": content = log(); break;
+      default: content = home();
+    }
+    page.innerHTML = content;
     if ($("impact")) preview();
   }
   function handle(fn) {
