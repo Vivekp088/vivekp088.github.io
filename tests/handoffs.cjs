@@ -42,6 +42,9 @@ const assert = require("node:assert/strict"),
       assert.equal(staff.toString(), '"id","role"\r\n"LAB-72","support"');
       assert.equal(JSON.parse(await download("#brief")).events.length, 9);
 
+      await p.fill("#staff", "LAB-73");
+      const packet = await download("#packet");
+      assert.doesNotMatch(packet.toString(), /Tech C|Reconciled/);
       await p.goto(base + "apps/monitor/");
       await p.selectOption("#trace", "outage");
       await p.locator("#cursor").press("Home");
@@ -52,6 +55,26 @@ const assert = require("node:assert/strict"),
       await p.click("#staffImport");
       await p.setInputFiles("#file", fixture("staff.csv", staff));
       await p.getByText("LAB-72", { exact: true }).waitFor();
+
+      const journal = () => p.evaluate(() => localStorage.getItem("vp.work.1.desk"));
+      const previous = await journal();
+      for (const csv of ["LAB-74,support\r\nLAB-72,operations","LAB-74,unknown","LAB-74,analyst\r\n,support"]) {
+        await p.reload();
+        await p.click("#staffImport");
+        await p.setInputFiles("#file",fixture("staff.csv",Buffer.from("id,role\r\n" + csv)));
+        await p.waitForSelector("#notice.bad");
+        assert.equal(await journal(),previous);
+      }
+      await p.setInputFiles("#identityFile", fixture("starter.json", packet));
+      await p.waitForSelector("#confirmIdentity:enabled");
+      assert.equal(await journal(), previous);
+      await p.click("#confirmIdentity");
+      assert.match(await p.innerText("#ownership"), /LAB-73/);
+      const saved = await journal();
+      await p.setInputFiles("#identityFile", fixture("starter.json", packet));
+      await p.getByText(/Request already imported|Duplicate ID/).waitFor();
+      assert.equal(await journal(), saved);
+      await fits();
 
       await p.setInputFiles("#networkBrief", fixture("monitor-shift.txt", brief));
       await p.waitForFunction(() =>

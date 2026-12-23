@@ -106,3 +106,7 @@ body {
     min-height: 70px;
   }
 }
+#links { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .6rem; }
+#links summary { cursor: pointer; font-weight: 700; }
+#ownership, #identityPreview { overflow-wrap: anywhere; }
+#ownership li { margin: .75rem 0; }

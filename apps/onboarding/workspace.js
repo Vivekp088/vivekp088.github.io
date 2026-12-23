@@ -24,6 +24,7 @@ function explain() {
   $("#progressTitle").textContent = done + " / 6 checks passed";
   $("#closeTicket").disabled = !r || !!r.closed || !ready(r);
   $("#send").disabled = !r?.closed;
+  reviewHandoff();
   $("#brief").disabled = !r;
   $("#coach").textContent = !r
     ? "Open practice data or create a ticket below."
@@ -71,7 +72,7 @@ $("#send").onclick = () => {
   if (!r?.closed || !ready(r)) return;
   const id = $("#staff").value.trim();
   if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/.test(id)) {
-    $("#transfer").textContent = "Enter a fictional staff ID without spaces.";
+    $("#transfer").textContent = "Enter a unique staff ID without spaces.";
     return;
   }
   saveFile("staff.csv", csv([{ id, role: $("#role").value }]));
@@ -80,5 +81,29 @@ $("#send").onclick = () => {
 $("#brief").onclick = () => {
   const events = current.events.filter((e) => e.data.id === pick.value);
   saveFile("ticket.json", JSON.stringify({ ticket: pick.value, events }, null, 2));
+};
+// Only whitelisted decisions leave the journal. The full notes export remains separate.
+function reviewHandoff() {
+  const row = current.state.rows.find(r => r.id === pick.value);
+  const id = $("#staff").value.trim();
+  const role = $("#role").value;
+  const closed = current.events.find(e => e.action === "close" && e.data.id === row?.id);
+  const valid = row?.closed && ready(row) && closed && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/.test(id);
+  $("#packet").disabled = !valid;
+  $("#review").textContent = valid
+    ? [id, role, row.id, "6 checks passed", new Date(closed.at).toISOString()].join(" · ")
+    : row?.closed ? "Enter a staff ID to preview the handoff." : "Complete the handoff to unlock export.";
+  if (!valid) return;
+  return {
+    schema: "staff-handoff/1", source: "onboarding", mode: "practice",
+    request: row.id, closedAt: closed.at, id, role,
+    checks: Object.fromEntries(gates.map(g => [g, row[g]])),
+  };
+}
+$("#staff").addEventListener("input", reviewHandoff);
+$("#role").addEventListener("change", reviewHandoff);
+$("#packet").onclick = () => {
+  const record = reviewHandoff();
+  if (record) saveFile("staff-handoff.json", JSON.stringify(record));
 };
 refreshLab(current);

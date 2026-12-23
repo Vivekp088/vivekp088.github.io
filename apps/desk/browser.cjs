@@ -40,6 +40,29 @@ const assert = require("node:assert/strict"),
       await p.click("#entry button");
       await p.getByRole("button", { name: "Queue", exact: true }).click();
       assert.match(await p.innerText("tbody"), /Availability incident/);
+      const record = {
+        schema: "staff-handoff/1", source: "onboarding", mode: "practice",
+        request: "CASE-72", closedAt: 1760000000000, id: "LAB-72", role: "support",
+        checks: {approval:"pass",account:"pass",device:"pass",mfa:"pass",access:"pass",orientation:"pass"},
+      };
+      const select = data => p.setInputFiles("#identityFile",fixture("staff.json",Buffer.from(JSON.stringify(data))));
+      const read = () => p.evaluate(() => localStorage.getItem("vp.work.1.desk"));
+      const before = await read();
+      await select({...record, checks:{...record.checks,mfa:"fail"}});
+      await p.getByText(/All six checks must pass/).waitFor();
+      assert.equal(before,await read());
+      await select(record);
+      await p.waitForSelector("#confirmIdentity:enabled");
+      assert.equal(before,await read());
+      await p.click("#cancelIdentity");
+      assert(await p.isDisabled("#confirmIdentity"));
+      await select(record);
+      await p.click("#confirmIdentity");
+      assert.match(await p.innerText("#ownership"), /CASE-72/);
+      const after = await read();
+      await select({...record,id:"LAB-73"});
+      await p.getByText(/Request already imported/).waitFor();
+      assert.equal(after,await read());
       await fits();
       assert.deepEqual(errors, []);
       await p.close();

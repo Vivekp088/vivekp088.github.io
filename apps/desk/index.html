@@ -6,7 +6,7 @@
     <title>Shift Desk · Vivek Patel</title>
     <meta
       name="description"
-      content="Connect staff, equipment and timed tickets in a single shift log."
+      content="Link practice staff, devices and tickets. Changes stay in this browser. No accounts, permissions or real service requests are created."
     />
     <link rel="stylesheet" href="app.css" />
     <script defer src="runtime.js"></script>
@@ -21,24 +21,34 @@
       ><a href="https://github.com/Vivekp088/service-desk-operations">Source ↗</a>
     </header>
     <main>
-      <small>Vivek Patel &nbsp; / &nbsp; LOCAL WORKSPACE</small>
+      <small>Vivek Patel &nbsp; / &nbsp; LOCAL PRACTICE</small>
       <h1>Shift Desk</h1>
-      <p id="desc">Connect staff, equipment and timed tickets in a single shift log.</p><div class="bar"><button class="primary" id="newWork">+ Open ticket</button><button id="demoDesk">Practice shift</button><a href="#staffImport">Import handoff ↓</a></div><div id="board"></div><output id="moveStatus"></output>
+      <p id="desc">Link practice staff, devices and tickets. Changes stay in this browser. No accounts, permissions or real service requests are created.</p><div class="bar"><button class="primary" id="newWork">+ Open ticket</button><button id="demoDesk">Practice shift</button><a href="#staffImport">Import handoff ↓</a></div><div id="board"></div><output id="moveStatus"></output>
       <section>
         <h2>Bring work into the shift</h2>
         <p>
-          Import the staff CSV from
+          Preview the handoff JSON or import the staff CSV from
           <a href="https://vivekp088.github.io/apps/onboarding/">IT onboarding</a> or use Join to
           add an assignee. Then export a shift brief from
           <a href="https://vivekp088.github.io/apps/monitor/">Latency Watch</a> and select it here.
           Review the suggested priority before opening a ticket.
         </p>
         <div class="bar">
+          <label>Onboarding handoff<input id="identityFile" type="file" accept=".json" /></label>
           <button id="staffImport">Import staff CSV</button
           ><label>Network brief (.txt)<input type="file" id="networkBrief" accept=".txt" /></label>
         </div>
+        <p id="identityPreview" role="status"></p>
+        <button id="confirmIdentity" disabled>Confirm staff import</button>
+        <button id="cancelIdentity" hidden>Discard preview</button>
         <output id="draftStatus"></output>
       </section>
+      <details id="links">
+        <summary>Staff, assigned devices and open tickets</summary>
+        <p>One person may hold several devices. Each device has one current owner or is available.
+        Return devices and resolve tickets before offboarding. Offboarding keeps the local history.</p>
+        <ul id="ownership"></ul>
+      </details>
       <div id="stats"></div>
       <div class="layout">
         <aside>

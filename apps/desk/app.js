@@ -88,7 +88,7 @@ function form() {
   const spec = model.actions[action],
     f = $("#entry");
   $("#actions").replaceChildren(
-    ...Object.entries(model.actions).map(([k, v]) =>
+    ...Object.entries(model.actions).filter(([, v]) => !v.internal).map(([k, v]) =>
       button(
         v.title,
         () => {
@@ -180,6 +180,19 @@ function resetTable() {
   $("#search").value = "";
 }
 function render() {
+  const { people, assets, tickets } = current.state;
+  const owners = new Map(people.map(p => [p.id, {devices: [], work: []}]));
+  for (const a of assets) if (a.owner) owners.get(a.owner).devices.push(a.id);
+  for (const t of tickets) if (!t.closed) owners.get(t.owner).work.push(t.id);
+  $("#ownership").replaceChildren(...people.map(p => {
+    const { devices, work } = owners.get(p.id);
+    return element("li", [
+      p.id, p.role, p.active ? "Active" : "Offboarded",
+      p.request ? "Onboarding " + p.request + " · six checks passed · " + new Date(+p.closedAt).toISOString() : "Local entry",
+      "Devices " + (devices.join(", ") || "none"), "Tickets " + (work.join(", ") || "none"),
+    ].join(" · "));
+  }));
+  if (!people.length) $("#ownership").append(element("li", "Import a handoff or join a staff member."));
   const { stats, tables, chart = [] } = model.report(current.state);
   $("#stats").replaceChildren(
     ...Object.entries(stats).map(([k, v]) => {

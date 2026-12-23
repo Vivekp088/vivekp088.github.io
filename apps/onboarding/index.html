@@ -22,8 +22,9 @@
       ><a href="https://github.com/Vivekp088/it-onboarding-simulator">GitHub ↗</a>
     </header>
     <main>
-      <small>SERVICE DESK &nbsp; / &nbsp; SHIFT HANDOFF</small>
-      <h1>IT onboarding</h1><section id="wizard"><small>Setup assistant</small><h2 id="stepTitle"></h2><p id="stepHelp"></p><progress max="6" id="progress" aria-label="Passed"></progress><form id="decisionForm"><label>Technician<input id="tech" required></label><label>Evidence<input id="proof" required></label><div class="bar"><button value="pass">Pass & continue</button><button value="fail">Flag blocker</button></div></form><button id="startNew">Start a request</button><output id="wizStatus"></output></section>
+      <small>IDENTITY MANAGEMENT &nbsp; / &nbsp; LOCAL PRACTICE</small>
+      <h1>IT onboarding</h1><p>Rehearse a new hire’s access review. Decisions stay in this browser and never change a directory. Use practice IDs. Keep passwords, recovery keys and MFA codes out of notes.</p>
+      <section id="wizard"><small>Setup assistant</small><h2 id="stepTitle"></h2><p id="stepHelp"></p><progress max="6" id="progress" aria-label="Passed"></progress><form id="decisionForm"><label>Technician<input id="tech" required></label><label>Evidence<input id="proof" required></label><div class="bar"><button value="pass">Pass & continue</button><button value="fail">Flag blocker</button></div></form><button id="startNew">Start a request</button><output id="wizStatus"></output></section>
       <p>
         Work through a new starter’s six checks. Document what failed and give the next technician a
         usable handoff.
@@ -48,8 +49,7 @@
           <small>02 / SHIFT DESK</small>
           <h2>Prepare a staff record</h2>
           <p>
-            After handoff, choose a fictional staff ID and role. Only these two fields travel to
-            Shift Desk.
+            Choose the approved staff ID and role. CSV contains those two fields. The evidence file adds the ticket ID, handoff time and six decisions. It excludes names and notes.
           </p>
           <label>Staff ID<input id="staff" maxlength="64" placeholder="STAFF-07" /></label>
           <label
@@ -59,12 +59,13 @@
               <option>operations</option>
             </select></label
           >
+          <p id="review" aria-live="polite"></p>
+          <button id="packet" class="primary" disabled>Download handoff JSON</button>
           <button id="send" disabled>Download staff CSV</button><output id="transfer"></output>
           <p>
-            In <a href="https://vivekp088.github.io/apps/desk/">Shift Desk ↗</a>, use Import
-            records. Open Register asset and Assign to connect a device to the new staff ID.
+            In <a href="https://vivekp088.github.io/apps/desk/">Shift Desk ↗</a>, preview the handoff JSON or import the staff CSV. Use one format per starter. Open Register asset and Assign to connect a device to the new staff ID.
           </p>
-          <button id="brief">Save technician notes ↓</button>
+          <button id="brief">Save full ticket with notes ↓</button>
         </section>
       </div>
       <h2 id="records">Records &amp; history</h2>
@@ -136,7 +137,7 @@
           <summary>Does this provision accounts?</summary>
           <p>
             This is a local simulation with a separate Python and SQLite command-line workflow. It
-            creates no accounts. Use fictional IDs and leave credentials out of notes.
+            creates no accounts. Use practice IDs and leave credentials out of notes.
           </p>
         </details>
       </div>

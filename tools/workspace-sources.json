@@ -192,7 +192,7 @@
   {
     "slug": "onboarding",
     "repo": "it-onboarding-simulator",
-    "sha": "9cff25fc90d5eed482bb9594d0ae6c67a525beb1",
+    "sha": "239c470779996dfd2872a9e57b1417a9fa773579",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -247,12 +247,12 @@
       "barcode.js",
       "barcode-license.txt"
     ],
-    "sha": "23c9c8d99e26beb33b9a945dc8352bb452ca80f3"
+    "sha": "b227c8b7e10566c32ef7465142fedadb7ade1096"
   },
   {
     "slug": "desk",
     "repo": "service-desk-operations",
-    "sha": "59806b25e4941d62ec0cca6d3fddee7d1a845ca3",
+    "sha": "0e6fdb455e84acc2f7a3c61a2f2c31be93cbe24e",
     "dir": "web",
     "destination": "apps",
     "files": [
