@@ -2,7 +2,7 @@
 
 [Portfolio](https://vivekp088.github.io/) · [LinkedIn](https://www.linkedin.com/in/vivekp08/) · [GitHub](https://github.com/Vivekp088)
 
-[Work a shift](https://vivekp088.github.io/shift/) · [Recruiter view](https://vivekp088.github.io/profile/) · [Race Studio](https://vivekp088.github.io/f1-race-intelligence/studio.html) · [Photo uploads](safari/)
+[Enterprise IT Operations Lab](https://vivekp088.github.io/shift/) · [Recruiter view](https://vivekp088.github.io/profile/) · [Race Studio](https://vivekp088.github.io/f1-race-intelligence/studio.html)
 
 | Interactive project | Implementation |
 | --- | --- |
@@ -29,6 +29,25 @@ Type `scene f1` for the sunset straight or `summit` for the observatory. `lights
 ## Practice datasets
 
 [Security evidence library](work/soc/datasets.html) · [Endpoint practice tickets and fleet data](work/tools/datasets.html) · [Analytics CSV library](work/bi/datasets.html). Each library provides downloadable teaching files, direct loading and a bring-your-own-data workflow. Public sources are identified separately from synthetic examples.
+
+## Run a shift
+
+Use [shift cases](shift/) for a guided incident or start with the [employee directory](shift/company.html#lifecycle). An IT operator can record a deployment or rollback. Switch to the data owner for [risk treatment](shift/company.html#grc) or the auditor for [control testing](shift/company.html#audit). These roles operate on local practice records.
+
+For a cross-lab exercise, close all six [onboarding](apps/onboarding/) checks, download the staff handoff, then preview and confirm it in [Shift Desk](apps/desk/). Match the request ID and approved role before assigning a device. The file is unsigned. It excludes technician notes. Return equipment and close assigned tickets before offboarding.
+
+## Preview and test
+
+Serve the repository root with `python -m http.server 8921 --bind 127.0.0.1` and open [the local catalog](http://127.0.0.1:8921/apps/). The site is static. F1 has a separate deployment. With Node 22 and Playwright installed, run the following against the local server.
+
+```sh
+node tests/company.cjs
+node tests/shift.cjs
+node tests/handoffs.cjs
+node tests/storage.cjs
+```
+
+The [checks workflow](.github/workflows/checks.yml) records browser versions, accessibility checks and source revisions. Update a workspace in its own repository first. After it passes, update the matching pin in the manifest and the workflow together. [Photo publishing](safari/) is maintained separately.
 
 ## Eight projects
 

@@ -28,11 +28,16 @@ const assert = require("node:assert/strict"),
       assert(await p.isDisabled("#closeTicket"));
       assert(await p.isDisabled("#send"));
       assert(await p.isDisabled("#packet"));
+      assert.equal(await p.innerText("#stepTitle"), "5 / 6 passed · Device blocked");
+      assert.equal(await p.innerText("#progressTitle"), "5 / 6 checks passed");
+      assert.equal(await p.getAttribute("#progress", "aria-valuetext"), "5 of 6 checks passed");
       await p.click("#checks .fail");
       assert.equal(await p.inputValue("[name=gate]"), "device");
       await p.fill("[name=actor]", "Tech B");
       await p.fill("[name=note]", "Reconciled device assignment");
       await p.click("#entry button");
+      assert.equal(await p.innerText("#stepTitle"), "Ready to hand off");
+      assert.equal(await p.innerText("#progressTitle"), "6 / 6 checks passed");
       await p.click("#closeTicket");
       await p.fill("[name=actor]", "Tech B");
       await p.fill("[name=to]", "Tech C");

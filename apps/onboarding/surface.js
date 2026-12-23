@@ -11,11 +11,13 @@
   function draw() {
     const r = current.state.rows.find((x) => x.id === pick.value);
     gate = r && gates.find((g) => r[g] !== "pass");
-    $("#progress").value = gates.filter((g) => r?.[g] === "pass").length;
+    const passed = gates.filter((g) => r?.[g] === "pass").length;
+    $("#progress").value = passed;
+    $("#progress").setAttribute("aria-valuetext", passed + " of 6 checks passed");
     $("#stepTitle").textContent = !r
       ? "Prepare a new starter"
       : gate
-        ? gates.indexOf(gate) + 1 + " / 6 · " + labels[gate]
+        ? passed + " / 6 passed · " + labels[gate] + (r[gate] === "fail" ? " blocked" : " pending")
         : r.closed
           ? "Handed off"
           : "Ready to hand off";
