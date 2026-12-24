@@ -40,6 +40,10 @@ const assert = require("node:assert/strict"),
       await p.fill("#staff", "LAB-72");
       const staff = await download("#send");
       assert.equal(staff.toString(), '"id","role"\r\n"LAB-72","support"');
+      const receipt = JSON.parse(await download("#receipt"));
+      assert.equal(receipt.handoff.id, "LAB-72");
+      assert.equal(receipt.mode, "practice");
+      assert.equal(receipt.sha256, require("node:crypto").createHash("sha256").update(staff).digest("hex"));
       assert.equal(JSON.parse(await download("#brief")).events.length, 9);
 
       await p.fill("#staff", "LAB-73");

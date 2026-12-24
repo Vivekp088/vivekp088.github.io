@@ -174,3 +174,24 @@ a:hover {
 .allLabs[open] summary::before { content:"−"; }
 .allLabs a { color:#fff; text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:570px){.enterprise div:last-child,.allLabs div {display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;width:100%}.enterprise a,.allLabs a{font-size:.92rem;overflow-wrap:anywhere}}
+
+#paths:not([hidden]) {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
+#paths button {background:#151927;border:1px solid #707789;color:#f3f7ff;min-height:44px;padding:8px 18px;border-radius:8px;}
+#paths button[aria-pressed=true] {color:#102521;background:#a5edd3;font-weight:700;}
+.enterprise > div:first-child {flex:1 1 30rem;}
+.enterprise .start {min-height:48px;}
+.tools {margin-top:12px;}
+.tools summary,.tools a {min-height:44px;display:inline-flex;align-items:center;color:#bcf6e5;font-weight:650;margin-right:16px;}
+.tools summary {cursor:pointer;}
+.tools summary::before {content:"+";margin-right:12px;}
+.tools[open] summary::before {content:"−";}
+:focus-visible {outline:3px solid #ffcb92;outline-offset:3px;}
+@media(max-width:560px){
+ #paths:not([hidden]){display:grid;grid-template-columns:1fr 1fr;}
+ #paths button {padding:8px 4px;}
+}
+
+.allLabs ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));list-style:none;gap:20px;padding:0;}
+.allLabs li {border-top:1px solid #495061;}
+.allLabs li small,.info .stack {display:block;color:#b6bed2;letter-spacing:0;}
+.allLabs li p {margin:6px 0 0;}

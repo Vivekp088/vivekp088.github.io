@@ -67,16 +67,46 @@ $("#closeTicket").onclick = () => {
   openAction("close", pick.value);
   $("#entry [name=actor]").focus();
 };
-$("#send").onclick = () => {
-  const r = current.state.rows.find((r) => r.id === pick.value);
-  if (!r?.closed || !ready(r)) return;
-  const id = $("#staff").value.trim();
-  if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/.test(id)) {
-    $("#transfer").textContent = "Enter a unique staff ID without spaces.";
+// A receipt describes one exact download. Invalidate it if the form changes
+// while the checksum is pending, including a switch away and back.
+let receipt, generation = 0;
+function clearReceipt() {
+  generation++;
+  receipt = null;
+  $("#receipt").disabled = true;
+  $("#transfer").textContent = "";
+}
+$("#send").onclick = async () => {
+  const handoff = reviewHandoff();
+  if (!handoff) {
+    $("#transfer").textContent = "Check the staff ID and six decisions first.";
     return;
   }
-  saveFile("staff.csv", csv([{ id, role: $("#role").value }]));
-  $("#transfer").textContent = "Ready for Shift Desk import. Use a unique ID per person.";
+  const stamp = generation;
+  const { id, role } = handoff;
+  const contents = csv([{ id, role }]);
+  const exportedAt = new Date().toISOString();
+  saveFile("staff.csv", contents);
+  try {
+    const bytes = new TextEncoder().encode(contents);
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    if (stamp !== generation) return;
+    receipt = JSON.stringify({
+      schema: "staff-csv-receipt/1", source: handoff.source, mode: handoff.mode,
+      file: model.id + "-staff.csv", bytes: bytes.length, exportedAt,
+      sha256: Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, "0")).join(""),
+      handoff,
+    }, null, 2);
+    $("#receipt").disabled = false;
+    $("#transfer").textContent = "CSV ready for Shift Desk. Save its receipt separately before changing the form.";
+  } catch {
+    if (stamp === generation) {
+      $("#transfer").textContent = "CSV downloaded. Checksum unavailable. Use HTTPS or localhost for receipts.";
+    }
+  }
+};
+$("#receipt").onclick = () => {
+  if (receipt) saveFile("staff-receipt.json", receipt);
 };
 $("#brief").onclick = () => {
   const events = current.events.filter((e) => e.data.id === pick.value);
@@ -84,11 +114,12 @@ $("#brief").onclick = () => {
 };
 // Only whitelisted decisions leave the journal. The full notes export remains separate.
 function reviewHandoff() {
+  clearReceipt();
   const row = current.state.rows.find(r => r.id === pick.value);
   const id = $("#staff").value.trim();
   const role = $("#role").value;
   const closed = current.events.find(e => e.action === "close" && e.data.id === row?.id);
-  const valid = row?.closed && ready(row) && closed && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/.test(id);
+  const valid = ["support", "analyst", "operations"].includes(role) && row?.closed && ready(row) && closed && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/.test(id);
   $("#packet").disabled = !valid;
   $("#review").textContent = valid
     ? [id, role, row.id, "6 checks passed", new Date(closed.at).toISOString()].join(" · ")

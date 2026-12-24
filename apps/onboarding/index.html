@@ -49,7 +49,7 @@
           <small>02 / SHIFT DESK</small>
           <h2>Prepare a staff record</h2>
           <p>
-            Choose the approved staff ID and role. CSV contains those two fields. The evidence file adds the ticket ID, handoff time and six decisions. It excludes names and notes.
+            Choose the approved staff ID and role. CSV contains those two fields. Save its receipt for a practice record of the source, time and file checksum. Keep the receipt out of Shift Desk. The evidence file adds the ticket ID, handoff time and six decisions. It excludes names and notes.
           </p>
           <label>Staff ID<input id="staff" maxlength="64" placeholder="STAFF-07" /></label>
           <label
@@ -61,7 +61,9 @@
           >
           <p id="review" aria-live="polite"></p>
           <button id="packet" class="primary" disabled>Download handoff JSON</button>
-          <button id="send" disabled>Download staff CSV</button><output id="transfer"></output>
+          <button id="send" disabled>Download staff CSV</button>
+          <button id="receipt" disabled>Save CSV receipt</button>
+          <output id="transfer" aria-live="polite"></output>
           <p>
             In <a href="https://vivekp088.github.io/apps/desk/">Shift Desk ↗</a>, preview the handoff JSON or import the staff CSV. Use one format per starter. Open Register asset and Assign to connect a device to the new staff ID.
           </p>
