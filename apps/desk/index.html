@@ -36,12 +36,13 @@
         <div class="bar">
           <label>Onboarding handoff<input id="identityFile" type="file" accept=".json" /></label>
           <button id="staffImport">Import staff CSV</button
-          ><label>Network brief (.txt)<input type="file" id="networkBrief" accept=".txt" /></label>
+          ><label>Network brief (.json or .txt)<input type="file" id="networkBrief" accept=".json,.txt" /></label>
         </div>
         <p id="identityPreview" role="status"></p>
         <button id="confirmIdentity" disabled>Confirm staff import</button>
         <button id="cancelIdentity" hidden>Discard preview</button>
         <output id="draftStatus"></output>
+        <button id="useBrief" hidden>Prepare draft</button><button id="dropBrief" hidden>Discard brief</button>
       </section>
       <details id="links">
         <summary>Staff, assigned devices and open tickets</summary>

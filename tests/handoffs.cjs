@@ -51,6 +51,12 @@ const assert = require("node:assert/strict"),
       await p.click("#step");
       await p.click("#step");
       const brief = await download("#brief");
+      const networkPacket = await download("#packet");
+      const body = JSON.parse(networkPacket);
+      assert.equal(body.minute, 2);
+      assert.equal(body.trace, "outage");
+      await p.locator("#cursor").press("End");
+      const recovery = await download("#brief");
       await p.goto(base + "apps/desk/");
       await p.click("#staffImport");
       await p.setInputFiles("#file", fixture("staff.csv", staff));
@@ -76,6 +82,18 @@ const assert = require("node:assert/strict"),
       assert.equal(await journal(), saved);
       await fits();
 
+      await p.setInputFiles("#networkBrief", fixture("legacy.txt", recovery));
+      await p.waitForFunction(() => document.querySelector("#entry [name=subject]")?.value.includes("Availability restored"));
+      assert.equal(await p.inputValue("[name=priority]"), "normal");
+      const offer = data => p.setInputFiles("#networkBrief", fixture("brief.json",data));
+      await offer(Buffer.from(JSON.stringify({...body,mode:"live"})));
+      await p.getByText(/Invalid Latency Watch/).waitFor();
+      assert.equal(await journal(), saved);
+      await offer(networkPacket);
+      await p.click("#useBrief");
+      assert.match(await p.inputValue("[name=subject]"), /outage.*Z/);
+      assert.equal(await p.inputValue("[name=owner]"), "");
+      assert.equal(await journal(), saved);
       await p.setInputFiles("#networkBrief", fixture("monitor-shift.txt", brief));
       await p.waitForFunction(() =>
         document.querySelector("#draftStatus").textContent.includes("Draft ready"),
