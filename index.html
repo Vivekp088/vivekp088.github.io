@@ -29,7 +29,7 @@
       }
     </script>
     <script src="scenes.js?v=evening1" defer></script>
-    <script src="lab.js?safe-nav1" defer></script>
+    <script src="lab.js?reading2" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs?pit"></script>
     <link rel="canonical" href="https://vivekp088.github.io/" />
@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="studio.css?v=evening1" />
     <script defer src="studio.js?night"></script>
     <script defer src="play.js?v=switch01"></script>
-  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?night"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css?company"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
+  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?night"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
 </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -51,11 +51,12 @@
     <header>
       <nav aria-label="Main">
         <a href="#top" class="brand"><b>&gt;_</b> vivek<span>@</span>patel</a>
-        <a href="#work">Projects</a><a href="#labs">Labs</a
-        ><a class="optional" href="#journal">Journal</a><a class="optional" href="#skills">Skills</a
-        ><a class="optional" href="#about">About</a><a class="optional" href="#contact">Contact</a>
-        <a class="profileLink" href="profile/">Professional view</a
-        ><button class="key" id="launch" aria-label="Open commands and navigation">⌘ K</button>
+        <a class="optional" href="#about">About</a>
+        <a href="apps/">Projects</a>
+        <a class="optional" href="#experience">Experience</a>
+        <a href="Vivek-Patel.pdf">Résumé</a>
+        <a class="optional" href="#contact">Contact</a>
+        <button class="key" id="launch" aria-label="Open commands and navigation">⌘ K</button>
       </nav>
     </header>
     <main>
@@ -82,10 +83,10 @@
             <h1>Vivek Patel<span>.</span></h1>
             <p>IT operations, cybersecurity &amp; network design</p>
             <div>
-              I build tools for the people on shift. On race weekends, I follow the data from pit lane to the finish.
+              I help colleagues get access, fix network issues and keep work moving. I build labs to show how I troubleshoot.
             </div>
-            <a class="primary" href="apps/">Launch projects ↗</a
-            ><a href="Vivek-Patel.pdf" download>Résumé ↓</a> <a href="#contact">Contact</a> <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn →</a>
+            <a class="primary" href="apps/">Browse projects</a
+            ><a href="Vivek-Patel.pdf" download>Résumé ↓</a> <a href="#contact">Contact</a> <a href="profile/">Professional profile</a>
           </div>
         </div>
         <div role="navigation" class="floor" aria-label="Quick paths"><a href="shift/">Enterprise IT Operations Lab</a><a href="?build=open#race">Behind the build</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
@@ -159,10 +160,114 @@
 <a href="https://speed.cloudflare.com/" rel="noreferrer">Compare with Cloudflare ↗</a></details>
 </div></details>
       </section>
+      <section id="selected" aria-labelledby="selectedTitle">
+        <h2 id="selectedTitle">Selected work</h2>
+        <div class="selectedWork">
+          <div>
+            <small>Independent engineering</small>
+            <h3>F1 Race Intelligence</h3>
+            <p>Did the quicker car lose time in traffic? I matched OpenF1 lap and tyre records by session so you can check a pit call against the laps on either side.</p>
+            <a href="/f1-race-intelligence/">Explore race data</a> <a href="?build=open#race">Inside the build</a>
+          </div>
+          <div>
+            <small>IT operations</small>
+            <h3>Enterprise IT Lab</h3>
+            <p>Follow a new hire from a support ticket to a role and a device. Review the access decision and trace it back to the audit log.</p>
+            <a href="shift/">Run a shift</a> <a href="shift/company.html#lifecycle">Review access</a>
+          </div>
+          <div>
+            <small>Security operations</small>
+            <h3>SOC Detection Lab</h3>
+            <p>A PowerShell alert can mean routine maintenance. I put the process tree and event timeline together so an analyst can decide what to escalate.</p>
+            <a href="work/soc/case.html">Open a case</a> <a href="#soc">Detection notes</a>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <h2><span>~/</span>about</h2>
+        <div class="story">
+          <div>
+            <h3>I like figuring out why the same problem keeps coming back.</h3>
+            <p>
+              Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
+              document or a report that gives two teams different answers. I like tracing the issue
+              back to its source and leaving the next person a clearer way through.
+            </p>
+            <h5>Rutgers University–New Brunswick</h5>
+            <p>
+              B.A. in Information Technology and Informatics, 2025. I focused on cybersecurity and
+              minored in Critical Intelligence Studies. I graduated cum laude.
+            </p>
+            <em
+              >CompTIA A+ · Network+ · Google Cybersecurity · IBM Cybersecurity Analyst training</em
+            >
+            <h5>Outside the terminal</h5>
+            <p>
+              I follow Formula 1 closely enough to build a race analysis platform. I also play
+              tennis and golf, take wildlife photos and look for the next place to explore.
+            </p>
+            <a href="https://www.linkedin.com/in/vivekp08/">Connect on LinkedIn →</a>
+          </div>
+          <div class="journey" id="experience"><h3>Experience</h3>
+            <div>
+              <small>2025 – present · Administrative Executive</small>
+              <h4>Amerise Pharmaceuticals</h4>
+              <p>
+                I coordinate suppliers, quotations, shipments and compliance records, including
+                distribution work for Bioexcel Pharma. I use Odoo to keep orders traceable and help
+                colleagues with Microsoft 365, devices and connectivity when needed.
+              </p>
+            </div>
+            <div>
+              <small>2023 – present · Freelance technology support</small>
+              <h4>Independent network &amp; security installations</h4>
+              <p>
+                As part of a two-person team, I’ve contributed to over 150 client installations. I
+                gather requirements, configure network devices, troubleshoot connectivity and verify
+                that equipment is ready. Before leaving, I walk the customer through the setup.
+              </p>
+            </div>
+            <div>
+              <small>January – April 2024 · Rutgers MBS externship</small>
+              <h4>Infragistics</h4>
+              <p>
+                I co-led a five-person team studying how people used Slingshot. We identified ten
+                user segments and translated their different behaviors into product recommendations.
+              </p>
+            </div>
+            <div>
+              <small>January – May 2024 · University Program Scholar</small>
+              <h4>NielsenIQ</h4>
+              <p>
+                My team studied purchasing patterns for a Pernod Ricard case. Presenting our
+                recommendations taught me to start with the decision a chart needs to support.
+              </p>
+            </div>
+            <div>
+              <small>May – August 2024 · Operations internship</small>
+              <h4>Amazon</h4>
+              <p>
+                I led a 20-person quality effort, conducted more than 15 audits and helped turn
+                recurring defects into clearer procedures for the next shift.
+              </p>
+            </div>
+            <div>
+              <small>Since 2018 · Volunteer leadership</small>
+              <h4>BAPS</h4>
+              <p>
+                I help lead weekly programs for 50 to 100 children. At Robbinsville Akshardham I
+                worked alongside a volunteer community of over 12,500. Coordinating with people from
+                different trades taught me when to step up and when to listen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <details class="moreWork"><summary>Project case studies</summary>
       <section id="work">
         <div class="sectionHead">
           <h2><span>~/</span>projects</h2>
-          <a href="apps/" style="color:var(--accent);font:600 14px monospace">Open 8 projects ↗</a>
+          <a href="apps/" style="color:var(--accent);font:600 14px monospace">Project directory</a>
         </div>
         <div class="layout">
           <div class="index">
@@ -1059,6 +1164,8 @@ added = after.keys() - before.keys()</code></pre>
           </div>
         </div>
       </section>
+      </details>
+      <details class="moreWork"><summary>Hands-on exercises</summary>
       <section class="block" id="labs">
         <div class="sectionHead">
           <h2><span>~/</span>labs</h2>
@@ -1080,6 +1187,8 @@ added = after.keys() - before.keys()</code></pre>
           <div id="experiment" aria-live="polite"></div>
         </div>
       </section>
+      </details>
+      <details class="moreWork"><summary>Field notes</summary>
       <section id="journal" class="block">
         <div class="sectionHead">
           <h2><span>~/</span>journal</h2>
@@ -1105,6 +1214,8 @@ added = after.keys() - before.keys()</code></pre>
           >
         </div>
       </section>
+      </details>
+      <details class="moreWork"><summary>Technical skills</summary>
       <section id="skills">
         <div class="sectionHead">
           <h2><span>~/</span>skills</h2>
@@ -1259,86 +1370,7 @@ added = after.keys() - before.keys()</code></pre>
           ><span>Hindi</span>
         </div>
       </section>
-      <section id="about">
-        <h2><span>~/</span>about</h2>
-        <div class="story">
-          <div>
-            <h3>I like figuring out why the same problem keeps coming back.</h3>
-            <p>
-              Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
-              document or a report that gives two teams different answers. I like tracing the issue
-              back to its source and leaving the next person a clearer way through.
-            </p>
-            <h5>Rutgers University–New Brunswick</h5>
-            <p>
-              B.A. in Information Technology and Informatics, 2025. I focused on cybersecurity and
-              minored in Critical Intelligence Studies. I graduated cum laude.
-            </p>
-            <em
-              >CompTIA A+ · Network+ · Google Cybersecurity · IBM Cybersecurity Analyst training</em
-            >
-            <h5>Outside the terminal</h5>
-            <p>
-              I follow Formula 1 closely enough to build a race analysis platform. I also play
-              tennis and golf, take wildlife photos and look for the next place to explore.
-            </p>
-            <a href="https://www.linkedin.com/in/vivekp08/">Connect on LinkedIn →</a>
-          </div>
-          <div class="journey">
-            <div>
-              <small>2025 – present · Administrative Executive</small>
-              <h4>Amerise Pharmaceuticals</h4>
-              <p>
-                I coordinate suppliers, quotations, shipments and compliance records, including
-                distribution work for Bioexcel Pharma. I use Odoo to keep orders traceable and help
-                colleagues with Microsoft 365, devices and connectivity when needed.
-              </p>
-            </div>
-            <div>
-              <small>2023 – present · Freelance technology support</small>
-              <h4>Independent network &amp; security installations</h4>
-              <p>
-                As part of a two-person team, I’ve contributed to over 150 client installations. I
-                gather requirements, configure network devices, troubleshoot connectivity and verify
-                that equipment is ready. Before leaving, I walk the customer through the setup.
-              </p>
-            </div>
-            <div>
-              <small>January – April 2024 · Rutgers MBS externship</small>
-              <h4>Infragistics</h4>
-              <p>
-                I co-led a five-person team studying how people used Slingshot. We identified ten
-                user segments and translated their different behaviors into product recommendations.
-              </p>
-            </div>
-            <div>
-              <small>January – May 2024 · University Program Scholar</small>
-              <h4>NielsenIQ</h4>
-              <p>
-                My team studied purchasing patterns for a Pernod Ricard case. Presenting our
-                recommendations taught me to start with the decision a chart needs to support.
-              </p>
-            </div>
-            <div>
-              <small>May – August 2024 · Operations internship</small>
-              <h4>Amazon</h4>
-              <p>
-                I led a 20-person quality effort, conducted more than 15 audits and helped turn
-                recurring defects into clearer procedures for the next shift.
-              </p>
-            </div>
-            <div>
-              <small>Since 2018 · Volunteer leadership</small>
-              <h4>BAPS</h4>
-              <p>
-                I help lead weekly programs for 50 to 100 children. At Robbinsville Akshardham I
-                worked alongside a volunteer community of over 12,500. Coordinating with people from
-                different trades taught me when to step up and when to listen.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      </details>
       <section id="contact">
         <h2><span>~/</span>contact</h2>
         <div class="reach">
@@ -1350,7 +1382,7 @@ added = after.keys() - before.keys()</code></pre>
             </p>
             <a id="mailAddress" href="mailto:vp376826@gmail.com">vp376826@gmail.com</a>
             <p>
-              <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn →</a> &nbsp;
+              <a href="profile/">Professional profile</a> &nbsp;
               <a href="https://github.com/Vivekp088">GitHub →</a>
             </p>
           </div>

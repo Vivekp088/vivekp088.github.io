@@ -122,6 +122,8 @@ const { chromium } = require("playwright"),
     await cmd("classic");
     assert(!(await p.isVisible("#skyline")));
     await p.setViewportSize({ width: 320, height: 650 });
+    await p.goto(base + "#labs");
+    assert(await p.isVisible("#labs"));
     for (let i = 0; i < 8; i++) {
       await p.locator("#exercises button").nth(i).click();
       await fits("exercise " + i);
@@ -143,6 +145,8 @@ const { chromium } = require("playwright"),
         assert.match(await p.innerText("#experiment pre"), /Services ✓/);
       }
     }
+    await p.goto(base + "#work");
+    assert(await p.isVisible("#work"));
     assert.equal(await p.locator("#picker option").count(),8);
     for(const [group,child] of [["tools","desk"],["samples","inventory"],["network","monitor"],["soc","rutgers"],["tools","onboarding"],["tools","access"],["network","reliability"]]){
       await p.selectOption("#picker",group);

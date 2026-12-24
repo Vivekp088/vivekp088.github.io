@@ -4,6 +4,8 @@
 
 [Enterprise IT Operations Lab](https://vivekp088.github.io/shift/) · [Recruiter view](https://vivekp088.github.io/profile/) · [Race Studio](https://vivekp088.github.io/f1-race-intelligence/studio.html)
 
+Visit the [project directory](https://vivekp088.github.io/apps/) to choose a discipline or a task. The [case studies](https://vivekp088.github.io/#work), [field notes](https://vivekp088.github.io/#journal) and [skills](https://vivekp088.github.io/#skills) open directly from a bookmark.
+
 | Interactive project | Implementation |
 | --- | --- |
 | [Portfolio terminal](https://vivekp088.github.io/) | [Commands](lab.js) · [Pixel art](scenes.js) |

@@ -30,6 +30,9 @@ function route(jump = true) {
   const raw = location.hash.slice(1);
   const id = Object.hasOwn(aliases, raw) ? aliases[raw] : raw;
   const requested = getCard(id);
+  const targetPanel = requested || document.getElementById(id);
+  const disclosure = targetPanel?.closest("details.moreWork");
+  if (disclosure) disclosure.open = true;
   const card = requested || getCard(picker.value) || cards[0];
   for (const item of panels) item.hidden = item !== card;
   for (const link of document.querySelectorAll(".list a")) {

@@ -81,3 +81,16 @@ for (const [name, hint, heading, copy, target, action] of journeys) {
   paths.append(button);
 }
 paths.hidden = false;
+
+// The discipline index also works when the current selection hasn't changed.
+document.querySelector("#disciplines").addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const item = entries.find(e => e.querySelector("canvas").dataset.kind === link.hash.slice(1));
+  if (!item) return;
+  event.preventDefault();
+  location.hash = link.hash;
+  show();
+  item.querySelector("h2 a").focus({ preventScroll: true });
+  item.scrollIntoView({ block: "start" });
+});

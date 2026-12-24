@@ -14,6 +14,9 @@ const { chromium } = require("playwright"),
     for (let w of [320, 1400]) {
       await p.setViewportSize({ width: w, height: 790 });
       await p.goto("http://127.0.0.1:8921/apps/");
+      await p.click("#disciplines summary");
+      await p.click('#disciplines a[href="#soc"]');
+      a.ok(await p.isVisible('article:visible canvas[data-kind="soc"]'));
       for (const [name, href] of [
         ["Learn", "/work/soc/"], ["Advanced", "/apps/monitor/"],
         ["Evidence", "/shift/company.html#audit"], ["Practice", "/shift/"],
