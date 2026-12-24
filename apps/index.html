@@ -33,15 +33,21 @@
       </details>
       <details class="allLabs"><summary>Open an individual lab</summary>
         <p>Use practice IDs and keep credentials out of uploads. The browser saves lab records locally without encryption until you clear them. Save a backup before restoring a workspace or clearing its history.</p>
-        <div>
-          <a href="/apps/onboarding/">IT onboarding</a><a href="/apps/desk/">Shift Desk</a>
-          <a href="/work/tools/inbox.html">IT support</a><a href="/work/soc/case.html">SOC investigation</a>
-          <a href="/work/network/">Network simulator</a><a href="/apps/monitor/">Latency Watch</a>
-          <a href="/work/rutgers/">Rutgers incident review</a><a href="/apps/assurance/">Restore Check</a>
-          <a href="/work/bi/review.html">Service Desk Data Lab</a><a href="/apps/inventory/">Lot Ledger</a>
-          <a href="/apps/samples/">Sample register</a><a href="/apps/consent/">Consent Studio</a>
-          <a href="/f1-race-intelligence/">F1 Race Intelligence</a>
-        </div>
+        <ul>
+            <li><a href="/apps/onboarding/">IT onboarding</a><small>Beginner · ~10 min</small><p>Start with a sample request. Close six checks and export the staff handoff.</p></li>
+            <li><a href="/apps/desk/">Shift Desk</a><small>Intermediate · ~15 min</small><p>Create a staff record first. Link a device to its owner and close a ticket.</p></li>
+            <li><a href="/work/tools/inbox.html">IT support</a><small>Beginner · ~10 min</small><p>Use the support inbox. Verify a fix and write a resolution.</p></li>
+            <li><a href="/work/soc/case.html">SOC investigation</a><small>Beginner · ~10 min</small><p>Use the sign-in timeline. Record the evidence behind your decision.</p></li>
+            <li><a href="/work/network/">Network simulator</a><small>Intermediate · ~10 min</small><p>Use the starter topology. Identify where a packet stops.</p></li>
+            <li><a href="/apps/monitor/">Latency Watch</a><small>Intermediate · ~10 min</small><p>Replay the outage trace. Save an incident for Shift Desk.</p></li>
+            <li><a href="/work/rutgers/">Rutgers incident review</a><small>Beginner · ~5 min</small><p>Review the supplied campaign records. Explain the trust signal and response.</p></li>
+            <li><a href="/apps/assurance/">Restore Check</a><small>Intermediate · ~10 min</small><p>Choose original and recovered test files. Compare their checksums.</p></li>
+            <li><a href="/work/bi/review.html">Service Desk Data Lab</a><small>Intermediate · ~15 min</small><p>Use the included tickets. Explain one service-level miss.</p></li>
+            <li><a href="/apps/inventory/">Lot Ledger</a><small>Intermediate · ~15 min</small><p>Start with the example lots. Check stock and plan an expiry action.</p></li>
+            <li><a href="/apps/samples/">Sample register</a><small>Intermediate · ~10 min</small><p>Load sample records. Resolve a validation error and export the history.</p></li>
+            <li><a href="/apps/consent/">Consent Studio</a><small>Beginner · ~5 min</small><p>Use the built-in site. Check which simulated requests follow your choice.</p></li>
+            <li><a href="/f1-race-intelligence/">F1 Race Intelligence</a><small>Beginner · ~5 min</small><p>No setup. Read a timing tower and follow a recorded race.</p></li>
+        </ul>
       </details>
       <div class="desk">
         <div id="switcher" aria-label="Project shortcuts"></div>
@@ -54,7 +60,8 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>01 / Canvas · SVG · OpenF1</small>
+              <small>Intermediate · ~10 min · Built-in data</small>
+              <small class="stack">01 / Canvas · SVG · OpenF1</small>
               <h2>
                 <a href="/f1-race-intelligence/replay.html"
                   >F1 Race Intelligence</a
@@ -84,13 +91,15 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>02 / React · TypeScript · Wazuh</small>
+              <small>Beginner · ~10 min · Built-in data</small>
+              <small class="stack">02 / React · TypeScript · Wazuh</small>
               <h2><a href="/work/soc/case.html">SOC Detection</a></h2>
               <p>
                 Reconstruct a suspicious sign-in, pin the evidence and write a
                 handoff for the next analyst.
               </p>
               <div class="related">
+                <a href="/work/soc/">Learn</a> <a href="/work/soc/workspace.html">Advanced</a>
                 <a href="/work/rutgers/">Rutgers incident review</a>
               </div>
               <nav>
@@ -111,13 +120,15 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>03 / Vue · PowerShell</small>
+              <small>Beginner · ~10 min · Built-in data</small>
+              <small class="stack">03 / Vue · PowerShell</small>
               <h2><a href="/work/tools/inbox.html">IT Automation</a></h2>
               <p>
                 Talk to a simulated employee. Compare endpoint checks and verify
                 a fix before closing the ticket.
               </p>
               <div class="related">
+                <a href="/work/tools/">Learn</a> <a href="/work/tools/workspace.html">Advanced</a>
                 <a href="/apps/onboarding/">Onboarding</a
                 ><a href="/apps/desk/">Shift Desk</a
                 ><a href="/#access">Access review</a>
@@ -140,7 +151,8 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>04 / D3 · SVG · PCAP</small>
+              <small>Intermediate · ~10 min · Built-in data</small>
+              <small class="stack">04 / D3 · SVG · PCAP</small>
               <h2>
                 <a href="/work/network/path.html">Network Infrastructure</a>
               </h2>
@@ -149,6 +161,7 @@
                 where a link or service fails.
               </p>
               <div class="related">
+                <a href="/work/network/guide.html">Learn</a> <a href="/work/network/">Advanced</a>
                 <a href="/apps/monitor/">Latency Watch</a
                 ><a href="/#reliability">Uptime calculator</a
                 ><a href="/apps/desk/">Shift Desk</a>
@@ -156,7 +169,6 @@
               <nav>
                 <a class="open" href="/work/network/path.html"
                   >Trace a request ↗</a
-                ><a href="/work/network/guide.html">Guide</a
                 ><a
                   href="https://github.com/Vivekp088/network-infrastructure-lab"
                   >Source</a
@@ -172,19 +184,20 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>05 / SQL · Python · Power BI</small>
+              <small>Intermediate · ~15 min · Built-in data</small>
+              <small class="stack">05 / SQL · Python · Power BI</small>
               <h2><a href="/work/bi/review.html">Service Desk Data Lab</a></h2>
               <p>
                 Find the queue behind a missed target. Drill into 600 practice
                 tickets and verify your findings in SQL.
               </p>
               <div class="related">
+                <a href="/work/bi/guide.html">Learn</a> <a href="/work/bi/">Advanced</a>
                 <a href="/work/bi/code.html">Run SQL &amp; Python</a>
               </div>
               <nav>
                 <a class="open" href="/work/bi/review.html"
                   >Inspect missed targets ↗</a
-                ><a href="/work/bi/guide.html">Guide</a
                 ><a href="https://github.com/Vivekp088/power-bi-service-desk"
                   >Source</a
                 >
@@ -199,7 +212,8 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>06 / Web Components · WordPress</small>
+              <small>Beginner · ~5 min · Built-in data</small>
+              <small class="stack">06 / Web Components · WordPress</small>
               <h2><a href="/apps/consent/">Consent Studio</a></h2>
               <p>
                 Try a magazine’s privacy controls. See how simulated requests
@@ -223,7 +237,8 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>07 / AG Grid · SQLite · Python</small>
+              <small>Intermediate · ~10 min · Built-in data</small>
+              <small class="stack">07 / AG Grid · SQLite · Python</small>
               <h2><a href="/apps/samples/">Laboratory Validation</a></h2>
               <p>
                 Edit sample records in a grid. Resolve duplicate IDs and date
@@ -250,7 +265,8 @@
               aria-hidden="true"
             ></canvas>
             <div class="info">
-              <small>08 / Web Crypto · Workers</small>
+              <small>Intermediate · ~10 min · Bring two test files</small>
+              <small class="stack">08 / Web Crypto · Workers</small>
               <h2><a href="/apps/assurance/">Infrastructure Assurance</a></h2>
               <p>
                 Compare original and recovered files locally. Review missing
@@ -271,7 +287,7 @@
         </div>
       </div>
       <footer>
-        <span>Use fictional or sanitized records only.</span
+        <span>Keep passwords and personal information out of lab files.</span
         ><a href="/">Return to terminal ↵</a>
       </footer>
     </main>

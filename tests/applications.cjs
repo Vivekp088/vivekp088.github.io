@@ -23,6 +23,14 @@ const { chromium } = require("playwright"),
         a.equal(await p.getAttribute(".enterprise .start", "href"), href);
         a.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
+      await p.click(".allLabs summary");
+      a.equal(await p.locator(".allLabs li:visible").count(),13);
+      for (const item of await p.locator(".allLabs li").all()) {
+        a.match(await item.innerText("small"), /min/);
+        a.ok((await item.innerText("p")).length > 25);
+      }
+      a.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await p.click(".allLabs summary");
       const links = await p
         .locator("h2 a")
         .evaluateAll((nodes) => nodes.map((n) => n.href));

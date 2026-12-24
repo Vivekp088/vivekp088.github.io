@@ -190,3 +190,8 @@ a:hover {
  #paths:not([hidden]){display:grid;grid-template-columns:1fr 1fr;}
  #paths button {padding:8px 4px;}
 }
+
+.allLabs ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));list-style:none;gap:20px;padding:0;}
+.allLabs li {border-top:1px solid #495061;}
+.allLabs li small,.info .stack {display:block;color:#b6bed2;letter-spacing:0;}
+.allLabs li p {margin:6px 0 0;}
