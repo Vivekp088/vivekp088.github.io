@@ -128,7 +128,7 @@
   {
     "slug": "monitor",
     "repo": "network-monitoring-replay",
-    "sha": "43af7ad46ec6651f7076519b4311ea2b4a9e5e16",
+    "sha": "98fa8d8efe18d075a428bc3fe57aae26081ef3c3",
     "dir": "web",
     "destination": "apps",
     "files": [
@@ -252,7 +252,7 @@
   {
     "slug": "desk",
     "repo": "service-desk-operations",
-    "sha": "0e6fdb455e84acc2f7a3c61a2f2c31be93cbe24e",
+    "sha": "0d23b7e11976fde6871452fabf0baa3bc0facbdf",
     "dir": "web",
     "destination": "apps",
     "files": [

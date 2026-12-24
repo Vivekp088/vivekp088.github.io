@@ -63,6 +63,27 @@ const assert = require("node:assert/strict"),
       await select({...record,id:"LAB-73"});
       await p.getByText(/Request already imported/).waitFor();
       assert.equal(after,await read());
+      const data = {schema:"latency-brief/1",source:"latency-watch",mode:"replay",trace:"outage",
+        device:"Lab edge",minute:4,observed:"unknown",ms:null,limit:100,required:3,high:0,
+        down:true,slow:false,restored:false,exportedAt:new Date().toISOString()};
+      const offer = async patch => {
+        await p.setInputFiles("#networkBrief",fixture("sample.json",Buffer.from(JSON.stringify({...data,...patch}))));
+        await p.waitForFunction(()=>document.querySelector("#draftStatus").textContent !== "Reading…");
+      };
+      const log = await read();
+      for(const patch of [{source:"other"},{schema:"latency-brief/2"},{mode:"live"},{minute:-1},{trace:"foreign"},{device:"bad\ntext"},{exportedAt:"unknown"},{ms:10},{high:1},{extra:"x"}]){
+        await offer(patch);
+        assert(await p.isHidden("#useBrief"));
+        assert.equal(await read(),log);
+      }
+      await offer({});
+      await p.click("#dropBrief");
+      assert(await p.isHidden("#useBrief"));
+      await offer({});
+      await p.click("#useBrief");
+      assert.equal(await p.inputValue("[name=priority]"),"urgent");
+      assert.equal(await p.inputValue("[name=owner]"),"");
+      assert.equal(await read(),log);
       await fits();
       assert.deepEqual(errors, []);
       await p.close();

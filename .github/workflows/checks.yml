@@ -107,7 +107,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/network-monitoring-replay
-          ref: 43af7ad46ec6651f7076519b4311ea2b4a9e5e16
+          ref: 98fa8d8efe18d075a428bc3fe57aae26081ef3c3
           path: .sources/monitor
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -137,7 +137,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/service-desk-operations
-          ref: 0e6fdb455e84acc2f7a3c61a2f2c31be93cbe24e
+          ref: 0d23b7e11976fde6871452fabf0baa3bc0facbdf
           path: .sources/desk
           persist-credentials: false
       - uses: actions/checkout@v4
