@@ -14,6 +14,15 @@ const { chromium } = require("playwright"),
     for (let w of [320, 1400]) {
       await p.setViewportSize({ width: w, height: 790 });
       await p.goto("http://127.0.0.1:8921/apps/");
+      for (const [name, href] of [
+        ["Learn", "/work/soc/"], ["Advanced", "/apps/monitor/"],
+        ["Evidence", "/shift/company.html#audit"], ["Practice", "/shift/"],
+      ]) {
+        await p.getByRole("button", {name, exact:true}).press("Enter");
+        a.equal(await p.locator("#paths [aria-pressed=true]").count(), 1);
+        a.equal(await p.getAttribute(".enterprise .start", "href"), href);
+        a.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
       const links = await p
         .locator("h2 a")
         .evaluateAll((nodes) => nodes.map((n) => n.href));

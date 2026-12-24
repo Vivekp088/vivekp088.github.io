@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Applications · Vivek Patel</title>
     <link rel="stylesheet" href="app.css" />
-    <link rel="stylesheet" href="directory.css?v=cases1" />
+    <link rel="stylesheet" href="directory.css?v=tasks2" />
     <script defer src="/scenes.js"></script>
     <script defer src="directory.js"></script>
   </head>
@@ -17,17 +17,20 @@
     <main>
       <small>~/projects &nbsp; / &nbsp; PROJECT DIRECTORY</small>
       <h1>Choose a project.</h1>
-      <div class="enterprise">
-        <div><small>JUNIPER DISTRIBUTION · PRACTICE</small>
+      <div id="paths" role="group" aria-label="Choose a task" hidden></div>
+      <div class="enterprise" aria-live="polite" aria-atomic="true">
+        <div>
+          <small>Practice · Intermediate · About 15 min</small>
           <h2>Enterprise IT Operations Lab</h2>
-          <p>Set up a new starter, resolve an outage and test who still has access.</p>
+          <p>Start with the built-in tickets. Resolve a blocker and hand off the shift with a record of your decisions.</p>
         </div>
-        <div><a class="start" href="/shift/">Start a shift →</a>
-          <a href="/shift/company.html#lifecycle">Employee lifecycle</a>
-          <a href="/shift/company.html#grc">GRC</a>
-          <a href="/shift/company.html#audit">IT audit</a>
-        </div>
+        <a class="start" href="/shift/">Start a shift →</a>
       </div>
+      <details class="tools"><summary>Company workspaces</summary>
+        <a href="/shift/company.html#lifecycle">Employee lifecycle</a>
+        <a href="/shift/company.html#grc">GRC</a>
+        <a href="/shift/company.html#audit">IT audit</a>
+      </details>
       <details class="allLabs"><summary>Open an individual lab</summary>
         <p>Use practice IDs and keep credentials out of uploads. The browser saves lab records locally without encryption until you clear them. Save a backup before restoring a workspace or clearing its history.</p>
         <div>
@@ -58,10 +61,10 @@
                 >
               </h2>
               <p>
-                Follow a pit battle, compare five cars or take the long way around Spa in 3D.
+                Learn to read a timing tower, then follow a pit battle and compare up to five drivers.
               </p>
               <div class="related">
-                <a href="/f1-race-intelligence/">Race calendar</a> <a href="/f1-race-intelligence/studio.html">Race Studio</a> <a href="/f1-race-intelligence/#atlas">World tour</a>
+                <a href="/f1-race-intelligence/learn/">F1 Explained</a> <a href="/f1-race-intelligence/">Race calendar</a> <a href="/f1-race-intelligence/studio.html">Race Studio</a> <a href="/f1-race-intelligence/#atlas">World tour</a>
               </div>
               <nav>
                 <a class="open" href="/f1-race-intelligence/replay.html"

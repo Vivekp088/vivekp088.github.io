@@ -192,7 +192,7 @@
   {
     "slug": "onboarding",
     "repo": "it-onboarding-simulator",
-    "sha": "3451930507d5a0471400bda8318d4779c80b1603",
+    "sha": "19f8c71db9674ec13d446ec11dbe179ebcb1fac0",
     "dir": "web",
     "destination": "apps",
     "files": [

@@ -37,9 +37,47 @@ picker.addEventListener("keydown", (e) => {
   e.preventDefault();
   const b =
     buttons[
-      (index + (["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : 7)) % 8
+      (index + (["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : buttons.length - 1)) % buttons.length
     ];
   b.focus();
   b.click();
 });
 show();
+
+// Keep the default shift usable without scripting. Paths do not change project hashes.
+const paths = document.querySelector("#paths");
+const panel = document.querySelector(".enterprise");
+const title = panel.querySelector("h2");
+const intro = panel.querySelector("p");
+const level = panel.querySelector("small");
+const launch = panel.querySelector(".start");
+const journeys = [
+  ["Learn", "Beginner · About 5 min", "Read a sign-in alert",
+    "No setup required. Follow the sample log and identify the event that needs investigation.",
+    "/work/soc/", "Read the log →"],
+  ["Practice", level.textContent, title.textContent, intro.textContent,
+    launch.getAttribute("href"), launch.textContent],
+  ["Advanced", "Advanced · About 20 min", "Investigate an outage",
+    "Use two browser labs. Replay a failure in Latency Watch, export the incident and preview it in Shift Desk. A staff record is needed to assign a ticket.",
+    "/apps/monitor/", "Open Latency Watch →"],
+  ["Evidence", "Intermediate · About 10 min", "Test an access control",
+    "Use the company records. Switch to Auditor, test a control and save a snapshot of the result.",
+    "/shift/company.html#audit", "Review a control →"],
+];
+for (const [name, hint, heading, copy, target, action] of journeys) {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.setAttribute("aria-pressed", String(name === "Practice"));
+  button.onclick = () => {
+    for (const other of paths.children) {
+      other.setAttribute("aria-pressed", String(other === button));
+    }
+    level.textContent = hint;
+    title.textContent = heading;
+    intro.textContent = copy;
+    launch.href = target;
+    launch.textContent = action;
+  };
+  paths.append(button);
+}
+paths.hidden = false;

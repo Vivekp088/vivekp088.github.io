@@ -125,7 +125,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Vivekp088/it-onboarding-simulator
-          ref: 3451930507d5a0471400bda8318d4779c80b1603
+          ref: 19f8c71db9674ec13d446ec11dbe179ebcb1fac0
           path: .sources/onboarding
           persist-credentials: false
       - uses: actions/checkout@v4
