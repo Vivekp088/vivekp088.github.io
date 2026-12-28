@@ -227,3 +227,29 @@ test("the downloadable contact contains only the public identity and portfolio",
   assert.ok(portfolioFile("index.html").includes('href="mailto:' + email + '"'));
   assert.equal(properties[5], "URL:https://vivekp088.github.io/");
 });
+
+test("the recruiter profile foregrounds experience and keeps future work on the portfolio", () => {
+  const html = portfolioFile("profile/index.html");
+  const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(sections, ["career", "projects", "skills", "education", "notes", "contact"]);
+  const hero = html.split('<section class="intro"')[1].split("</section>")[0];
+  assert.equal((hero.match(/<a href=|<a class="cta"/g) || []).length, 3);
+  assert.doesNotMatch(hero, /certification|CompTIA|pharmaceutical|first guess/i);
+  assert.doesNotMatch(html, /coming soon/i);
+  for (const role of ["all", "it-support", "networking", "analytics", "automation", "security"]) {
+    assert.ok(html.includes('data-role="' + role + '"'));
+    assert.ok(html.includes('data-view="' + role + '"'));
+  }
+});
+
+test("local recruiter links, section anchors and assets resolve", () => {
+  const html = portfolioFile("profile/index.html");
+  for (const [, link] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(link, "https://portfolio.test/profile/");
+    if (url.origin !== "https://portfolio.test") continue;
+    const file = url.pathname.slice(1) + (url.pathname.endsWith("/") ? "index.html" : "");
+    const content = readFileSync(new URL("../" + file, import.meta.url));
+    assert.ok(content.length, file);
+    if (url.hash) assert.ok(content.includes('id="' + url.hash.slice(1) + '"'), link);
+  }
+});
