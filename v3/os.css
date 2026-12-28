@@ -1,0 +1,64 @@
+.floor #osLaunch{color:#92f0d6;border:1px solid #40665e;border-radius:7px;background:#122a2a;padding:9px 14px}
+body[data-world] .shell:is(.closed,.mini,.os) .hero,
+.shell.os>:is(.title,.hero,.floor,#skyTools),
+.shell.os:not(.osConsole) #consolePane{display:none}
+.shell.os{background:#0a1019;color:#ecf1f6;border:none;z-index:21}
+#desktop{--os-accent:#91ebd4;background:radial-gradient(ellipse at 95% 0,#162e39,transparent 54%),#0b111b;color:#eef3fa;font:15px/1.5 system-ui}
+#desktop :is(button,a,input){font:550 15px/1.35 system-ui;color:#c7d3e2;background:none;border:0;border-radius:7px;text-decoration:none;cursor:pointer;min-height:42px;padding:9px 12px}
+#desktop :is(button,a):hover{color:white;background:#ffffff0e}
+#desktop :is(button,a,input):focus-visible{outline:2px solid var(--os-accent);outline-offset:-2px}
+.osBar{display:flex;align-items:center;padding:8px clamp(10px,2vw,32px);border-bottom:1px solid #2c3c4d;gap:8px;background:#101a26}
+#desktop #osHome{color:var(--os-accent);font:650 16px var(--mono);margin-right:auto}
+#desktop #osExit{background:#293546}
+#osBrowser{display:grid;grid-template-columns:clamp(165px,17vw,240px) 1fr;min-height:calc(100dvh - 59px)}
+.osSidebar{padding:32px 12px;background:#0e1622;border-right:1px solid #273547;display:flex;flex-direction:column;gap:6px}
+#desktop .osSidebar button{text-align:left;min-height:46px;padding-inline:16px}
+.osSidebar button:before{content:attr(data-symbol);font:18px var(--mono);color:var(--os-accent);display:inline-block;width:29px}
+#desktop .osSidebar [aria-pressed=true]{background:#173734;color:#afffea}
+.osWork{min-width:0;padding:clamp(20px,3vw,52px);width:100%;max-width:1400px;margin-inline:auto}
+.osHead,.osDesk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(275px,1fr);gap:clamp(22px,4vw,70px);align-items:center}
+#desktop h2{font:620 clamp(30px,3vw,46px)/1.2 system-ui;letter-spacing:-.05em;margin:0}
+#desktop #osSearch{border:1px solid #46596c;background:#0a121d;color:white;cursor:text;width:100%;min-width:0;padding:12px 16px;font-size:16px}
+#osSearch::placeholder{color:#bac6d3}
+.osDesk{margin-top:26px;align-items:start}
+#osCount{display:block;color:var(--os-accent);letter-spacing:.08em;text-transform:uppercase;font:600 12px/1.5 var(--mono);margin-bottom:14px}
+#osList{max-height:calc(100dvh - 260px);min-height:220px;overflow:auto;scrollbar-width:thin}
+#desktop #osList>*{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;border-top:1px solid #263546;border-radius:0;width:100%;padding:12px 8px}
+#osList strong,#osList small{display:block}
+#osList strong{font-size:16px;color:#f0f6fa}
+#osList small{font:400 14px/1.5 system-ui;color:#aabbd0;margin-top:3px}
+#osList i{display:grid;place-items:center;font:23px var(--mono);color:var(--os-accent);width:40px;height:40px;border:1px solid #375459;border-radius:12px;background:#132a30}
+#osArt{position:relative;overflow:hidden;aspect-ratio:1.65;border:1px solid #385165;border-radius:14px;background:linear-gradient(160deg,#163449,#101520) center/cover}
+#osArt #skyline{position:absolute;inset:0;width:100%;height:100%}
+#osArt:not(:has(canvas:not([hidden]))){background:url(/profile/contours.svg) center/95% auto no-repeat,linear-gradient(150deg,#163449,#101520)}
+#osSceneBar{display:flex;flex-wrap:wrap;gap:4px}
+#desktop #osSceneBar button{color:var(--os-accent);padding-inline:7px;font-size:14px}
+#desktop #osCaption{font:600 23px/1.3 system-ui;margin:12px 0 8px}
+#osDisplay p{font:15px/1.65 system-ui;color:#b4c1d0}
+#osWindow{display:flex;flex-direction:column;height:calc(100dvh - 59px)}
+#osWindow .osBar{background:#0d141f;justify-content:space-between}
+#osWindow strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#osWindow .osBar :is(a,button){white-space:nowrap;color:var(--os-accent)}
+#osWindow iframe{display:block;width:100%;flex:1;border:0;background:#0b111b}
+.shell.osConsole #output{max-height:45dvh}
+@media(max-width:900px){
+ #osBrowser{display:block}
+ .osSidebar{padding:10px 12px;flex-flow:row wrap;gap:4px;border:0;border-bottom:1px solid #29394b}
+ #desktop .osSidebar button{padding:6px 9px;font-size:14px;min-height:38px}
+ .osSidebar button:before{display:none}
+ #osList{max-height:none}
+}
+@media(max-width:675px){
+ .osBar{padding:8px;gap:2px}
+ #desktop .osBar :is(button,a),#desktop #osHome{font-size:13px;padding:7px}
+ .osHead,.osDesk{grid-template-columns:minmax(0,1fr);gap:12px}
+ .osDesk{margin-top:18px}
+ .osWork{padding:18px 14px}
+ #osDisplay{display:none}
+ #osWindow strong{font-size:12px}
+ #desktop #osList>*{gap:10px}
+ #osList small{font-size:13px}
+}
+@media(max-width:365px){#desktop #osHome{font-size:12px}#desktop .osBar :is(button,a){padding:5px;font-size:12px}}
+@media(max-width:500px){.osBar:has(#osResume:not([hidden])) #osShell{display:none}}
+#desktop #osList small{letter-spacing:normal;text-transform:none}

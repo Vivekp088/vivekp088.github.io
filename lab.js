@@ -96,6 +96,10 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
+  ["os", "Open Terminal OS"],
+  ["os projects", "Browse the project launcher"],
+  ["os tools", "Find utilities and experiments"],
+  ["exit", "Leave Terminal OS"],
   ["packet", "Trace a simulated connection and find the fault"],
   ["pitwall", "Compare two race strategies lap by lap"],
   ["skills security", "Find tools and examples by discipline"],
@@ -108,7 +112,7 @@ const commands = [
   ["labs", "Try an exercise"],
   ["journal", "Read field notes"],
   ["apps", "Launch the application directory"],
-  ["scenes", "Choose a full-page background"],
+  ["scenes", "Choose a scene for the terminal"],
   ["scene f1", "Watch the sunset race"],
   ["summit", "Visit the mountain observatory"],
   ["lights", "Test your reaction at lights out"],
@@ -312,6 +316,7 @@ function run(value) {
     return;
   }
   write("$ " + labelText);
+  if (window.desktopCommand?.(cmd, words.slice(1))) return;
   if (cmd === "packet" || cmd === "pitwall") {
     openExperiment(cmd);
     return;

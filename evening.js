@@ -85,21 +85,30 @@ one("#viewBar").append(advance);
 function focusSky(on) {
   document.body.classList.toggle("immersive", on);
   one("#viewBar").hidden = !on;
-  scheduleSky();
+  placeScene();
   if (on) one("#backDesk").focus();
-  else if (world !== "classic") full.focus({ preventScroll: true });
+  else if (world !== "classic") {
+    const back = shell.classList.contains("os") ? (one("#osView").offsetWidth ? one("#osView") : one("#osHome")) : full;
+    back.focus({ preventScroll: true });
+  }
 }
 function pauseSky() {
   frozen = !frozen;
+  window.syncDesktopScene?.();
   stopSky.textContent = one("#stopSky").textContent = frozen ? "Play" : "Pause";
   scheduleSky();
 }
+let skyInView = true;
+new IntersectionObserver(([entry]) => {
+  skyInView = entry.isIntersecting;
+  scheduleSky();
+}).observe(sky);
 function scheduleSky() {
   cancelAnimationFrame(skyId);
   previousSky = 0;
-  if (world === "classic") return;
+  if (world === "classic" || !sky.clientWidth) return;
   drawWorld();
-  if (!frozen && !document.hidden) skyId = requestAnimationFrame(frameSky);
+  if (skyInView && !frozen && !document.hidden) skyId = requestAnimationFrame(frameSky);
 }
 function frameSky(ms) {
   if (world === "classic" || document.hidden || frozen) return;
@@ -110,11 +119,24 @@ function frameSky(ms) {
   }
   skyId = requestAnimationFrame(frameSky);
 }
+function placeScene() {
+  const immersive = document.body.classList.contains("immersive");
+  const target = immersive ? document.body : shell.classList.contains("os") ? one("#osArt") : one(".hero");
+  if (sky.parentNode !== target) target.append(sky);
+  window.syncDesktopScene?.();
+  fitSky();
+}
+new ResizeObserver(() => {
+  if (sky.clientWidth && sky.clientHeight) fitSky();
+  else cancelAnimationFrame(skyId);
+}).observe(sky);
 function fitSky() {
   if (world === "classic") return;
-  const scale = Math.min(1, 1440 / innerWidth, 1050 / innerHeight);
-  sky.width = Math.round(innerWidth * scale);
-  sky.height = Math.round(innerHeight * scale);
+  const w = sky.clientWidth, h = sky.clientHeight;
+  if (!w || !h) return;
+  const scale = Math.min(1, 1440 / w, 1050 / h);
+  sky.width = Math.round(w * scale);
+  sky.height = Math.round(h * scale);
   scheduleSky();
 }
 function setWorld(value) {
@@ -136,7 +158,7 @@ function setWorld(value) {
     value === "hacker" ? "Enter Signal room ↗" : worldNames[value] + " · Show scenery ↗";
   document.body.dataset.world = value;
   document.body.style.setProperty("--tone", tones[Object.keys(worldNames).indexOf(value)]);
-  fitSky();
+  placeScene();
 }
 one("#worlds").onclick = chooseWorld;
 one("#backDesk").onclick = () => focusSky(false);

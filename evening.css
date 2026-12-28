@@ -1,60 +1,22 @@
-#skyline {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mask: none;
-  image-rendering: pixelated;
-}
+/* Only the dedicated scenery viewer can cover the page. */
 body[data-world] {
-  isolation: isolate;
   background: #080e14;
   --accent: var(--tone) !important;
 }
-body[data-world]:before {
-  display: none;
+body[data-world] .shell {border-color:color-mix(in srgb,var(--tone) 40%,#101522)}
+body[data-world] .hero {background:#0a111d;overflow:hidden}
+body[data-world] .hero #scene {display:none}
+#skyline {pointer-events:none;image-rendering:pixelated;object-fit:fill;mask:none;z-index:0}
+body[data-world] .hero #skyline {
+  position:absolute;inset:0 0 0 auto;width:46%;height:100%;
+  mask-image:linear-gradient(90deg,transparent,#000 24%);
 }
-body[data-world] .shell {
-  background: #080d1888;
-  border-color: color-mix(in srgb, var(--tone) 50%, transparent);
-}
-body[data-world] .hero {
-  background: linear-gradient(90deg, #070e18fa, #08111be6 33%, #080d1812 66%);
-  isolation: auto;
-}
-body[data-world] .hero #scene {
-  visibility: hidden;
-}
-body[data-world]
-  :is(
-    header,
-    .title,
-    .sessions,
-    .list,
-    .skills,
-    .dispatch,
-    .bench,
-    .notes,
-    footer,
-    .reach,
-    .story,
-    #after-hours
-  ) {
-  background: color-mix(in srgb, var(--tone) 5%, #090d17f2);
-}
-body[data-world] :is(.sectionHead, #about > h2, #skills > h2, #contact > h2) {
-  background: #080e18e6;
-  border-radius: 10px;
-  padding: 12px 18px;
-}
-body[data-world] :is(#connection, #consolePane) {
-  background-color: #070d18eb;
-}
-body[data-world] :is(.story, .reach, footer) {
-  padding: 2%;
-  border-radius: 14px;
+body[data-world] .hero .bio {position:relative;z-index:1;width:54%}
+body.immersive>#skyline {position:fixed;inset:0;width:100%;height:100%;z-index:24}
+@media(max-width:940px){
+  body[data-world] .hero {display:block;padding-bottom:0}
+  body[data-world] .hero .bio {width:100%}
+  body[data-world] .hero #skyline {position:static;display:block;width:100%;height:clamp(155px,42vw,320px);mask-image:linear-gradient(transparent,#000 18%)}
 }
 #viewBar {
   position: fixed;
@@ -159,9 +121,7 @@ body.immersive > :is(header, main, footer, .skip) {
   margin-right: auto;
 }
 @media (max-width: 780px) {
-  body[data-world] .hero {
-    background: linear-gradient(#080d18 0%, #080d18da 53%, transparent 90%);
-  }
+
   .sessions {
     gap: 4px;
   }

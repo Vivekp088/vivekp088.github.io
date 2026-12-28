@@ -103,6 +103,34 @@ const { chromium } = require("playwright"),
     }
     await cmd("scene f1");
     assert.equal(await p.getAttribute("body", "data-world"), "paddock");
+    for (const width of [320, 1280]) {
+      await p.setViewportSize({width, height: 740});
+      const scene = await p.locator("#skyline").boundingBox();
+      const bio = await p.locator(".bio").boundingBox();
+      const selected = await p.locator("#selected").boundingBox();
+      assert(scene.y + scene.height <= selected.y, "scene ends before projects");
+      assert(scene.x >= bio.x + bio.width - 1 || scene.y >= bio.y + bio.height - 1, "intro stays readable");
+    }
+    await p.click("#osLaunch");
+    await p.click('[data-category="Projects"]');
+    assert.equal(await p.locator("#osList > *").count(), 12);
+    await p.fill("#osSearch", "soc detection");
+    await p.press("#osSearch", "Enter");
+    const app = p.frameLocator("#osWindow iframe");
+    await app.getByRole("heading", { name: "Work the incident." }).waitFor();
+    await p.click("#osShell");
+    await p.click("#osResume");
+    assert(await app.getByRole("heading", { name: "Work the incident." }).isVisible());
+    await p.click("#osBack");
+    await p.fill("#osSearch", "packet");
+    await p.press("#osSearch", "Enter");
+    await p.waitForSelector("#panel[open]");
+    await close();
+    await p.click("#osExit");
+    await cmd("os tools");
+    assert(await p.isVisible("#osBrowser"));
+    await p.click("#osExit");
+    assert.equal(await p.locator(".hero #skyline").count(), 1);
     await cmd("lights");
     await p.click("#inside button");
     await p.click("#inside button");

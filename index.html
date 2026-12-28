@@ -29,7 +29,7 @@
       }
     </script>
     <script src="scenes.js?v=evening1" defer></script>
-    <script src="lab.js?explore3" defer></script>
+    <script src="lab.js?desktop" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs?pit"></script>
     <link rel="canonical" href="https://vivekp088.github.io/" />
@@ -42,11 +42,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="studio.css?v=evening1" />
     <script defer src="/v3/console.js"></script>
-    <script defer src="studio.js?night"></script>
+    <script defer src="studio.js?desktop"></script>
     <script defer src="play.js?v=skills3"></script>
-  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?night"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
+  <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?stage"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
   <link rel="stylesheet" href="/v3/folio.css?skills3">
-    <script defer src="/v3/catalog.js"></script>
+    <script defer src="/v3/catalog.js?desktop"></script>
+    <link rel="stylesheet" href="/v3/os.css">
+    <script defer src="/v3/os.js"></script>
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -93,7 +95,33 @@
             <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
           </div>
         </div>
-        <div role="navigation" class="floor" aria-label="Quick paths"><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
+        <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>❖ Terminal OS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
+        <div id="desktop" hidden>
+          <div class="osBar">
+            <button id="osHome">❖ Terminal OS</button>
+            <button id="osResume" hidden>Resume app</button>
+            <button id="osShell">&gt;_ Console</button>
+            <button id="osExit">Exit OS</button>
+          </div>
+          <div id="osBrowser">
+            <div class="osSidebar" role="group" aria-label="Browse applications"></div>
+            <div class="osWork">
+              <div class="osHead"><h2>Applications</h2><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div class="osDesk">
+                <div><small id="osCount" role="status"></small><div id="osList"></div></div>
+                <div id="osDisplay">
+                  <div id="osArt"></div>
+                  <div id="osSceneBar"><button id="osScenes">Scenes</button><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div>
+                  <h3 id="osCaption">Vivek Patel</h3>
+                  <p>Press / to search, then Enter to open the first result. Use Console for commands and tabs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="osWindow" hidden>
+            <div class="osBar"><button id="osBack">← Apps</button><strong></strong><a target="_blank" rel="noopener noreferrer">Open separately ↗</a></div>
+          </div>
+        </div>
         <div id="consolePane">
           <div class="sessions">
             <div id="tabs"></div>

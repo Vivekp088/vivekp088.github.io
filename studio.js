@@ -40,6 +40,7 @@ function restoreShell() {
   one("#reopen").hidden = true;
 }
 function expand(on) {
+  if (!on && shell.classList.contains("os")) window.leaveDesktop();
   restoreShell();
   shell.classList.toggle("expanded", on);
   lights[2].title = on ? "Restore size" : "Expand terminal";
