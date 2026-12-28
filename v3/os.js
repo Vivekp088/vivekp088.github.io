@@ -36,11 +36,12 @@
   for(const [key,[title,detail]] of Object.entries(gamesList)) add("Arcade",title,detail,()=>launchGame(key),key);
   for(const [key,title] of Object.entries(worldNames)) add("Scenes",title,key==="classic"?"Restore original artwork":"Preview scene",()=>{
     setWorld(key);
+    activity.record("Wallpaper · "+title);
     try{localStorage.setItem("vivekos.wall",key);}catch{}
     browse("Home");
   },key);
 
-  page("Explorer","Project files, case studies and source code","/explorer/","explorer");
+  page("Explorer","File manager, projects, text editor and documents","/explorer/","explorer");
   page("Notebook","Engineering notes and scratchpad","/notebook/","notebook");
   add("Tools","Desktop settings","Restore apps, wallpaper and keyboard shortcuts",settings,"settings");
   const timing = pitBoard(desktop);
@@ -68,7 +69,26 @@
     ["timer","Timer","#a74944","M12 21a8 8 0 1 1 0-16 8 8 0 1 1 0 16M9 2h6m-3 7v4l3 2"],
     ["explorer","Explorer","#26638f","M10 17a7 7 0 1 1 0-14 7 7 0 1 1 0 14m5-2 6 6"]
   ];
-  const favorites=pins.map(pin=>pin[0]);
+  const activity=activityCenter(one("#activityButton"));
+  const layout=iconLayout(pins,list,render,activity.record);
+  add("Tools","Arrange apps","Customize desktop icon order",layout.edit,"arrange");
+  add("Tools","Notifications","Review recent activity",activity.view,"notifications");
+  add("Tools","Wallpapers","Change desktop scene",()=>browse("Scenes"),"wallpapers");
+  add("Tools","Console","Open the terminal",consoleView,"console");
+  add("Tools","Desktop","Show home screen",()=>browse("Home"),"desktop");
+  add("Tools","Standard website","Switch to portfolio",website,"website");
+  function palette(){
+    commandPalette(entries,item=>{
+      if(item.key==="resume"||String(item.action).startsWith("https:")){
+        const a=linkTo(item.name,item.action);
+        if(item.key==="resume")a.download="Vivek-Patel.pdf";
+        else {a.target="_blank";a.rel="noopener noreferrer";}
+        a.click();
+      }else open(item);
+    });
+  }
+  one("#arrangeApps").onclick=layout.edit;
+  one("#commandsButton").onclick=palette;
   function desktopIcon(row,key){
     const [,label,color,path]=pins.find(pin=>pin[0]===key);
     const icon=el("i"),ns="http://www.w3.org/2000/svg";
@@ -76,7 +96,7 @@
     svg.setAttribute("viewBox","0 0 24 24");
     line.setAttribute("d",path);svg.append(line);
     icon.style.setProperty("--tile",color);icon.setAttribute("aria-hidden","true");icon.append(svg);
-    row.dataset.pin=key;
+    row.dataset.pin=key;row.draggable=true;
     row.append(icon,el("strong",label));
   }
   let category = "Home", previousFocus, timer;
@@ -92,7 +112,7 @@
   function render() {
     const q = search.value.trim().toLowerCase();
     const items = q ? entries.filter(a=>[a.name,a.group,a.detail,a.key].join(" ").toLowerCase().includes(q))
-      : category === "Home" ? favorites.map(k=>entries.find(a=>a.key===k)) : entries.filter(a=>a.group===category);
+      : category === "Home" ? layout.items().map(k=>entries.find(a=>a.key===k)) : entries.filter(a=>a.group===category);
     for (const b of sidebar.children) b.setAttribute("aria-pressed",String(!q && category===b.dataset.category));
     one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Vivek’s desk" : category;
     const home=!q && category==="Home";
@@ -136,12 +156,12 @@
   const power=desktopPower({website,isOS,reboot(){
     timing.start();if(resumeSky&&frozen&&!reduced.matches&&animate)pauseSky();
   },shutdown(){
-    saveSession();manager.reset();browse("Home");timing.stop();power.stop();
+    activity.clear();saveSession();manager.reset();browse("Home");timing.stop();power.stop();
     resumeSky=world!=="classic"&&!frozen;
     if(resumeSky)pauseSky();
   }});
   const manager=windowManager({
-    track:power.track,
+    track:power.track,record:activity.record,palette,
     switcher,
     onShow(){
       browser.hidden=true;
@@ -223,8 +243,8 @@
       preference("startup",value?"on":"off");intro=value;
     });
     options.append(el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
-      el("p","Press / to search, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
-      btn("Display preferences",display),btn("Change wallpaper",()=>{panel.close();browse("Scenes");}),feedback);
+      el("p","Use Ctrl or Cmd + K for commands, / to search, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
+      btn("Arrange apps",layout.edit),btn("Display preferences",display),btn("Change wallpaper",()=>{panel.close();browse("Scenes");}),feedback);
     show("VivekOS settings",options);
   }
   function clock(){
@@ -305,7 +325,7 @@
   one("#osBack").onclick=()=>browse(category==="Home"?"Portfolio":category);
   one("#wallMenu").onclick=()=>browse("Scenes");
   one("#osExit").onclick=website;
-  one("#osShell").onclick=consoleView;
+  one("#phoneConsole").onclick=one("#osShell").onclick=consoleView;
   one("#osResume").onclick=manager.resume;
   one("#exploreFiles").onclick=()=>open(findApp("explorer"));
   one("#netApp").onclick=()=>open(findApp("speed"));
@@ -314,7 +334,7 @@
   desktop.oncontextmenu=e=>{
     if(e.target.closest("input,a,button,iframe,.window"))return;
     e.preventDefault();
-    manager.context(e.clientX,e.clientY,[["Applications",()=>browse("Home")],["Console",consoleView],
+    manager.context(e.clientX,e.clientY,[["Applications",()=>browse("Home")],["Console",consoleView],["Arrange apps",layout.edit],
       ["Wallpapers",()=>browse("Scenes")],["Settings",settings]]);
   };
   one("#osScenes").onclick=()=>browse("Scenes");
@@ -347,6 +367,9 @@
   };
   document.addEventListener("keydown",e=>{
     if(!isOS() || document.querySelector(".osCurtain[open]") || panel.open || document.body.classList.contains("immersive"))return;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+      e.preventDefault();e.stopImmediatePropagation();palette();return;
+    }
     manager.shortcuts(e);
     if(e.key==="Escape"){
       e.stopImmediatePropagation();

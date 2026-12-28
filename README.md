@@ -101,3 +101,10 @@ The root URL opens VivekOS on first visit. Use Website or `/?view=site` for the 
 The first boot per tab is skippable and respects reduced motion. Wallpaper opens the scene picker. A choice is stored locally. Use Full screen to preview and Escape to return. Small screens use a lower pixel budget and animation cadence.
 
 Power opens the screensaver and shutdown controls. The idle screen starts after roughly three minutes and can be turned off in Settings. It is a visual effect, not a security lock. Switching views or waking retains open windows in this page. Confirmed shutdown closes windows and discards temporary notes. Download notes first.
+
+### Desktop controls and file handling
+
+- Use the magnifying glass or Ctrl/Cmd + K to find apps, actions, and wallpapers. Arrow keys and Enter work in the command palette.
+- Drag icons on desktop or choose Arrange, tap an app, tap its destination and apply. Only the ordered list of app identifiers is stored for this feature. Reset order restores the original layout after applying.
+- Explorer organizes project links, career documents and journal entries. Search covers all folders. Stars and text edits last until Explorer closes or the page reloads. The text editor reads a selected UTF-8 TXT or Markdown file up to 200 KB locally. Download a copy before closing. The original file stays unchanged.
+- The bell lists up to 20 recent desktop events in memory. It never requests system notification permission. It excludes file names, file contents, commands and search text.

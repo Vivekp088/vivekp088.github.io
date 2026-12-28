@@ -64,7 +64,7 @@ function desktopPower({website,shutdown,isOS,reboot}) {
     box.append(btn("Screensaver",()=>{panel.close();sleep();}),
       btn("Standard website",()=>{panel.close();website();}),
       btn("Shut down…",()=>{
-        show("Shut down VivekOS?",el("p","Open apps will close. Download any notes you want to keep first. This only affects the portfolio."),
+        show("Shut down VivekOS?",el("p","Open apps will close. Download notes and text edits first. Starred items and notifications will clear. This only affects the portfolio."),
           btn("Cancel",()=>panel.close()),btn("Shut down",()=>{
             panel.close();shutdown();one("#offScreen").showModal();
           }));

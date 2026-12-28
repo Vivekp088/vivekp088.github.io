@@ -1,7 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explorer · VivekOS</title><link rel="stylesheet" href="/v3/workspace.css">
-<script defer src="/v3/catalog.js?os4"></script><script defer src="explorer.js"></script></head>
-<body><small>~/projects</small><h1>Explorer</h1>
-<label>Find a project or technology<input type="search" placeholder="Search by name, language or tool"></label>
-<p id="count" role="status"></p><main></main><nav><a href="/journal/">Engineering journal</a><a href="/profile/">Profile</a></nav></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorer · VivekOS</title>
+<link rel="stylesheet" href="/v3/workspace.css"><link rel="stylesheet" href="files.css">
+<script defer src="/v3/catalog.js?os4"></script><script defer src="explorer.js?v=6"></script>
+</head>
+<body>
+<header><h1>Explorer</h1><select id="sort" aria-label="Sort files"><option value="default">Original order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></header>
+<div class="tools">
+<input id="filter" type="search" aria-label="Search all folders" placeholder="Search files, projects and tools">
+
+</div>
+<div class="layout">
+<nav id="folders" aria-label="Locations"></nav>
+<main>
+<nav id="path" aria-label="Folder path"></nav>
+<p id="count" role="status"></p>
+<div id="items"></div>
+<section id="editor" hidden>
+<label>Text file name<input maxlength="80" id="filename" autocomplete="off" value="notes.txt"></label>
+<label>Contents<textarea id="contents" spellcheck="false" maxlength="200000"></textarea></label>
+<div class="tools"><button id="download">Download copy</button><button id="import">Open text file</button></div>
+<input type="file" id="local" hidden accept=".txt,.md,text/plain,text/markdown">
+<p id="message" role="status"></p>
+<p>Plain text or Markdown up to 200 KB. Edits stay in memory until this window closes. Download a copy to keep them.</p>
+</section>
+</main>
+</div>
+</body></html>

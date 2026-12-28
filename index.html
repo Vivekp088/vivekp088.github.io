@@ -55,18 +55,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="studio.css?v=evening1" />
     <script defer src="/v3/console.js"></script>
-    <script defer src="studio.js?launch5"></script>
+    <script defer src="studio.js?launch6"></script>
     <script defer src="play.js?v=skills3"></script>
   <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?os5"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
   <link rel="stylesheet" href="/v3/folio.css?skills3">
     <script defer src="/v3/catalog.js?os4"></script>
     <link rel="stylesheet" href="/v3/os.css?v=5">
-    <script defer src="/v3/windows.js?v=5"></script>
+    <script defer src="/v3/windows.js?v=6"></script>
     <script defer src="/v3/pitboard.js"></script>
     <link rel="stylesheet" href="/v3/desktop.css">
     <script defer src="/v3/horizons.js"></script>
-    <script defer src="/v3/power.js"></script>
-    <script defer src="/v3/os.js?v=5"></script>
+    <script defer src="/v3/power.js?v=6"></script>
+    <link rel="stylesheet" href="/v3/desk-tools.css">
+    <script defer src="/v3/desk-tools.js"></script>
+    <script defer src="/v3/os.js?v=6"></script>
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -130,6 +132,12 @@
           <div class="osBar">
             <button id="osHome" title="Return to desktop">VivekOS</button>
             <button id="switchApps" hidden>Switch<span></span></button>
+            <button id="commandsButton" aria-label="Commands" title="Commands (Ctrl or Cmd + K)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            </button>
+            <button id="activityButton" aria-label="Notifications" title="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20q2 3 4 0"/></svg>
+            </button>
             <button id="clock" title="Open lap timer" aria-label="Open lap timer"></button>
             <button id="osResume" hidden>Resume app</button>
             <button id="osShell">&gt;_ Console</button>
@@ -138,7 +146,7 @@
           <div id="osBrowser">
             <div class="osSidebar" role="group" aria-label="Browse applications"></div>
             <div class="osWork">
-              <div class="osHead"><h2>Applications</h2><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div class="osHead"><div class="deskTitle"><h2>Applications</h2><button id="arrangeApps">Arrange</button></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
               <div class="osDesk">
                 <div><small id="osCount" role="status"></small><div id="osList"></div></div>
                 <div id="osDisplay">
@@ -174,7 +182,7 @@
             <button id="osBack">Apps</button><button id="wallMenu">Wallpaper</button>
             <button id="exploreFiles">Explorer</button>
             <button id="netApp">Network</button>
-            <button id="notesApp">Notebook</button>
+            <button id="notesApp">Notebook</button><button id="phoneConsole">Console</button>
             <button id="osOptions">Settings</button>
             <div id="tasks"></div>
           </div>

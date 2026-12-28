@@ -1,0 +1,52 @@
+.deskTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#desktop #arrangeApps{padding:8px 13px;border:1px solid #ffffff47;background:#0a1626e8;color:#c9edea;font-size:14px}
+#osBrowser:not(.desktopHome) #arrangeApps{display:none}
+#desktop .osBar :is(#commandsButton,#activityButton){display:grid;place-items:center;position:relative;min-width:42px;padding:6px}
+.osBar svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#activityButton:not([data-unread=""]):after{
+ content:attr(data-unread);position:absolute;right:0;top:0;padding:1px 4px;border-radius:10px;
+ background:#ffb887;color:#111927;font:700 11px/1.3 system-ui
+}
+#desktop #osBrowser #osList .dropTarget{border-color:#8cf1d5;background:#123545cf}
+#inside :is(.commandBox,.activityLog,.layoutEditor) button{font:550 15px/1.35 system-ui;min-height:44px;padding:10px;border-radius:9px;border:1px solid #364b60;background:#142235;color:#e1eaf2;text-align:left}
+#inside :is(.commandBox,.activityLog,.layoutEditor) button:hover{background:#20374b}
+#inside .commandBox input{width:100%;font:16px/1.5 system-ui;border-radius:10px;padding:12px;color:#eef8ff;background:#081321;border:1px solid #587484}
+.commandBox>small{display:block;padding:12px 2px;color:#adc2d7}
+.commandRows{max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+#inside .commandRows button{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px;margin:0 0 3px;border-color:transparent;background:transparent}
+.commandRows small,.activityLog small{font:13px/1.5 system-ui;color:#b8d1df}
+#inside .commandRows [aria-selected=true],#inside .pinGrid [aria-pressed=true]{border-color:#74ddc8;background:#17403e;color:#c9fff1}
+.activityLog>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #334657;padding:12px 0;font:16px/1.45 system-ui}
+.activityLog small,.pinGrid small{display:block}
+#inside .activityLog div button{text-align:center;min-width:44px;font-size:21px}
+.activityLog{margin-bottom:16px}
+.layoutEditor p{margin:0 0 14px;font:16px/1.45 system-ui}
+.pinGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.pinGrid small{font:12px/1.6 monospace;letter-spacing:.08em;color:#8de9d8}
+.layoutEditor>div:last-child{display:flex;justify-content:space-between;gap:6px}
+#inside .layoutEditor button:disabled{opacity:.55}
+#inside .layoutEditor>div:last-child button:last-child{background:#86ebd0;color:#0c2127}
+@media(max-width:760px),(max-height:480px){
+ #desktop .osBar #osShell{display:none}
+ #desktop .osBar #switchApps{font-size:0}
+ #desktop .osBar #switchApps:before{content:"❐";font:18px system-ui}
+ #desktop .osBar #switchApps span{font:600 12px system-ui;margin-left:3px}
+ #desktop .osBar button{min-height:44px}
+ #desktop .osBar #osHome{padding:5px}
+ #desktop #osBrowser.desktopHome .deskTitle h2{font-size:24px}
+ #desktop #arrangeApps{min-height:44px}
+ #desktop #dock button{min-height:44px}
+ .commandRows{max-height:min(35dvh,280px)}
+ #panel:has(.commandBox){margin:8px auto auto;max-height:calc(100dvh - 16px)}
+}
+@media(max-width:500px){
+ .pinGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #inside .pinGrid button{font-size:13px;padding:7px 4px;text-align:center}
+ #panel:has(.layoutEditor,.commandBox,.activityLog){width:96vw}
+ #panel:has(.layoutEditor,.commandBox,.activityLog) #inside{padding:12px}
+}
+#desktop #phoneConsole{display:none}
+@media(max-width:760px),(max-height:480px){
+ #desktop #dock #notesApp{display:none}
+ #desktop #dock #phoneConsole{display:block}
+}

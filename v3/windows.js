@@ -1,6 +1,6 @@
 "use strict";
 // Only local apps registered by the portfolio can become windows.
-function windowManager({onShow, onEmpty, onLink, switcher, track}) {
+function windowManager({onShow, onEmpty, onLink, switcher, track, record, palette}) {
   const layer=one("#osWindow"), tasks=one("#tasks"), menu=one("#desktopMenu");
   const windows=new Map(), compact=matchMedia("(max-width: 760px), (max-height: 480px)");
   let serial=1, current=null;
@@ -42,6 +42,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track}) {
     layout(w);
   }
   function minimize(w) {
+    record((windows.has(w.item.key)?"Minimized · ":"Closed · ")+w.item.name);
     w.win.hidden=true;
     w.task.setAttribute("aria-pressed","false");
     if(current!==w)return;
@@ -114,6 +115,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track}) {
     task.setAttribute("aria-label","Switch to "+item.name);
     task.title=item.name;
     windows.set(item.key,w);
+    record("Opened · "+item.name);
     refreshCount();
     win.className="window";
     win.setAttribute("role","region");
@@ -171,6 +173,9 @@ function windowManager({onShow, onEmpty, onLink, switcher, track}) {
     snap(windows.get(primary.key),"left");
   }
   function shortcuts(e) {
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+      e.preventDefault();e.stopImmediatePropagation();palette();return;
+    }
     if(e.altKey && e.shiftKey && e.code==="KeyW" && windows.size){
       e.preventDefault();
       switcher.click();

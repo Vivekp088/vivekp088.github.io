@@ -74,7 +74,7 @@ window.addEventListener("hashchange", () => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+  if (!document.querySelector("dialog[open]") && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     menu();
   }
