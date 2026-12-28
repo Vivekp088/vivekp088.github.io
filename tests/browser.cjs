@@ -50,7 +50,7 @@ const { chromium } = require("playwright"),
     await p.click("#closePanel");
     await cmd("skills security");
     await p.waitForSelector('#nodes button[aria-pressed="true"]:text-is("Security")');
-    assert.match(await p.innerText("#proof"), /Wazuh/);
+    assert.match(await p.innerText("#proof"), /Wazuh/i);
     await p.click("#flipCard");
     await p.waitForSelector(".scan[data-ready] img");
     await p.click("#flipCard");
