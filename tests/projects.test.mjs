@@ -206,6 +206,24 @@ test("every role has a PDF and the library has twelve distinct demo links", () =
   for (const file of ["Vivek-Patel", "v3/it-support", "v3/security", "v3/networking", "v3/analytics", "v3/automation"]) {
     assert.equal(portfolioFile(file + ".pdf").slice(0, 5), "%PDF-");
   }
-  const rows = JSON.parse(portfolioFile("v3/catalog.js").split("const rows = ")[1].split(";\n")[0].replace(/,\s*\]$/, "]"));
+  const rows = JSON.parse(portfolioFile("v3/catalog.js").split("const rows = ")[1].split(/;\r?\n/)[0].replace(/,\s*\]$/, "]"));
   assert.equal(new Set(rows.map(row => row[6])).size, 12);
+});
+
+test("skills are visible, the terminal label is short and the abstracts stand alone", () => {
+  const home = portfolioFile("index.html");
+  assert.match(home, /whoami<\/div>/);
+  assert.ok(home.indexOf('id="skills"') > home.indexOf('id="selected"'));
+  assert.ok(home.indexOf('id="skills"') < home.indexOf('id="vp-trial"'));
+  const abstracts = page => portfolioFile(page).split('id="coming-soon"')[1].split("</section>")[0];
+  assert.equal(abstracts("apps/index.html"), abstracts("index.html"));
+  assert.doesNotMatch(abstracts("index.html"), /<details/);
+});
+test("the downloadable contact contains only the public identity and portfolio", () => {
+  const properties = portfolioFile("v3/Vivek-Patel.vcf").trim().split(/\r?\n/);
+  assert.deepEqual(properties.map(line => line.split(":")[0]),
+    ["BEGIN", "VERSION", "N", "FN", "EMAIL;TYPE=INTERNET", "URL", "END"]);
+  const email = properties[4].split(":")[1];
+  assert.ok(portfolioFile("index.html").includes('href="mailto:' + email + '"'));
+  assert.equal(properties[5], "URL:https://vivekp088.github.io/");
 });
