@@ -261,3 +261,9 @@ test("Desktop apps have independent routes and diagnostics stay off the homepage
     assert.ok(portfolioFile("v3/os.js").includes("/" + app + "/"));
   }
 });
+
+test("Portfolio controls have unique IDs", () => {
+  const ids = [...portfolioFile("index.html").matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.ok(ids.includes("phoneConsole"));
+  assert.equal(new Set(ids).size, ids.length);
+});
