@@ -18,7 +18,7 @@
   add("Labs","Enterprise IT","Accounts, access and audits","/shift/company.html","enterprise");
   add("Labs","Trace a packet","Diagnose a simulated network fault",()=>openExperiment("packet"),"packet");
   add("Labs","Pit strategy","Compare tire wear with a pit stop",()=>openExperiment("pitwall"),"pitwall");
-  add("Labs","Connection test","Open network telemetry",()=>{exit();run("speed");},"speed");
+  add("Labs","Network Diagnostics","Speed, latency, jitter and comparisons","/network/","speed");
   add("Labs","Practice cases","Choose the next troubleshooting step",()=>{exit();go("vp-trial");},"practice");
   for (const [key, title] of Object.entries({json:"JSON formatter",diff:"Text comparison",qr:"QR generator",base64:"Base64",timestamp:"Timestamp converter",hash:"File integrity"}))
     add("Tools", title, "Local utility", () => utility(key, ""), key);

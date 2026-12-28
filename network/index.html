@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network Diagnostics · Vivek Patel</title><link rel="stylesheet" href="/projects/pit.css?v=4">
+<script type="module" src="/projects/pit.mjs?v=4"></script></head>
+<body><main id="pit"><header><a href="/">›_ vivek@patel</a><a href="/apps/">Project library</a></header>
+<div class="pit-top"><div><small>NETWORK LAB / 02</small><h1>Network Diagnostics</h1></div>
+<div class="pit-run"><select id="distance" aria-label="Test length"><option value="quick">Quick · 7.5 MB</option><option value="full">Comprehensive · 60 MB</option></select><button id="startTest">Start test</button></div>
+</div>
+<p class="pit-notice">Cloudflare sees your public IP when you start. The test sends generated data, plus network overhead. Your IP stays masked on screen until you reveal it.</p>
+<label class="pit-opt"><input type="checkbox" id="providerLookup"> Include approximate city and ISP via ipapi.is, which also sees your IP.</label>
+<div class="pit-stage"><b id="phase">READY</b><progress id="testProgress" value="0" max="1" aria-label="Test progress"></progress><span id="elapsed">00.0 s</span></div>
+<p id="progressText" role="status"></p>
+<section class="charts" aria-label="Live measurements"><article><h2>Download</h2><strong id="down">—</strong> Mbps
+<svg viewBox="0 0 320 92" role="img" aria-label="Download samples"><g id="downGraph"></g></svg>
+<p id="downInfo">Waiting for samples</p></article>
+<article><h2>Upload</h2><strong id="up">—</strong> Mbps
+<svg viewBox="0 0 320 92" role="img" aria-label="Upload samples"><g id="upGraph"></g></svg>
+<p id="upInfo">Waiting for samples</p></article>
+<article><h2>Idle latency</h2><strong id="latency">—</strong> ms
+<svg viewBox="0 0 320 92" role="img" aria-label="Idle latency samples"><g id="echoes"></g></svg>
+<p id="radarInfo">Waiting for samples</p></article>
+<article><h2>Jitter</h2><strong id="variation">—</strong> ms
+<svg viewBox="0 0 320 92" role="img" aria-label="Jitter samples"><g id="jitterGraph"></g></svg>
+<p id="jitterInfo">Waiting for samples</p></article>
+</section><div class="pit-stats">
+<div><span>Idle range</span><b id="rangePing">—</b> ms</div><div><span>During download</span><b id="downPing">—</b> ms</div><div><span>During upload</span><b id="upPing">—</b> ms</div>
+</div>
+
+<p id="insight"></p>
+<details><summary>Latency distribution and raw samples</summary>
+<p id="distribution">Start a test to see the sample range.</p><div id="samples"></div></details>
+<details id="routeDetails"><summary>Network and edge details</summary><div class="pit-route">
+<div><div class="pit-cap">YOUR NETWORK</div><b id="originCity">IP location pending</b><p id="carrier">Internet provider</p><div><span id="publicIp">•••.•••.•••.•••</span> <button id="revealIp" hidden>Reveal</button></div></div>
+<span id="protocol">HTTPS</span><div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p id="edgeHost">speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span>
+<details id="edgeHelp" hidden><summary>Find the edge manually</summary><p><a href="https://speed.cloudflare.com/cdn-cgi/trace" target="_blank" rel="noreferrer">Open Cloudflare trace ↗</a> and enter only the three letters after <code>colo=</code>. The trace also shows your IP. Keep it private.</p><label>Edge code <input id="edgeInput" size="4" maxlength="3" autocomplete="off" placeholder="EWR"></label><p id="edgeMatch" aria-live="polite"></p></details></div>
+</div>
+<p class="pit-notice" id="geoNote">Locations are approximate. VPNs and proxies can change the network shown.</p>
+</details>
+<section class="history"><h2>Compare runs</h2>
+<label><input type="checkbox" id="remember"> Keep the last five results on this device</label>
+<p id="storageNote">By default, results last until you leave. Saved results and CSV exports exclude IP, city and provider.</p>
+<div class="pit-history" hidden><div class="pit-cap">Recent tests</div>
+<p id="compare"></p><label>Compare latest with <select id="baseline"></select></label><div class="pit-scroll" tabindex="0" role="region" aria-label="Test history"><table><thead><tr><th>Run</th><th>Down (Mbps)</th><th>Up (Mbps)</th><th>Idle (ms)</th><th>Jitter (ms)</th><th>Edge</th></tr></thead><tbody id="runs"></tbody></table></div>
+<button id="pitSave">Download CSV ↓</button> <button id="pitClear">Clear results</button></div>
+</section>
+<details><summary>How to interpret the results</summary>
+<p>Throughput measures data received or sent per second. The large numbers are medians after the run. Each plot shows consecutive samples, starting at zero on the vertical axis and scaling to its own peak. Gaps between points represent sample order, not elapsed time.</p>
+<p>Idle latency measures HTTP round trips. Jitter is the median absolute change between consecutive idle samples. Loaded latency measures round trips started during a transfer. Short transfers can finish before a probe starts, leaving a blank reading.</p>
+<p>Quick uses seven idle probes and three transfers per direction. Comprehensive uses fifteen probes and five transfers each way. Each direction uses a single stream and includes request overhead. Device load, Wi-Fi, VPNs and the path to Cloudflare can all affect the result. This cannot isolate an ISP fault or measure a router’s maximum link speed.</p>
+<a href="https://speed.cloudflare.com/" rel="noreferrer">Compare with Cloudflare ↗</a></details>
+</main></body></html>

@@ -58,7 +58,7 @@ function route(jump = true) {
   if (!jump || !raw) return;
   if (raw === "after-hours") one("#after-hours").open = true;
   if (raw === "guide") one("#guide").hidden = false;
-  if (raw === "connection") one("#connection").open = true;
+  if (raw === "connection") return location.replace("/network/");
   let target = raw === "lab" ? one("#lab") : requested ? one("#work") : document.getElementById(id);
   if (target) target.scrollIntoView({ block: "start" });
 }
@@ -280,10 +280,8 @@ function extra(words, valueText) {
     case "speedtest":
     case "ping":
       input.blur();
-      one("#connection").open = true;
-      one("#startTest").focus({ preventScroll: true });
-      one("#connection").scrollIntoView({ block: "start" });
-      return "Choose Start test to measure this connection.";
+      location.assign("/network/");
+      return "Opening Network Diagnostics.";
     default:
       return null;
   }

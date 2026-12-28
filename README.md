@@ -9,7 +9,7 @@ Visit the [project directory](https://vivekp088.github.io/apps/) to choose a dis
 | Interactive project | Implementation |
 | --- | --- |
 | [Portfolio terminal](https://vivekp088.github.io/) | [Commands](lab.js) · [Pixel art](scenes.js) |
-| [Connection test](https://vivekp088.github.io/#connection) | [Transfer timings](projects/connection.mjs) |
+| [Network Diagnostics](https://vivekp088.github.io/network/) | [Transfer timings](projects/connection.mjs) |
 | [Network monitoring replay](https://vivekp088.github.io/#monitor) | [Python model](https://github.com/Vivekp088/network-monitoring-replay) |
 | [Consent lab](https://vivekp088.github.io/#consent) | [Decision tests](https://github.com/Vivekp088/cookie-consent-lab) |
 | [Network access](https://vivekp088.github.io/#lab) | [VLAN decisions](lab.js) |

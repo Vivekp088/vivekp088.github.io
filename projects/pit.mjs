@@ -8,75 +8,30 @@ const svg = (parent, tag, attrs) => {
   parent.append(node);
   return node;
 };
-const point = (degrees, r) => {
-  const a = (degrees * Math.PI) / 180;
-  return [r * Math.sin(a), -r * Math.cos(a)];
-};
 const fmt = (v) => (v == null ? "—" : v >= 1000 ? String(Math.round(v)) : v.toFixed(1));
-function dial(key) {
-  const face = $(key).closest(".pit-face").querySelector("svg");
-  const g = svg(face, "g", { transform: "translate(150 137)" });
-  const arc = {
-    d: "M-98.73 57 A114 114 0 1 1 98.73 57",
-    fill: "none",
-    "stroke-width": 7,
-    pathLength: 100,
-  };
-  svg(g, "path", { ...arc, stroke: "#293849" });
-  const live = svg(g, "path", { ...arc, stroke: "var(--paint)", class: "boost" });
-  const labels = [];
-  for (let i = 0; i <= 60; i++) {
-    const angle = -120 + 4 * i,
-      major = i % 10 === 0;
-    const [x1, y1] = point(angle, major ? 91 : 100),
-      [x2, y2] = point(angle, 106);
-    svg(g, "line", {
-      x1,
-      y1,
-      x2,
-      y2,
-      stroke: major ? "#fff" : "#7690a7",
-      "stroke-width": major ? 2 : 1,
-    });
-    if (major) {
-      const [x, y] = point(angle, 78);
-      labels.push(svg(g, "text", { x, y: y + 3, "text-anchor": "middle" }));
-    }
-  }
-  const needle = svg(g, "g", { class: "needle" });
-  svg(needle, "path", { d: "M -4 -54 L 0 -109 L 4 -54 Z", fill: "var(--paint)" });
-  return (value) => {
-    const max =
-      [60, 120, 300, 600, 1200, 3000, 6000, 12000, 60000].find((v) => v >= (value || 0)) || 60000;
-    const progress = Math.min(1, (value || 0) / max);
-    labels.forEach((node, i) => {
-      const n = (max * i) / 6;
-      node.textContent = n >= 1000 ? n / 1000 + "k" : n;
-    });
-    needle.style.transform = "rotate(" + (-120 + 240 * progress) + "deg)";
-    live.setAttribute("stroke-dasharray", progress * 100 + " 100");
-    put(key, fmt(value));
-  };
-}
-const gauges = { down: dial("down"), up: dial("up") };
-for (const r of [45, 63, 81, 100])
-  svg($("rings"), "circle", { r, stroke: "#285249", fill: "none" });
-for (let a = 0; a < 360; a += 6) {
-  const [x1, y1] = point(a, a % 45 === 0 ? 40 : 96),
-    [x2, y2] = point(a, 100);
-  svg($("rings"), "line", { x1, y1, x2, y2, stroke: "#35675f" });
-}
-function radar(rows, count) {
-  const max = Math.max(10, Math.ceil(Math.max(...rows) / 10) * 10);
-  $("echoes").replaceChildren();
-  rows.forEach((v, i) => {
-    const [cx, cy] = point((i * 360) / count, 45 + (50 * v) / max);
-    const echo = svg($("echoes"), "circle", { cx, cy, r: 4, fill: "#81ffd5" });
-    svg(echo, "title", {}).textContent = fmt(v) + " ms";
+const gauges = Object.fromEntries(["down","up"].map(key=>[key, value=>put(key,fmt(value))]));
+function plot(id, data, count, unit) {
+  const group=$(id), peak=Math.max(1,...data);
+  group.replaceChildren();
+  const points=data.map((value,i)=>[6+308*i/Math.max(1,count-1),86-76*value/peak]);
+  svg(group,"polyline",{points:points.join(" "),fill:"none",stroke:"currentColor","stroke-width":2.5});
+  points.forEach(([cx,cy], i)=>{
+    const dot=svg(group,"circle",{cx,cy,r:3.5,fill:"currentColor"});
+    svg(dot,"title",{}).textContent=fmt(data[i])+" "+unit;
   });
-  put("radarInfo", rows.length + " / " + count + " probes · " + max + " ms scale");
-  put("latency", fmt(median(rows)));
-  put("rangePing", fmt(Math.min(...rows)) + "–" + fmt(Math.max(...rows)));
+}
+function latency(rows,count) {
+  const changes=rows.slice(1).map((v,i)=>Math.abs(v-rows[i]));
+  plot("echoes",rows,count,"ms");
+  plot("jitterGraph",changes,count-1,"ms");
+  put("latency",fmt(median(rows)));
+  if(changes.length)put("variation",fmt(median(changes)));
+  put("jitterInfo",changes.length+" consecutive differences");
+  put("radarInfo",rows.length+" of "+count+" probes");
+  put("rangePing",fmt(Math.min(...rows))+"–"+fmt(Math.max(...rows)));
+  const sorted=[...rows].sort((a,b)=>a-b);
+  const percentile=p=>fmt(sorted[Math.ceil(sorted.length*p)-1]);
+  put("distribution","Idle delay · P25 "+percentile(.25)+" ms · P50 "+percentile(.5)+" ms · P75 "+percentile(.75)+" ms · P95 "+percentile(.95)+" ms (nearest rank)");
 }
 let controller,
   ip = "",
@@ -94,19 +49,16 @@ $("revealIp").onclick = () => {
     put("revealIp", "Hide");
   }
 };
-$("connection").addEventListener("toggle", () => {
-  if (!$("connection").open) {
-    mask();
-    controller?.abort();
-  }
-});
+window.addEventListener("pagehide",()=>{mask();controller?.abort();});
+window.addEventListener("blur",mask);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) mask();
 });
 function reset() {
   ip = "";
   mask();
-  $("echoes").replaceChildren();
+  for (const key of ["downGraph","upGraph","echoes","jitterGraph","samples","insight","jitterInfo"]) $(key).replaceChildren();
+  put("distribution","Waiting for samples.");
   for (const key of ["latency", "variation", "rangePing", "downPing", "upPing"]) put(key, "—");
   for (const k in gauges) {
     gauges[k](null);
@@ -161,7 +113,39 @@ function route(data, observed, protocol) {
   );
   return info.code;
 }
+const storeKey="vp.network.summary.v2";
+function validRow(r){
+  return Array.isArray(r) && r.length===6 && r.every(v=>typeof v==="string") &&
+    /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} (Quick|Comprehensive)$/.test(r[0]) &&
+    r.slice(1,5).every(n=>/^\d{1,12}(\.\d+)?$/.test(n)) && /^([A-Z]{3}|—)$/.test(r[5]);
+}
+try {
+  const stored=JSON.parse(localStorage.getItem(storeKey));
+  if(Array.isArray(stored)){
+    history=stored.filter(validRow).slice(0,5);
+    $("remember").checked=true;
+  }
+} catch { /* Storage can be disabled in a private tab. */ }
+function persist(){
+  try{
+    if($("remember").checked)localStorage.setItem(storeKey,JSON.stringify(history.filter(validRow)));
+    else localStorage.removeItem(storeKey);
+    put("storageNote",$("remember").checked?"Saved locally without IP, city or provider.":"Results stay in this page only.");
+  }catch{put("storageNote","Browser storage unavailable. Changes could not be saved.");}
+}
+$("remember").onchange=persist;
+function compare(){
+  const current=history[0],other=history[Number($("baseline").value)];
+  if(!current||!other||other===current)return put("compare","Run another test to compare results.");
+  const change=(i)=>{const d=Number(current[i])-Number(other[i]);return (d>0?"+":"")+d.toFixed(1);};
+  const different=current[0].split(" ").at(-1)!==other[0].split(" ").at(-1)||current[5]!==other[5];
+  put("compare","Latest change · Download "+change(1)+" Mbps · Upload "+change(2)+" Mbps · Latency "+change(3)+" ms · Jitter "+change(4)+" ms."+(different?" Test length or edge differs.":""));
+}
+$("baseline").onchange=compare;
 function renderHistory() {
+  $("baseline").replaceChildren(...history.slice(1).map((r,i)=>new Option(r[0],String(i+1))));
+  $("baseline").parentElement.hidden=history.length<2;
+  compare();
   document.querySelector(".pit-history").hidden = !history.length;
   $("runs").replaceChildren(
     ...history.map((values) => {
@@ -188,11 +172,13 @@ $("pitSave").onclick = () => {
 };
 $("pitClear").onclick = () => {
   history = [];
+  persist();
   renderHistory();
   reset();
   put("startTest", "Start test");
 };
 reset();
+renderHistory();
 $("startTest").onclick = async () => {
   if (controller) {
     controller.abort();
@@ -239,10 +225,11 @@ $("startTest").onclick = async () => {
       },
       sampled(k, s) {
         $("testProgress").value++;
-        if (k === "idle") radar(s.idle, plan.probes);
+        if (k === "idle") latency(s.idle, plan.probes);
         else {
           const rates = s[k],
             pings = s[k + "Ping"];
+          plot(k+"Graph",rates,plan.count,"Mbps");
           gauges[k](rates.at(-1));
           put(
             k + "Info",
@@ -265,12 +252,22 @@ $("startTest").onclick = async () => {
       : "No loaded probes completed.";
     put("phase", "FINISH");
     put("progressText", "Complete. " + note + " Run again to compare.");
+    const spread=Math.max(...s.idle)-Math.min(...s.idle);
+    put("insight","Idle round trips varied by "+fmt(spread)+" ms across "+s.idle.length+" probes. "+
+      (deltas.length && Math.max(...deltas)>base ? "Delay more than doubled during a transfer. Repeat with background traffic paused to check whether this persists." : "Repeat at different times to check whether the pattern is consistent."));
+    for(const [name,values,unit] of [["Idle",s.idle,"ms"],["Download",s.down,"Mbps"],["Upload",s.up,"Mbps"],["During download",s.downPing,"ms"],["During upload",s.upPing,"ms"]]){
+      const line=document.createElement("p");
+      line.textContent=name+" · "+(values.length?values.map(fmt).join(", ")+" "+unit:"No samples");
+      $("samples").append(line);
+    }
+    const now=new Date();
     history.unshift([
-      new Date().toTimeString().slice(0, 8) + " " + (mode === "full" ? "GP" : "Sprint"),
+      new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,19).replace("T"," ") + (mode === "full" ? " Comprehensive" : " Quick"),
       ...["down", "up", "latency", "variation"].map((k) => $(k).textContent),
       edge || "—",
     ]);
     history = history.slice(0, 5);
+    if($("remember").checked)persist();
     renderHistory();
   } catch {
     put("phase", "STOPPED");
@@ -279,7 +276,7 @@ $("startTest").onclick = async () => {
       "progressText",
       signal.aborted
         ? signal.reason === "timeout"
-          ? "Time limit reached. Try Sprint."
+          ? "Time limit reached. Try Quick."
           : "Cancelled. No run saved."
         : "Could not finish " +
             { idle: "latency", down: "download", up: "upload" }[phase] +
