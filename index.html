@@ -10,6 +10,19 @@
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
     <script>if(['it-support','security','networking','analytics','automation'].includes(new URLSearchParams(location.search).get('role')))location.replace('profile/'+location.search)</script><title>Vivek Patel | IT operations, security &amp; analytics</title>
+    <script>
+      // Avoid flashing the other view while the desktop scripts load.
+      (() => {
+        const q=new URLSearchParams(location.search);
+        let standard=false;
+        try{standard=localStorage.getItem("vivekos.view")==="site";}catch{}
+        const direct=location.hash==="#terminal-os"||(!location.hash&&q.get("view")==="terminal");
+        if(window===window.top && (direct||(!standard&&!location.hash&&!["view","role","build"].some(key=>q.has(key))))){
+          document.documentElement.dataset.starting="";
+          setTimeout(()=>delete document.documentElement.dataset.starting,2500);
+        }
+      })();
+    </script>
     <link rel="icon" href="mark.svg?v=evening1" />
     <link rel="stylesheet" href="design.css?v=modules" />
     <script type="application/ld+json">

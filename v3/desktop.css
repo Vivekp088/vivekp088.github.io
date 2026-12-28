@@ -73,7 +73,7 @@
  #desktop #dock{width:max-content;max-width:calc(100% - 10px)}
  #desktop #dock :is(#exploreFiles,#netApp),#desktop #tasks{display:none}
  #desktop #dock button{padding:7px}
- #desktop .desktopHome .osWork{padding:16px 12px 22px}
+ #desktop .desktopHome .osWork{padding:14px 12px 10px}
  .desktopHome .osHead,.desktopHome .osDesk{grid-template-columns:1fr;gap:12px}
  #desktop .desktopHome .osDesk{margin-top:12px}
  #desktop .desktopHome #osList{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0}
@@ -92,4 +92,12 @@
  #desktop .osBar #osShell{font-size:0}
  #desktop .osBar #osShell:before{content:">_";font:15px monospace}
  #desktop #dock button{padding:6px}
+}
+/* Let the scene's resize observer suspend rendering behind a phone app. */
+@media(max-width:760px),(max-height:480px){
+ #desktop:has(#osWindow:not([hidden])) #wallpaper{display:none}
+}
+html[data-starting]::after{
+ content:"VP_";position:fixed;inset:0;display:grid;place-items:center;z-index:10000;
+ background:#09101d;color:#91ebd4;font:700 58px/1 monospace;pointer-events:none
 }

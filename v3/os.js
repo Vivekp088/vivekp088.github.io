@@ -268,6 +268,7 @@
     (previousFocus?.closest(".shell") ? previousFocus : launch).focus({preventScroll:true});
   };
   window.syncDesktopScene=()=>{
+    one("#backDesk").textContent=isOS()?"← Desktop":"← Portfolio";
     one("#osCaption").textContent=world==="classic"?"Vivek Patel":worldNames[world];
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
     one("#osPause").textContent=frozen?"Play":"Pause";
@@ -299,6 +300,7 @@
   window.addEventListener("hashchange",openRequestedDesktop);
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
+  delete document.documentElement.dataset.starting;
   one("#osHome").onclick=()=>browse("Home");
   one("#osBack").onclick=()=>browse(category==="Home"?"Portfolio":category);
   one("#wallMenu").onclick=()=>browse("Scenes");

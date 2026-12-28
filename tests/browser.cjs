@@ -18,6 +18,24 @@ const { chromium } = require("playwright"),
     p.on("response", (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
+    // Exercise automatic sleep without a three-minute delay in CI.
+    const idlePage = await b.newPage({reducedMotion:"no-preference"});
+    idlePage.setDefaultTimeout(5000);
+    await idlePage.clock.install();
+    await idlePage.goto(base);
+    await idlePage.waitForSelector("#bootScreen[open]");
+    await idlePage.click("#skipBoot");
+    await idlePage.clock.fastForward(150000);
+    assert.equal(await idlePage.isVisible("#sleepScreen"),false);
+    await idlePage.click("#osHome");
+    await idlePage.clock.fastForward(45000);
+    assert.equal(await idlePage.isVisible("#sleepScreen"),false);
+    await idlePage.clock.fastForward(150000);
+    await idlePage.waitForSelector("#sleepScreen[open]");
+    await idlePage.keyboard.press("Enter");
+    await idlePage.waitForSelector("#sleepScreen",{state:"hidden"});
+    await idlePage.close();
+    await p.bringToFront();
     await p.goto(base);
     await p.waitForSelector("#osBrowser.desktopHome");
     assert.equal(await p.locator("[data-pin]").count(),12);
