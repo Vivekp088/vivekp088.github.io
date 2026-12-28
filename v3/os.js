@@ -136,7 +136,10 @@
   function exit(){expand(false);}
   window.leaveDesktop=()=>{
     unmount();
-    if(location.hash==="#terminal-os") history.replaceState(null,"",location.pathname+location.search);
+    const url = new URL(location.href);
+    if (url.hash === "#terminal-os") url.hash = "";
+    if (url.searchParams.get("view") === "terminal") url.searchParams.delete("view");
+    if (url.href !== location.href) history.replaceState(null, "", url);
     desktop.hidden=true;
     shell.classList.remove("os","osConsole");
     placeScene();
@@ -149,7 +152,14 @@
   };
   launch.hidden=nested;
   launch.onclick=()=>enter();
-  if (!nested && location.hash==="#terminal-os") enter();
+  function openRequestedDesktop() {
+    const requested = location.hash === "#terminal-os" ||
+      (!location.hash && new URLSearchParams(location.search).get("view") === "terminal");
+    if (!nested && requested && !isOS()) enter();
+  }
+  window.addEventListener("hashchange", openRequestedDesktop);
+  window.addEventListener("pageshow", openRequestedDesktop);
+  openRequestedDesktop();
   one("#osHome").onclick=()=>browse("Home");
   one("#osBack").onclick=()=>browse(category,true);
   one("#osExit").onclick=exit;

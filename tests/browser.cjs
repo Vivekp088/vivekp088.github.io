@@ -31,6 +31,15 @@ const { chromium } = require("playwright"),
         ),
         label,
       );
+    await p.goto(base + "#terminal-os");
+    await p.waitForSelector("#osBrowser");
+    await p.click("#osExit");
+    assert.equal(p.url(), base);
+    await p.goto(base + "terminal/");
+    await p.waitForSelector("#osBrowser");
+    assert.equal(p.url(), base + "?view=terminal");
+    await p.click("#osExit");
+    assert.equal(p.url(), base);
     await p.click(".lights button:first-child");
     await p.click("#reopen");
     await p.click(".lights button:nth-child(2)");

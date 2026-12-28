@@ -67,6 +67,7 @@ one("#reopen").onclick = () => {
   input.focus();
 };
 window.addEventListener("hashchange", () => {
+  if (location.hash === "#terminal-os") return;
   if (shell.classList.contains("expanded")) {
     expand(false);
     route();
@@ -585,7 +586,7 @@ function extension(cmd, text) {
   return null;
 }
 document.body.classList.toggle("flow", animate);
-if (!location.hash && animate && !reduced.matches) {
+if (!location.hash && new URLSearchParams(location.search).get("view") !== "terminal" && animate && !reduced.matches) {
   const boot = el("div"),
     message = el("span", ">_ Loading workspace…");
   boot.className = "boot";
