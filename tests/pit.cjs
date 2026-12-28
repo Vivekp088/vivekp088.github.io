@@ -56,6 +56,7 @@ const { chromium } = require("playwright"),
     await p.check("#remember");
     await p.click("#startTest");
     await p.waitForSelector("#runs tr");
+    await p.click("#routeDetails summary");
     assert.equal(await p.innerText("#edgeCity"), "Newark, United States");
     assert(!(await p.innerText("#pit")).includes("192.0.2.4"));
     assert.equal(await p.locator("#echoes circle").count(), 7);
@@ -88,7 +89,6 @@ const { chromium } = require("playwright"),
     const csv = require("node:fs").readFileSync(await (await pending).path(), "utf8");
     assert(!csv.includes("192.0.2.4") && !csv.includes("Example City"));
     assert.equal(csv.split("\r\n").length, 3);
-    await p.click("#routeDetails summary");
     await p.click("#revealIp");
     assert.equal(await p.innerText("#publicIp"), "192.0.2.4");
     await p.click("#startTest");

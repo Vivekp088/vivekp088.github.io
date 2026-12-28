@@ -10,6 +10,7 @@ const assert = require("node:assert/strict");
     const p = await browser.newPage();
     await p.goto("http://127.0.0.1:8921/#connection");
     await p.check("#providerLookup");
+    await p.click("#routeDetails summary");
     await p.click("#startTest", { timeout: 5000 });
     await p.waitForFunction(
       () => ["STOPPED", "FINISH"].includes(document.getElementById("phase").textContent),
