@@ -44,11 +44,12 @@
     <script defer src="/v3/console.js"></script>
     <script defer src="studio.js?launch2"></script>
     <script defer src="play.js?v=skills3"></script>
-  <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?stage"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
+  <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?os4"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
   <link rel="stylesheet" href="/v3/folio.css?skills3">
-    <script defer src="/v3/catalog.js?desktop"></script>
-    <link rel="stylesheet" href="/v3/os.css">
-    <script defer src="/v3/os.js?network4"></script>
+    <script defer src="/v3/catalog.js?os4"></script>
+    <link rel="stylesheet" href="/v3/os.css?v=4">
+    <script defer src="/v3/windows.js"></script>
+    <script defer src="/v3/os.js?v=4"></script>
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -95,10 +96,12 @@
             <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
           </div>
         </div>
-        <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>❖ Terminal OS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
+        <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>Open VivekOS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button></div>
         <div id="desktop" hidden>
+          <div id="wallpaper" aria-hidden="true"></div>
           <div class="osBar">
-            <button id="osHome">❖ Terminal OS</button>
+            <button id="osHome">VivekOS</button>
+            <time id="clock"></time>
             <button id="osResume" hidden>Resume app</button>
             <button id="osShell">&gt;_ Console</button>
             <button id="osExit">Exit OS</button>
@@ -110,23 +113,30 @@
               <div class="osDesk">
                 <div><small id="osCount" role="status"></small><div id="osList"></div></div>
                 <div id="osDisplay">
-                  <div id="osArt"></div>
+                  <div id="osArt" aria-hidden="true"></div>
                   <div id="osSceneBar"><button id="osScenes">Scenes</button><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div>
                   <h3 id="osCaption">Vivek Patel</h3>
-                  <p>Press / to search, then Enter to open the first result. Use Console for commands and tabs.</p>
+                  <p>Press / to search. Drag a window to either edge to snap it. Reopen minimized apps from the dock.</p>
                 </div>
               </div>
             </div>
           </div>
-          <div id="osWindow" hidden>
-            <div class="osBar"><button id="osBack">← Apps</button><strong></strong><a target="_blank" rel="noopener noreferrer">Open separately ↗</a></div>
+          <div id="osWindow" hidden></div>
+          <div id="dock" role="group" aria-label="Desktop dock">
+            <button id="osBack">Apps</button>
+            <button id="exploreFiles">Explorer</button>
+            <button id="netApp">Network</button>
+            <button id="notesApp">Notebook</button>
+            <button id="osOptions">Settings</button>
+            <div id="tasks"></div>
           </div>
+          <div id="desktopMenu" hidden></div>
         </div>
         <div id="consolePane">
           <div class="sessions">
             <div id="tabs"></div>
             <button id="addTab" aria-label="New terminal tab">＋</button
-            ><button id="worlds">Scenes</button><button id="games">Arcade</button><button id="settings">Display</button><button id="utilities">Tools ↗</button>
+            ><button id="shelf">Saved</button><button id="worlds">Scenes</button><button id="games">Arcade</button><button id="settings">Display</button><button id="utilities">Tools ↗</button>
           </div>
           <div id="output" role="log" aria-label="Terminal output"></div>
           <form id="prompt" hidden>
@@ -137,7 +147,7 @@
               autocapitalize="none"
               id="command"
               maxlength="96"
-              placeholder="Try packet, pitwall or help"
+              placeholder="Try os, packet or help"
               aria-label="Portfolio command"
             /><button>Run ↵</button>
           </form>
@@ -180,6 +190,88 @@
             <h3>SOC Detection Lab</h3>
             <p>A PowerShell alert can mean routine maintenance. I put the process tree and event timeline together so an analyst can decide what to escalate.</p>
             <a href="work/soc/case.html">Open a case</a> <a href="#soc">Detection notes</a>
+          </div>
+        </div>
+      </section>
+      <section id="discover" class="vp-section">
+        <div><small>VivekOS / Interactive desktop</small>
+        <h2>Explore the lab</h2>
+        <p>Open a support ticket, compare network measurements or work through a security alert. Keep your notes beside the lab in a second window.</p>
+        <a href="/terminal/">Launch VivekOS ↗</a> <a href="#vp-trial">Try a case</a></div>
+        <div class="osPrint" aria-hidden="true"><span>&gt;_ vivek@lab</span><span>~/projects</span><span>↓ Network</span></div>
+      </section>
+      <section id="about">
+        <h2>Experience and education</h2>
+        <div class="story">
+          <div>
+            <h3>How I work</h3>
+            <p>
+              Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
+              document or a report that gives two teams different answers. I like tracing the issue
+              back to its source and leaving the next person a clearer way through.
+            </p>
+            <h5>Rutgers University–New Brunswick</h5>
+            <p>
+              B.A. in Information Technology and Informatics, 2025. I focused on cybersecurity and
+              minored in Critical Intelligence Studies. I graduated cum laude.
+            </p>
+            <em
+              >CompTIA A+ · Network+ · Google Cybersecurity · IBM Cybersecurity Analyst training</em
+            >
+            <a href="https://www.linkedin.com/in/vivekp08/">Connect on LinkedIn →</a>
+          </div>
+          <div class="journey" id="experience"><h3>Experience</h3>
+            <div>
+              <small>2025 – present · Administrative Executive</small>
+              <h4>Amerise Pharmaceuticals</h4>
+              <p>
+                I coordinate suppliers, quotations, shipments and compliance records, including
+                distribution work for Bioexcel Pharma. I use Odoo to keep orders traceable and help
+                colleagues with Microsoft 365, devices and connectivity when needed.
+              </p>
+            </div>
+            <div>
+              <small>2023 – present · Freelance technology support</small>
+              <h4>Independent network &amp; security installations</h4>
+              <p>
+                As part of a two-person team, I’ve contributed to over 150 client installations. I
+                gather requirements, configure network devices, troubleshoot connectivity and verify
+                that equipment is ready. Before leaving, I walk the customer through the setup.
+              </p>
+            </div>
+            <div>
+              <small>January – April 2024 · Rutgers MBS externship</small>
+              <h4>Infragistics</h4>
+              <p>
+                I co-led a five-person team studying how people used Slingshot. We identified ten
+                user segments and translated their different behaviors into product recommendations.
+              </p>
+            </div>
+            <div>
+              <small>August – December 2024 · University Program Scholar</small>
+              <h4>NielsenIQ</h4>
+              <p>
+                My team studied purchasing patterns for a Pernod Ricard case. Presenting our
+                recommendations taught me to start with the decision a chart needs to support.
+              </p>
+            </div>
+            <div>
+              <small>May – August 2024 · Operations internship</small>
+              <h4>Amazon</h4>
+              <p>
+                I led a 20-person quality effort, conducted more than 15 audits and helped turn
+                recurring defects into clearer procedures for the next shift.
+              </p>
+            </div>
+            <div>
+              <small>Since 2018 · Volunteer leadership</small>
+              <h4>BAPS</h4>
+              <p>
+                I help lead weekly programs for 50 to 100 children. At Robbinsville Akshardham I
+                worked alongside a volunteer community of over 12,500. Coordinating with people from
+                different trades taught me when to step up and when to listen.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -338,6 +430,7 @@
         </div>
         </details>
       </section>
+<details class="moreWork"><summary>Try a troubleshooting case or explore the IT lab</summary>
       <section id="vp-trial" class="vp-section">
         <div class="vp-heading"><h2>What would you check first?</h2><button type="button" class="vp-next">Next case →</button></div>
         <div class="vp-board"><div><small>Practice case</small><h3 tabindex="-1">Choose a next step</h3><ul></ul></div>
@@ -350,6 +443,7 @@
           <button>Endpoint</button><button>Network</button><button>Identity</button><button>Monitoring</button><button>SOC</button>
         </div><p aria-live="polite"></p>
       </section>
+</details>
 <section id="coming-soon" class="vp-section">
 <div class="vp-heading"><h2>Coming soon</h2><small>Project abstracts</small></div>
 <div class="vp-grid vp-soon"><div style="--tint:#ffa674"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path opacity=".52" d="M0 25 Q80 25 129 7 T239 18 L320 16"/><path opacity=".52" d="M0 37 Q80 37 129 19 T239 30 L320 28"/><path opacity=".52" d="M0 49 Q80 49 129 31 T239 42 L320 40"/><path opacity=".52" d="M0 61 Q80 61 129 43 T239 54 L320 52"/><g stroke-width="2.6"><path d="M32 104L39 93L116 82L137 65H174L189 75L235 83L251 80L255 58H278L274 85L288 93L288 99H268M227 104H102M59 104H32M125 81L154 84L168 74M145 65L158 48H179L196 76"/><path d="M43 91L28 89L28 101M115 100L145 89L222 86"/><circle cx="81" cy="98" r="21"/><circle cx="248" cy="98" r="23"/><circle cx="81" cy="98" r="8"/><circle cx="248" cy="98" r="9"/></g><path stroke-dasharray="3 6" d="M4 122H316"/></svg><small>01 / Motorsport</small><h3>F1 Engineering Labs</h3>
@@ -367,86 +461,6 @@
 </svg><small>04 / Enterprise · Planned</small><h3>Unified Enterprise Intelligence Platform</h3>
 <p>Small IT teams often have to piece together tickets, alerts and access records from separate tools. This proposed workspace would connect those records so a team could trace an incident from the first alert to the fix and document it for an audit.</p></div>
 </div></section>
-      <section id="about">
-        <h2><span>~/</span>about</h2>
-        <div class="story">
-          <div>
-            <h3>How I approach support</h3>
-            <p>
-              Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
-              document or a report that gives two teams different answers. I like tracing the issue
-              back to its source and leaving the next person a clearer way through.
-            </p>
-            <h5>Rutgers University–New Brunswick</h5>
-            <p>
-              B.A. in Information Technology and Informatics, 2025. I focused on cybersecurity and
-              minored in Critical Intelligence Studies. I graduated cum laude.
-            </p>
-            <em
-              >CompTIA A+ · Network+ · Google Cybersecurity · IBM Cybersecurity Analyst training</em
-            >
-            <h5>Outside the terminal</h5>
-            <p>
-              I follow Formula 1 closely enough to build a race analysis platform. I also play
-              tennis and golf, take wildlife photos and look for the next place to explore.
-            </p>
-            <a href="https://www.linkedin.com/in/vivekp08/">Connect on LinkedIn →</a>
-          </div>
-          <div class="journey" id="experience"><h3>Experience</h3>
-            <div>
-              <small>2025 – present · Administrative Executive</small>
-              <h4>Amerise Pharmaceuticals</h4>
-              <p>
-                I coordinate suppliers, quotations, shipments and compliance records, including
-                distribution work for Bioexcel Pharma. I use Odoo to keep orders traceable and help
-                colleagues with Microsoft 365, devices and connectivity when needed.
-              </p>
-            </div>
-            <div>
-              <small>2023 – present · Freelance technology support</small>
-              <h4>Independent network &amp; security installations</h4>
-              <p>
-                As part of a two-person team, I’ve contributed to over 150 client installations. I
-                gather requirements, configure network devices, troubleshoot connectivity and verify
-                that equipment is ready. Before leaving, I walk the customer through the setup.
-              </p>
-            </div>
-            <div>
-              <small>January – April 2024 · Rutgers MBS externship</small>
-              <h4>Infragistics</h4>
-              <p>
-                I co-led a five-person team studying how people used Slingshot. We identified ten
-                user segments and translated their different behaviors into product recommendations.
-              </p>
-            </div>
-            <div>
-              <small>August – December 2024 · University Program Scholar</small>
-              <h4>NielsenIQ</h4>
-              <p>
-                My team studied purchasing patterns for a Pernod Ricard case. Presenting our
-                recommendations taught me to start with the decision a chart needs to support.
-              </p>
-            </div>
-            <div>
-              <small>May – August 2024 · Operations internship</small>
-              <h4>Amazon</h4>
-              <p>
-                I led a 20-person quality effort, conducted more than 15 audits and helped turn
-                recurring defects into clearer procedures for the next shift.
-              </p>
-            </div>
-            <div>
-              <small>Since 2018 · Volunteer leadership</small>
-              <h4>BAPS</h4>
-              <p>
-                I help lead weekly programs for 50 to 100 children. At Robbinsville Akshardham I
-                worked alongside a volunteer community of over 12,500. Coordinating with people from
-                different trades taught me when to step up and when to listen.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
       <details class="moreWork"><summary>Project case studies</summary>
       <section id="work">
         <div class="sectionHead">
@@ -1399,6 +1413,25 @@ added = after.keys() - before.keys()</code></pre>
         </div>
       </section>
       </div>
+      <details class="block" id="after-hours">
+        <summary>Beyond technology <small>Photography, community and sport</small></summary>
+        <div class="dispatch">
+          <div>
+            <small>In the field</small>
+            <h3>Wildlife photography</h3><div id="photoStrip"></div>
+            <p>
+              I like the wait before a photograph. A change in light or the turn of an animal’s head
+              can make a different picture. One place I’ve taken my camera is the Maasai Mara.
+            </p>
+          </div>
+          <div>
+            <small>Community</small>
+            <h3>Serving at Akshardham</h3><p>I’m grateful for the opportunity of a lifetime to serve alongside thousands of volunteers and help build BAPS Swaminarayan Akshardham in Robbinsville. When I look at this monumental temple, I think of the people I worked beside and the friendships we built along the way.</p></div>
+          <div>
+            <small>Track time</small>
+            <h3>One more round</h3><p>When I’m away from the keyboard, I’m usually following F1, playing tennis or working on my golf swing.</p><button id="racer">Open arcade →</button></div>
+        </div>
+      </details>
       <section id="contact">
         <h2>Get in touch</h2>
         <div class="reach">
@@ -1463,25 +1496,6 @@ added = after.keys() - before.keys()</code></pre>
           </form>
         </div>
       </section>
-      <details class="block" id="after-hours">
-        <summary>~/after-hours <small>Off the clock +</small></summary>
-        <div class="dispatch">
-          <div>
-            <small>In the field</small>
-            <h3>Wildlife photography</h3><div id="photoStrip"></div>
-            <p>
-              I like the wait before a photograph. A change in light or the turn of an animal’s head
-              can make a different picture. One place I’ve taken my camera is the Maasai Mara.
-            </p>
-          </div>
-          <div>
-            <small>Community</small>
-            <h3>Serving at Akshardham</h3><p>I’m grateful for the opportunity of a lifetime to serve alongside thousands of volunteers and help build BAPS Swaminarayan Akshardham in Robbinsville. When I look at this monumental temple, I think of the people I worked beside and the friendships we built along the way.</p></div>
-          <div>
-            <small>Track time</small>
-            <h3>One more round</h3><p>When I’m away from the keyboard, I’m usually following F1, playing tennis or working on my golf swing.</p><button id="racer">Open arcade →</button></div>
-        </div>
-      </details>
     </main>
     <dialog id="panel" aria-labelledby="panelTitle">
       <div class="bar">

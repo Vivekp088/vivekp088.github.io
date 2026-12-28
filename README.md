@@ -79,3 +79,11 @@ The terminal runs a fixed list of browser commands. Display preferences are loca
 - [Infrastructure assurance](https://github.com/Vivekp088/infrastructure-assurance) checks restore integrity, disk space and mock cloud plans.
 
 The browser uses [sql.js 1.13.0](https://github.com/sql-js/sql.js) and [QR Code Generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator). See the local vendor directory for source notices. Weather data by [Open-Meteo](https://open-meteo.com/).
+
+## VivekOS
+
+Open `/terminal/` or choose **Open VivekOS**. Use **Apps** to search, **Explorer** to browse projects and **Notebook** to work through six investigations. On a desktop, drag a title bar, resize from the lower right or press Alt + Shift with Left or Right to split the screen. Up maximizes and Down restores. Small screens show one app at a time.
+
+Minimizing keeps notes in memory. Export notes before closing an app, leaving VivekOS or refreshing. Optional session restoration remembers the wallpaper and up to eight app identifiers and layout modes on this browser. It does not save form contents.
+
+Network Diagnostics also opens independently at `/network/`. Measurements require an explicit start. Browser timing includes the path to the test service and cannot isolate Wi-Fi performance. Local history is optional and holds up to five results. The separate public address lookup is masked and excluded from exports.

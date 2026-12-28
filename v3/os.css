@@ -29,16 +29,12 @@ body[data-world] .shell:is(.closed,.mini,.os) .hero,
 #osList small{font:400 14px/1.5 system-ui;color:#aabbd0;margin-top:3px}
 #osList i{display:grid;place-items:center;font:23px var(--mono);color:var(--os-accent);width:40px;height:40px;border:1px solid #375459;border-radius:12px;background:#132a30}
 #osArt{position:relative;overflow:hidden;aspect-ratio:1.65;border:1px solid #385165;border-radius:14px;background:linear-gradient(160deg,#163449,#101520) center/cover}
-#osArt #skyline{position:absolute;inset:0;width:100%;height:100%}
 #osArt:not(:has(canvas:not([hidden]))){background:url(/profile/contours.svg) center/95% auto no-repeat,linear-gradient(150deg,#163449,#101520)}
 #osSceneBar{display:flex;flex-wrap:wrap;gap:4px}
 #desktop #osSceneBar button{color:var(--os-accent);padding-inline:7px;font-size:14px}
 #desktop #osCaption{font:600 23px/1.3 system-ui;margin:12px 0 8px}
 #osDisplay p{font:15px/1.65 system-ui;color:#b4c1d0}
-#osWindow{display:flex;flex-direction:column;height:calc(100dvh - 59px)}
-#osWindow .osBar{background:#0d141f;justify-content:space-between}
 #osWindow strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#osWindow .osBar :is(a,button){white-space:nowrap;color:var(--os-accent)}
 #osWindow iframe{display:block;width:100%;flex:1;border:0;background:#0b111b}
 .shell.osConsole #output{max-height:45dvh}
 @media(max-width:900px){
@@ -62,3 +58,69 @@ body[data-world] .shell:is(.closed,.mini,.os) .hero,
 @media(max-width:365px){#desktop #osHome{font-size:12px}#desktop .osBar :is(button,a){padding:5px;font-size:12px}}
 @media(max-width:500px){.osBar:has(#osResume:not([hidden])) #osShell{display:none}}
 #desktop #osList small{letter-spacing:normal;text-transform:none}
+
+/* Portfolio front door */
+.shell:not(.os) .sessions :is(#games,#worlds,#settings,#utilities,#shelf),
+.shell:not(.os) .hints [data-run]:not([data-run=help],[data-run=packet],[data-run=pitwall]){display:none}
+.shell:not(.os) .sessions{padding-block:2px}
+.shell:not(.os) .hints{padding-block:9px}
+#discover{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;border-block:1px solid #34404c;padding:clamp(24px,4.5vw,70px) 0}
+#discover h2{margin:12px 0}
+#discover p{max-width:56ch;font:16px/1.65 system-ui;color:var(--vp-text);margin-bottom:16px}
+#discover a{margin-right:24px;display:inline-block;padding:10px 0}
+.osPrint{position:relative;isolation:isolate;height:210px;overflow:hidden;background:url(/profile/contours.svg) center/cover;border-radius:12px}
+.osPrint span{display:block;position:absolute;border:1px solid #63808c;border-radius:10px;background:linear-gradient(#223644 26px,#0c1522 26px);padding:38px 20px 26px;box-shadow:0 15px 36px #0007;color:var(--vp-mint);font:16px var(--vp-font);width:60%;top:10%;left:5%}
+.osPrint span:nth-child(2){left:35%;top:30%;color:var(--vp-gold)}
+.osPrint span:nth-child(3){left:14%;top:51%;width:49%}
+@media(max-width:740px){#discover{grid-template-columns:1fr}.osPrint{display:none}}
+
+/* Desktop window layer */
+#desktop{isolation:isolate;position:relative;--bar:59px;--dock:66px}
+.shell.os{height:100dvh;overflow:hidden}
+.shell.osConsole #consolePane{max-height:calc(100dvh - 125px);overflow:auto}
+#wallpaper,#wallpaper #skyline{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#wallpaper{z-index:-1;background:radial-gradient(ellipse at 70% 115%,#235263,#121e34 60%,#101621)}
+#osBrowser,#osWindow{height:calc(100dvh - var(--bar) - var(--dock));min-height:0}
+#osBrowser{margin:0 auto;max-width:1440px;background:#0d1521f7;overflow:auto}
+#osList{max-height:calc(100dvh - 320px)}
+#osWindow{position:relative;overflow:hidden;isolation:isolate}
+.window{position:absolute;display:flex;flex-direction:column;min-width:0;border:1px solid #465469;border-radius:12px;background:#0d1421;box-shadow:0 15px 64px #0009;overflow:hidden}
+.window.front{border-color:#699c9c}
+.window:not([data-mode=free]){border-radius:0}
+.window iframe{min-height:0;min-width:0}
+.windowBar{display:flex;align-items:center;gap:3px;cursor:grab;user-select:none;touch-action:none;background:#192536;padding:2px 6px 2px 14px}
+.front .windowBar{background:#203342}
+.windowBar strong{margin-right:auto;color:#d7e3e9;font-size:14px}
+#desktop .windowBar :is(button,a){display:grid;place-items:center;min-width:38px;font-size:18px;line-height:1;padding:6px}
+#desktop .windowBar button:last-child:hover{background:#8e3843}
+.resizeGrip{position:absolute;bottom:0;right:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,#6d929b 55% 62%,#14212c 62% 72%,#83b1bd 72%)}
+.window:not([data-mode=free]) .resizeGrip{display:none}
+#dock,#tasks{display:flex;align-items:center;gap:5px}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 12px);z-index:4;background:#111c2c;border:1px solid #3a495e;padding:5px;border-radius:14px;overflow-x:auto;scrollbar-width:thin}
+#tasks{flex-shrink:0}
+#desktop #dock button{background:#1b2a3b;font-size:14px;white-space:nowrap}
+#desktop #dock #osBack,#desktop #tasks button[aria-pressed=true]{background:#1b423f;color:#a0fce2}
+#desktop #dock button:hover{background:#30485a}
+#desktop #tasks button{max-width:155px;overflow:hidden;text-overflow:ellipsis;border-bottom:2px solid #67b7b1}
+#clock{font:14px var(--vp-font);color:#b9cdd7;white-space:nowrap}
+#desktopMenu{position:fixed;z-index:5;background:#142130;border:1px solid #43546a;border-radius:12px;box-shadow:0 16px 46px #0008;padding:6px;max-height:95dvh;overflow:auto}
+#desktopMenu button{display:block;text-align:left;width:185px}
+.desktopOptions label{display:flex;align-items:center;gap:12px;margin-bottom:18px;font:16px/1.5 system-ui}
+.desktopOptions input{width:18px;height:18px;flex:none}
+.desktopOptions button{margin:12px 10px 0 0}
+@media(min-width:1050px){
+ #osBrowser{width:92%;margin:2vh auto;height:calc(96dvh - 125px);border:1px solid #31445b;border-radius:18px}
+ .osWork{padding:clamp(24px,2.5vw,44px)}
+}
+@media(max-width:900px){#osList{max-height:none}}
+@media(max-width:760px),(max-height:480px){
+ #clock,.resizeGrip,#desktop .windowBar button[aria-label="Restore size"]{display:none}
+ #dock{width:calc(100% - 10px);gap:3px}
+ #desktop #dock button{padding:8px;font-size:13px}
+ #osWindow .windowBar strong{font-size:13px}
+ #desktop .osBar{height:59px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #desktop.welcome #osBrowser{animation:arrive .32s ease-out}
+ @keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+}

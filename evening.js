@@ -121,7 +121,7 @@ function frameSky(ms) {
 }
 function placeScene() {
   const immersive = document.body.classList.contains("immersive");
-  const target = immersive ? document.body : shell.classList.contains("os") ? one("#osArt") : one(".hero");
+  const target = immersive ? document.body : shell.classList.contains("os") ? one("#wallpaper") : one(".hero");
   if (sky.parentNode !== target) target.append(sky);
   window.syncDesktopScene?.();
   fitSky();

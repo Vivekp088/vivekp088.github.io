@@ -14,7 +14,7 @@
     ["Consent Studio","Security","Beginner","JavaScript · WordPress","What happens after consent is withdrawn?","Change a visitor preference and compare the expected policy with simulated cookie activity.","/apps/consent/","consent","cookie-consent-lab"],
     ["Lot Ledger","Data","Intermediate","Python · SQLite","Why did an order for 45 fail with 60 in stock?","Follow a held lot and verify the order rolls back. The exercise uses synthetic warehouse records.","/apps/inventory/","inventory","pharma-inventory-intelligence"]
   ];
-  window.portfolioApps = rows.map(([name, , , stack, , , url, slug]) => ({name, stack, url, slug}));
+  window.portfolioApps = rows.map(([name, , , stack, , , url, slug, repo]) => ({name, stack, url, slug, repo}));
   const root = document.querySelector('[data-library]');
   const colors = {Operations:'#ffb47f', Security:'#6fdfcf', Infrastructure:'#93bdff', Data:'#c4acff', Engineering:'#ff9688'};
   function card(i, feature=false) {

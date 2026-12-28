@@ -253,3 +253,11 @@ test("local recruiter links, section anchors and assets resolve", () => {
     if (url.hash) assert.ok(content.includes('id="' + url.hash.slice(1) + '"'), link);
   }
 });
+
+test("Desktop apps have independent routes and diagnostics stay off the homepage", () => {
+  assert.doesNotMatch(portfolioFile("index.html"), /id="connection"|projects\/pit.mjs/);
+  for (const app of ["network", "explorer", "notebook"]) {
+    assert.match(portfolioFile(app + "/index.html"), /<title>/);
+    assert.ok(portfolioFile("v3/os.js").includes("/" + app + "/"));
+  }
+});
