@@ -1,6 +1,6 @@
 "use strict";
 // Only local apps registered by the portfolio can become windows.
-function windowManager({onShow, onEmpty, onLink}) {
+function windowManager({onShow, onEmpty, onLink, switcher}) {
   const layer=one("#osWindow"), tasks=one("#tasks"), menu=one("#desktopMenu");
   const windows=new Map(), compact=matchMedia("(max-width: 760px), (max-height: 480px)");
   let serial=1, current=null;
@@ -18,6 +18,14 @@ function windowManager({onShow, onEmpty, onLink}) {
     Object.assign(w.win.style,{left:x+"px",top:y+"px",width:wide+"px",height:high+"px"});
     w.win.dataset.mode=mode;
     w.zoom.title=w.zoom.ariaLabel=mode==="free"?"Maximize":"Restore size";
+  }
+  function refreshCount(){
+    switcher.hidden=!windows.size;
+    const number=switcher.querySelector("span");
+    number.textContent=windows.size;
+    switcher.setAttribute("aria-label","Switch windows ("+windows.size+" open)");
+    if(windows.size && animate && !reduced.matches)
+      number.animate([{transform:"translateY(4px)",opacity:.2},{transform:"none",opacity:1}],{duration:180});
   }
   function foreground(w) {
     if(!w)return;
@@ -44,6 +52,7 @@ function windowManager({onShow, onEmpty, onLink}) {
   function close(w) {
     windows.delete(w.item.key);
     w.task.remove();
+    refreshCount();
     w.win.remove();
     minimize(w);
   }
@@ -105,6 +114,7 @@ function windowManager({onShow, onEmpty, onLink}) {
     task.setAttribute("aria-label","Switch to "+item.name);
     task.title=item.name;
     windows.set(item.key,w);
+    refreshCount();
     win.className="window";
     win.setAttribute("role","region");
     win.setAttribute("aria-label",item.name);
@@ -153,7 +163,18 @@ function windowManager({onShow, onEmpty, onLink}) {
     bar.firstChild.tabIndex=-1;
     bar.firstChild.focus({preventScroll:true});
   }
+  function pair(primary,notes) {
+    open(notes);
+    snap(windows.get(notes.key),"right");
+    open(primary);
+    snap(windows.get(primary.key),"left");
+  }
   function shortcuts(e) {
+    if(e.altKey && e.shiftKey && e.code==="KeyW" && windows.size){
+      e.preventDefault();
+      switcher.click();
+      return;
+    }
     if(!current || layer.hidden || !e.altKey || !e.shiftKey)return;
     const mode={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"full",ArrowDown:"free"}[e.key];
     if(mode){e.preventDefault();snap(current,mode);}
@@ -163,9 +184,9 @@ function windowManager({onShow, onEmpty, onLink}) {
     if(compact.matches && current)foreground(current);
     windows.forEach(layout);
   });
-  return {open,context,shortcuts,windows,
+  return {open,pair,context,shortcuts,windows,
     resume(){foreground(current||top()||[...windows.values()].at(-1));},
     hide(){layer.hidden=true;},
-    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();current=null;layer.hidden=menu.hidden=true;}
+    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();switcher.hidden=true;current=null;layer.hidden=menu.hidden=true;}
   };
 }

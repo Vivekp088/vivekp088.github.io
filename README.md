@@ -87,3 +87,9 @@ Open `/terminal/` or choose **Open VivekOS**. Use **Apps** to search, **Explorer
 Minimizing keeps notes in memory. Export notes before closing an app, leaving VivekOS or refreshing. Optional session restoration remembers the wallpaper and up to eight app identifiers and layout modes on this browser. It does not save form contents.
 
 Network Diagnostics also opens independently at `/network/`. Measurements require an explicit start. Browser timing includes the path to the test service and cannot isolate Wi-Fi performance. Local history is optional and holds up to five results. The separate public address lookup is masked and excluded from exports.
+
+### Paired workspaces and timing
+
+From Home, choose Network, SOC or Service desk under **Open with Notebook**. Desktop windows snap side by side. On phones, use **Switch** to move between them. Existing notes stay in memory. Alt + Shift + W opens the window list.
+
+The clock, Tools menu and console command `timer` open the same stopwatch. It uses elapsed time, retains the last 20 splits and shows the best split since reset. Closing the panel keeps time running. Exiting the desktop pauses it. Refreshing clears it. Optional mouse ripples are off by default and follow reduced-motion preferences.

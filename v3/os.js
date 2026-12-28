@@ -36,12 +36,23 @@
   for(const [key,[title,detail]] of Object.entries(gamesList)) add("Arcade",title,detail,()=>launchGame(key),key);
   for(const [key,title] of Object.entries(worldNames)) add("Scenes",title,key==="classic"?"Restore original artwork":"Preview scene",()=>{
     setWorld(key);
-    if(key!=="classic" && !one("#osArt").clientWidth) focusSky(true);
+    if(key!=="classic") focusSky(true);
   },key);
 
   page("Explorer","Project files, case studies and source code","/explorer/","explorer");
   page("Notebook","Engineering notes and scratchpad","/notebook/","notebook");
   add("Tools","Desktop settings","Restore apps, wallpaper and keyboard shortcuts",settings,"settings");
+  const timing = pitBoard(desktop);
+  const switcher = one("#switchApps");
+  add("Tools","Lap timer","Stopwatch, splits and personal best",timing.show,"timer");
+  const pairs=[["Network","speed"],["SOC","soc"],["Service desk","tools"]];
+  const pairActions=one("#pairActions");
+  pairActions.append(el("small","OPEN WITH NOTEBOOK"));
+  for(const [label,key] of pairs){
+    const launchPair=()=>manager.pair(findApp(key),findApp("notebook"));
+    pairActions.append(btn(label,launchPair));
+    add("Tools",label+" + Notebook","Paired workspace",launchPair,"pair-"+key);
+  }
   const favorites = ["profile","explorer","speed","notebook","shift","packet","soc","pitwall"];
   let category = "Home", previousFocus, timer;
   const isOS = () => shell.classList.contains("os");
@@ -58,7 +69,10 @@
     const items = q ? entries.filter(a=>[a.name,a.group,a.detail,a.key].join(" ").toLowerCase().includes(q))
       : category === "Home" ? favorites.map(k=>entries.find(a=>a.key===k)) : entries.filter(a=>a.group===category);
     for (const b of sidebar.children) b.setAttribute("aria-pressed",String(!q && category===b.dataset.category));
-    one(".osHead h2").textContent = q ? "Search" : category;
+    one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Vivek’s desk" : category;
+    list.scrollTop=0;
+    pairActions.hidden=Boolean(q)||category!=="Home";
+    one("#osDisplay").classList.toggle("hideCompact",pairActions.hidden);
     one("#osCount").textContent = items.length ? (q ? items.length+(items.length===1?" result":" results") : category==="Home" ? "Quick launch" : items.length+" items") : "No matches. Try SQL, QR or SOC.";
     list.replaceChildren();
     for (const item of items) {
@@ -75,9 +89,26 @@
       list.append(row);
     }
     list.scrollTop=0;
+    pairActions.hidden=Boolean(q)||category!=="Home";
+    one("#osDisplay").classList.toggle("hideCompact",pairActions.hidden);
   }
   const findApp = key => entries.find(a=>a.key===key);
+  switcher.onclick=()=>{
+    const box=el("div");
+    box.className="taskOverview";
+    for(const w of [...manager.windows.values()].sort((a,b)=>b.z-a.z)){
+      const choose=btn(w.item.name,()=>{
+        panel.close();
+        manager.open(w.item);
+        w.win.querySelector("strong").focus({preventScroll:true});
+      });
+      choose.append(el("small",w.win.hidden?"Minimized":w.win.dataset.mode));
+      box.append(choose);
+    }
+    show("Open windows",box);
+  };
   const manager=windowManager({
+    switcher,
     onShow(){
       browser.hidden=true;
       shell.classList.remove("osConsole");
@@ -152,11 +183,12 @@
       restore=value;
       if(!saveSession()){restore=!value;throw Error();}
     });
+    toggle("Click ripples on desktop controls",timing.ripples(),timing.setRipples);
     toggle("Animate desktop startup",intro,value=>{
       localStorage.setItem("vivekos.animation",value?"on":"off");intro=value;
     });
     options.append(el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
-      el("p","Press / to search or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
+      el("p","Press / to search, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
       btn("Display preferences",display),btn("Change wallpaper",()=>{panel.close();browse("Scenes");}),feedback);
     show("VivekOS settings",options);
   }
@@ -165,7 +197,7 @@
   }
   window.addEventListener("pagehide",()=>{if(isOS())saveSession();});
   function startDesktop(){
-    clock();timer=setInterval(clock,15000);
+    timing.start();clock();timer=setInterval(clock,15000);
     desktop.classList.toggle("welcome",intro && !reduced.matches);
     if(restore)restoreSession();
   }
@@ -184,7 +216,7 @@
   }
   function exit(){expand(false);}
   window.leaveDesktop=()=>{
-    saveSession();clearInterval(timer);manager.reset();desktop.classList.remove("welcome");
+    timing.stop();saveSession();clearInterval(timer);manager.reset();desktop.classList.remove("welcome");
     const url = new URL(location.href);
     if (url.hash === "#terminal-os") url.hash = "";
     if (url.searchParams.get("view") === "terminal") url.searchParams.delete("view");
@@ -243,6 +275,7 @@
       return true;
     }
     if(!isOS())return false;
+    if(cmd==="timer"){timing.show();return true;}
     if(cmd==="exit"){exit();return true;}
     const item=entries.find(a=>a.key===cmd);
     if(item && !args.length && typeof item.action==="string" && item.action.startsWith("/") && cmd!=="resume"){
