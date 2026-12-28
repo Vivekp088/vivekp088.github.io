@@ -9,9 +9,9 @@ const worldNames = {
   coffee: "Midnight café",
   winter: "Alpine winter",
   aurora: "Northern lights",
-  city:"Night city", watchfloor:"SOC · Night watch", depot:"Warehouse", backbone:"Network exchange", bench:"The lab", campus:"Rutgers", links:"Back nine", mara:"Maasai Mara",
+  city:"Night city", watchfloor:"SOC · Night watch", depot:"Warehouse", backbone:"Network exchange", bench:"The lab", campus:"Rutgers", links:"Back nine", mara:"Maasai Mara", rail:"Twilight express", orbit:"Low Earth orbit",
 };
-const tones = ["#ffac72", "#ff8276", "#d2c5ff", "#70ff97", "#5ae5ff", "#71f9b6", "#ffbb80", "#b3defe", "#95edd8","#ffb29b","#7bddfe","#fec484","#9bfed2","#81edfc","#ff9999","#9ae49d","#fdc879"];
+const tones = ["#ffac72", "#ff8276", "#d2c5ff", "#70ff97", "#5ae5ff", "#71f9b6", "#ffbb80", "#b3defe", "#95edd8","#ffb29b","#7bddfe","#fec484","#9bfed2","#81edfc","#ff9999","#9ae49d","#fdc879","#ffba95","#95e7ff"];
 const sky = one("#skyline"),
   paintSky = sky.getContext("2d", { alpha: false });
 const toolsSky = el("div");
@@ -58,6 +58,8 @@ function chooseWorld() {
           "Back on the banks.",
           "Nine holes before sundown.",
           "First light. Camera ready.",
+          "Last train through the mountains.",
+          "A quiet pass above Earth.",
         ][i],
       ),
     );
@@ -112,7 +114,7 @@ function scheduleSky() {
 }
 function frameSky(ms) {
   if (world === "classic" || document.hidden || frozen) return;
-  if (!previousSky || ms - previousSky > 56) {
+  if (!previousSky || ms - previousSky >= (sky.width <= 600 ? 82 : 56)) {
     skyTime += previousSky ? Math.min(100, ms - previousSky) / 1000 : 0;
     previousSky = ms;
     drawWorld();
@@ -134,9 +136,10 @@ function fitSky() {
   if (world === "classic") return;
   const w = sky.clientWidth, h = sky.clientHeight;
   if (!w || !h) return;
-  const scale = Math.min(1, 1440 / w, 1050 / h);
-  sky.width = Math.round(w * scale);
-  sky.height = Math.round(h * scale);
+  const scale = Math.min(1, 1440 / w, 1050 / h, Math.sqrt((w <= 600 ? 275000 : 950000) / (w*h)));
+  const width=Math.round(w*scale),height=Math.round(h*scale);
+  if(sky.width!==width)sky.width=width;
+  if(sky.height!==height)sky.height=height;
   scheduleSky();
 }
 function setWorld(value) {
@@ -167,7 +170,9 @@ one("#cycleSky").onclick = () => {
   const order = Object.keys(worldNames).slice(1);
   setWorld(order[(order.indexOf(world) + 1) % order.length]);
 };
-addEventListener("resize", fitSky);
+reduced.addEventListener("change",()=>{
+  if(reduced.matches && !frozen && world!=="classic")pauseSky();
+});
 document.addEventListener("visibilitychange", scheduleSky);
 document.addEventListener(
   "keydown",
@@ -257,6 +262,7 @@ function drawWorld() {
         "#83ffd6",
       );
   }
+  if(world==="rail" || world==="orbit")return horizon(g,world,w,h,t,seed);
   if(window.pixelFloor?.(world,g,w,h,t,seed))return;
   if (world === "paddock" || world === "summit") {
     const racing=world==="paddock",u=Math.max(1,Math.floor(Math.min(w/240,h/142)));

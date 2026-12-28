@@ -36,7 +36,8 @@
   for(const [key,[title,detail]] of Object.entries(gamesList)) add("Arcade",title,detail,()=>launchGame(key),key);
   for(const [key,title] of Object.entries(worldNames)) add("Scenes",title,key==="classic"?"Restore original artwork":"Preview scene",()=>{
     setWorld(key);
-    if(key!=="classic") focusSky(true);
+    try{localStorage.setItem("vivekos.wall",key);}catch{}
+    browse("Home");
   },key);
 
   page("Explorer","Project files, case studies and source code","/explorer/","explorer");
@@ -53,7 +54,31 @@
     pairActions.append(btn(label,launchPair));
     add("Tools",label+" + Notebook","Paired workspace",launchPair,"pair-"+key);
   }
-  const favorites = ["profile","explorer","speed","notebook","shift","packet","soc","pitwall"];
+  const pins = [
+    ["profile","Profile","#326cb2","M8 17a4 4 0 1 1 8 0m-10 4v-2a6 6 0 0 1 12 0v2M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"],
+    ["apps","Projects","#bd6834","M3 6h7l2 3h9v11H3ZM3 11h18"],
+    ["skills","Skills","#138274","M4 19V12h4v7zm6 0V8h4v11zm6 0V4h4v15z"],
+    ["resume","Resume","#536bb4","M5 3h10l4 4v14H5ZM9 12h6m-6 4h4M14 3v5h5"],
+    ["contact","Contact","#9b4e76","M3 5h18v14H3Zm0 1 9 7 9-7"],
+    ["journal","Journal","#7554af","M4 4h16v16H4ZM8 4v16m3-11h6m-6 4h4"],
+    ["notebook","Notebook","#b06330","M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"],
+    ["speed","Network","#127392","M2 12h5l3-8 4 16 3-8h5"],
+    ["shift","IT lab","#475593","M3 4h18v13H3ZM8 21h8m-4-4v4M7 8l3 3-3 3m6-1h4"],
+    ["soc","Security","#177766","M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"],
+    ["timer","Timer","#a74944","M12 21a8 8 0 1 1 0-16 8 8 0 1 1 0 16M9 2h6m-3 7v4l3 2"],
+    ["explorer","Explorer","#26638f","M10 17a7 7 0 1 1 0-14 7 7 0 1 1 0 14m5-2 6 6"]
+  ];
+  const favorites=pins.map(pin=>pin[0]);
+  function desktopIcon(row,key){
+    const [,label,color,path]=pins.find(pin=>pin[0]===key);
+    const icon=el("i"),ns="http://www.w3.org/2000/svg";
+    const svg=document.createElementNS(ns,"svg"),line=document.createElementNS(ns,"path");
+    svg.setAttribute("viewBox","0 0 24 24");
+    line.setAttribute("d",path);svg.append(line);
+    icon.style.setProperty("--tile",color);icon.setAttribute("aria-hidden","true");icon.append(svg);
+    row.dataset.pin=key;
+    row.append(icon,el("strong",label));
+  }
   let category = "Home", previousFocus, timer;
   const isOS = () => shell.classList.contains("os");
   const sidebar = one(".osSidebar");
@@ -70,9 +95,10 @@
       : category === "Home" ? favorites.map(k=>entries.find(a=>a.key===k)) : entries.filter(a=>a.group===category);
     for (const b of sidebar.children) b.setAttribute("aria-pressed",String(!q && category===b.dataset.category));
     one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Vivek’s desk" : category;
-    list.scrollTop=0;
-    pairActions.hidden=Boolean(q)||category!=="Home";
-    one("#osDisplay").classList.toggle("hideCompact",pairActions.hidden);
+    const home=!q && category==="Home";
+    browser.classList.toggle("desktopHome",home);
+    pairActions.hidden=!home;
+    one("#osDisplay").classList.toggle("hideCompact",!home);
     one("#osCount").textContent = items.length ? (q ? items.length+(items.length===1?" result":" results") : category==="Home" ? "Quick launch" : items.length+" items") : "No matches. Try SQL, QR or SOC.";
     list.replaceChildren();
     for (const item of items) {
@@ -81,6 +107,7 @@
       const row = external || pdf ? linkTo("",item.action) : btn("",()=>open(item));
       if(external){row.target="_blank";row.rel="noopener noreferrer";}
       if(pdf)row.download="Vivek-Patel.pdf";
+      if(home){desktopIcon(row,item.key);list.append(row);continue;}
       const description=el("span");
       description.append(el("strong",item.name),el("small",item.detail));
       const icon=el("i",sidebar.children[categories.indexOf(item.group)].dataset.symbol);
@@ -89,8 +116,6 @@
       list.append(row);
     }
     list.scrollTop=0;
-    pairActions.hidden=Boolean(q)||category!=="Home";
-    one("#osDisplay").classList.toggle("hideCompact",pairActions.hidden);
   }
   const findApp = key => entries.find(a=>a.key===key);
   switcher.onclick=()=>{
@@ -107,7 +132,16 @@
     }
     show("Open windows",box);
   };
+  let resumeSky=false;
+  const power=desktopPower({website,isOS,reboot(){
+    timing.start();if(resumeSky&&frozen&&!reduced.matches&&animate)pauseSky();
+  },shutdown(){
+    saveSession();manager.reset();browse("Home");timing.stop();power.stop();
+    resumeSky=world!=="classic"&&!frozen;
+    if(resumeSky)pauseSky();
+  }});
   const manager=windowManager({
+    track:power.track,
     switcher,
     onShow(){
       browser.hidden=true;
@@ -140,10 +174,10 @@
     input.focus();
   }
   const saveKey="vivekos.layout.v1";
-  let restore=false, intro=false;
+  let restore=false, intro=preference("startup")!=="off", initialized=false;
   try {
     restore=localStorage.getItem(saveKey)!==null;
-    intro=localStorage.getItem("vivekos.animation")==="on";
+
   }catch{}
   function saveSession(){
     try{
@@ -184,8 +218,9 @@
       if(!saveSession()){restore=!value;throw Error();}
     });
     toggle("Click ripples on desktop controls",timing.ripples(),timing.setRipples);
-    toggle("Animate desktop startup",intro,value=>{
-      localStorage.setItem("vivekos.animation",value?"on":"off");intro=value;
+    toggle("Screensaver after 3 minutes of inactivity",power.idle(),power.setIdle);
+    toggle("Show startup once per tab",intro,value=>{
+      preference("startup",value?"on":"off");intro=value;
     });
     options.append(el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
       el("p","Press / to search, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
@@ -198,8 +233,14 @@
   window.addEventListener("pagehide",()=>{if(isOS())saveSession();});
   function startDesktop(){
     timing.start();clock();timer=setInterval(clock,15000);
-    desktop.classList.toggle("welcome",intro && !reduced.matches);
-    if(restore)restoreSession();
+    if(!initialized){
+      initialized=true;
+      let initial="rail";
+      try{initial=localStorage.getItem("vivekos.wall")||initial;}catch{}
+      if(world==="classic")setWorld(Object.hasOwn(worldNames,initial)?initial:"rail");
+      if(restore)restoreSession();
+    }
+    power.start();
   }
   function enter(name="Home") {
     const fresh=!isOS();
@@ -212,11 +253,11 @@
     }
     browse(name);
     if(fresh)startDesktop();
-    one("#osHome").focus();
+    if(!one("#bootScreen").open)one("#osHome").focus({preventScroll:true});
   }
   function exit(){expand(false);}
   window.leaveDesktop=()=>{
-    timing.stop();saveSession();clearInterval(timer);manager.reset();desktop.classList.remove("welcome");
+    power.stop();timing.stop();saveSession();clearInterval(timer);manager.hide();
     const url = new URL(location.href);
     if (url.hash === "#terminal-os") url.hash = "";
     if (url.searchParams.get("view") === "terminal") url.searchParams.delete("view");
@@ -232,18 +273,36 @@
     one("#osPause").textContent=frozen?"Play":"Pause";
   };
   launch.hidden=nested;
-  launch.onclick=()=>enter();
-  function openRequestedDesktop() {
-    const requested = location.hash === "#terminal-os" ||
-      (!location.hash && new URLSearchParams(location.search).get("view") === "terminal");
-    if (!nested && requested && !isOS()) enter();
+  function rememberView(value){
+    try{localStorage.setItem("vivekos.view",value);}catch{}
   }
-  window.addEventListener("hashchange", openRequestedDesktop);
-  window.addEventListener("pageshow", openRequestedDesktop);
+  function website(){
+    rememberView("site");exit();
+    if(!location.hash)window.scrollTo(0,0);
+  }
+  launch.onclick=()=>{
+    rememberView("desktop");
+    const url=new URL(location.href);
+    if(url.searchParams.get("view")==="site"){url.searchParams.delete("view");history.replaceState(null,"",url);}
+    enter();
+  };
+  function openRequestedDesktop(){
+    if(nested)return;
+    const params=new URLSearchParams(location.search);
+    const direct=location.hash==="#terminal-os" || (!location.hash && params.get("view")==="terminal");
+    let standard=false;
+    try{standard=localStorage.getItem("vivekos.view")==="site";}catch{}
+    const landing=!location.hash && !params.has("view") && !params.has("role") && !params.has("build");
+    if(!isOS() && (direct || (landing && !standard)))enter();
+    else if(isOS() && location.hash && !direct)exit();
+  }
+  window.addEventListener("hashchange",openRequestedDesktop);
+  window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
   one("#osHome").onclick=()=>browse("Home");
-  one("#osBack").onclick=()=>browse(category,true);
-  one("#osExit").onclick=exit;
+  one("#osBack").onclick=()=>browse(category==="Home"?"Portfolio":category);
+  one("#wallMenu").onclick=()=>browse("Scenes");
+  one("#osExit").onclick=website;
   one("#osShell").onclick=consoleView;
   one("#osResume").onclick=manager.resume;
   one("#exploreFiles").onclick=()=>open(findApp("explorer"));
@@ -285,7 +344,7 @@
     return false;
   };
   document.addEventListener("keydown",e=>{
-    if(!isOS() || panel.open || document.body.classList.contains("immersive"))return;
+    if(!isOS() || document.querySelector(".osCurtain[open]") || panel.open || document.body.classList.contains("immersive"))return;
     manager.shortcuts(e);
     if(e.key==="Escape"){
       e.stopImmediatePropagation();
@@ -293,7 +352,8 @@
       else if(manager.windows.size && shell.classList.contains("osConsole"))manager.resume();
       else if(!viewer.hidden || shell.classList.contains("osConsole"))browse(category,true);
       else if(search.value){search.value="";render();}
-      else exit();
+      else if(category!=="Home")browse("Home");
+      else website();
     }else if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,select,textarea,[contenteditable]")){
       e.preventDefault();e.stopImmediatePropagation();
       if(browser.hidden)browse(category);

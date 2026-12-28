@@ -47,7 +47,7 @@ const { chromium } = require("playwright"),
         },
       });
     });
-    await p.goto("http://127.0.0.1:8921/");
+    await p.goto("http://127.0.0.1:8921/?view=site");
     await p.fill("#command", "speed");
     await p.press("#command", "Enter");
     await p.waitForSelector("#startTest");

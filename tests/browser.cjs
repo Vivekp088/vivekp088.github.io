@@ -19,6 +19,38 @@ const { chromium } = require("playwright"),
       if (r.status() >= 400) errors.push(r.url());
     });
     await p.goto(base);
+    await p.waitForSelector("#osBrowser.desktopHome");
+    assert.equal(await p.locator("[data-pin]").count(),12);
+    assert(!(await p.isVisible("#bootScreen")));
+    await p.setViewportSize({width:320,height:680});
+    await p.click("#wallMenu");
+    await p.locator("#osList button").filter({hasText:"Low Earth orbit"}).click();
+    assert.equal(await p.getAttribute("body","data-world"),"orbit");
+    await p.click("#osView");
+    await p.waitForSelector("#backDesk");
+    await p.keyboard.press("Escape");
+    await p.click("[data-pin=notebook]");
+    const pad = p.frameLocator('iframe[name="vivekos-notebook"]').locator("#notes");
+    await pad.fill("keep this");
+    await p.click("#powerMenu");
+    await p.getByRole("button",{name:"Screensaver",exact:true}).click();
+    await p.waitForSelector("#sleepScreen[open]");
+    await p.keyboard.press("Escape");
+    assert.equal(await pad.inputValue(),"keep this");
+    await p.click("#osExit");
+    await p.click("#osLaunch");
+    await p.click("#notesApp");
+    assert.equal(await pad.inputValue(),"keep this");
+    await p.click("#powerMenu");
+    await p.getByRole("button",{name:"Shut down…",exact:true}).click();
+    await p.getByRole("button",{name:"Shut down",exact:true}).click();
+    await p.waitForSelector("#offScreen[open]");
+    assert.equal(await p.locator("#osWindow iframe").count(),0);
+    await p.click("#wakeOS");
+    await p.click("#osExit");
+    await p.setViewportSize({width:1280,height:740});
+    await p.reload();
+    assert(await p.isVisible(".hero"));
     const cmd = async (v) => {
       await p.fill("#command", v);
       await p.press("#command", "Enter");
@@ -64,7 +96,7 @@ const { chromium } = require("playwright"),
     await p.waitForSelector(".scan[data-ready] img");
     await p.click("#flipCard");
     assert(await p.isVisible("#mailAddress"));
-    await p.goto(base);
+    await p.goto(base+"?view=site");
     await cmd("hello");
     await p.click("#addTab");
     await cmd("history");
@@ -121,6 +153,7 @@ const { chromium } = require("playwright"),
       assert(scene.x >= bio.x + bio.width - 1 || scene.y >= bio.y + bio.height - 1, "intro stays readable");
     }
     await p.click("#osLaunch");
+    await p.click("#osBack");
     await p.click('[data-category="Projects"]');
     assert.equal(await p.locator("#osList > *").count(), 12);
     await p.fill("#osSearch", "soc detection");
@@ -137,6 +170,9 @@ const { chromium } = require("playwright"),
     await close();
     await p.click("#osExit");
     await cmd("os tools");
+    assert.equal(await p.locator("#osWindow iframe").count(),1);
+    await p.click("#osResume");
+    await p.click('[data-app=soc] [aria-label^="Close"]');
     await p.click("#osHome");
     await p.click("#osArt");
     const keys = p.locator(".pitKeys button");
@@ -197,6 +233,8 @@ const { chromium } = require("playwright"),
       "coffee",
       "winter",
       "aurora",
+      "orbit",
+      "rail",
     ]) {
       await cmd(world);
       assert.equal(await p.getAttribute("body", "data-world"), world);
@@ -265,7 +303,7 @@ const { chromium } = require("playwright"),
       await fits(id);
     }
     // Contact destination must not depend on mutable DOM text.
-    await p.goto(base);
+    await p.goto(base+"?view=site");
     await p.evaluate(() => {
       document.querySelector("#mailAddress").textContent = "changed@example.invalid";
       Object.defineProperty(navigator, "clipboard", { configurable: true,
@@ -280,7 +318,7 @@ const { chromium } = require("playwright"),
     for (const [command, target] of [["career", "profile/"], ["projects --security", "profile/?role=security"],
       ["projects --analytics", "profile/?role=analytics"], ["projects --it-support", "profile/?role=it-support"],
       ["projects --networking", "profile/?role=networking"]]) {
-      await p.goto(base);
+      await p.goto(base+"?view=site");
       await cmd(command);
       await p.waitForURL(base + target);
     }

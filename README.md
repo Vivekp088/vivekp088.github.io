@@ -93,3 +93,11 @@ Network Diagnostics also opens independently at `/network/`. Measurements requir
 From Home, choose Network, SOC or Service desk under **Open with Notebook**. Desktop windows snap side by side. On phones, use **Switch** to move between them. Existing notes stay in memory. Alt + Shift + W opens the window list.
 
 The clock, Tools menu and console command `timer` open the same stopwatch. It uses elapsed time, retains the last 20 splits and shows the best split since reset. Closing the panel keeps time running. Exiting the desktop pauses it. Refreshing clears it. Optional mouse ripples are off by default and follow reduced-motion preferences.
+
+## Portfolio desktop
+
+The root URL opens VivekOS on first visit. Use Website or `/?view=site` for the standard portfolio. Website and Open VivekOS remember the selected view locally. The explicit `/terminal/` link always opens the desktop. Section links and role links still open the standard page. Both views share the same projects.
+
+The first boot per tab is skippable and respects reduced motion. Wallpaper opens the scene picker. A choice is stored locally. Use Full screen to preview and Escape to return. Small screens use a lower pixel budget and animation cadence.
+
+Power opens the screensaver and shutdown controls. The idle screen starts after roughly three minutes and can be turned off in Settings. It is a visual effect, not a security lock. Switching views or waking retains open windows in this page. Confirmed shutdown closes windows and discards temporary notes. Download notes first.

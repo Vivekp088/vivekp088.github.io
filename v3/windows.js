@@ -1,6 +1,6 @@
 "use strict";
 // Only local apps registered by the portfolio can become windows.
-function windowManager({onShow, onEmpty, onLink, switcher}) {
+function windowManager({onShow, onEmpty, onLink, switcher, track}) {
   const layer=one("#osWindow"), tasks=one("#tasks"), menu=one("#desktopMenu");
   const windows=new Map(), compact=matchMedia("(max-width: 760px), (max-height: 480px)");
   let serial=1, current=null;
@@ -146,6 +146,7 @@ function windowManager({onShow, onEmpty, onLink, switcher}) {
         const child=frame.contentWindow;
         if(!child||!windows.has(item.key))return;
         if(child.location.pathname==="/"){onLink(child.location.hash);return;}
+        track(child);
         child.addEventListener("pointerdown",()=>foreground(w),true);
         child.addEventListener("focus",()=>{if(!layer.hidden && !win.hidden)foreground(w);});
         child.addEventListener("keydown",e=>{

@@ -78,7 +78,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     menu();
   }
-  if (e.key === "Escape" && !panel.open && shell.classList.contains("expanded")) expand(false);
+  if (e.key === "Escape" && !document.querySelector("dialog[open]") && shell.classList.contains("expanded")) expand(false);
 });
 let current,
   serial = 0;
