@@ -1,5 +1,6 @@
 "use strict";
 (() => {
+  const nested = window.frameElement?.id === "osApp";
   const desktop = one("#desktop"), launch = one("#osLaunch"), search = one("#osSearch");
   const browser = one("#osBrowser"), viewer = one("#osWindow"), list = one("#osList");
   const categories = ["Home", "Portfolio", "Projects", "Labs", "Tools", "Arcade", "Scenes"];
@@ -74,6 +75,7 @@
     one("#osWindow strong").textContent=item.name;
     one("#osWindow a").href=item.action;
     activeFrame=document.createElement("iframe");
+    activeFrame.id="osApp";
     activeFrame.title=item.name;
     activeFrame.src=item.action;
     activeFrame.referrerPolicy="no-referrer";
@@ -134,6 +136,7 @@
   function exit(){expand(false);}
   window.leaveDesktop=()=>{
     unmount();
+    if(location.hash==="#terminal-os") history.replaceState(null,"",location.pathname+location.search);
     desktop.hidden=true;
     shell.classList.remove("os","osConsole");
     placeScene();
@@ -144,8 +147,9 @@
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
     one("#osPause").textContent=frozen?"Play":"Pause";
   };
-  launch.hidden=window.self!==window.top;
+  launch.hidden=nested;
   launch.onclick=()=>enter();
+  if (!nested && location.hash==="#terminal-os") enter();
   one("#osHome").onclick=()=>browse("Home");
   one("#osBack").onclick=()=>browse(category,true);
   one("#osExit").onclick=exit;
@@ -168,7 +172,7 @@
   };
   window.desktopCommand=(cmd,args)=>{
     if(cmd==="os"){
-      if(window.self!==window.top){write("Open the portfolio separately to use Terminal OS.");return true;}
+      if(nested){write("Open the portfolio separately to use Terminal OS.");return true;}
       const name=categories.find(n=>n.toLowerCase()===args[0]);
       enter(name);
       if(args.length&&!name){search.value=args.join(" ");render();search.focus();}
