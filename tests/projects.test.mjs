@@ -161,3 +161,19 @@ test("resolve flat provider fields without including hostnames or coordinates", 
   assert.equal(describe(meta).client, "Test city, US");
   assert(!("hostname" in meta || "lat" in meta));
 });
+
+import { readFileSync } from "node:fs";
+test("directory shortcuts resolve to the matching project even without scripts", () => {
+  const html = readFileSync(new URL("../apps/index.html", import.meta.url), "utf8");
+  const links = [...html.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  const projects = [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)];
+  assert.ok(links.length && projects.length);
+  const ids = projects.map(([, attrs, body]) => {
+    const id = attrs.match(/\bid="([^"]+)"/)?.[1];
+    assert.ok(id);
+    assert.equal(id, body.match(/data-kind="([^"]+)"/)?.[1]);
+    return id;
+  });
+  assert.equal(new Set(ids).size, ids.length);
+  for (const link of links) assert.ok(ids.includes(link), link);
+});
