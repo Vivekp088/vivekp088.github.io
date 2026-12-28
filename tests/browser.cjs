@@ -39,9 +39,15 @@ const { chromium } = require("playwright"),
     phone.setDefaultTimeout(5000);
     phone.on("pageerror",err=>errors.push(err.message));
     await phone.goto(base);
-    const fitsPhone=async()=>assert(await phone.evaluate(()=>[".osBar","#osBrowser","#dock"].every(sel=>{
-      const n=document.querySelector(sel);return n.scrollWidth<=n.clientWidth+1;
-    })));
+    const fitsPhone=async()=>{
+      await phone.waitForSelector("#desktop");
+      const sizes=await phone.evaluate(()=>[".osBar","#osBrowser","#dock"].map(sel=>{
+        const n=document.querySelector(sel);
+        return [sel,n.clientWidth,n.scrollWidth,[...n.children].map(child=>[child.id,child.clientWidth,child.scrollWidth])];
+      }));
+      for(const [sel,width,scroll,children] of sizes)
+        assert(scroll<=width+1,JSON.stringify({sel,width,scroll,children}));
+    };
     await fitsPhone();
     await phone.tap("#arrangeApps");
     const tiles=phone.locator(".pinGrid button");
