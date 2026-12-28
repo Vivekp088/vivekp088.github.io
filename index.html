@@ -36,7 +36,7 @@
     <meta property="og:title" content="Vivek Patel · IT operations and security" />
     <meta
       property="og:description"
-      content="Investigate a synthetic alert, test a network path or explore eight engineering projects."
+      content="Investigate a synthetic alert, test a network path or explore twelve engineering projects."
     />
     <meta property="og:image" content="https://vivekp088.github.io/social.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -44,17 +44,21 @@
     <script defer src="studio.js?night"></script>
     <script defer src="play.js?v=switch01"></script>
   <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?night"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=66d23443b2e4"></script>
-</head>
+  <link rel="stylesheet" href="/v3/folio.css">
+    <script defer src="/v3/catalog.js"></script>
+  </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
-    <a href="#work" class="skip">Skip to projects</a>
+    <a href="#selected" class="skip">Skip to projects</a>
     <header>
       <nav aria-label="Main">
         <a href="#top" class="brand"><b>&gt;_</b> vivek<span>@</span>patel</a>
-        <a class="optional" href="#about">About</a>
+        <a href="profile/" class="vp-profile">Profile</a>
         <a href="apps/">Projects</a>
         <a class="optional" href="#experience">Experience</a>
-        <a href="Vivek-Patel.pdf">Résumé</a>
+        <a class="optional" href="journal/">Journal</a>
+        <a class="optional" href="#about">About</a>
+        <a href="Vivek-Patel.pdf">Resume</a>
         <a class="optional" href="#contact">Contact</a>
         <button class="key" id="launch" aria-label="Open commands and navigation">⌘ K</button>
       </nav>
@@ -79,17 +83,16 @@
         <div class="hero">
           <canvas width="420" height="200" id="scene" aria-hidden="true"></canvas>
           <div class="bio">
-            <div class="cmd"><b>~ $</b> whoami</div>
+            <div class="cmd"><b>~ $</b> whoami &nbsp; / &nbsp; NJ</div>
             <h1>Vivek Patel<span>.</span></h1>
-            <p>IT operations, cybersecurity &amp; network design</p>
+            <p>IT operations · Security · Networking</p>
             <div>
-              I help colleagues get access, fix network issues and keep work moving. I build labs to show how I troubleshoot.
+              I support Windows and Microsoft 365 users and help install networks. When a fix works, I want to know why. In my labs, I revisit those questions and write about what worked, what I missed and what I’d try next.
             </div>
-            <a class="primary" href="apps/">Browse projects</a
-            ><a href="Vivek-Patel.pdf" download>Résumé ↓</a> <a href="#contact">Contact</a> <a href="profile/">Professional profile</a>
+            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="profile/">Professional profile</a><a href="Vivek-Patel.pdf" download>Resume ↓</a></span>
           </div>
         </div>
-        <div role="navigation" class="floor" aria-label="Quick paths"><a href="shift/">Enterprise IT Operations Lab</a><a href="?build=open#race">Behind the build</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
+        <div role="navigation" class="floor" aria-label="Quick paths"><a href="shift/">Enterprise IT Operations Lab</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
         <div id="consolePane">
           <div class="sessions">
             <div id="tabs"></div>
@@ -123,45 +126,9 @@
             <div id="examples"></div>
           </div>
         </div>
-        <details id="connection">
-<summary>Connection test <small>Network telemetry &nbsp; / &nbsp; Speed · Latency · Route</small></summary>
-<div class="pit" id="pit">
-<div class="pit-top">
-<div><div class="pit-id"><i></i> VP &nbsp; / &nbsp; NETWORK LAB</div><h2>Connection telemetry</h2></div>
-<div class="pit-run"><select id="distance" aria-label="Test length"><option value="quick">Sprint · 7.5 MB</option><option value="full">Grand Prix · 60 MB</option></select><button id="startTest">Start test</button></div>
-</div>
-<p class="pit-notice">Cloudflare sees your public IP when you start. The test sends generated data, plus network overhead. Your IP stays masked on screen until you reveal it.</p>
-<label class="pit-opt"><input type="checkbox" id="providerLookup"> Include approximate city and ISP via ipapi.is, which also sees your IP.</label>
-<div class="pit-stage"><b id="phase">READY</b><progress id="testProgress" value="0" max="1" aria-label="Test progress"></progress><span id="elapsed">00.0 s</span></div>
-<div class="pit-grid">
-<div class="pit-dial pit-down"><div class="pit-cap">01 &nbsp; / &nbsp; DOWNLOAD <strong>↓</strong></div><div class="pit-face"><svg aria-hidden="true" viewBox="0 0 300 200"></svg><div><b id="down">—</b>Mbps</div></div><div class="pit-foot" id="downInfo">Waiting for transfer</div></div>
-<div class="pit-dial pit-up"><div class="pit-cap">02 &nbsp; / &nbsp; UPLOAD <strong>↑</strong></div><div class="pit-face"><svg aria-hidden="true" viewBox="0 0 300 200"></svg><div><b id="up">—</b>Mbps</div></div><div class="pit-foot" id="upInfo">Waiting for transfer</div></div>
-<div class="pit-radar"><div class="pit-cap">03 &nbsp; / &nbsp; LATENCY RADAR</div><div class="pit-screen"><svg viewBox="-108 -108 216 216" aria-hidden="true"><g id="rings"></g><g id="echoes"></g></svg><div class="sweep"></div><div class="pit-ping"><b id="latency">—</b>ms</div></div><div class="pit-foot" id="radarInfo">Idle round trips</div></div>
-</div>
-<div class="pit-stats">
-<div><span>Jitter</span><b id="variation">—</b> ms</div><div><span>Idle range</span><b id="rangePing">—</b> ms</div><div><span>During download</span><b id="downPing">—</b> ms</div><div><span>During upload</span><b id="upPing">—</b> ms</div>
-</div>
-<div id="progressText" role="status">Choose a test length and start the test. No account needed.</div>
-<div class="pit-route">
-<div><div class="pit-cap">YOUR NETWORK</div><b id="originCity">IP location pending</b><p id="carrier">Internet provider</p><div><span id="publicIp">•••.•••.•••.•••</span> <button id="revealIp" hidden>Reveal</button></div></div>
-<div class="pit-track"><svg aria-hidden="true" viewBox="0 0 180 50"><path d="M6 36 Q90 -18 174 36"/><circle cx="6" cy="36" r="4"/><circle cx="174" cy="36" r="4"/></svg><span id="protocol">HTTPS</span></div>
-<div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p id="edgeHost">speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span>
-<details id="edgeHelp" hidden><summary>Find the edge manually</summary><p><a href="https://speed.cloudflare.com/cdn-cgi/trace" target="_blank" rel="noreferrer">Open Cloudflare trace ↗</a> and enter only the three letters after <code>colo=</code>. The trace also shows your IP. Keep it private.</p><label>Edge code <input id="edgeInput" size="4" maxlength="3" autocomplete="off" placeholder="EWR"></label><p id="edgeMatch" aria-live="polite"></p></details></div>
-</div>
-<p class="pit-notice" id="geoNote">Locations are approximate. VPNs and proxies can change the network shown.</p>
-<div class="pit-history" hidden><div class="pit-cap">SESSION &nbsp; / &nbsp; LAST FIVE RUNS</div>
-<div class="pit-scroll" tabindex="0" role="region" aria-label="Test history"><table><thead><tr><th>Run</th><th>Down (Mbps)</th><th>Up (Mbps)</th><th>Idle (ms)</th><th>Jitter (ms)</th><th>Edge</th></tr></thead><tbody id="runs"></tbody></table></div>
-<button id="pitSave">Download CSV ↓</button> <button id="pitClear">Clear results</button></div>
-<details class="pit-help"><summary>How to read the instruments</summary>
-<p>Download measures receiving data. Upload measures sending it. Higher Mbps is faster. The needles follow individual transfers and settle on the median. Each dial adjusts its scale automatically.</p>
-<p>Each radar dot is an idle HTTP round trip, ordered clockwise. Farther from the center means more delay. Jitter is the median change between neighboring samples. Lower is better. The two loaded readings are round trips started during transfers. A dash means no valid reading.</p>
-<p>Sprint runs three transfers each way. Grand Prix runs five larger transfers each way. These single-stream estimates include browser and request time, so fast links may read low. The test measures the path to Cloudflare, including any VPN. It cannot isolate your Wi-Fi link or measure raw packet loss.</p>
-<p>IP location describes your network’s exit. The edge is the Cloudflare site reported for this run. The line illustrates the endpoints, not intermediate hops. History stays in this tab until cleared or reloaded. CSV excludes the IP and client location.</p>
-<a href="https://speed.cloudflare.com/" rel="noreferrer">Compare with Cloudflare ↗</a></details>
-</div></details>
       </section>
       <section id="selected" aria-labelledby="selectedTitle">
-        <h2 id="selectedTitle">Selected work</h2>
+        <div class="vp-heading"><h2 id="selectedTitle">Selected work</h2><a href="apps/">All 12 projects ↗</a></div>
         <div class="selectedWork">
           <div>
             <small>Independent engineering</small>
@@ -183,11 +150,38 @@
           </div>
         </div>
       </section>
+      <section id="vp-trial" class="vp-section">
+        <div class="vp-heading"><h2>What would you check first?</h2><button type="button" class="vp-next">Next case →</button></div>
+        <div class="vp-board"><div><small>Practice case</small><h3 tabindex="-1">Choose a next step</h3><ul></ul></div>
+        <div><div class="vp-choices"></div><p role="status"></p></div></div>
+        <noscript><a href="/shift/">Open the shift simulator</a></noscript>
+      </section>
+      <section id="vp-map" class="vp-section">
+        <div class="vp-heading"><h2>Inside the IT lab</h2><a href="/shift/">Start a shift ↗</a></div>
+        <div class="vp-path" role="group" aria-label="Explore the practice environment">
+          <button>Endpoint</button><button>Network</button><button>Identity</button><button>Monitoring</button><button>SOC</button>
+        </div><p aria-live="polite"></p>
+      </section>
+<section id="coming-soon" class="vp-section">
+<div class="vp-heading"><h2>Coming soon</h2><small>In progress &amp; planned</small></div>
+<div class="vp-grid vp-soon"><div style="--tint:#ffa674"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path opacity=".52" d="M0 25 Q80 25 129 7 T239 18 L320 16"/><path opacity=".52" d="M0 37 Q80 37 129 19 T239 30 L320 28"/><path opacity=".52" d="M0 49 Q80 49 129 31 T239 42 L320 40"/><path opacity=".52" d="M0 61 Q80 61 129 43 T239 54 L320 52"/><g stroke-width="2.6"><path d="M32 104L39 93L116 82L137 65H174L189 75L235 83L251 80L255 58H278L274 85L288 93L288 99H268M227 104H102M59 104H32M125 81L154 84L168 74M145 65L158 48H179L196 76"/><path d="M43 91L28 89L28 101M115 100L145 89L222 86"/><circle cx="81" cy="98" r="21"/><circle cx="248" cy="98" r="23"/><circle cx="81" cy="98" r="8"/><circle cx="248" cy="98" r="9"/></g><path stroke-dasharray="3 6" d="M4 122H316"/></svg><small>01 / Motorsport</small><h3>F1 Engineering Labs</h3><p>Explore how airflow, braking and tire grip change a lap through interactive experiments.</p><details><summary>What I’m exploring</summary><p>Compare two braking points on the same corner and see where the time difference comes from. The simulations will identify their assumptions.</p></details></div><div style="--tint:#a8afff"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g stroke-linejoin="round" stroke-width="2"><path d="M106 40L160 12L214 40L214 98L160 126L106 98Z" fill="currentColor" fill-opacity=".06"/><path d="M106 40L160 68L214 40M160 68V126M124 49L178 21M142 59L196 31M124 31L178 59V117M142 21L196 49V107M124 49V107M142 59V117M106 59L160 87L214 59M106 79L160 107L214 79"/><path d="M124 49L142 59L142 78L124 68ZM178 59L196 49V68L178 78Z" fill="currentColor" fill-opacity=".65"/></g><path d="M108 12H84V35M84 103V126H108M212 12H236V35M236 103V126H212" stroke-width="2.5"/></svg><small>02 / Computer vision</small><h3>CubeIQ</h3><p>Scan a physical cube, check the sticker layout and follow a solution one turn at a time.</p><details><summary>What I’m exploring</summary><p>A solver can find a valid solution for the wrong scan. I’m testing recognition and solution replay separately.</p></details></div><div style="--tint:#78e5cf"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 69H33L40 57L48 81L58 36L66 99L77 69H98M222 69H242L250 42L260 91L267 58L274 69H320"/><path d="M107 41H213Q224 41 221 53L211 91Q209 97 201 97H119Q111 97 109 91L99 53Q96 41 107 41Z" stroke-width="3" fill="currentColor" fill-opacity=".08"/><path d="M112 69H208"/><rect x="115" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="127" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="139" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="151" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="163" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="175" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="187" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="199" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="115" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="127" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="139" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="151" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="163" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="175" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="187" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="199" y="77" width="6" height="8" rx="1.4" fill="currentColor"/></svg><small>03 / Vehicle diagnostics</small><h3>ApexDrive</h3><p>A read-only OBD-II scanner companion for iPhone. Follow engine signals and see when a reading goes stale.</p><details><summary>What I’m exploring</summary><p>The prototype replays simulated signals. Hardware checks are pending. A missing reading stays unavailable instead of falling to zero.</p></details></div>
+<div style="--tint:#f1ce7e">
+<svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M160 57V33M74 45H125L144 64M246 45H195L176 64M74 95H125L144 76M246 95H195L176 76M160 83V110"/>
+<path d="M160 49L180 60V81L160 92L140 81V60Z" fill="currentColor" fill-opacity=".16"/>
+<circle cx="160" cy="70" r="7"/>
+<rect x="144" y="11" width="32" height="22" rx="4"/><rect x="144" y="110" width="32" height="22" rx="4"/>
+<path d="M151 22H169M151 121H169M54 45H66M254 45H266M54 95H66M254 95H266"/>
+<circle cx="60" cy="45" r="14"/><circle cx="260" cy="45" r="14"/><circle cx="60" cy="95" r="14"/><circle cx="260" cy="95" r="14"/>
+</svg><small>04 / Enterprise · Planned</small><h3>Unified Enterprise Intelligence Platform</h3>
+<p>A planned workspace for small IT teams to connect support tickets, network alerts, access reviews and audit records.</p>
+<details><summary>Design question</summary><p>When someone leaves a company, how can IT confirm that access was removed and give an auditor the evidence without exposing unrelated employee records?</p></details></div>
+</div></section>
       <section id="about">
         <h2><span>~/</span>about</h2>
         <div class="story">
           <div>
-            <h3>I like figuring out why the same problem keeps coming back.</h3>
+            <h3>How I approach support</h3>
             <p>
               Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
               document or a report that gives two teams different answers. I like tracing the issue
@@ -236,7 +230,7 @@
               </p>
             </div>
             <div>
-              <small>January – May 2024 · University Program Scholar</small>
+              <small>August – December 2024 · University Program Scholar</small>
               <h4>NielsenIQ</h4>
               <p>
                 My team studied purchasing patterns for a Pernod Ricard case. Presenting our
@@ -1188,10 +1182,10 @@ added = after.keys() - before.keys()</code></pre>
         </div>
       </section>
       </details>
-      <details class="moreWork"><summary>Field notes</summary>
+      <div class="vp-notes">
       <section id="journal" class="block">
         <div class="sectionHead">
-          <h2><span>~/</span>journal</h2>
+          <h2><span>~/</span>engineering journal</h2>
           <a href="journal/">All field notes ↗</a>
         </div>
         <div class="dispatch">
@@ -1214,7 +1208,7 @@ added = after.keys() - before.keys()</code></pre>
           >
         </div>
       </section>
-      </details>
+      </div>
       <details class="moreWork"><summary>Technical skills</summary>
       <section id="skills">
         <div class="sectionHead">
@@ -1371,6 +1365,43 @@ added = after.keys() - before.keys()</code></pre>
         </div>
       </section>
       </details>
+              <details id="connection">
+<summary>Connection test <small>Network telemetry &nbsp; / &nbsp; Speed · Latency · Route</small></summary>
+<div class="pit" id="pit">
+<div class="pit-top">
+<div><div class="pit-id"><i></i> VP &nbsp; / &nbsp; NETWORK LAB</div><h2>Connection telemetry</h2></div>
+<div class="pit-run"><select id="distance" aria-label="Test length"><option value="quick">Sprint · 7.5 MB</option><option value="full">Grand Prix · 60 MB</option></select><button id="startTest">Start test</button></div>
+</div>
+<p class="pit-notice">Cloudflare sees your public IP when you start. The test sends generated data, plus network overhead. Your IP stays masked on screen until you reveal it.</p>
+<label class="pit-opt"><input type="checkbox" id="providerLookup"> Include approximate city and ISP via ipapi.is, which also sees your IP.</label>
+<div class="pit-stage"><b id="phase">READY</b><progress id="testProgress" value="0" max="1" aria-label="Test progress"></progress><span id="elapsed">00.0 s</span></div>
+<div class="pit-grid">
+<div class="pit-dial pit-down"><div class="pit-cap">01 &nbsp; / &nbsp; DOWNLOAD <strong>↓</strong></div><div class="pit-face"><svg aria-hidden="true" viewBox="0 0 300 200"></svg><div><b id="down">—</b>Mbps</div></div><div class="pit-foot" id="downInfo">Waiting for transfer</div></div>
+<div class="pit-dial pit-up"><div class="pit-cap">02 &nbsp; / &nbsp; UPLOAD <strong>↑</strong></div><div class="pit-face"><svg aria-hidden="true" viewBox="0 0 300 200"></svg><div><b id="up">—</b>Mbps</div></div><div class="pit-foot" id="upInfo">Waiting for transfer</div></div>
+<div class="pit-radar"><div class="pit-cap">03 &nbsp; / &nbsp; LATENCY RADAR</div><div class="pit-screen"><svg viewBox="-108 -108 216 216" aria-hidden="true"><g id="rings"></g><g id="echoes"></g></svg><div class="sweep"></div><div class="pit-ping"><b id="latency">—</b>ms</div></div><div class="pit-foot" id="radarInfo">Idle round trips</div></div>
+</div>
+<div class="pit-stats">
+<div><span>Jitter</span><b id="variation">—</b> ms</div><div><span>Idle range</span><b id="rangePing">—</b> ms</div><div><span>During download</span><b id="downPing">—</b> ms</div><div><span>During upload</span><b id="upPing">—</b> ms</div>
+</div>
+<div id="progressText" role="status">Choose a test length and start the test. No account needed.</div>
+<div class="pit-route">
+<div><div class="pit-cap">YOUR NETWORK</div><b id="originCity">IP location pending</b><p id="carrier">Internet provider</p><div><span id="publicIp">•••.•••.•••.•••</span> <button id="revealIp" hidden>Reveal</button></div></div>
+<div class="pit-track"><svg aria-hidden="true" viewBox="0 0 180 50"><path d="M6 36 Q90 -18 174 36"/><circle cx="6" cy="36" r="4"/><circle cx="174" cy="36" r="4"/></svg><span id="protocol">HTTPS</span></div>
+<div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p id="edgeHost">speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span>
+<details id="edgeHelp" hidden><summary>Find the edge manually</summary><p><a href="https://speed.cloudflare.com/cdn-cgi/trace" target="_blank" rel="noreferrer">Open Cloudflare trace ↗</a> and enter only the three letters after <code>colo=</code>. The trace also shows your IP. Keep it private.</p><label>Edge code <input id="edgeInput" size="4" maxlength="3" autocomplete="off" placeholder="EWR"></label><p id="edgeMatch" aria-live="polite"></p></details></div>
+</div>
+<p class="pit-notice" id="geoNote">Locations are approximate. VPNs and proxies can change the network shown.</p>
+<div class="pit-history" hidden><div class="pit-cap">SESSION &nbsp; / &nbsp; LAST FIVE RUNS</div>
+<div class="pit-scroll" tabindex="0" role="region" aria-label="Test history"><table><thead><tr><th>Run</th><th>Down (Mbps)</th><th>Up (Mbps)</th><th>Idle (ms)</th><th>Jitter (ms)</th><th>Edge</th></tr></thead><tbody id="runs"></tbody></table></div>
+<button id="pitSave">Download CSV ↓</button> <button id="pitClear">Clear results</button></div>
+<details class="pit-help"><summary>How to read the instruments</summary>
+<p>Download measures receiving data. Upload measures sending it. Higher Mbps is faster. The needles follow individual transfers and settle on the median. Each dial adjusts its scale automatically.</p>
+<p>Each radar dot is an idle HTTP round trip, ordered clockwise. Farther from the center means more delay. Jitter is the median change between neighboring samples. Lower is better. The two loaded readings are round trips started during transfers. A dash means no valid reading.</p>
+<p>Sprint runs three transfers each way. Grand Prix runs five larger transfers each way. These single-stream estimates include browser and request time, so fast links may read low. The test measures the path to Cloudflare, including any VPN. It cannot isolate your Wi-Fi link or measure raw packet loss.</p>
+<p>IP location describes your network’s exit. The edge is the Cloudflare site reported for this run. The line illustrates the endpoints, not intermediate hops. History stays in this tab until cleared or reloaded. CSV excludes the IP and client location.</p>
+<a href="https://speed.cloudflare.com/" rel="noreferrer">Compare with Cloudflare ↗</a></details>
+</div></details>
+
       <section id="contact">
         <h2><span>~/</span>contact</h2>
         <div class="reach">
@@ -1453,5 +1484,6 @@ added = after.keys() - before.keys()</code></pre>
       <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a
       ><a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a>
     </footer>
+    <script src="/v3/desk.js"></script>
   </body>
 </html>

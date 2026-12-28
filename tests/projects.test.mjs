@@ -175,5 +175,37 @@ test("directory shortcuts resolve to the matching project even without scripts",
     return id;
   });
   assert.equal(new Set(ids).size, ids.length);
-  for (const link of links) assert.ok(ids.includes(link), link);
+  for (const link of links) {
+    if (["practice", "coming-soon"].includes(link)) {
+      assert.equal(html.split(`id="${link}"`).length, 2);
+    } else assert.ok(ids.includes(link), link);
+  }
+});
+
+const portfolioFile = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+test("the roadmap separates planned work from playable demos", () => {
+  for (const page of ["index.html", "apps/index.html"]) {
+    const roadmap = portfolioFile(page).split('id="coming-soon"')[1].split("</section>")[0];
+    for (const title of ["F1 Engineering Labs", "CubeIQ", "ApexDrive", "Unified Enterprise Intelligence Platform"]) {
+      assert.ok(roadmap.includes("<h3>" + title + "</h3>"));
+    }
+    assert.match(roadmap, /Enterprise · Planned/);
+    assert.match(roadmap, /read-only OBD-II/);
+    assert.doesNotMatch(roadmap, /href=/);
+  }
+});
+test("intro keeps career numbers in context and uses plain Resume labels", () => {
+  for (const page of ["index.html", "profile/index.html"]) {
+    const html = portfolioFile(page);
+    assert.doesNotMatch(html, /résumé|vp-proof|class="facts"/i);
+    assert.doesNotMatch(html.split("<h1>")[1].split("</div>")[0], /CompTIA|certification/i);
+    assert.match(html, /over 150 client installations/);
+  }
+});
+test("every role has a PDF and the library has twelve distinct demo links", () => {
+  for (const file of ["Vivek-Patel", "v3/it-support", "v3/security", "v3/networking", "v3/analytics", "v3/automation"]) {
+    assert.equal(portfolioFile(file + ".pdf").slice(0, 5), "%PDF-");
+  }
+  const rows = JSON.parse(portfolioFile("v3/catalog.js").split("const rows = ")[1].split(";\n")[0].replace(/,\s*\]$/, "]"));
+  assert.equal(new Set(rows.map(row => row[6])).size, 12);
 });

@@ -548,7 +548,7 @@ function extension(cmd, text) {
     return (
       "▟██▙   vivek@patel\n▌••▐   NJ · Rutgers\n ▀▀\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
       cards.length +
-      " case studies · 8 labs\nStack  Python / PowerShell / SQL / JavaScript / D3 / Three.js"
+      " case study groups · 12 projects\nStack  Python / PowerShell / SQL / JavaScript / D3 / Three.js"
     );
   if (cmd === "apps") {
     location.href = "apps/";
@@ -592,7 +592,7 @@ if (!location.hash && animate && !reduced.matches) {
   boot.append(message, skip);
   one(".title").append(boot);
   setTimeout(() => {
-    message.textContent = "✓ 8 projects · 8 labs";
+    message.textContent = "✓ 12 projects · 3 in development";
   }, 340);
   setTimeout(() => boot.remove(), 900);
   document.addEventListener("keydown", () => boot.remove(), { once: true });
