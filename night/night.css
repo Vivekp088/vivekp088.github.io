@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#173148,transparent 52%),#08121e;color:#f3f7fb;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:clamp(14px,3vw,36px)}
+header,footer,form div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,time,label,#map,ol{font:13px/1.55 ui-monospace,monospace}
+header{color:#9bf0d7;letter-spacing:.08em}
+time{font-size:22px;color:#ffc493}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.05em;margin:9px 0}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:8px 0 16px;color:#cad8e5}
+#ticket{max-width:65ch}
+#lab{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+section{min-width:0;background:#0d1c2cf0;border:1px solid #284059;border-radius:17px;padding:clamp(12px,2vw,22px)}
+#map{display:flex;justify-content:space-between;margin:18px 0;gap:4px;background:linear-gradient(#47667b,#47667b) center 37px / 78% 2px no-repeat,#091726;padding:20px 4px}
+#map span{text-align:center;flex:1;min-width:0}
+#map b{display:grid;place-items:center;margin:0 auto 6px;width:34px;height:34px;border-radius:50%;border:1px solid;background:#112339;color:#b5c5d9}
+#map .pass b{background:#123c3b;color:#91f1cd}
+#map .fail b{background:#482830;color:#ffac90}
+#checks{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:550 14px/1.35 system-ui;min-height:44px;border:1px solid #405a73;border-radius:10px;color:#edf6ff;background:#1a3046;padding:10px 12px}
+button{cursor:pointer}
+button:hover:enabled{background:#284965}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ffd092;outline-offset:2px}
+#fixes button,#finish,#verify{width:100%;margin:4px 0}
+#fixes button{text-align:left}
+#verify{color:#99eed6;border-color:#508578;margin-top:14px}
+#finish:enabled{color:#08271f;background:#9ae9ce}
+form{margin:16px 0}
+label{display:block;margin-bottom:6px;color:#a5bcd5}
+input{min-width:0;flex:1;background:#06101b;font:16px monospace}
+ol{list-style:none;padding:0;color:#abf2dc;overflow-wrap:anywhere;max-height:245px;overflow:auto}
+li{padding:9px 0;border-top:1px solid #294059}
+footer{margin-top:20px}
+a{color:#9df0da}
+#status{color:#ffd09e}
+@media(max-width:660px){#lab{grid-template-columns:1fr}#map{font-size:11px}#checks button{flex:1}header{font-size:11px}}

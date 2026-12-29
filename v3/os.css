@@ -1,0 +1,166 @@
+.floor #osLaunch{color:#92f0d6;border:1px solid #40665e;border-radius:7px;background:#122a2a;padding:9px 14px}
+body[data-world] .shell:is(.closed,.mini,.os) .hero,
+.shell.os>:is(.title,.hero,.floor,#skyTools),
+.shell.os:not(.osConsole) #consolePane{display:none}
+.shell.os{background:#0a1019;color:#ecf1f6;border:none;z-index:21}
+#desktop{--os-accent:#91ebd4;background:radial-gradient(ellipse at 95% 0,#162e39,transparent 54%),#0b111b;color:#eef3fa;font:15px/1.5 system-ui}
+#desktop :is(button,a,input){font:550 15px/1.35 system-ui;color:#c7d3e2;background:none;border:0;border-radius:7px;text-decoration:none;cursor:pointer;min-height:42px;padding:9px 12px}
+#desktop :is(button,a):hover{color:white;background:#ffffff0e}
+#desktop :is(button,a,input):focus-visible{outline:2px solid var(--os-accent);outline-offset:-2px}
+.osBar{display:flex;align-items:center;padding:8px clamp(10px,2vw,32px);border-bottom:1px solid #2c3c4d;gap:8px;background:#101a26}
+#desktop #osHome{color:var(--os-accent);font:650 16px var(--mono);margin-right:auto}
+#desktop #osExit{background:#293546}
+#osBrowser{display:grid;grid-template-columns:clamp(165px,17vw,240px) 1fr;min-height:calc(100dvh - 59px)}
+.osSidebar{padding:32px 12px;background:#0e1622;border-right:1px solid #273547;display:flex;flex-direction:column;gap:6px}
+#desktop .osSidebar button{text-align:left;min-height:46px;padding-inline:16px}
+.osSidebar button:before{content:attr(data-symbol);font:18px var(--mono);color:var(--os-accent);display:inline-block;width:29px}
+#desktop .osSidebar [aria-pressed=true]{background:#173734;color:#afffea}
+.osWork{min-width:0;padding:clamp(20px,3vw,52px);width:100%;max-width:1400px;margin-inline:auto}
+.osHead,.osDesk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(275px,1fr);gap:clamp(22px,4vw,70px);align-items:center}
+#desktop h2{font:620 clamp(30px,3vw,46px)/1.2 system-ui;letter-spacing:-.05em;margin:0}
+#desktop #osSearch{border:1px solid #46596c;background:#0a121d;color:white;cursor:text;width:100%;min-width:0;padding:12px 16px;font-size:16px}
+#osSearch::placeholder{color:#bac6d3}
+.osDesk{margin-top:26px;align-items:start}
+#osCount{display:block;color:var(--os-accent);letter-spacing:.08em;text-transform:uppercase;font:600 12px/1.5 var(--mono);margin-bottom:14px}
+#osList{max-height:calc(100dvh - 260px);min-height:220px;overflow:auto;scrollbar-width:thin}
+#desktop #osList>*{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;border-top:1px solid #263546;border-radius:0;width:100%;padding:12px 8px}
+#osList strong,#osList small{display:block}
+#osList strong{font-size:16px;color:#f0f6fa}
+#osList small{font:400 14px/1.5 system-ui;color:#aabbd0;margin-top:3px}
+#osList i{display:grid;place-items:center;font:23px var(--mono);color:var(--os-accent);width:40px;height:40px;border:1px solid #375459;border-radius:12px;background:#132a30}
+#osSceneBar{display:flex;flex-wrap:wrap;gap:4px}
+#desktop #osSceneBar button{color:var(--os-accent);padding-inline:7px;font-size:14px}
+#desktop #osCaption{font:600 23px/1.3 system-ui;margin:12px 0 8px}
+#osDisplay p{font:15px/1.65 system-ui;color:#b4c1d0}
+#osWindow strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#osWindow iframe{display:block;width:100%;flex:1;border:0;background:#0b111b}
+.shell.osConsole #output{max-height:45dvh}
+@media(max-width:900px){
+ #osBrowser{display:block}
+ .osSidebar{padding:10px 12px;flex-flow:row wrap;gap:4px;border:0;border-bottom:1px solid #29394b}
+ #desktop .osSidebar button{padding:6px 9px;font-size:14px;min-height:38px}
+ .osSidebar button:before{display:none}
+ #osList{max-height:none}
+}
+@media(max-width:675px){
+ .osBar{padding:8px;gap:2px}
+ #desktop .osBar :is(button,a),#desktop #osHome{font-size:13px;padding:7px}
+ .osHead,.osDesk{grid-template-columns:minmax(0,1fr);gap:12px}
+ .osDesk{margin-top:18px}
+ .osWork{padding:18px 14px}
+ #osDisplay{display:none}
+ #osWindow strong{font-size:12px}
+ #desktop #osList>*{gap:10px}
+ #osList small{font-size:13px}
+}
+@media(max-width:365px){#desktop #osHome{font-size:12px}#desktop .osBar :is(button,a){padding:5px;font-size:12px}}
+@media(max-width:500px){.osBar:has(#osResume:not([hidden])) #osShell{display:none}}
+#desktop #osList small{letter-spacing:normal;text-transform:none}
+
+/* Portfolio front door */
+.shell:not(.os) .sessions :is(#games,#worlds,#settings,#utilities,#shelf),
+.shell:not(.os) .hints [data-run]:not([data-run=help],[data-run=packet],[data-run=pitwall]){display:none}
+.shell:not(.os) .sessions{padding-block:2px}
+.shell:not(.os) .hints{padding-block:9px}
+#discover{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;border-block:1px solid #34404c;padding:clamp(24px,4.5vw,70px) 0}
+#discover h2{margin:12px 0}
+#discover p{max-width:56ch;font:16px/1.65 system-ui;color:var(--vp-text);margin-bottom:16px}
+#discover a{margin-right:24px;display:inline-block;padding:10px 0}
+.osPrint{position:relative;isolation:isolate;height:210px;overflow:hidden;background:url(/profile/contours.svg) center/cover;border-radius:12px}
+.osPrint span{display:block;position:absolute;border:1px solid #63808c;border-radius:10px;background:linear-gradient(#223644 26px,#0c1522 26px);padding:38px 20px 26px;box-shadow:0 15px 36px #0007;color:var(--vp-mint);font:16px var(--vp-font);width:60%;top:10%;left:5%}
+.osPrint span:nth-child(2){left:35%;top:30%;color:var(--vp-gold)}
+.osPrint span:nth-child(3){left:14%;top:51%;width:49%}
+@media(max-width:740px){#discover{grid-template-columns:1fr}.osPrint{display:none}}
+
+/* Desktop window layer */
+#desktop{isolation:isolate;position:relative;--bar:59px;--dock:66px}
+.shell.os{height:100dvh;overflow:hidden}
+.shell.osConsole #consolePane{max-height:calc(100dvh - 125px);overflow:auto}
+#wallpaper,#wallpaper #skyline{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#wallpaper{z-index:-1;background:radial-gradient(ellipse at 70% 115%,#235263,#121e34 60%,#101621)}
+#osBrowser,#osWindow{height:calc(100dvh - var(--bar) - var(--dock));min-height:0}
+#osBrowser{margin:0 auto;max-width:1440px;background:#0d1521f7;overflow:auto}
+#osList{max-height:calc(100dvh - 320px)}
+#osWindow{position:relative;overflow:hidden;isolation:isolate}
+.window{position:absolute;display:flex;flex-direction:column;min-width:0;border:1px solid #465469;border-radius:12px;background:#0d1421;box-shadow:0 15px 64px #0009;overflow:hidden}
+.window.front{border-color:#699c9c}
+.window:not([data-mode=free]){border-radius:0}
+.window iframe{min-height:0;min-width:0}
+.windowBar{display:flex;align-items:center;gap:3px;cursor:grab;user-select:none;touch-action:none;background:#192536;padding:2px 6px 2px 14px}
+.front .windowBar{background:#203342}
+.windowBar strong{margin-right:auto;color:#d7e3e9;font-size:14px}
+#desktop .windowBar :is(button,a){display:grid;place-items:center;min-width:38px;font-size:18px;line-height:1;padding:6px}
+#desktop .windowBar button:last-child:hover{background:#8e3843}
+.resizeGrip{position:absolute;bottom:0;right:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,#6d929b 55% 62%,#14212c 62% 72%,#83b1bd 72%)}
+.window:not([data-mode=free]) .resizeGrip{display:none}
+#dock,#tasks{display:flex;align-items:center;gap:5px}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 12px);z-index:4;background:#111c2c;border:1px solid #3a495e;padding:5px;border-radius:14px;overflow-x:auto;scrollbar-width:thin}
+#tasks{flex-shrink:0}
+#desktop #dock button{background:#1b2a3b;font-size:14px;white-space:nowrap}
+#desktop #dock #osBack,#desktop #tasks button[aria-pressed=true]{background:#1b423f;color:#a0fce2}
+#desktop #dock button:hover{background:#30485a}
+#desktop #tasks button{max-width:155px;overflow:hidden;text-overflow:ellipsis;border-bottom:2px solid #67b7b1}
+#clock{font:14px var(--vp-font);color:#b9cdd7;white-space:nowrap}
+#desktopMenu{position:fixed;z-index:5;background:#142130;border:1px solid #43546a;border-radius:12px;box-shadow:0 16px 46px #0008;padding:6px;max-height:95dvh;overflow:auto}
+#desktopMenu button{display:block;text-align:left;width:185px}
+.desktopOptions label{display:flex;align-items:center;gap:12px;margin-bottom:18px;font:16px/1.5 system-ui}
+.desktopOptions input{width:18px;height:18px;flex:none}
+.desktopOptions button{margin:12px 10px 0 0}
+@media(min-width:1050px){
+ #osBrowser{width:92%;margin:2vh auto;height:calc(96dvh - 125px);border:1px solid #31445b;border-radius:18px}
+ .osWork{padding:clamp(24px,2.5vw,44px)}
+}
+@media(max-width:900px){#osList{max-height:none}}
+@media(max-width:760px),(max-height:480px){
+ #clock,.resizeGrip,#desktop .windowBar button[aria-label="Restore size"]{display:none}
+ #dock{width:calc(100% - 10px);gap:3px}
+ #desktop #dock button{padding:8px;font-size:13px}
+ #osWindow .windowBar strong{font-size:13px}
+ #desktop .osBar{height:59px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #desktop.welcome #osBrowser{animation:arrive .32s ease-out}
+ @keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+}
+
+/* Timing desk */
+#desktop #osArt{
+  display:block;width:100%;padding:15px 18px;text-align:left;border:1px solid #375364;
+  background:radial-gradient(ellipse at 80% 4%,#19424988,transparent 70%),linear-gradient(135deg,#182c40,#101926);
+  border-radius:16px;color:#f1f4fa;font:600 14px/1.45 var(--mono)
+}
+#osArt svg{display:block;width:100%;max-height:clamp(94px,20vh,225px)}
+#desktop #osArt:hover{border-color:#91ebd4}
+.trackLabel,#pairActions small{font:600 11px/1.5 var(--mono);letter-spacing:.13em;color:#aec5d3}
+.trackLine,.pitKeys,.taskOverview button{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#lapFlag,#desktop .ticking,.pitTimer li span{color:#91ebd4}
+#desktop .ticking:before{content:"● ";color:#ffb57b}
+#pairActions{display:flex;gap:6px;flex-wrap:wrap}
+#pairActions small{width:100%}
+#desktop #pairActions button{padding:8px 10px;background:#1c3042;font-size:14px}
+#desktop #pairActions button:hover{background:#285051}
+#desktop #switchApps{border:1px solid #385164}
+#desktop #switchApps span{color:#91ebd4;display:inline-block;margin-left:7px;font-variant-numeric:tabular-nums}
+#desktop .deskRipple{position:fixed;pointer-events:none;z-index:50;width:18px;height:18px;margin:-9px;border:1px solid #91ebd4;border-radius:50%}
+.taskOverview button{width:100%;text-align:left;padding:14px;margin-bottom:6px}
+.taskOverview small{text-transform:capitalize}
+.pitTimer{max-width:460px;margin:auto;padding-block:10px}
+.pitTimer [role=timer]{font:600 clamp(30px,8vw,70px)/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.05em;text-align:center}
+.pitKeys button{flex:1;min-height:44px}
+.pitKeys button:disabled{opacity:.5;cursor:default}
+.pitTimer ol{max-height:30vh;overflow:auto;padding:0}
+.pitTimer li{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #435369;font:14px var(--mono)}
+.pitTimer small,.taskOverview small{font:14px/1.55 system-ui}
+@media(max-width:675px){
+ #desktop .osBar{gap:2px;padding-inline:5px}
+ #desktop .osBar button{padding-inline:6px}
+ #desktop .osBar #osShell{display:block}
+ #desktop:has(#switchApps:not([hidden])) #osResume{display:none}
+ #desktop #switchApps span{margin-left:4px}
+ #desktop #osDisplay{display:block;grid-row:1}
+ #desktop #osDisplay :is(#osSceneBar,#osCaption,#deskNote,#osArt){display:none}
+ #desktop #osDisplay #pairActions{gap:4px}
+ #desktop #pairActions button{font-size:13px;padding-inline:8px}
+ #desktop #osList{min-height:0}
+}
+@media(max-width:675px){#desktop #osDisplay.hideCompact{display:none}}

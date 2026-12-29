@@ -33,6 +33,7 @@
         "description": "Reproducible notes on IT operations, security and analytics."
       }
     </script>
+    <link rel="stylesheet" href="/v3/folio.css">
   </head>
   <body style="--accent: #ffb17b">
     <header>
@@ -40,13 +41,15 @@
       ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
     </header>
     <main>
-      <small>~/journal · 06 notes</small>
+      <small>~/journal · 08 notes</small>
       <h1>Engineering journal</h1>
       <p>
         Small tests that changed how I read a result. Each note includes the setup, the decision and
         a way to check it.
       </p>
       <div class="grid">
+        <a href="#dependencies"><small>08 / development</small><h2>When a clean audit broke the build</h2><p>One selector test caught a failure that the dependency audit could not.</p></a>
+        <a href="#handoff"><small>07 / operations</small><h2>Who owns the laptop after offboarding?</h2><p>Check the ticket and the device before closing an account.</p></a>
         <a href="/journal/restore/"
           ><small>01 / assurance</small>
           <h3>Two files in, two files out. What went missing?</h3>
@@ -85,6 +88,17 @@
           </p></a
         >
       </div>
+      <section id="dependencies"><small>08 / Development</small>
+        <h2>When a clean audit broke the build</h2>
+        <p>I updated two dependencies in a newsletter build. The audit found no remaining advisories, but a simple paragraph selector failed. An older adapter still called a function the newer dependency no longer provided.</p>
+        <p>I discarded that combination. I switched the PDF generator to an inert DOM fragment and added a published edition, a draft and a photo to a temporary test. I checked that only the published edition appeared in the index and that its PDF contained the image.</p>
+        <p>The full build generated three PDFs. I still check photo placement and page breaks visually. A valid file can have a poor layout.</p>
+        <a href="/profile/?role=automation">More automation work →</a></section>
+      <section id="handoff"><small>07 / Operations</small><h2>Who owns the laptop after offboarding?</h2>
+        <p>In a practice shift, U7 still owns a VPN ticket and a laptop. Closing the account immediately would leave the team with unresolved work and a device assigned to a former employee.</p>
+        <p>I check the open ticket first. Try offboarding U7 in the sample workflow, resolve the ticket and repeat the action. Check the device record after both attempts. Only the completed transition should return the laptop to inventory.</p>
+        <p>In a real environment, revoking access can be urgent. This exercise models handoff dependencies and should never delay required access removal.</p>
+        <a href="/work/desk/">Inspect the transaction →</a></section>
     </main>
     <footer>
       <a href="/#work">All projects</a><a href="/#labs">Interactive labs</a

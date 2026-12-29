@@ -1,0 +1,2 @@
+# Preserve vCard CRLF line endings on every platform.
+*.vcf -text whitespace=cr-at-eol

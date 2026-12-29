@@ -20,7 +20,7 @@ const { chromium } = require("playwright"),
     await p.route("**/safari/photos.json", (route) =>
       route.fulfill({ json: ["Sunrise.jpg", "sample.txt"] }),
     );
-    await p.goto(home);
+    await p.goto(home+"?view=site");
     await p.click("#walk");
     await p.getByText("Field journal", { exact: true }).click();
     await p.waitForSelector(".album img", { state: "attached" });

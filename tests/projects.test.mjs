@@ -175,5 +175,95 @@ test("directory shortcuts resolve to the matching project even without scripts",
     return id;
   });
   assert.equal(new Set(ids).size, ids.length);
-  for (const link of links) assert.ok(ids.includes(link), link);
+  for (const link of links) {
+    if (["practice", "coming-soon"].includes(link)) {
+      assert.equal(html.split(`id="${link}"`).length, 2);
+    } else assert.ok(ids.includes(link), link);
+  }
+});
+
+const portfolioFile = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+test("the roadmap separates planned work from playable demos", () => {
+  for (const page of ["index.html", "apps/index.html"]) {
+    const roadmap = portfolioFile(page).split('id="coming-soon"')[1].split("</section>")[0];
+    for (const title of ["F1 Engineering Labs", "CubeIQ", "ApexDrive", "Unified Enterprise Intelligence Platform"]) {
+      assert.ok(roadmap.includes("<h3>" + title + "</h3>"));
+    }
+    assert.match(roadmap, /Enterprise · Planned/);
+    assert.match(roadmap, /read-only OBD-II/);
+    assert.doesNotMatch(roadmap, /href=/);
+  }
+});
+test("intro keeps career numbers in context and uses plain Resume labels", () => {
+  for (const page of ["index.html", "profile/index.html"]) {
+    const html = portfolioFile(page);
+    assert.doesNotMatch(html, /résumé|vp-proof|class="facts"/i);
+    assert.doesNotMatch(html.split("<h1>")[1].split("</div>")[0], /CompTIA|certification/i);
+    assert.match(html, /over 150 client installations/);
+  }
+});
+test("every role has a PDF and the library has twelve distinct demo links", () => {
+  for (const file of ["Vivek-Patel", "v3/it-support", "v3/security", "v3/networking", "v3/analytics", "v3/automation"]) {
+    assert.equal(portfolioFile(file + ".pdf").slice(0, 5), "%PDF-");
+  }
+  const rows = JSON.parse(portfolioFile("v3/catalog.js").split("const rows = ")[1].split(/;\r?\n/)[0].replace(/,\s*\]$/, "]"));
+  assert.equal(new Set(rows.map(row => row[6])).size, 12);
+});
+
+test("skills are visible, the terminal label is short and the abstracts stand alone", () => {
+  const home = portfolioFile("index.html");
+  assert.match(home, /whoami<\/div>/);
+  assert.ok(home.indexOf('id="skills"') > home.indexOf('id="selected"'));
+  assert.ok(home.indexOf('id="skills"') < home.indexOf('id="vp-trial"'));
+  const abstracts = page => portfolioFile(page).split('id="coming-soon"')[1].split("</section>")[0];
+  assert.equal(abstracts("apps/index.html"), abstracts("index.html"));
+  assert.doesNotMatch(abstracts("index.html"), /<details/);
+});
+test("the downloadable contact contains only the public identity and portfolio", () => {
+  const properties = portfolioFile("v3/Vivek-Patel.vcf").trim().split(/\r?\n/);
+  assert.deepEqual(properties.map(line => line.split(":")[0]),
+    ["BEGIN", "VERSION", "N", "FN", "EMAIL;TYPE=INTERNET", "URL", "END"]);
+  const email = properties[4].split(":")[1];
+  assert.ok(portfolioFile("index.html").includes('href="mailto:' + email + '"'));
+  assert.equal(properties[5], "URL:https://vivekp088.github.io/");
+});
+
+test("the recruiter profile foregrounds experience and keeps future work on the portfolio", () => {
+  const html = portfolioFile("profile/index.html");
+  const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(sections, ["career", "projects", "skills", "education", "notes", "contact"]);
+  const hero = html.split('<section class="intro"')[1].split("</section>")[0];
+  assert.equal((hero.match(/<a href=|<a class="cta"/g) || []).length, 3);
+  assert.doesNotMatch(hero, /certification|CompTIA|pharmaceutical|first guess/i);
+  assert.doesNotMatch(html, /coming soon/i);
+  for (const role of ["all", "it-support", "networking", "analytics", "automation", "security"]) {
+    assert.ok(html.includes('data-role="' + role + '"'));
+    assert.ok(html.includes('data-view="' + role + '"'));
+  }
+});
+
+test("local recruiter links, section anchors and assets resolve", () => {
+  const html = portfolioFile("profile/index.html");
+  for (const [, link] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(link, "https://portfolio.test/profile/");
+    if (url.origin !== "https://portfolio.test") continue;
+    const file = url.pathname.slice(1) + (url.pathname.endsWith("/") ? "index.html" : "");
+    const content = readFileSync(new URL("../" + file, import.meta.url));
+    assert.ok(content.length, file);
+    if (url.hash) assert.ok(content.includes('id="' + url.hash.slice(1) + '"'), link);
+  }
+});
+
+test("Desktop apps have independent routes and diagnostics stay off the homepage", () => {
+  assert.doesNotMatch(portfolioFile("index.html"), /id="connection"|projects\/pit.mjs/);
+  for (const app of ["network", "explorer", "notebook"]) {
+    assert.match(portfolioFile(app + "/index.html"), /<title>/);
+    assert.ok(portfolioFile("v3/os.js").includes("/" + app + "/"));
+  }
+});
+
+test("Portfolio controls have unique IDs", () => {
+  const ids = [...portfolioFile("index.html").matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.ok(ids.includes("phoneConsole"));
+  assert.equal(new Set(ids).size, ids.length);
 });

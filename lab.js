@@ -58,7 +58,7 @@ function route(jump = true) {
   if (!jump || !raw) return;
   if (raw === "after-hours") one("#after-hours").open = true;
   if (raw === "guide") one("#guide").hidden = false;
-  if (raw === "connection") one("#connection").open = true;
+  if (raw === "connection") return location.replace("/network/");
   let target = raw === "lab" ? one("#lab") : requested ? one("#work") : document.getElementById(id);
   if (target) target.scrollIntoView({ block: "start" });
 }
@@ -96,16 +96,23 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
+  ["os", "Open Terminal OS"],
+  ["os projects", "Browse the project launcher"],
+  ["os tools", "Find utilities and experiments"],
+  ["exit", "Leave Terminal OS"],
+  ["packet", "Trace a simulated connection and find the fault"],
+  ["pitwall", "Compare two race strategies lap by lap"],
+  ["skills security", "Find tools and examples by discipline"],
   ["build","Behind the current project"],["enterprise","Open the simulated company"],["audit","Test an access control"],
   ["tour","Pick a route through my work"],["shift","Take over a warehouse shift"],["career","My work and training"],["projects --security","Explore by role"],["race next","Check the next lights out"],["race replay","Join race control"],["photo safari","Open the field journal"],["theme ferrari","Visit the paddock"],["git log","Recent builds"],["status","Browser status"],["uptime","Time at the terminal"],["achievements","Places you’ve visited"],["changelog","What I shipped"],
   ["menu", "Search commands and sections"],
   ["neofetch", "Show my system card"],
   ["profile", "Professional view"],
-  ["resume", "Open public résumé"],
+  ["resume", "Open public resume"],
   ["labs", "Try an exercise"],
   ["journal", "Read field notes"],
   ["apps", "Launch the application directory"],
-  ["scenes", "Choose a full-page background"],
+  ["scenes", "Choose a scene for the terminal"],
   ["scene f1", "Watch the sunset race"],
   ["summit", "Visit the mountain observatory"],
   ["lights", "Test your reaction at lights out"],
@@ -136,7 +143,7 @@ const commands = [
   ["coffee", "Rainy café at dusk"],
   ["racegame", "Play Night shift"],
   ["after-hours", "Beyond the terminal"],
-  ["ls", "List all eight project folders"],
+  ["ls", "List the eight project groups"],
   ["cd samples", "Open a project by name"],
   ["cat onboarding", "Read a project in the terminal"],
   ["find python", "Search the project text"],
@@ -273,10 +280,8 @@ function extra(words, valueText) {
     case "speedtest":
     case "ping":
       input.blur();
-      one("#connection").open = true;
-      one("#startTest").focus({ preventScroll: true });
-      one("#connection").scrollIntoView({ block: "start" });
-      return "Choose Start test to measure this connection.";
+      location.assign("/network/");
+      return "Opening Network Diagnostics.";
     default:
       return null;
   }
@@ -309,10 +314,26 @@ function run(value) {
     return;
   }
   write("$ " + labelText);
+  if (window.desktopCommand?.(cmd, words.slice(1))) return;
+  if (cmd === "packet" || cmd === "pitwall") {
+    openExperiment(cmd);
+    return;
+  }
+  if (cmd === "skills" && words.length > 1) {
+    const match = [...document.querySelectorAll("#nodes button")].find(button =>
+      button.textContent.toLowerCase().startsWith(words.slice(1).join(" ")));
+    if (!match) return write("Try skills it, security, networking, data or automation.");
+    match.click();
+    input.blur();
+    if (shell.classList.contains("expanded")) expand(false);
+    go("skills");
+    match.focus({ preventScroll: true });
+    return;
+  }
   const answer = window.floorCommand?.(text.toLowerCase()) ?? extension(cmd, text) ?? extra(words, text.replace(/^\S+\s+/, ""));
   if (answer !== null) write(answer);
   else if (["hello", "hi", "whoami"].includes(cmd)) {
-    write("Hello! I’m Vivek. Try “atlas” for the F1 globe, “lights” for a reaction test or “launch” to list my labs.");
+    write("Vivek Patel · IT operations, security and networking. Try “packet” to troubleshoot a connection or “pitwall” to compare race strategies.");
   } else if (cmd === "help" || cmd === "?") {
     guide.hidden = false;
     write("Select any example below to run it. Tab completes commands.");
@@ -344,7 +365,7 @@ one("#prompt").onsubmit = (e) => {
 };
 for (const hint of document.querySelectorAll(".hints button"))
   hint.onclick = () => {
-    run(hint.textContent);
+    run(hint.dataset.run || hint.textContent);
   };
 input.onkeydown = (e) => {
   if (e.key === "l" && e.ctrlKey) {
@@ -360,6 +381,7 @@ input.onkeydown = (e) => {
         ...commands.map(([x]) => x.split(" ")[0]),
         "open",
         "help",
+        ...["it", "security", "networking", "data", "automation"].map(s => "skills " + s),
         "scene f1",
         "launch f1",
         ...panels.filter(c=>c.querySelector(".launchLab")).map(c=>"launch "+c.id),

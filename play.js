@@ -275,7 +275,7 @@ for (const [name, stack, ...ids] of disciplines) {
     for (const n of one("#nodes").querySelectorAll("button"))
       n.setAttribute("aria-pressed", n === b);
     const proof = one("#proof");
-    proof.replaceChildren(el("small", stack));
+    proof.replaceChildren(el("h3", name), el("small", stack));
     for (const id of ids) {
       const card = getCard(id);
       const a = linkTo(card.querySelector("h3").textContent + " ↗", "#" + id);
@@ -284,7 +284,7 @@ for (const [name, stack, ...ids] of disciplines) {
     }
   });
   one("#nodes").append(b);
-  if (name === "Networking") b.click();
+  if (name === "IT support") b.click();
 }
 function arcade(kind) {
   const rain = kind === "matrix",
@@ -439,6 +439,6 @@ function mapNodes() {
   hub.setAttribute("r", "7");
   svg.append(hub);
   holder.prepend(svg);
-  wires[2].classList.add("lit");
+  wires[0].classList.add("lit");
 }
 mapNodes();

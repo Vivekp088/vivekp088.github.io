@@ -1,0 +1,34 @@
+[hidden]{display:none!important}
+body{padding:clamp(12px,3vw,32px)}
+header h1{margin:2px 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input{flex:1 1 170px;margin:0;min-width:0}
+.tools select{flex:0 1 auto}
+.layout{display:grid;grid-template-columns:165px minmax(0,1fr);gap:24px;margin-top:20px}
+#folders{align-self:start;display:grid;gap:4px}
+#folders button,#path button,.entry,.star{background:none;border:0;text-align:left}
+#folders button{padding:10px 12px;color:#bdcada}
+#folders [aria-current],#folders button:hover,.row:hover{background:#193342;color:#a0f7df}
+#path{gap:7px;color:#9eafc2}
+#path button{padding:6px 0;color:#94ebd1}
+#count{margin:8px 0 14px;line-height:1.5}
+.row{display:flex;align-items:center;border-top:1px solid var(--line);gap:4px}
+.entry{flex:1;min-width:0;display:grid;gap:2px 11px;grid-template-columns:34px minmax(0,1fr);padding:13px 3px;overflow-wrap:anywhere;font-weight:600;color:#ecf4fa}
+.entry small{grid-column:2;font:400 14px/1.45 system-ui;color:#afc2d8}
+.entry i{grid-row:1/3;align-self:center;display:grid;place-items:center;border-radius:9px;background:#273953;color:#b4ceff;font:600 12px monospace;aspect-ratio:1}
+.entry i.folder{background:linear-gradient(#ffce85,#db9655);height:22px;width:30px;position:relative;border-radius:4px}
+.folder:before{content:"";position:absolute;left:0;top:-4px;width:15px;height:6px;border-radius:4px 5px 0 0;background:#ffce85}
+.star{font-size:23px;min-width:44px;text-align:center;color:#acc1d4}
+.star[aria-pressed=true]{color:#ffcb76}
+#download{background:#91ebd4;color:#091a21;font-weight:650}
+#message{margin-top:12px;color:#91ebd4}
+@media(max-width:640px){
+ .layout{display:block;margin-top:12px}
+ #folders{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+ #folders button{font-size:14px;padding:6px 9px}
+ .tools select{flex-grow:1}
+}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+header h1{margin:0}
+#filter::placeholder{color:#abbccd}
+@media(max-width:400px){header select{font-size:16px;max-width:53%;padding-inline:6px}}

@@ -40,6 +40,7 @@ function restoreShell() {
   one("#reopen").hidden = true;
 }
 function expand(on) {
+  if (!on && shell.classList.contains("os")) window.leaveDesktop();
   restoreShell();
   shell.classList.toggle("expanded", on);
   lights[2].title = on ? "Restore size" : "Expand terminal";
@@ -66,17 +67,18 @@ one("#reopen").onclick = () => {
   input.focus();
 };
 window.addEventListener("hashchange", () => {
+  if (location.hash === "#terminal-os") return;
   if (shell.classList.contains("expanded")) {
     expand(false);
     route();
   }
 });
 document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+  if (!document.querySelector("dialog[open]") && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     menu();
   }
-  if (e.key === "Escape" && !panel.open && shell.classList.contains("expanded")) expand(false);
+  if (e.key === "Escape" && !document.querySelector("dialog[open]") && shell.classList.contains("expanded")) expand(false);
 });
 let current,
   serial = 0;
@@ -548,7 +550,7 @@ function extension(cmd, text) {
     return (
       "▟██▙   vivek@patel\n▌••▐   NJ · Rutgers\n ▀▀\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
       cards.length +
-      " case studies · 8 labs\nStack  Python / PowerShell / SQL / JavaScript / D3 / Three.js"
+      " case study groups · 12 projects\nStack  Python / PowerShell / SQL / JavaScript / D3 / Three.js"
     );
   if (cmd === "apps") {
     location.href = "apps/";
@@ -584,7 +586,7 @@ function extension(cmd, text) {
   return null;
 }
 document.body.classList.toggle("flow", animate);
-if (!location.hash && animate && !reduced.matches) {
+if (!location.hash && new URLSearchParams(location.search).get("view") !== "terminal" && animate && !reduced.matches) {
   const boot = el("div"),
     message = el("span", ">_ Loading workspace…");
   boot.className = "boot";
@@ -592,7 +594,7 @@ if (!location.hash && animate && !reduced.matches) {
   boot.append(message, skip);
   one(".title").append(boot);
   setTimeout(() => {
-    message.textContent = "✓ 8 projects · 8 labs";
+    message.textContent = "✓ 12 projects · 3 in development";
   }, 340);
   setTimeout(() => boot.remove(), 900);
   document.addEventListener("keydown", () => boot.remove(), { once: true });

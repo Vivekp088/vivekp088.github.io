@@ -18,7 +18,178 @@ const { chromium } = require("playwright"),
     p.on("response", (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
+    // Exercise automatic sleep without a three-minute delay in CI.
+    const idlePage = await b.newPage({reducedMotion:"no-preference"});
+    idlePage.setDefaultTimeout(5000);
+    await idlePage.clock.install();
+    await idlePage.goto(base);
+    await idlePage.waitForSelector("#bootScreen[open]");
+    assert.equal(await idlePage.locator(".bootMark path").count(),1);
+    await idlePage.screenshot({path:"vivekos-startup.png",animations:"disabled"});
+    await idlePage.click("#skipBoot");
+    await idlePage.clock.fastForward(150000);
+    assert.equal(await idlePage.isVisible("#sleepScreen"),false);
+    await idlePage.click("#osHome");
+    await idlePage.clock.fastForward(45000);
+    assert.equal(await idlePage.isVisible("#sleepScreen"),false);
+    await idlePage.clock.fastForward(150000);
+    await idlePage.waitForSelector("#sleepScreen[open]");
+    await idlePage.keyboard.press("Enter");
+    await idlePage.waitForSelector("#sleepScreen",{state:"hidden"});
+    await idlePage.close();
+    const phone=await b.newPage({viewport:{width:320,height:680},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+    phone.setDefaultTimeout(5000);
+    phone.on("pageerror",err=>errors.push(err.message));
+    await phone.goto(base);
+    const fitsPhone=async()=>{
+      await phone.waitForSelector("#desktop");
+      const sizes=await phone.evaluate(()=>[".osBar","#osBrowser","#dock"].map(sel=>{
+        const n=document.querySelector(sel);
+        return [sel,n.clientWidth,n.scrollWidth,[...n.children].map(child=>[child.id,child.clientWidth,child.scrollWidth])];
+      }));
+      for(const [sel,width,scroll,children] of sizes)
+        assert(scroll<=width+1,JSON.stringify({sel,width,scroll,children}));
+    };
+    await fitsPhone();
+    await phone.screenshot({path:"vivekos-phone.png"});
+    for(const sel of ["#exploreFiles","#osOptions","#osBack","#notesApp","#phoneConsole"]){
+      const control=phone.locator(sel);
+      const icon=await control.locator("svg").boundingBox();
+      const label=await control.locator("span").boundingBox();
+      assert(icon && label && icon.y+icon.height<=label.y+1,sel+" icon above label");
+    }
+    assert(await phone.isVisible("#powerMenu svg"));
+    await phone.tap("#phoneConsole");
+    await fitsPhone();
+    await phone.screenshot({path:"vivekos-console.png"});
+    assert(await phone.getByRole("button",{name:"Back to desktop"}).isVisible());
+    await phone.tap("#consoleHome");
+    await phone.waitForSelector("#osBrowser.desktopHome");
+    await phone.tap("#phoneConsole");
+    await phone.tap("#osHome");
+    await phone.waitForSelector("#osBrowser.desktopHome");
+    await phone.tap("#phoneConsole");
+    await phone.fill("#command","home");
+    await phone.press("#command","Enter");
+    await phone.waitForSelector("#osBrowser.desktopHome");
+    assert.equal(await phone.evaluate(()=>document.activeElement.id),"osHome");
+    await phone.tap("[data-pin=after]");
+    await phone.tap(".offDuty > button");
+    await phone.waitForSelector(".telemetryGame");
+    assert(await phone.evaluate(()=>document.querySelector("#panel").scrollWidth<=document.querySelector("#panel").clientWidth));
+    const route=await phone.evaluate(()=>quickestPath([["Car","A",1],["A","Pit",9],["Car","B",3],["B","Pit",2]]));
+    assert.deepEqual(route,{time:5,path:["Car","B","Pit"]});
+    await phone.tap(".telemetryGame button:enabled");
+    await phone.getByRole("button",{name:"Retry",exact:true}).tap();
+    await phone.tap("#closePanel");
+    await phone.tap("#switchApps");
+    await phone.getByRole("button",{name:"System Monitor",exact:true}).tap();
+    await phone.waitForFunction(()=>document.querySelector(".scopeLine strong")?.textContent.includes("fps"));
+    await phone.getByText("Test response",{exact:true}).tap();
+    await phone.waitForFunction(()=>document.querySelectorAll(".scopeLine strong")[2].textContent.includes("ms"));
+    await phone.getByText("Pause sampling",{exact:true}).tap();
+    await phone.screenshot({path:"vivekos-monitor.png"});
+    await phone.getByText("Mission Control",{exact:true}).last().tap();
+    await phone.locator(".controlRoom").getByText("The Night Shift",{exact:true}).tap();
+    const night=phone.frameLocator('iframe[name="vivekos-night"]');
+    await night.getByText("Verify recovery").tap();
+    assert(await night.locator("#finish").isDisabled());
+    await night.locator("#command").fill("lookup");
+    await night.locator("#command").press("Enter");
+    await night.getByText("changes",{exact:true}).tap();
+    await night.getByText("Restore packing VLAN").tap();
+    assert.match(await night.locator("#status").innerText(),/reverted/);
+    await night.getByText("Restore DNS record").tap();
+    await night.getByText("Verify recovery").tap();
+    await night.getByText("Close incident").tap();
+    assert.match(await night.locator("#report").innerText(),/DNS record was missing/);
+    assert(await night.locator("body").evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+    await phone.tap('[data-app=night] [aria-label="Close The Night Shift"]');
+    await phone.tap("#arrangeApps");
+    const tiles=phone.locator(".pinGrid button");
+    await tiles.nth(3).tap();
+    await tiles.first().tap();
+    await phone.getByRole("button",{name:"Apply layout"}).tap();
+    await phone.reload();
+    assert.equal(await phone.locator("[data-pin]").first().getAttribute("data-pin"),"resume");
+    await phone.tap("#commandsButton");
+    const query=phone.getByRole("combobox",{name:"Find a command"});
+    await query.fill("file manager");
+    await query.press("Enter");
+    const files=phone.frameLocator('iframe[name="vivekos-explorer"]');
+    await files.getByRole("button",{name:"Star SOC Detection Lab"}).tap();
+    await files.getByRole("button",{name:"Starred",exact:true}).tap();
+    await files.locator(".entry").tap();
+    assert.equal(await files.locator(".entry").count(),4);
+    await files.getByRole("button",{name:"Text editor"}).tap();
+    await files.locator("#local").setInputFiles({name:"sample.md",mimeType:"text/markdown",buffer:Buffer.from("# Local sample")});
+    await files.getByText("Opened locally.").waitFor();
+    assert.equal(await files.locator("#contents").inputValue(),"# Local sample");
+    const [copy]=await Promise.all([phone.waitForEvent("download"),files.locator("#download").tap()]);
+    assert.equal(copy.suggestedFilename(),"sample.md");
+    assert.equal(fs.readFileSync(await copy.path(),"utf8"),"# Local sample");
+    await files.locator("#contents").press("Control+k");
+    await query.fill("notifications");
+    await query.press("Enter");
+    await phone.waitForSelector(".activityLog");
+    assert.match(await phone.innerText(".activityLog"),/Opened · Explorer/);
+    assert.doesNotMatch(await phone.innerText(".activityLog"),/sample/);
+    await phone.getByText("Clear all",{exact:true}).tap();
+    assert.equal(await phone.getAttribute("#activityButton","data-unread"),"");
+    await phone.tap("#closePanel");
+    await fitsPhone();
+    assert.equal(await files.locator("#contents").inputValue(),"# Local sample");
+    assert(await files.locator("body").evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+    await phone.close();
+    await p.bringToFront();
     await p.goto(base);
+    await p.waitForSelector("#osBrowser.desktopHome");
+    assert.equal(await p.locator("[data-pin]").count(),12);
+    assert(!(await p.isVisible("#bootScreen")));
+    await p.screenshot({path:"vivekos-desktop.png"});
+    for(const width of [320,390,768,1024,1366]){
+      await p.setViewportSize({width,height:800});
+      const bounds=await p.evaluate(()=>{
+        const grid=document.querySelector("#osList");
+        const pins=[...grid.children].map(pin=>pin.getBoundingClientRect());
+        return {columns:pins.filter(r=>r.top===pins[0].top).length,
+          overflow:document.querySelector("#osBrowser").scrollWidth>innerWidth+1,
+          covered:pins.some(r=>r.bottom>document.querySelector("#dock").getBoundingClientRect().top)};
+      });
+      assert.deepEqual(bounds,{columns:width<=760?4:6,overflow:false,covered:false},"Desktop at "+width);
+    }
+    await p.keyboard.press("/");
+    await p.waitForSelector(".commandBox");
+    await p.click("#closePanel");
+    await p.setViewportSize({width:320,height:680});
+    await p.click("#wallMenu");
+    await p.locator("#osList button").filter({hasText:"Low Earth orbit"}).click();
+    assert.equal(await p.getAttribute("body","data-world"),"orbit");
+    await p.click("#osView");
+    await p.waitForSelector("#backDesk");
+    await p.keyboard.press("Escape");
+    await p.click("[data-pin=notebook]");
+    const pad = p.frameLocator('iframe[name="vivekos-notebook"]').locator("#notes");
+    await pad.fill("keep this");
+    await p.click("#powerMenu");
+    await p.getByRole("button",{name:"Screensaver",exact:true}).click();
+    await p.waitForSelector("#sleepScreen[open]");
+    await p.keyboard.press("Escape");
+    assert.equal(await pad.inputValue(),"keep this");
+    await p.click("#osExit");
+    await p.click("#osLaunch");
+    await p.click("#notesApp");
+    assert.equal(await pad.inputValue(),"keep this");
+    await p.click("#powerMenu");
+    await p.getByRole("button",{name:"Shut down…",exact:true}).click();
+    await p.getByRole("button",{name:"Shut down",exact:true}).click();
+    await p.waitForSelector("#offScreen[open]");
+    assert.equal(await p.locator("#osWindow iframe").count(),0);
+    await p.click("#wakeOS");
+    await p.click("#osExit");
+    await p.setViewportSize({width:1280,height:740});
+    await p.reload();
+    assert(await p.isVisible(".hero"));
     const cmd = async (v) => {
       await p.fill("#command", v);
       await p.press("#command", "Enter");
@@ -31,6 +202,15 @@ const { chromium } = require("playwright"),
         ),
         label,
       );
+    await p.goto(base + "#terminal-os");
+    await p.waitForSelector("#osBrowser");
+    await p.click("#osExit");
+    assert.equal(p.url(), base);
+    await p.goto(base + "terminal/");
+    await p.waitForSelector("#osBrowser");
+    assert.equal(p.url(), base + "?view=terminal");
+    await p.click("#osExit");
+    assert.equal(p.url(), base);
     await p.click(".lights button:first-child");
     await p.click("#reopen");
     await p.click(".lights button:nth-child(2)");
@@ -39,6 +219,23 @@ const { chromium } = require("playwright"),
     await p.click(".lights button:last-child");
     await p.keyboard.press("Escape");
     assert.equal(await p.locator(".expanded").count(), 0);
+    await cmd("packet");
+    await p.click('button:text-is("Restore DNS")');
+    assert.match(await p.innerText("#inside"), /Connection restored/);
+    await p.click("#closePanel");
+    await p.click('[data-run="pitwall"]');
+    assert.match(await p.innerText("#inside"), /Staying out saves 5.12/);
+    await p.press("#laps-left", "End");
+    assert.match(await p.innerText("#inside"), /Pitting now saves 24.00/);
+    await p.click("#closePanel");
+    await cmd("skills security");
+    await p.waitForSelector('#nodes button[aria-pressed="true"]:text-is("Security")');
+    assert.match(await p.innerText("#proof"), /Wazuh/i);
+    await p.click("#flipCard");
+    await p.waitForSelector(".scan[data-ready] img");
+    await p.click("#flipCard");
+    assert(await p.isVisible("#mailAddress"));
+    await p.goto(base+"?view=site");
     await cmd("hello");
     await p.click("#addTab");
     await cmd("history");
@@ -86,6 +283,92 @@ const { chromium } = require("playwright"),
     }
     await cmd("scene f1");
     assert.equal(await p.getAttribute("body", "data-world"), "paddock");
+    for (const width of [320, 1280]) {
+      await p.setViewportSize({width, height: 740});
+      const scene = await p.locator("#skyline").boundingBox();
+      const bio = await p.locator(".bio").boundingBox();
+      const selected = await p.locator("#selected").boundingBox();
+      assert(scene.y + scene.height <= selected.y, "scene ends before projects");
+      assert(scene.x >= bio.x + bio.width - 1 || scene.y >= bio.y + bio.height - 1, "intro stays readable");
+    }
+    await p.click("#osLaunch");
+    await p.click("#osBack");
+    await p.click('[data-category="Projects"]');
+    assert.equal(await p.locator("#osList > *").count(), 12);
+    await p.fill("#osSearch", "soc detection");
+    await p.press("#osSearch", "Enter");
+    const app = p.frameLocator("#osWindow iframe");
+    await app.getByRole("heading", { name: "Work the incident." }).waitFor();
+    await p.click("#osShell");
+    await p.keyboard.press("Escape");
+    await p.waitForSelector("#osBrowser.desktopHome");
+    assert.equal(await p.inputValue("#osSearch"),"");
+    assert.equal(await p.locator("#osWindow iframe").count(),1);
+    await p.click("#osShell");
+    await p.click("#osResume");
+    assert(await app.getByRole("heading", { name: "Work the incident." }).isVisible());
+    await p.click("#osBack");
+    await p.fill("#osSearch", "packet");
+    await p.press("#osSearch", "Enter");
+    await p.waitForSelector("#panel[open]");
+    await close();
+    await p.click("#osExit");
+    await cmd("os tools");
+    assert.equal(await p.locator("#osWindow iframe").count(),1);
+    await p.click("#osResume");
+    await p.click('[data-app=soc] [aria-label^="Close"]');
+    await p.click("#osHome");
+    await p.click("#osBack");
+    await p.click('[data-category="Tools"]');
+    await p.click("#osArt");
+    const keys = p.locator(".pitKeys button");
+    await keys.first().click();
+    await keys.nth(1).click();
+    await keys.first().click();
+    assert.equal(await p.locator(".pitTimer li").count(), 1);
+    await close();
+    await p.click("#clock");
+    assert.equal(await keys.first().innerText(), "Resume");
+    await keys.last().click();
+    assert.equal(await p.locator(".pitTimer li").count(), 0);
+    await close();
+    await p.click("#pairActions button:first-of-type");
+    assert.equal(await p.getAttribute("[data-app=speed]", "data-mode"), "left");
+    assert.equal(await p.getAttribute("[data-app=notebook]", "data-mode"), "right");
+    await p.keyboard.press("Alt+Shift+w");
+    await p.waitForSelector(".taskOverview");
+    assert.equal(await p.locator(".taskOverview button").count(), 2);
+    assert.equal(await p.locator(".taskOverview canvas").first().evaluate(c=>getComputedStyle(c).zIndex), "auto");
+    await p.screenshot({path:"vivekos-mission.png"});
+    await p.locator(".taskOverview button").last().click();
+    await p.click("#osBack");
+    await p.click('[data-category="Tools"]');
+    await p.click("#netApp");
+    await p.click("#notesApp");
+    const scratch = p.frameLocator('iframe[name="vivekos-notebook"]').locator("#notes");
+    await scratch.fill("local practice");
+    await scratch.press("Alt+Shift+ArrowRight");
+    assert.equal(await p.getAttribute("[data-app=notebook]", "data-mode"), "right");
+    await p.click("[data-app=notebook] [aria-label=Minimize]");
+    await p.click("#notesApp");
+    assert.equal(await scratch.inputValue(), "local practice");
+    await p.setViewportSize({width:320,height:680});
+    await p.click("#switchApps");
+    await p.locator(".taskOverview button").filter({hasText:"Notebook"}).click();
+    await fits("mobile window switching");
+    assert.equal(await scratch.inputValue(), "local practice");
+    await p.setViewportSize({width:1280,height:740});
+    await p.click("#osBack");
+    await p.fill("#osSearch", "contact");
+    await p.press("#osSearch", "Enter");
+    await p.waitForSelector("#inside .calling");
+    await close();
+    await p.click("#notesApp");
+    assert.equal(await scratch.inputValue(), "local practice");
+    await p.click("#osBack");
+    assert(await p.isVisible("#osBrowser"));
+    await p.click("#osExit");
+    assert.equal(await p.locator(".hero #skyline").count(), 1);
     await cmd("lights");
     await p.click("#inside button");
     await p.click("#inside button");
@@ -100,6 +383,8 @@ const { chromium } = require("playwright"),
       "coffee",
       "winter",
       "aurora",
+      "orbit",
+      "rail",
     ]) {
       await cmd(world);
       assert.equal(await p.getAttribute("body", "data-world"), world);
@@ -168,7 +453,7 @@ const { chromium } = require("playwright"),
       await fits(id);
     }
     // Contact destination must not depend on mutable DOM text.
-    await p.goto(base);
+    await p.goto(base+"?view=site");
     await p.evaluate(() => {
       document.querySelector("#mailAddress").textContent = "changed@example.invalid";
       Object.defineProperty(navigator, "clipboard", { configurable: true,
@@ -183,7 +468,7 @@ const { chromium } = require("playwright"),
     for (const [command, target] of [["career", "profile/"], ["projects --security", "profile/?role=security"],
       ["projects --analytics", "profile/?role=analytics"], ["projects --it-support", "profile/?role=it-support"],
       ["projects --networking", "profile/?role=networking"]]) {
-      await p.goto(base);
+      await p.goto(base+"?view=site");
       await cmd(command);
       await p.waitForURL(base + target);
     }

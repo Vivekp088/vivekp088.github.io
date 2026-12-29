@@ -79,7 +79,7 @@ const { chromium } = require("playwright"),
     );
     for (const width of [320, 390, 768, 1280, 1440]) {
       await p.setViewportSize({width, height: 810});
-      await p.goto(base);
+      await p.goto(base+"?view=site");
       for (const selector of [".bio h1", ".bio .primary", ".bio [download]", '.bio a[href="#contact"]']) {
         const box = await p.locator(selector).boundingBox();
         assert(box && box.y + box.height <= 810 && box.x >= 0 && box.x + box.width <= width, selector + " at " + width);

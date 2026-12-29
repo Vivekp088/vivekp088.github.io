@@ -1,0 +1,97 @@
+/* The wallpaper sits beneath the page controls, never beneath unshaded copy. */
+.shell.os #desktop{background:transparent;isolation:isolate}
+#desktop #wallpaper{z-index:-1;overflow:hidden}
+#wallpaper:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#050d1e85,transparent 80%);pointer-events:none}
+#desktop .osBar{background:#0c1726f7}
+#desktop #powerMenu{color:#ffbc90;font-size:21px;min-width:42px}
+#desktop #osBrowser.desktopHome{
+  background:transparent;border:0;border-radius:0;max-width:1440px;width:100%;
+  margin:0 auto;height:calc(100dvh - var(--bar) - var(--dock));grid-template-columns:1fr
+}
+.desktopHome .osSidebar,.desktopHome #osCount{display:none}
+#desktop .desktopHome .osWork{max-width:1240px;padding:clamp(20px,4vw,58px);margin:auto}
+.desktopHome .osHead,.desktopHome .osDesk{grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr)}
+#desktop .desktopHome h2{color:#fff;text-shadow:0 2px 9px #020819;font-size:clamp(26px,3vw,41px)}
+#desktop .desktopHome #osSearch{background:#0d1626ed}
+#desktop .desktopHome #osList{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;
+  overflow:visible;min-height:0;max-height:none;gap:clamp(8px,2vh,25px) 4px
+}
+#desktop .desktopHome #osList>*{
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+  padding:8px 0;gap:7px;border:1px solid transparent;border-radius:16px;min-width:0
+}
+#desktop .desktopHome #osList>*:hover{background:#0b152869;border-color:#ffffff40}
+#desktop .desktopHome #osList i{
+  width:clamp(56px,5.6vw,74px);height:auto;aspect-ratio:1;border-radius:26%;border:1px solid #ffffff40;
+  background:linear-gradient(150deg,#ffffff36,transparent 45%,#07132842),var(--tile);
+  box-shadow:inset 0 1px #ffffff4a,0 5px 10px #06082347
+}
+[data-pin] svg{width:58%;fill:none;stroke:#fff;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#desktop .desktopHome #osList strong{
+  color:white;font:550 14px/1.4 system-ui;text-align:center;background:#081325db;padding:2px 9px;border-radius:7px
+}
+#desktop #osDisplay{min-width:0;padding:16px;border:1px solid #ffffff2e;background:#0b1525f5;border-radius:22px}
+#desktop #deskNote{margin:5px 0 18px}
+#desktop #osSceneBar{margin:6px 0 0}
+#desktop #osSceneBar button{min-height:38px}
+#desktop #osCaption{font-size:20px}
+#desktop #dock{bottom:max(5px,env(safe-area-inset-bottom));background:#0c1727fa}
+.osCurtain[open]{
+  position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:0;
+  width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 75%,#213754,#09101d 70%);color:#f8fbff;text-align:center
+}
+.osCurtain::backdrop{background:#09101d}
+.osCurtain>div{position:relative;z-index:2;padding:22px}
+.osCurtain strong{font:700 clamp(58px,10vw,102px)/1 var(--mono);letter-spacing:-.09em}
+.osCurtain strong span{color:#78eacb}
+.osCurtain h2{font:550 21px/1.5 system-ui;margin:14px 0}
+.osCurtain button{background:#132338;color:white;border:1px solid #526682;border-radius:10px;padding:12px;margin:5px;font:550 15px system-ui}
+.osCurtain button:focus-visible{outline:2px solid #91ebd4}
+#sleepScreen #skyline{position:absolute;inset:0;width:100%;height:100%;mask:none}
+#sleepScreen>div{background:#061124c7;border-radius:24px}
+#sleepTime{display:block;font:550 clamp(34px,8vw,94px)/1.3 system-ui;font-variant-numeric:tabular-nums}
+#offScreen{background:#060912}
+@media(max-width:980px){
+ #desktop .desktopHome #osList{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px),(max-height:480px){
+ #desktop{--dock:calc(69px + env(safe-area-inset-bottom))}
+ #desktop .osBar{gap:2px;padding-inline:4px}
+ #desktop .osBar button{padding-inline:6px;font-size:13px;white-space:nowrap}
+ #desktop .osBar #powerMenu{min-width:34px;font-size:18px}
+ #desktop .osBar #osHome{font-size:13px}
+ #desktop .osBar #osResume{display:none}
+ #desktop .osBar #osShell{display:block}
+ #desktop #dock{width:max-content;max-width:calc(100% - 10px)}
+ #desktop #dock :is(#exploreFiles,#netApp),#desktop #tasks{display:none}
+ #desktop #dock button{padding:7px}
+ #desktop .desktopHome .osWork{padding:14px 12px 10px}
+ .desktopHome .osHead,.desktopHome .osDesk{grid-template-columns:1fr;gap:12px}
+ #desktop .desktopHome .osDesk{margin-top:12px}
+ #desktop .desktopHome #osList{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0}
+ #desktop .desktopHome #osList strong{font-size:12px;padding:2px 4px}
+ #desktop .desktopHome #osList i{width:clamp(44px,14vw,62px)}
+ #desktop .desktopHome #osDisplay{grid-row:auto;display:block;background:#0c1726eb;padding:10px 12px;border-radius:15px}
+ #desktop .desktopHome #osDisplay :is(#osArt,#osCaption,#deskNote){display:none}
+ #desktop .desktopHome #osDisplay #osSceneBar{display:flex;margin:0 0 6px;justify-content:space-between}
+ #desktop .desktopHome #osDisplay #pairActions{justify-content:space-between;gap:2px}
+ #desktop .desktopHome #osDisplay #pairActions button{padding:6px;font-size:13px}
+ #desktop #osDisplay.hideCompact{display:none}
+ #viewBar:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;bottom:max(8px,env(safe-area-inset-bottom))}
+ #viewBar button{min-height:42px;font-size:13px;padding:7px}
+}
+@media(max-width:360px){
+ #desktop .osBar #osShell{font-size:0}
+ #desktop .osBar #osShell:before{content:">_";font:15px monospace}
+ #desktop #dock button{padding:6px}
+}
+/* Let the scene's resize observer suspend rendering behind a phone app. */
+@media(max-width:760px),(max-height:480px){
+ #desktop:has(#osWindow:not([hidden])) #wallpaper{display:none}
+}
+html[data-starting]::after{
+ content:"";position:fixed;inset:0;display:grid;place-items:center;z-index:10000;
+ background:#090e1a;pointer-events:none
+}

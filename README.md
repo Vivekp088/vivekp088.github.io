@@ -9,7 +9,7 @@ Visit the [project directory](https://vivekp088.github.io/apps/) to choose a dis
 | Interactive project | Implementation |
 | --- | --- |
 | [Portfolio terminal](https://vivekp088.github.io/) | [Commands](lab.js) · [Pixel art](scenes.js) |
-| [Connection test](https://vivekp088.github.io/#connection) | [Transfer timings](projects/connection.mjs) |
+| [Network Diagnostics](https://vivekp088.github.io/network/) | [Transfer timings](projects/connection.mjs) |
 | [Network monitoring replay](https://vivekp088.github.io/#monitor) | [Python model](https://github.com/Vivekp088/network-monitoring-replay) |
 | [Consent lab](https://vivekp088.github.io/#consent) | [Decision tests](https://github.com/Vivekp088/cookie-consent-lab) |
 | [Network access](https://vivekp088.github.io/#lab) | [VLAN decisions](lab.js) |
@@ -87,3 +87,50 @@ The terminal runs a fixed list of browser commands. Display preferences are loca
 - [Infrastructure assurance](https://github.com/Vivekp088/infrastructure-assurance) checks restore integrity, disk space and mock cloud plans.
 
 The browser uses [sql.js 1.13.0](https://github.com/sql-js/sql.js) and [QR Code Generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator). See the local vendor directory for source notices. Weather data by [Open-Meteo](https://open-meteo.com/).
+
+## VivekOS
+
+Open `/terminal/` or choose **Open VivekOS**. Use **Apps** to search, **Explorer** to browse projects and **Notebook** to work through six investigations. On a desktop, drag a title bar, resize from the lower right or press Alt + Shift with Left or Right to split the screen. Up maximizes and Down restores. Small screens show one app at a time.
+
+Minimizing keeps notes in memory. Export notes before closing an app, leaving VivekOS or refreshing. Optional session restoration remembers the wallpaper and up to eight app identifiers and layout modes on this browser. It does not save form contents.
+
+Network Diagnostics also opens independently at `/network/`. Measurements require an explicit start. Browser timing includes the path to the test service and cannot isolate Wi-Fi performance. Local history is optional and holds up to five results. The separate public address lookup is masked and excluded from exports.
+
+### Investigate an outage
+
+Serve this branch using the [local setup](#preview-and-test). Open [VivekOS locally](http://127.0.0.1:8921/?view=terminal) and select **Mission Control → The Night Shift**. A service is down. Is it a missing DNS record, a failed release or a switch port on the wrong VLAN?
+
+1. Check the gateway, name lookup and service health. Compare the results with recent changes.
+2. Pick a repair. An incorrect change costs five simulated minutes.
+3. Verify recovery before closing the incident. Download the report to review missed clues and prevention steps.
+
+The [simulation](night/night.js) uses synthetic events and runs locally. The console accepts a fixed set of actions. It cannot change a real network.
+
+| Terminal command | What to try |
+| --- | --- |
+| `mission` | Drag a window preview onto a screen position or select a window and choose a layout. Previews sketch the layout without copying notes or form values. |
+| `sysmon` | Compare frame rate and estimated JavaScript heap usage where supported. **Test response** times one request to this site. It includes server time and cannot measure bandwidth. |
+| `night` | Open the incident simulator. Tap the checks or type commands such as `lookup` and `changes`. |
+
+[Window and monitor code](v3/control.js) · [Browser regression tests](tests/browser.cjs)
+
+### Paired workspaces and timing
+
+Open **Mission Control** from the top bar or press Alt + Shift + W. Choose **SOC + Notebook** to place the evidence and your notes side by side. On a phone, tap the overlapping windows to switch apps. Your notes stay in memory.
+
+The clock, Tools menu and console command `timer` open the same stopwatch. It uses elapsed time, retains the last 20 splits and shows the best split since reset. Closing the panel keeps time running. Exiting the desktop pauses it. Refreshing clears it. Optional mouse ripples are off by default and follow reduced-motion preferences.
+
+## Portfolio desktop
+
+The root URL opens VivekOS on first visit. Use Website or `/?view=site` for the standard portfolio. Website and Open VivekOS remember the selected view locally. The explicit `/terminal/` link always opens the desktop. Section links and role links still open the standard page. Both views share the same projects.
+
+The first boot per tab is skippable and respects reduced motion. Wallpaper opens the scene picker. A choice is stored locally. Use Full screen to preview and Escape to return. Small screens use a lower pixel budget and animation cadence.
+
+Power opens the screensaver and shutdown controls. The idle screen starts after roughly three minutes and can be turned off in Settings. It is a visual effect, not a security lock. Switching views or waking retains open windows in this page. Confirmed shutdown closes windows and discards temporary notes. Download notes first.
+
+### Desktop controls and file handling
+
+- Use the magnifying glass or Ctrl/Cmd + K to find apps, actions, and wallpapers. Arrow keys and Enter work in the command palette.
+- Drag icons on desktop or choose Arrange, tap an app, tap its destination and apply. Only the ordered list of app identifiers is stored for this feature. Reset order restores the original layout after applying.
+- Explorer organizes project links, career documents and journal entries. Search covers all folders. Stars and text edits last until Explorer closes or the page reloads. The text editor reads a selected UTF-8 TXT or Markdown file up to 200 KB locally. Download a copy before closing. The original file stays unchanged.
+- The bell lists up to 20 recent desktop events in memory. It never requests system notification permission. It excludes file names, file contents, commands and search text.

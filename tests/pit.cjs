@@ -47,13 +47,16 @@ const { chromium } = require("playwright"),
         },
       });
     });
-    await p.goto("http://127.0.0.1:8921/");
+    await p.goto("http://127.0.0.1:8921/?view=site");
     await p.fill("#command", "speed");
     await p.press("#command", "Enter");
     await p.waitForSelector("#startTest");
     assert.equal(hits, 0);
+    assert.equal(new URL(p.url()).pathname, "/network/");
+    await p.check("#remember");
     await p.click("#startTest");
     await p.waitForSelector("#runs tr");
+    await p.click("#routeDetails summary");
     assert.equal(await p.innerText("#edgeCity"), "Newark, United States");
     assert(!(await p.innerText("#pit")).includes("192.0.2.4"));
     assert.equal(await p.locator("#echoes circle").count(), 7);
@@ -73,6 +76,12 @@ const { chromium } = require("playwright"),
     await p.click("#startTest");
     await p.waitForSelector("#runs tr:nth-child(2)");
     assert.equal(lookups, 1);
+    assert.match(await p.innerText("#compare"), /Latest change/);
+    assert.equal(await p.locator("#downGraph circle").count(), 3);
+    assert.equal(await p.locator("#jitterGraph circle").count(), 6);
+    const saved = await p.evaluate(() => localStorage.getItem("vp.network.summary.v2"));
+    assert.equal(JSON.parse(saved).length, 2);
+    assert(!saved.includes("192.0.2.4") && !saved.includes("Example City"));
     assert.match(await p.innerText("#edgeCode"), /EWR/);
     assert.match(await p.innerText("#carrier"), /Example Network/);
     const pending = p.waitForEvent("download");
@@ -101,6 +110,12 @@ const { chromium } = require("playwright"),
     await p.fill("#edgeInput", "ewr");
     assert.match(await p.innerText("#edgeMatch"), /Newark/);
     assert.equal(await p.innerText("#edgeCity"), "Automatic routing");
+    await p.reload();
+    await p.waitForSelector("#runs tr");
+    await p.uncheck("#remember");
+    await p.reload();
+    await p.waitForSelector("#startTest");
+    assert.equal(await p.locator("#runs tr").count(), 0);
     assert.deepEqual(errors, []);
     console.log("Passed telemetry, redaction, cancellation, incomplete transfers and layout");
   } finally {

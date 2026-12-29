@@ -10,7 +10,20 @@
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
     <script>if(['it-support','security','networking','analytics','automation'].includes(new URLSearchParams(location.search).get('role')))location.replace('profile/'+location.search)</script><title>Vivek Patel | IT operations, security &amp; analytics</title>
-    <link rel="icon" href="mark.svg?v=evening1" />
+    <script>
+      // Avoid flashing the other view while the desktop scripts load.
+      (() => {
+        const q=new URLSearchParams(location.search);
+        let standard=false;
+        try{standard=localStorage.getItem("vivekos.view")==="site";}catch{}
+        const direct=location.hash==="#terminal-os"||(!location.hash&&q.get("view")==="terminal");
+        if(window===window.top && (direct||(!standard&&!location.hash&&!["view","role","build"].some(key=>q.has(key))))){
+          document.documentElement.dataset.starting="";
+          setTimeout(()=>delete document.documentElement.dataset.starting,2500);
+        }
+      })();
+    </script>
+    <link rel="icon" href="mark.svg?v=7" />
     <link rel="stylesheet" href="design.css?v=modules" />
     <script type="application/ld+json">
       {
@@ -29,32 +42,50 @@
       }
     </script>
     <script src="scenes.js?v=evening1" defer></script>
-    <script src="lab.js?reading2" defer></script>
+    <script src="lab.js?network4" defer></script>
     <script type="module" src="projects/demo.mjs"></script>
     <script type="module" src="projects/desk.mjs?pit"></script>
     <link rel="canonical" href="https://vivekp088.github.io/" />
     <meta property="og:title" content="Vivek Patel · IT operations and security" />
     <meta
       property="og:description"
-      content="Investigate a synthetic alert, test a network path or explore eight engineering projects."
+      content="Investigate a synthetic alert, test a network path or explore twelve engineering projects."
     />
     <meta property="og:image" content="https://vivekp088.github.io/social.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="studio.css?v=evening1" />
-    <script defer src="studio.js?night"></script>
-    <script defer src="play.js?v=switch01"></script>
-  <link rel="stylesheet" href="evening.css?grid1"><script defer src="evening.js?night"></script><script defer src="games.js"></script><link rel="stylesheet" href="projects/pit.css?edge"><script type="module" src="projects/pit.mjs?route4"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=e8c462fe0687"></script>
-</head>
+    <script defer src="/v3/console.js"></script>
+    <script defer src="studio.js?launch6"></script>
+    <script defer src="play.js?v=skills3"></script>
+  <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?os5"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=e8c462fe0687"></script>
+  <link rel="stylesheet" href="/v3/folio.css?skills3">
+    <script defer src="/v3/catalog.js?os4"></script>
+    <link rel="stylesheet" href="/v3/os.css?v=5">
+    <script defer src="/v3/windows.js?v=10"></script>
+    <script defer src="/v3/pitboard.js"></script>
+    <link rel="stylesheet" href="/v3/desktop.css?v=7">
+    <script defer src="/v3/horizons.js?v=7"></script>
+    <script defer src="/v3/power.js?v=7"></script>
+    <link rel="stylesheet" href="/v3/desk-tools.css?v=7">
+    <link rel="stylesheet" href="/v3/shell.css?v=9">
+    <script defer src="/v3/desk-tools.js?v=8"></script>
+    <link rel="stylesheet" href="/v3/control.css">
+    <script defer src="/v3/control.js"></script>
+    <script defer src="/v3/after.js?v=10"></script>
+    <script defer src="/v3/os.js?v=10"></script>
+  </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
-    <a href="#work" class="skip">Skip to projects</a>
+    <a href="#selected" class="skip">Skip to projects</a>
     <header>
       <nav aria-label="Main">
         <a href="#top" class="brand"><b>&gt;_</b> vivek<span>@</span>patel</a>
-        <a class="optional" href="#about">About</a>
+        <a href="profile/" class="vp-profile">Profile</a>
         <a href="apps/">Projects</a>
         <a class="optional" href="#experience">Experience</a>
-        <a href="Vivek-Patel.pdf">Résumé</a>
+        <a class="optional" href="journal/">Journal</a>
+        <a class="optional" href="#skills">Skills</a>
+        <a href="Vivek-Patel.pdf">Resume</a>
         <a class="optional" href="#contact">Contact</a>
         <button class="key" id="launch" aria-label="Open commands and navigation">⌘ K</button>
       </nav>
@@ -81,20 +112,99 @@
           <div class="bio">
             <div class="cmd"><b>~ $</b> whoami</div>
             <h1>Vivek Patel<span>.</span></h1>
-            <p>IT operations, cybersecurity &amp; network design</p>
+            <p>IT operations · Security · Networking</p>
             <div>
-              I help colleagues get access, fix network issues and keep work moving. I build labs to show how I troubleshoot.
+              I support Windows and Microsoft 365 users and help install networks. When a fix works, I want to know why. I use my labs to test my assumptions and write about what I got right, what I missed and what I’d try next.
             </div>
-            <a class="primary" href="apps/">Browse projects</a
-            ><a href="Vivek-Patel.pdf" download>Résumé ↓</a> <a href="#contact">Contact</a> <a href="profile/">Professional profile</a>
+            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
           </div>
         </div>
-        <div role="navigation" class="floor" aria-label="Quick paths"><a href="shift/">Enterprise IT Operations Lab</a><a href="?build=open#race">Behind the build</a><button id="walk">Take a tour</button><button id="shelf">Saved</button></div>
+        <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>Open VivekOS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button></div>
+        <dialog class="osCurtain" id="bootScreen" aria-label="Starting VivekOS">
+          <div class="bootStage">
+          <svg class="bootMark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs><linearGradient id="ink" x1="12" y1="20" x2="82" y2="72" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#b1fff4"/><stop offset=".48" stop-color="#70dedb"/><stop offset="1" stop-color="#99a1ff"/>
+  </linearGradient></defs>
+
+  <path pathLength="1" d="M12 24 30 70 49 24H68C89 24 89 51 68 51H55L47 71" fill="none" stroke="url(#ink)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="71" r="5" fill="#ffbc93"/>
+</svg>
+          <h2>Vivek<span>OS</span></h2>
+          <div class="bootActions">
+          <button id="skipBoot" autofocus>Skip intro</button><button id="bootSite">Standard website</button></div></div>
+        </dialog>
+        <dialog class="osCurtain" id="sleepScreen" aria-label="Screensaver">
+          <div><time id="sleepTime"></time><button>Return to desktop</button></div>
+        </dialog>
+        <dialog class="osCurtain" id="offScreen" aria-label="VivekOS is off">
+          <div><img width="82" height="82" src="/mark.svg?v=7" alt=""><h2>VivekOS is off</h2>
+          <button id="wakeOS">Power on</button><button id="offSite">Standard website</button></div>
+        </dialog>
+        <div id="desktop" role="region" aria-label="VivekOS desktop" tabindex="-1" hidden>
+          <div id="wallpaper" aria-hidden="true"></div>
+          <div class="osBar">
+            <button id="osHome" title="Vivek Patel · Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
+            <button id="switchApps" title="Mission Control (Alt + Shift + W)" aria-label="Mission Control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Mission Control<span></span></button>
+            <button id="commandsButton" aria-label="Commands" title="Commands (Ctrl or Cmd + K)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            </button>
+            <button id="activityButton" aria-label="Notifications" title="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20q2 3 4 0"/></svg>
+            </button>
+            <button id="clock" title="Open lap timer" aria-label="Open lap timer"></button>
+            <button id="osResume" hidden>Resume app</button>
+            <button id="osShell">&gt;_ Console</button>
+            <button id="osExit">Website</button><button id="powerMenu" aria-label="Power" title="Power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.5 5.5a9 9 0 1 0 11 0"/></svg></button>
+          </div>
+          <div id="osBrowser">
+            <div class="osSidebar" role="group" aria-label="Browse applications"></div>
+            <div class="osWork">
+              <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><time id="deskDate"></time></div><div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div class="osDesk">
+                <div><small id="osCount" role="status"></small><div id="osList"></div></div>
+                <div id="osDisplay">
+                  <button id="osArt" aria-label="Open lap timer">
+                    <svg viewBox="0 0 336 145" aria-hidden="true">
+                      <defs>
+                        <pattern id="vpGrid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#658780"/></pattern>
+                        <path id="vpRoute" pathLength="100" d="M145 117H49Q17 117 35 93L78 39Q97 15 121 36L154 65Q166 75 184 63L245 22Q265 10 278 31L307 81Q315 99 294 96L242 82Q229 79 221 93L213 106Q206 117 189 117Z"/>
+                      </defs>
+                      <rect width="336" height="145" fill="url(#vpGrid)" opacity=".42"/>
+                      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <use href="#vpRoute" stroke="#071220" stroke-width="12"/>
+                        <use href="#vpRoute" stroke="#91ebd4" stroke-width="5"/>
+                        <use href="#vpRoute" stroke="#a5acff" stroke-width="5" stroke-dasharray="34 66" stroke-dashoffset="-34"/>
+                        <use href="#vpRoute" stroke="#ffb57b" stroke-width="5" stroke-dasharray="32 68" stroke-dashoffset="-68"/>
+                      </g>
+                      <path d="M145 107v20" stroke="white" stroke-width="3"/>
+                      <g fill="#e2edf6" font-family="monospace" font-size="10"><text x="53" y="48">01</text><text x="193" y="39">02</text><text x="242" y="110">03</text></g>
+                    </svg>
+                    <span class="trackLine"><span id="timeChip">Lap timer</span><span id="lapFlag">Open ↗</span></span>
+                  </button>
+
+                  <div id="pairActions"></div><button id="netApp">Network diagnostics</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="osWindow" hidden></div>
+          <div id="dock" role="group" aria-label="Desktop dock">
+            <button id="osBack" aria-label="Apps">Apps</button>
+            <button id="exploreFiles">Explorer</button>
+
+            <button id="notesApp">Notebook</button><button id="phoneConsole" aria-label="Console" title="Console">&gt;_</button>
+            <button id="consoleHome" title="Return to desktop (Esc)" aria-keyshortcuts="Escape" hidden>Home</button>
+            <button id="osOptions" aria-label="Settings"><span>Settings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+            <div id="tasks"></div>
+          </div>
+          <div id="desktopMenu" hidden></div>
+        </div>
         <div id="consolePane">
           <div class="sessions">
             <div id="tabs"></div>
             <button id="addTab" aria-label="New terminal tab">＋</button
-            ><button id="worlds">Scenes</button><button id="games">Arcade</button><button id="settings">Display</button><button id="utilities">Tools ↗</button>
+            ><button id="shelf">Saved</button><button id="worlds">Scenes</button><button id="games">Arcade</button><button id="settings">Display</button><button id="utilities">Tools ↗</button>
           </div>
           <div id="output" role="log" aria-label="Terminal output"></div>
           <form id="prompt" hidden>
@@ -105,14 +215,18 @@
               autocapitalize="none"
               id="command"
               maxlength="96"
-              placeholder="Type hello or help…"
+              placeholder="Try os, packet or help"
               aria-label="Portfolio command"
             /><button>Run ↵</button>
           </form>
           <div class="hints" hidden>
-            <small>Try</small><button>hello</button><button>theme green</button
-            ><button>scene f1</button><button>lights</button><button>atlas</button><button>speed</button
-            ><button>help</button>
+            <small>Run</small>
+            <button data-run="packet">Trace a packet</button>
+            <button data-run="pitwall">Pit strategy</button>
+            <button data-run="lights">Lights out</button>
+            <button data-run="scene f1">F1 scene</button>
+            <button data-run="theme green">Green mode</button>
+            <button data-run="help">Commands</button>
           </div>
           <div id="guide" hidden>
             <div class="guideTop"><b>Command guide</b><button id="dismiss">Close</button></div>
@@ -123,51 +237,15 @@
             <div id="examples"></div>
           </div>
         </div>
-        <details id="connection">
-<summary>Connection test <small>Network telemetry &nbsp; / &nbsp; Speed · Latency · Route</small></summary>
-<div class="pit" id="pit">
-<div class="pit-top">
-<div><div class="pit-id"><i></i> VP &nbsp; / &nbsp; NETWORK LAB</div><h2>Connection telemetry</h2></div>
-<div class="pit-run"><select id="distance" aria-label="Test length"><option value="quick">Sprint · 7.5 MB</option><option value="full">Grand Prix · 60 MB</option></select><button id="startTest">Start test</button></div>
-</div>
-<p class="pit-notice">Cloudflare sees your public IP when you start. The test sends generated data, plus network overhead. Your IP stays masked on screen until you reveal it.</p>
-<label class="pit-opt"><input type="checkbox" id="providerLookup"> Include approximate city and ISP via ipapi.is, which also sees your IP.</label>
-<div class="pit-stage"><b id="phase">READY</b><progress id="testProgress" value="0" max="1" aria-label="Test progress"></progress><span id="elapsed">00.0 s</span></div>
-<div class="pit-grid">
-<div class="pit-dial pit-down"><div class="pit-cap">01 &nbsp; / &nbsp; DOWNLOAD <strong>↓</strong></div><div class="pit-face"><svg aria-hidden="true" viewBox="0 0 300 200"></svg><div><b id="down">—</b>Mbps</div></div><div class="pit-foot" id="downInfo">Waiting for transfer</div></div>
-<div class="pit-dial pit-up"><div class="pit-cap">02 &nbsp; / &nbsp; UPLOAD <strong>↑</strong></div><div class="pit-face"><svg aria-hidden="true" viewBox="0 0 300 200"></svg><div><b id="up">—</b>Mbps</div></div><div class="pit-foot" id="upInfo">Waiting for transfer</div></div>
-<div class="pit-radar"><div class="pit-cap">03 &nbsp; / &nbsp; LATENCY RADAR</div><div class="pit-screen"><svg viewBox="-108 -108 216 216" aria-hidden="true"><g id="rings"></g><g id="echoes"></g></svg><div class="sweep"></div><div class="pit-ping"><b id="latency">—</b>ms</div></div><div class="pit-foot" id="radarInfo">Idle round trips</div></div>
-</div>
-<div class="pit-stats">
-<div><span>Jitter</span><b id="variation">—</b> ms</div><div><span>Idle range</span><b id="rangePing">—</b> ms</div><div><span>During download</span><b id="downPing">—</b> ms</div><div><span>During upload</span><b id="upPing">—</b> ms</div>
-</div>
-<div id="progressText" role="status">Choose a test length and start the test. No account needed.</div>
-<div class="pit-route">
-<div><div class="pit-cap">YOUR NETWORK</div><b id="originCity">IP location pending</b><p id="carrier">Internet provider</p><div><span id="publicIp">•••.•••.•••.•••</span> <button id="revealIp" hidden>Reveal</button></div></div>
-<div class="pit-track"><svg aria-hidden="true" viewBox="0 0 180 50"><path d="M6 36 Q90 -18 174 36"/><circle cx="6" cy="36" r="4"/><circle cx="174" cy="36" r="4"/></svg><span id="protocol">HTTPS</span></div>
-<div><div class="pit-cap">CLOUDFLARE EDGE</div><b id="edgeCity">Server pending</b><p id="edgeHost">speed.cloudflare.com</p><span id="edgeCode">Automatic selection</span>
-<details id="edgeHelp" hidden><summary>Find the edge manually</summary><p><a href="https://speed.cloudflare.com/cdn-cgi/trace" target="_blank" rel="noreferrer">Open Cloudflare trace ↗</a> and enter only the three letters after <code>colo=</code>. The trace also shows your IP. Keep it private.</p><label>Edge code <input id="edgeInput" size="4" maxlength="3" autocomplete="off" placeholder="EWR"></label><p id="edgeMatch" aria-live="polite"></p></details></div>
-</div>
-<p class="pit-notice" id="geoNote">Locations are approximate. VPNs and proxies can change the network shown.</p>
-<div class="pit-history" hidden><div class="pit-cap">SESSION &nbsp; / &nbsp; LAST FIVE RUNS</div>
-<div class="pit-scroll" tabindex="0" role="region" aria-label="Test history"><table><thead><tr><th>Run</th><th>Down (Mbps)</th><th>Up (Mbps)</th><th>Idle (ms)</th><th>Jitter (ms)</th><th>Edge</th></tr></thead><tbody id="runs"></tbody></table></div>
-<button id="pitSave">Download CSV ↓</button> <button id="pitClear">Clear results</button></div>
-<details class="pit-help"><summary>How to read the instruments</summary>
-<p>Download measures receiving data. Upload measures sending it. Higher Mbps is faster. The needles follow individual transfers and settle on the median. Each dial adjusts its scale automatically.</p>
-<p>Each radar dot is an idle HTTP round trip, ordered clockwise. Farther from the center means more delay. Jitter is the median change between neighboring samples. Lower is better. The two loaded readings are round trips started during transfers. A dash means no valid reading.</p>
-<p>Sprint runs three transfers each way. Grand Prix runs five larger transfers each way. These single-stream estimates include browser and request time, so fast links may read low. The test measures the path to Cloudflare, including any VPN. It cannot isolate your Wi-Fi link or measure raw packet loss.</p>
-<p>IP location describes your network’s exit. The edge is the Cloudflare site reported for this run. The line illustrates the endpoints, not intermediate hops. History stays in this tab until cleared or reloaded. CSV excludes the IP and client location.</p>
-<a href="https://speed.cloudflare.com/" rel="noreferrer">Compare with Cloudflare ↗</a></details>
-</div></details>
       </section>
       <section id="selected" aria-labelledby="selectedTitle">
-        <h2 id="selectedTitle">Selected work</h2>
+        <div class="vp-heading"><h2 id="selectedTitle">Selected work</h2><a href="apps/">All 12 projects ↗</a></div>
         <div class="selectedWork">
           <div>
             <small>Independent engineering</small>
             <h3>F1 Race Intelligence</h3>
             <p>Did the quicker car lose time in traffic? I matched OpenF1 lap and tyre records by session so you can check a pit call against the laps on either side.</p>
-            <a href="/f1-race-intelligence/">Explore race data</a> <a href="?build=open#race">Inside the build</a>
+            <a href="https://vivekp088.github.io/f1-race-intelligence/">Explore race data</a> <a href="?build=open#race">Inside the build</a>
           </div>
           <div>
             <small>IT operations</small>
@@ -183,11 +261,18 @@
           </div>
         </div>
       </section>
+      <section id="discover" class="vp-section">
+        <div><small>VivekOS / Interactive desktop</small>
+        <h2>Explore the lab</h2>
+        <p>Open a support ticket, compare network measurements or work through a security alert. Keep your notes beside the lab in a second window.</p>
+        <a href="/terminal/">Launch VivekOS ↗</a> <a href="#vp-trial">Try a case</a></div>
+        <div class="osPrint" aria-hidden="true"><span>&gt;_ vivek@lab</span><span>~/projects</span><span>↓ Network</span></div>
+      </section>
       <section id="about">
-        <h2><span>~/</span>about</h2>
+        <h2>Experience and education</h2>
         <div class="story">
           <div>
-            <h3>I like figuring out why the same problem keeps coming back.</h3>
+            <h3>How I work</h3>
             <p>
               Sometimes it’s a device that won’t connect. Other times it’s a shipment waiting on a
               document or a report that gives two teams different answers. I like tracing the issue
@@ -201,11 +286,6 @@
             <em
               >CompTIA A+ · Network+ · Google Cybersecurity · IBM Cybersecurity Analyst training</em
             >
-            <h5>Outside the terminal</h5>
-            <p>
-              I follow Formula 1 closely enough to build a race analysis platform. I also play
-              tennis and golf, take wildlife photos and look for the next place to explore.
-            </p>
             <a href="https://www.linkedin.com/in/vivekp08/">Connect on LinkedIn →</a>
           </div>
           <div class="journey" id="experience"><h3>Experience</h3>
@@ -236,7 +316,7 @@
               </p>
             </div>
             <div>
-              <small>January – May 2024 · University Program Scholar</small>
+              <small>August – December 2024 · University Program Scholar</small>
               <h4>NielsenIQ</h4>
               <p>
                 My team studied purchasing patterns for a Pernod Ricard case. Presenting our
@@ -263,6 +343,192 @@
           </div>
         </div>
       </section>
+      <section id="skills" class="vp-section">
+        <div class="vp-heading">
+          <h2>Skills in practice</h2>
+          <a href="profile/">Professional profile ↗</a>
+        </div>
+        <div id="skillMap" class="bench">
+          <div>
+            <small>Choose a discipline</small>
+            <div id="nodes"></div>
+          </div>
+          <div id="proof" aria-live="polite"></div>
+        </div>
+        <details class="vp-toolkit"><summary>Full toolkit and languages</summary>
+        <div class="skills">
+          <a href="#onboarding"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"
+              /></svg
+            ><b>IT support</b>
+            <p>
+              Windows, Microsoft 365, Active Directory, device setup, access requests and ticket
+              handoffs
+            </p>
+            <em>Check a new starter’s readiness →</em></a
+          ><a href="#network"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"
+              /></svg
+            ><b>Network infrastructure lab</b>
+            <p>IPv4, VLANs, DNS, DHCP, VPNs, SNMP, installation and connectivity troubleshooting</p>
+            <em>Trace a routing decision →</em></a
+          ><a href="#soc"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"
+              /></svg
+            ><b>Security operations</b>
+            <p>SIEM analysis, Sysmon, Wazuh, Sigma, Wireshark, GoPhish and incident notes</p>
+            <em>Inspect detection evidence →</em></a
+          ><a href="#samples"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M21.1002 15.7957c-1.6015 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2979 2.8998-2.8998 2.8998zm0-1.2c.9388.0006 1.7003-.7601 1.7008-1.6989.0004-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zm-6.0655 1.2c-1.6014 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2999 2.8998-2.8998 2.8998zm0-1.2c.9389.0006 1.7003-.7601 1.7008-1.6989.0005-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zM11.865 12.858c0 1.6199-1.2979 2.9378-2.8977 2.9378s-2.8998-1.314-2.8998-2.9358 1.1799-2.8597 2.8998-2.8597c.6359 0 1.2239.134 1.6998.484v-1.68a.6.6 0 0 1 1.2 0v4.0537h-.002zm-2.8977 1.7399c.9388.0005 1.7002-.7602 1.7007-1.699.0005-.9388-.7602-1.7003-1.699-1.7007h-.0017c-.9389.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699zm-6.0675 1.1979C1.2983 15.7957 0 14.4974 0 12.8959s1.2983-2.8997 2.8998-2.8997 2.8997 1.2982 2.8997 2.8997c0 1.5999-1.2999 2.8998-2.8997 2.8998zm0-1.2c.9388.0006 1.7002-.7601 1.7007-1.699.0005-.9387-.7602-1.7002-1.699-1.7006h-.0017c-.9388.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699z"
+              /></svg
+            ><b>Business systems</b>
+            <p>
+              Odoo ERP/CRM, quotations, procurement, invoice tracking, SOPs and record validation
+            </p>
+            <em>Review a sample exception →</em></a
+          ><a href="#bi"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"
+              /></svg
+            ><b>Business intelligence</b>
+            <p>SQL, Power BI, DAX, Tableau, Excel PivotTables, lookups and KPI reporting</p>
+            <em>Reconcile a service report →</em></a
+          ><a href="#tools"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"
+              /></svg
+            ><b>Programming & scripting</b>
+            <p>Python, SQL, TypeScript, JavaScript, PowerShell, Java, PHP, HTML and CSS</p>
+            <em>Explore a PowerShell utility →</em></a
+          ><a href="#monitor"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z"
+              /></svg
+            ><b>Data & APIs</b>
+            <p>DuckDB-WASM, SQLite, Flask, REST, CSV ingestion and event processing</p>
+            <em>Follow a fleet incident →</em></a
+          ><a href="#consent"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"
+              /></svg
+            ><b>Web applications</b>
+            <p>React, Vue, Web Components, AG Grid, D3, Three.js and WordPress</p>
+            <em>Inspect a working plugin →</em></a
+          ><a href="#race"
+            ><svg
+              aria-hidden="true"
+              class="toolMark"
+              role="img"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"
+              /></svg
+            ><b>Delivery & testing</b>
+            <p>
+              Git, Docker, GitHub Actions, Playwright, Streamlit and cross-browser testing
+            </p>
+            <em>Explore race analytics →</em></a
+          >
+        </div>
+        <div class="languages">
+          <strong>Spoken languages</strong><span>English</span><span>Gujarati</span
+          ><span>Hindi</span>
+        </div>
+        </details>
+      </section>
+<details class="moreWork"><summary>Try a troubleshooting case or explore the IT lab</summary>
+      <section id="vp-trial" class="vp-section">
+        <div class="vp-heading"><h2>What would you check first?</h2><button type="button" class="vp-next">Next case →</button></div>
+        <div class="vp-board"><div><small>Practice case</small><h3 tabindex="-1">Choose a next step</h3><ul></ul></div>
+        <div><div class="vp-choices"></div><p role="status"></p></div></div>
+        <noscript><a href="/shift/">Open the shift simulator</a></noscript>
+      </section>
+      <section id="vp-map" class="vp-section">
+        <div class="vp-heading"><h2>Inside the IT lab</h2><a href="/shift/">Start a shift ↗</a></div>
+        <div class="vp-path" role="group" aria-label="Explore the practice environment">
+          <button>Endpoint</button><button>Network</button><button>Identity</button><button>Monitoring</button><button>SOC</button>
+        </div><p aria-live="polite"></p>
+      </section>
+</details>
+<section id="coming-soon" class="vp-section">
+<div class="vp-heading"><h2>Coming soon</h2><small>Project abstracts</small></div>
+<div class="vp-grid vp-soon"><div style="--tint:#ffa674"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path opacity=".52" d="M0 25 Q80 25 129 7 T239 18 L320 16"/><path opacity=".52" d="M0 37 Q80 37 129 19 T239 30 L320 28"/><path opacity=".52" d="M0 49 Q80 49 129 31 T239 42 L320 40"/><path opacity=".52" d="M0 61 Q80 61 129 43 T239 54 L320 52"/><g stroke-width="2.6"><path d="M32 104L39 93L116 82L137 65H174L189 75L235 83L251 80L255 58H278L274 85L288 93L288 99H268M227 104H102M59 104H32M125 81L154 84L168 74M145 65L158 48H179L196 76"/><path d="M43 91L28 89L28 101M115 100L145 89L222 86"/><circle cx="81" cy="98" r="21"/><circle cx="248" cy="98" r="23"/><circle cx="81" cy="98" r="8"/><circle cx="248" cy="98" r="9"/></g><path stroke-dasharray="3 6" d="M4 122H316"/></svg><small>01 / Motorsport</small><h3>F1 Engineering Labs</h3>
+<p>A lap time tells fans who was faster, but it rarely explains why. These interactive simulations will let fans change one factor at a time, such as braking point or tire grip, and see where a driver gains or loses time.</p></div><div style="--tint:#a8afff"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g stroke-linejoin="round" stroke-width="2"><path d="M106 40L160 12L214 40L214 98L160 126L106 98Z" fill="currentColor" fill-opacity=".06"/><path d="M106 40L160 68L214 40M160 68V126M124 49L178 21M142 59L196 31M124 31L178 59V117M142 21L196 49V107M124 49V107M142 59V117M106 59L160 87L214 59M106 79L160 107L214 79"/><path d="M124 49L142 59L142 78L124 68ZM178 59L196 49V68L178 78Z" fill="currentColor" fill-opacity=".65"/></g><path d="M108 12H84V35M84 103V126H108M212 12H236V35M236 103V126H212" stroke-width="2.5"/></svg><small>02 / Computer vision</small><h3>CubeIQ</h3>
+<p>A cube solver can give the right moves for the wrong cube if a camera misreads a sticker. CubeIQ will use computer vision to scan a Rubik’s Cube, flag inconsistent readings and guide the user through a solution one turn at a time.</p></div><div style="--tint:#78e5cf"><svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 69H33L40 57L48 81L58 36L66 99L77 69H98M222 69H242L250 42L260 91L267 58L274 69H320"/><path d="M107 41H213Q224 41 221 53L211 91Q209 97 201 97H119Q111 97 109 91L99 53Q96 41 107 41Z" stroke-width="3" fill="currentColor" fill-opacity=".08"/><path d="M112 69H208"/><rect x="115" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="127" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="139" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="151" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="163" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="175" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="187" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="199" y="53" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="115" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="127" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="139" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="151" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="163" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="175" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="187" y="77" width="6" height="8" rx="1.4" fill="currentColor"/><rect x="199" y="77" width="6" height="8" rx="1.4" fill="currentColor"/></svg><small>03 / Vehicle diagnostics</small><h3>ApexDrive</h3>
+<p>A warning light gives drivers little context about what changed. ApexDrive will pair an iPhone with a read-only OBD-II scanner to explain diagnostic codes and show how engine readings change over time.</p></div>
+<div style="--tint:#f1ce7e">
+<svg viewBox="0 0 320 138" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M160 57V33M74 45H125L144 64M246 45H195L176 64M74 95H125L144 76M246 95H195L176 76M160 83V110"/>
+<path d="M160 49L180 60V81L160 92L140 81V60Z" fill="currentColor" fill-opacity=".16"/>
+<circle cx="160" cy="70" r="7"/>
+<rect x="144" y="11" width="32" height="22" rx="4"/><rect x="144" y="110" width="32" height="22" rx="4"/>
+<path d="M151 22H169M151 121H169M54 45H66M254 45H266M54 95H66M254 95H266"/>
+<circle cx="60" cy="45" r="14"/><circle cx="260" cy="45" r="14"/><circle cx="60" cy="95" r="14"/><circle cx="260" cy="95" r="14"/>
+</svg><small>04 / Enterprise · Planned</small><h3>Unified Enterprise Intelligence Platform</h3>
+<p>Small IT teams often have to piece together tickets, alerts and access records from separate tools. This proposed workspace would connect those records so a team could trace an incident from the first alert to the fix and document it for an audit.</p></div>
+</div></section>
       <details class="moreWork"><summary>Project case studies</summary>
       <section id="work">
         <div class="sectionHead">
@@ -1188,10 +1454,10 @@ added = after.keys() - before.keys()</code></pre>
         </div>
       </section>
       </details>
-      <details class="moreWork"><summary>Field notes</summary>
+      <div class="vp-notes">
       <section id="journal" class="block">
         <div class="sectionHead">
-          <h2><span>~/</span>journal</h2>
+          <h2><span>~/</span>engineering journal</h2>
           <a href="journal/">All field notes ↗</a>
         </div>
         <div class="dispatch">
@@ -1214,177 +1480,54 @@ added = after.keys() - before.keys()</code></pre>
           >
         </div>
       </section>
-      </details>
-      <details class="moreWork"><summary>Technical skills</summary>
-      <section id="skills">
-        <div class="sectionHead">
-          <h2><span>~/</span>skills</h2>
-          <small>Tools &amp; practice</small>
-        </div>
-        <div id="skillMap" class="bench">
+      </div>
+      <details class="block" id="after-hours">
+        <summary>Beyond technology <small>Photography, community and sport</small></summary>
+        <div class="dispatch">
           <div>
-            <small>Explore by discipline</small>
-            <div id="nodes"></div>
+            <small>In the field</small>
+            <h3>Wildlife photography</h3><div id="photoStrip"></div>
+            <p>
+              I like the wait before a photograph. A change in light or the turn of an animal’s head
+              can make a different picture. One place I’ve taken my camera is the Maasai Mara.
+            </p>
           </div>
-          <div id="proof" aria-live="polite"></div>
+          <div>
+            <small>Community</small>
+            <h3>Serving at Akshardham</h3><p>I’m grateful for the opportunity of a lifetime to serve alongside thousands of volunteers and help build BAPS Swaminarayan Akshardham in Robbinsville. When I look at this monumental temple, I think of the people I worked beside and the friendships we built along the way.</p></div>
+          <div>
+            <small>Track time</small>
+            <h3>One more round</h3><p>When I’m away from the keyboard, I’m usually following F1, playing tennis or working on my golf swing.</p><button id="racer">Open arcade →</button></div>
         </div>
-        <p class="built"><a href="shift/company.html">Juniper Distribution →</a> Practice directory administration, access reviews, GRC and IT audits in a fictional company.</p>
-        <div class="skills">
-          <a href="#onboarding"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"
-              /></svg
-            ><b>IT support</b>
-            <p>
-              Windows, Microsoft 365, Active Directory, device setup, access requests and ticket
-              handoffs
-            </p>
-            <em>Check a new starter’s readiness →</em></a
-          ><a href="#network"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"
-              /></svg
-            ><b>Network infrastructure lab</b>
-            <p>IPv4, VLANs, DNS, DHCP, VPNs, SNMP, installation and connectivity troubleshooting</p>
-            <em>Trace a routing decision →</em></a
-          ><a href="#soc"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"
-              /></svg
-            ><b>Security operations</b>
-            <p>SIEM analysis, Sysmon, Wazuh, Sigma, Wireshark, GoPhish and incident notes</p>
-            <em>Inspect detection evidence →</em></a
-          ><a href="#samples"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M21.1002 15.7957c-1.6015 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2979 2.8998-2.8998 2.8998zm0-1.2c.9388.0006 1.7003-.7601 1.7008-1.6989.0004-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zm-6.0655 1.2c-1.6014 0-2.8997-1.2983-2.8997-2.8998s1.2983-2.8997 2.8997-2.8997c1.6015 0 2.8998 1.2982 2.8998 2.8997 0 1.5999-1.2999 2.8998-2.8998 2.8998zm0-1.2c.9389.0006 1.7003-.7601 1.7008-1.6989.0005-.9388-.7602-1.7003-1.699-1.7007h-.0018c-.9388.0004-1.6994.7619-1.699 1.7007.0005.9381.761 1.6985 1.699 1.699zM11.865 12.858c0 1.6199-1.2979 2.9378-2.8977 2.9378s-2.8998-1.314-2.8998-2.9358 1.1799-2.8597 2.8998-2.8597c.6359 0 1.2239.134 1.6998.484v-1.68a.6.6 0 0 1 1.2 0v4.0537h-.002zm-2.8977 1.7399c.9388.0005 1.7002-.7602 1.7007-1.699.0005-.9388-.7602-1.7003-1.699-1.7007h-.0017c-.9389.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699zm-6.0675 1.1979C1.2983 15.7957 0 14.4974 0 12.8959s1.2983-2.8997 2.8998-2.8997 2.8997 1.2982 2.8997 2.8997c0 1.5999-1.2999 2.8998-2.8997 2.8998zm0-1.2c.9388.0006 1.7002-.7601 1.7007-1.699.0005-.9387-.7602-1.7002-1.699-1.7006h-.0017c-.9388.0004-1.6995.7619-1.699 1.7007.0004.9381.7608 1.6985 1.699 1.699z"
-              /></svg
-            ><b>Business systems</b>
-            <p>
-              Odoo ERP/CRM, quotations, procurement, invoice tracking, SOPs and record validation
-            </p>
-            <em>Review a sample exception →</em></a
-          ><a href="#bi"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"
-              /></svg
-            ><b>Business intelligence</b>
-            <p>SQL, Power BI, DAX, Tableau, Excel PivotTables, lookups and KPI reporting</p>
-            <em>Reconcile a service report →</em></a
-          ><a href="#tools"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"
-              /></svg
-            ><b>Programming & scripting</b>
-            <p>Python, SQL, TypeScript, JavaScript, PowerShell, Java, PHP, HTML and CSS</p>
-            <em>Explore a PowerShell utility →</em></a
-          ><a href="#monitor"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z"
-              /></svg
-            ><b>Data & APIs</b>
-            <p>DuckDB-WASM, SQLite, Flask, REST, CSV ingestion and event processing</p>
-            <em>Follow a fleet incident →</em></a
-          ><a href="#consent"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"
-              /></svg
-            ><b>Web applications</b>
-            <p>React, Vue, Web Components, AG Grid, D3, Three.js and WordPress</p>
-            <em>Inspect a working plugin →</em></a
-          ><a href="#race"
-            ><svg
-              aria-hidden="true"
-              class="toolMark"
-              role="img"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"
-              /></svg
-            ><b>Delivery & testing</b>
-            <p>
-              Git, Docker, GitHub Actions, Playwright, Streamlit and cross-browser testing
-            </p>
-            <em>Explore race analytics →</em></a
-          >
-        </div>
-        <div class="languages">
-          <strong>Spoken languages</strong><span>English</span><span>Gujarati</span
-          ><span>Hindi</span>
-        </div>
-      </section>
       </details>
       <section id="contact">
-        <h2><span>~/</span>contact</h2>
+        <h2>Get in touch</h2>
         <div class="reach">
-          <div>
-            <h3>Get in touch.</h3>
-            <p>
-              Have a question about a project or a problem your team is working on? Tell me what
-              you’re trying to solve.
-            </p>
-            <a id="mailAddress" href="mailto:vp376826@gmail.com">vp376826@gmail.com</a>
-            <p>
-              <a href="profile/">Professional profile</a> &nbsp;
-              <a href="https://github.com/Vivekp088">GitHub →</a>
-            </p>
+          <div class="calling">
+            <div class="pass">
+              <div class="identity">
+                <svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M205 14H138L97 55H73L35 93H0M211 25H142L101 66H79L52 93M198 36H148L108 76H96M204 129H157L135 107H102L76 133H34M200 140H153L132 119H108L84 144H16M206 151H148L128 131H114L89 156H0"/>
+                  <g fill="currentColor"><circle cx="52" cy="93" r="3"/><circle cx="96" cy="76" r="3"/><circle cx="34" cy="133" r="3"/><circle cx="16" cy="144" r="3"/></g>
+                  <path stroke-width="6" d="M127 61L142 92L157 61M161 94V63H174A9 9 0 0 1 174 81H161"/>
+                </svg>
+                <small>&gt;_ vivek@patel</small>
+                <h3>Vivek Patel</h3>
+                <p>IT operations · Security · Networking</p>
+                <a id="mailAddress" href="mailto:vp376826@gmail.com">vp376826@gmail.com</a>
+                <div class="social"><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a><a href="https://github.com/Vivekp088">GitHub ↗</a></div>
+              </div>
+              <div class="scan" hidden>
+                <img alt="QR code for Vivek Patel’s contact details" width="216" height="216"/>
+                <p>Scan to save my email and portfolio.</p>
+              </div>
+              <div class="pass-actions">
+                <a id="saveContact" download="Vivek-Patel.vcf" href="/v3/Vivek-Patel.vcf">Save contact ↓</a>
+                <button hidden id="flipCard" aria-pressed="false">Show QR</button>
+                <button hidden id="copyEmail">Copy email</button>
+              </div>
+            </div>
+            <p role="status" id="cardStatus"></p>
           </div>
           <form id="messageForm" hidden>
             <label
@@ -1421,25 +1564,6 @@ added = after.keys() - before.keys()</code></pre>
           </form>
         </div>
       </section>
-      <details class="block" id="after-hours">
-        <summary>~/after-hours <small>Off the clock +</small></summary>
-        <div class="dispatch">
-          <div>
-            <small>In the field</small>
-            <h3>Wildlife photography</h3><div id="photoStrip"></div>
-            <p>
-              I like the wait before a photograph. A change in light or the turn of an animal’s head
-              can make a different picture. One place I’ve taken my camera is the Maasai Mara.
-            </p>
-          </div>
-          <div>
-            <small>Community</small>
-            <h3>Serving at Akshardham</h3><p>I’m grateful for the opportunity of a lifetime to serve alongside thousands of volunteers and help build BAPS Swaminarayan Akshardham in Robbinsville. When I look at this monumental temple, I think of the people I worked beside and the friendships we built along the way.</p></div>
-          <div>
-            <small>Track time</small>
-            <h3>One more round</h3><p>When I’m away from the keyboard, I’m usually following F1, playing tennis or working on my golf swing.</p><button id="racer">Open arcade →</button></div>
-        </div>
-      </details>
     </main>
     <dialog id="panel" aria-labelledby="panelTitle">
       <div class="bar">
@@ -1453,5 +1577,7 @@ added = after.keys() - before.keys()</code></pre>
       <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn</a
       ><a href="https://github.com/Vivekp088">GitHub →</a><a href="#top">Back to top ↑</a>
     </footer>
+    <script defer src="/v3/contact.js"></script>
+    <script src="/v3/desk.js"></script>
   </body>
 </html>

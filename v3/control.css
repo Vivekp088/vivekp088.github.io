@@ -1,0 +1,37 @@
+#desktop .osBar #switchApps{min-height:44px;min-width:42px;color:#c9f4ec}
+@media(max-width:900px){
+ #desktop .osBar #switchApps{display:flex;align-items:center;font-size:0;padding:4px}
+ #desktop .osBar #switchApps svg{display:block;width:18px}
+ #desktop .osBar #switchApps span{font:600 11px system-ui;margin-left:3px}
+ #desktop .osBar #clock{display:none}
+}
+@media(max-width:385px){
+ #desktop .osBar #switchApps span{display:none}
+ #desktop .osBar #switchApps{justify-content:center;min-width:36px}
+ #desktop .osBar #osHome{min-width:36px}
+}
+#panel:has(.controlRoom){width:min(94vw,720px);color:#f3f7ff;background:#0c1627;border:1px solid #3c536c;border-radius:22px}
+#panel:has(.controlRoom) #inside{padding:clamp(12px,3vw,25px)}
+#inside .controlRoom{font:15px/1.5 system-ui;text-align:left}
+#inside .controlRoom h4{font:600 17px system-ui;color:white;margin:18px 0 10px}
+#inside .controlRoom p{color:#b8c9df;font:14px/1.5 system-ui;margin:10px 0}
+#inside .controlRoom :is(button,select){font:550 14px/1.4 system-ui;border-radius:12px;min-height:44px;padding:10px 12px;color:#e3f2ff;border:1px solid #394d65;background:#17273c;white-space:normal;max-width:100%}
+#inside .controlRoom select{width:100%}
+#inside .controlRoom button:is(:hover,:focus-visible,.target){background:#224356;border-color:#75ead5}
+.controlRoom .launchRow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.controlRoom .launchRow button{flex:1 1 120px}
+#inside .controlRoom .launchRow button:first-child{color:#91f1dc;background:#123336}
+.controlRoom .taskOverview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:10px}
+#inside .controlRoom .taskOverview button{display:grid;grid-template-columns:1fr;text-align:left;margin:0;height:100%;align-content:start}
+.controlRoom .taskOverview small{color:#b5c7db}
+#panel #inside .controlRoom canvas{position:static;z-index:auto;mask:none;touch-action:auto;image-rendering:auto;display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;margin:0;background:#0a1423;border-radius:8px;pointer-events:none}
+#panel #inside .controlRoom canvas[hidden]{display:none}
+.controlRoom .scopeLine{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px;margin-bottom:14px}
+.scopeLine strong{font:600 16px/1.4 monospace;color:#aff3e2;text-align:right}
+.scopeLine canvas{grid-column:1/-1;background:repeating-linear-gradient(#101f32 0 18px,#2c4057 19px)!important}
+@media(max-width:440px){
+ .controlRoom .scopeLine{grid-template-columns:1fr}
+ .scopeLine strong{text-align:left}
+ .controlRoom .taskOverview{grid-template-columns:1fr 1fr}
+ #inside .controlRoom .taskOverview button{padding:7px;overflow-wrap:anywhere}
+}

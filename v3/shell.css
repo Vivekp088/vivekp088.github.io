@@ -1,0 +1,249 @@
+/* Shared surfaces and motion for the desktop. */
+#desktop{
+ --glass:rgba(14,21,37,.82);--rim:1px solid #ffffff26;
+ --lift:0 12px 36px #05081f35,inset 0 1px #ffffff0e;
+ --dock:84px;--bar:55px;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif
+}
+#desktop [hidden]{display:none!important}
+#bootScreen{
+ background:radial-gradient(ellipse at 50% 54%,#18293b 0%,#0d1527 38%,#080c16 80%);
+ isolation:isolate
+}
+#bootScreen:before{
+ content:"";position:absolute;width:min(78vw,740px);aspect-ratio:1;
+ background:radial-gradient(closest-side,#55dbdb29,transparent);
+ pointer-events:none
+}
+#bootScreen .bootStage{position:static;display:grid;justify-items:center;gap:0;padding:0}
+.bootMark{width:clamp(105px,15vw,156px);filter:drop-shadow(0 0 22px #86eaff30)}
+#bootScreen h2{font:620 clamp(25px,4vw,34px)/1.25 system-ui;letter-spacing:-.055em;margin:-5px 0 0;color:white}
+#bootScreen h2 span{color:#92e6df;font-weight:450}
+.bootActions{position:absolute;inset:auto 0 max(6vh,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+#bootScreen button{font-size:14px;min-height:44px;background:#ffffff08;border:1px solid #ffffff21;border-radius:30px;margin:0;padding:10px 16px}
+#bootScreen button:hover{background:#ffffff18}
+#bootScreen #skipBoot{background:transparent;border-color:transparent;color:#c7d5e5}
+#desktop .osBar,#desktop #dock,#desktop #osDisplay{
+ background:var(--glass);backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%)
+}
+#desktop .osBar{height:var(--bar);padding:4px clamp(8px,1.8vw,28px);gap:4px;border-bottom:var(--rim)}
+#desktop .osBar button{font:550 14px/1.3 system-ui;border-radius:12px;color:#edf3fc}
+#desktop #osHome{display:flex;align-items:center;gap:8px;letter-spacing:-.04em;padding-inline:6px 12px}
+#desktop #osHome span{color:#fff;font:650 16px system-ui}
+#desktop #osHome img{border-radius:9px}
+#desktop #osExit{background:#ffffff12;border:var(--rim);border-radius:30px;min-height:36px}
+#desktop #powerMenu{font:19px system-ui;color:#ffc1a5}
+#desktop #osShell,#desktop #switchApps{border:0;background:transparent}
+#desktop .osBar button:hover{background:#ffffff14}
+#desktop #clock{font-variant-numeric:tabular-nums}
+#desktop #wallpaper:after{background:linear-gradient(180deg,#060f274d,#04091c4d 30%,#070c23a6 67%,#06091622)}
+#desktop #osBrowser.desktopHome .osWork{max-width:936px;padding:clamp(18px,3vw,38px);align-self:center}
+#desktop .desktopHome .osHead,#desktop .desktopHome .osDesk{display:block}
+#desktop .desktopHome #osSearch,#deskDate{display:none}
+#desktop .desktopHome #deskDate{display:block;margin-top:5px;color:#dfe9f6;font:500 14px/1.5 system-ui;text-shadow:0 1px 4px #0009}
+#desktop .desktopHome h2{font-size:clamp(30px,3.3vw,46px);font-weight:600;letter-spacing:-.048em}
+#desktop .desktopHome .deskTitle{padding:0 2%}
+#desktop #arrangeApps{font-size:13px;background:#0a13275c;border-color:#ffffff40;border-radius:24px;padding-inline:18px;color:white}
+#desktop #arrangeApps:hover{background:#273649}
+#desktop .desktopHome .osDesk{margin-top:clamp(15px,4vh,42px)}
+#desktop .desktopHome #osList{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,3vh,32px) 2px}
+#desktop .desktopHome #osList>*{gap:9px;border-radius:22px}
+#desktop .desktopHome #osList i{
+ width:clamp(60px,5.4vw,78px);border-radius:27%;border:1px solid #ffffff52;
+ background:linear-gradient(145deg,#ffffff42,transparent 52%),linear-gradient(175deg,var(--tile),color-mix(in srgb,var(--tile),#080e28 37%));
+ box-shadow:0 7px 14px #04081945,inset 0 1px 2px #ffffff63,inset 0 -3px 6px #0002
+}
+[data-pin] svg{width:55%;stroke-width:1.7;filter:drop-shadow(0 1px 1px #00112e33)}
+#desktop .desktopHome #osList strong{background:none;padding:0;font:550 14px/1.45 system-ui;text-shadow:0 1px 3px #02091b,0 0 7px #040913}
+#desktop #osDisplay:not(.hideCompact){
+ display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:clamp(22px,5vh,52px);padding:8px 14px;
+ border:var(--rim);border-radius:22px;box-shadow:var(--lift)
+}
+#desktop #osDisplay.hideCompact{display:none}
+#desktop #osBrowser:not(.desktopHome) .osDesk{display:block}
+#desktop #osBrowser:not(.desktopHome) .osWork{align-self:start}
+#desktop #osBrowser:not(.desktopHome) #osList{max-height:none}
+#desktop #osArt{display:flex;width:auto;align-items:center;gap:8px;padding:3px 6px;background:none;border:none}
+#desktop #osArt svg{width:78px;height:42px}
+#desktop #osArt svg rect,#desktop #osArt svg text,#desktop #lapFlag{display:none}
+#desktop .trackLine{font:550 14px system-ui;white-space:nowrap}
+#desktop #osSceneBar{order:3;margin:0;gap:2px}
+#desktop #osDisplay #pairActions{align-items:center;gap:4px}
+#desktop #pairActions small{width:auto;font:500 12px system-ui;letter-spacing:0;text-transform:none;margin-right:5px}
+#desktop #osDisplay button{font-size:13px;padding-inline:10px;border-radius:12px;min-height:42px}
+#desktop #pairActions button{background:#ffffff0d}
+#desktop #osDisplay button:hover{background:#ffffff1f}
+#desktop #dock{border:var(--rim);box-shadow:var(--lift);bottom:max(9px,env(safe-area-inset-bottom));padding:6px;gap:4px;border-radius:23px}
+#desktop #dock>button{display:grid;place-items:center;gap:3px;background:transparent;border-radius:16px;min-width:68px;padding:6px 9px;color:#ebf4ff}
+#desktop #dock>button svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;width:22px}
+#desktop #dock>button span{display:block;font:500 11px/1.3 system-ui;color:inherit}
+#desktop #dock #phoneConsole{display:none}
+#desktop #dock #osBack{color:#96ede5;background:#a1fff012}
+#desktop #dock button:hover{background:#ffffff16}
+#desktop #tasks:empty{display:none}
+#desktop #tasks:not(:empty){border-left:var(--rim);padding-left:8px}
+#desktop #tasks button{min-height:42px;border:0;border-radius:12px;font-size:13px}
+#desktop #tasks button[aria-pressed=true]{box-shadow:inset 0 -2px #7fe4d5}
+#desktop .window[data-mode=free]{border-radius:18px;box-shadow:0 22px 70px #03061580,0 0 0 1px #ffffff0c}
+#desktop .window{border-color:#ffffff33}
+#desktop .window.front{border-color:#a9dfec8c}
+#desktop .windowBar{height:46px;flex:none;background:linear-gradient(#1d2839,#141e2e);border-bottom:var(--rim)}
+#desktop .front .windowBar{background:linear-gradient(#263649,#1c2a3b)}
+#desktop .windowBar strong{font-weight:550;letter-spacing:-.01em}
+#desktop .windowBar button:last-child{color:#ffc4b7}
+@media(max-width:960px){
+ #desktop #pairActions small{display:none}
+ #desktop #osDisplay:not(.hideCompact){padding:6px;gap:2px}
+ #desktop #osArt svg{width:56px}
+}
+@media(max-width:760px),(max-height:480px){
+ #desktop{--bar:54px;--dock:calc(76px + env(safe-area-inset-bottom))}
+ #desktop .osBar{gap:1px;padding-inline:4px}
+ #desktop .osBar #osHome{padding:5px;gap:4px}
+ #desktop #osHome span{font-size:13px}
+ #desktop .osBar #osExit{padding:6px 8px;font-size:13px}
+ #desktop .osBar #powerMenu{padding:5px;min-width:36px}
+ #desktop #osShell,#desktop #osResume,#desktop #clock{display:none}
+ #desktop .osBar #switchApps{font-size:0;padding:4px}
+ #desktop .osBar #switchApps span{font-size:12px}
+ #desktop #osBrowser.desktopHome .osWork{padding:clamp(13px,3vh,26px) 10px;margin:auto}
+ #desktop .desktopHome #osList{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.8vh,18px) 0}
+ #desktop .desktopHome #osList>*{gap:7px;padding-block:6px}
+ #desktop .desktopHome #osList strong{font-size:12px}
+ #desktop .desktopHome #osList i{width:clamp(46px,14vw,65px)}
+ #desktop .desktopHome .osDesk{margin-top:14px}
+ #desktop .desktopHome #deskDate{font-size:13px}
+ #desktop .desktopHome #osDisplay:not(.hideCompact){flex-wrap:wrap;justify-content:center;margin-top:15px;padding:6px}
+ #desktop .desktopHome #osDisplay #osArt{display:none}
+ #desktop .desktopHome #osDisplay #osSceneBar{margin:0;justify-content:center}
+ #desktop .desktopHome #osDisplay #pairActions{justify-content:center;gap:4px}
+ #desktop .desktopHome #osDisplay #pairActions small{display:block;width:100%;text-align:center;color:#ccd8e6;margin:2px}
+ #desktop .desktopHome #osDisplay #pairActions button{padding:6px 9px;min-height:44px}
+ #desktop #dock{width:min(96%,390px);grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:4px;bottom:max(5px,env(safe-area-inset-bottom));border-radius:19px}
+ #desktop #dock>button,#desktop #dock #phoneConsole{display:grid;padding:5px 0;min-width:0;min-height:49px;border-radius:14px}
+ #desktop #dock #tasks,#desktop #dock #exploreFiles,#desktop #dock #netApp{display:none}
+ #desktop #dock>button span{font-size:10px;display:block}
+ #desktop #dock>button svg{width:20px}
+ #desktop #dock #phoneConsole{font:inherit}
+}
+@media(max-width:368px){
+ #desktop .osBar:has(#switchApps:not([hidden])) #osHome span{display:none}
+ #desktop .osBar #osHome{min-width:40px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #bootScreen[open] .bootMark path{stroke-dasharray:1;animation:traceVP .89s cubic-bezier(.54,.09,.25,1) both}
+ #bootScreen[open] .bootMark circle{transform-origin:70px 71px;animation:pointVP .38s .76s both}
+ #bootScreen[open] h2{animation:revealVP .46s .63s both}
+ #bootScreen[open]:before{animation:haloVP 1.6s ease-out both}
+ #desktop .desktopHome #osList i,#desktop #dock>button{transition:transform .18s ease-out,background-color .18s}
+ #desktop .window[data-mode=free]{animation:revealVP .18s ease-out}
+ @keyframes traceVP{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes pointVP{0%{opacity:0;transform:scale(.2)}65%{transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+ @keyframes revealVP{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes haloVP{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1.12)}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #desktop .desktopHome #osList>*:hover i{transform:translateY(-4px)}
+ #desktop #dock>button:hover{transform:translateY(-3px)}
+ #desktop #dock>button:active{transform:scale(.96)}
+}
+@media(prefers-reduced-transparency:reduce){
+ #desktop .osBar,#desktop #dock,#desktop #osDisplay{background:#111a29;backdrop-filter:none}
+}
+#desktop:focus{outline:0}
+#desktop #dock>button svg{grid-row:1}
+#desktop #dock>button span{grid-row:2}
+#desktop .osBar #powerMenu{display:grid;place-items:center}
+#desktop #switchApps svg{display:none}
+@media(max-width:760px),(max-height:480px){
+ #desktop .osBar #switchApps:not([hidden]){display:flex;align-items:center}
+ #desktop #switchApps svg{display:block;width:18px}
+ #desktop #dock>button span{font:500 10px/1.25 system-ui}
+}
+@media(min-width:761px) and (max-width:1060px){
+ #desktop #pairActions small{display:none}
+}
+
+/* Quiet desktop with layered light along the edges. */
+#desktop #wallpaper{
+ background:radial-gradient(ellipse 85% 105% at 98% -26%,#558aa9 0%,#295374 34%,transparent 70%),
+ radial-gradient(ellipse 75% 80% at 0% 115%,#397f8b,#164661 45%,transparent 78%),linear-gradient(132deg,#111831,#1e2850 55%,#302853)
+}
+#desktop #wallpaper:before,#desktop #wallpaper:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 96% 116% at -18% -26%,transparent 75%,#86e4ff24 84%,#a4f9ff75 84.2%,#639ed732 84.6%,transparent 91%),
+ radial-gradient(ellipse 95% 107% at 118% 130%,transparent 76%,#af93ff48 84%,#c4a7ff96 84.2%,#715dd628 84.8%,transparent 95%)
+}
+#desktop #wallpaper:after{background:linear-gradient(#07132722,#080f2961 47%,#06112d24)}
+#desktop .desktopHome .deskTitle h2{display:none}
+#desktop .desktopHome #deskDate{font:500 14px/1.4 system-ui;margin:0;color:#e6edf9}
+#desktop .desktopHome .osDesk{margin-top:clamp(10px,2vh,24px)}
+#desktop .deskControls,#desktop .deskControls #osSceneBar{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+#desktop #osBrowser:not(.desktopHome) .deskControls{display:none}
+#desktop .deskControls :is(#arrangeApps,#wallMenu,#osPause,#osView){
+ display:grid;place-items:center;min-width:44px;min-height:44px;border:0;background:transparent;
+ color:#dfebff;padding:5px;border-radius:12px;font:500 13px system-ui
+}
+#desktop .deskControls button:is(:hover,:focus-visible){background:#ffffff21}
+.deskControls #wallMenu span{display:none}
+.deskControls svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#desktop #dock #exploreFiles,#desktop #dock #phoneConsole{display:grid}
+#desktop #dock #exploreFiles{color:#a7caff}
+#desktop #dock #notesApp{color:#ffcd91}
+#desktop #dock #phoneConsole{color:#adf2cf}
+.shell.osConsole #desktop #dock #consoleHome,
+.shell.osConsole #desktop #osHome{background:#a1f4dc;color:#102736}
+.shell.osConsole #desktop #osHome span{display:inline;color:inherit}
+.shell.osConsole #desktop #osHome img,.shell.osConsole #desktop #osShell{display:none}
+.shell.osConsole #desktop #osHome:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:6px}
+.shell.osConsole #desktop #osHome{padding-inline:8px 12px;min-height:44px}
+.shell.osConsole #desktop :is(#osHome,#consoleHome):focus-visible{outline:2px solid #143850;outline-offset:-4px}
+#desktop #dock{background:#0a1328b8;border-radius:25px;box-shadow:0 10px 32px #01092155,inset 0 1px #fff1}
+#desktop #dock #tasks:empty{display:none}
+#desktop #osDisplay:not(.hideCompact){flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+#desktop #osDisplay #pairActions{display:flex;flex-wrap:wrap;justify-content:center}
+#desktop #osDisplay #osArt{display:flex}
+#desktop #osDisplay #osArt svg{width:52px}
+#desktop .desktopHome #osList strong{letter-spacing:-.015em}
+@media(max-width:760px),(max-height:480px){
+ #desktop .desktopHome .deskTitle{flex-wrap:wrap;gap:0}
+ #desktop .desktopHome #deskDate{font-size:12px}
+ #desktop .desktopHome .deskControls{margin-left:auto}
+ #desktop .desktopHome #osList strong{font-size:clamp(11px,3.15vw,13px)}
+ #desktop #dock>button,#desktop #dock #exploreFiles{min-width:0;padding-inline:0}
+ #desktop #dock #exploreFiles span{font-size:10px}
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])) #deskDate{display:none}
+}
+#panel:has(.telemetryGame,.offDuty){width:min(94vw,620px);background:#101a2c;color:#eef5ff;border:1px solid #40516b;border-radius:22px}
+#panel:has(.telemetryGame,.offDuty) #inside{padding:clamp(12px,3vw,22px)}
+#inside :is(.offDuty,.telemetryGame){font:15px/1.45 system-ui;color:#e6eef9;text-align:left}
+#inside :is(.offDuty,.telemetryGame) button{
+ background:#21314a;color:#edf6ff;border:1px solid #40516b;border-radius:14px;min-height:44px;padding:10px;font:550 14px/1.4 system-ui
+}
+#inside :is(.offDuty,.telemetryGame) button:enabled:hover{background:#304867}
+#inside :is(.offDuty,.telemetryGame) summary{font:550 15px system-ui;cursor:pointer;padding:13px 0;color:#a7ede1;border-top:1px solid #ffffff20}
+#inside :is(.offDuty,.telemetryGame) p{font:15px/1.5 system-ui;color:#ccdcf0;margin:8px 0}
+#inside .offDuty>button:first-child{width:100%;background:linear-gradient(115deg,#123e4b,#27365b);padding:18px;border-color:#65ddcd66}
+.offDuty>button small{color:#93f3db;font:600 11px monospace;letter-spacing:.1em}
+.offDuty>button strong{font-size:24px}
+#inside .offDuty button{display:grid;gap:5px;text-align:left;align-content:start}
+.offDuty button span{font-weight:400;color:#cddcef}
+.offDuty>div:first-of-type{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.telemetryGame>div:first-of-type{position:relative;aspect-ratio:320/208;max-width:454px;margin:12px auto;background:#091529;border-radius:18px}
+.telemetryGame svg{display:block;width:100%}
+.telemetryGame text{paint-order:stroke;stroke:#091529;stroke-width:6px;font:600 15px monospace;text-anchor:middle}
+#inside .telemetryGame>div:first-of-type button{
+ position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border-radius:50%;
+ background:#99f4df;color:#0c2534;border:2px solid #bafbec;box-shadow:0 0 14px #66ffe733
+}
+#inside .telemetryGame>div:first-of-type button:disabled{opacity:1;background:#1b2d45;color:#bbcade;border-color:#485973;box-shadow:none}
+#inside .telemetryGame>div:first-of-type button.visited{color:#8affdc;border-color:#72f2d6}
+#inside .telemetryGame>div:first-of-type button:enabled:hover{background:white}
+#inside .telemetryGame p[role]{font:600 16px/1.5 monospace;color:#9cf1dd}
+.telemetryGame>div:last-of-type{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+@media(max-width:390px){
+ #inside .telemetryGame>div:last-of-type button{padding-inline:7px;font-size:13px}
+ #inside .offDuty button{font-size:13px}
+}
+#desktop .deskControls #wallMenu svg{display:block}
+#desktop .deskControls #wallMenu span{display:none}
