@@ -237,6 +237,6 @@
 @media(max-width:390px){
  #inside .telemetryGame>div:last-of-type button{padding-inline:7px;font-size:13px}
  #inside .offDuty button{font-size:13px}
+}
 #desktop .deskControls #wallMenu svg{display:block}
-#desktop #dock #phoneConsole{display:grid}
 #desktop .deskControls #wallMenu span{display:none}

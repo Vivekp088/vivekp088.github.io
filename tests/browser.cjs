@@ -63,6 +63,8 @@ const { chromium } = require("playwright"),
     await phone.tap(".offDuty > button");
     await phone.waitForSelector(".telemetryGame");
     assert(await phone.evaluate(()=>document.querySelector("#panel").scrollWidth<=document.querySelector("#panel").clientWidth));
+    const route=await phone.evaluate(()=>quickestPath([["Car","A",1],["A","Pit",9],["Car","B",3],["B","Pit",2]]));
+    assert.deepEqual(route,{time:5,path:["Car","B","Pit"]});
     await phone.tap(".telemetryGame button:enabled");
     await phone.getByRole("button",{name:"Retry",exact:true}).tap();
     await phone.tap("#closePanel");
