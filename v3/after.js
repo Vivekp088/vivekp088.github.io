@@ -2,7 +2,7 @@
 function afterHours(timer,night){
   const wrap=el("div"), games=el("div"), stories=el("div");
   wrap.className="offDuty";
-  const feature=btn("",pitLink);
+  const feature=btn("",()=>pitLink(()=>afterHours(timer,night)));
   feature.append(el("small","NETWORK CHALLENGE"),el("strong","Pit Link"),el("span","A relay is down. Get the car’s data to the pit wall in the fewest milliseconds."));
   wrap.append(feature,games,stories);
   const choices=[
@@ -48,7 +48,7 @@ function quickestPath(edges){
   return {time:dist.Pit,path};
 }
 
-function pitLink(){
+function pitLink(back){
   const box=el("div"), board=el("div"), readout=el("p"), hint=el("p"), actions=el("div");
   box.className="telemetryGame";
   readout.setAttribute("role","status");
@@ -104,7 +104,7 @@ function pitLink(){
     retry.disabled=path.length===1;
   }
   const retry=btn("Retry",reset);
-  actions.append(retry,btn("New circuit",next),btn("After Hours",()=>afterHours(()=>one("#clock").click())));
+  actions.append(retry,btn("New circuit",next),btn("After Hours",back));
 
   const help=el("details");
   help.append(el("summary","How is the fastest route calculated?"),el("p","I model the network as a graph. I remove the failed link and use Dijkstra’s algorithm to find the lowest total delay from Car to Pit. A short first hop can lead to a slow finish. All delays are simulated."));

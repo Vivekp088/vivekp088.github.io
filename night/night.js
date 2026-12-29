@@ -40,7 +40,7 @@ function log(message){
 function check(i){
   if(closed)return;
   minutes++;seen.add(i);
-  if(i===3)return log(incident.change);
+  if(i===3)return log("Change log · "+incident.change);
   const failing=!fixed&&i===incident.fault;
   results[i]=failing?"fail":"pass";
   log(failing?bad[i]:good[i]);
@@ -66,7 +66,7 @@ function finish(){
   const report=get("report");
   get("lab").hidden=true;report.hidden=false;
   const missed=checks.filter((_,i)=>!seen.has(i));
-  const lines=["Recovered in "+minutes+" simulated minutes · "+attempts+" change attempts",incident.cause,
+  const lines=["Recovered in "+minutes+" simulated minutes · "+attempts+" change attempt"+(attempts===1?"":"s"),incident.cause,
     "Evidence reviewed · "+[...seen].map(i=>checks[i]).join(", "),
     missed.length?"Checks skipped · "+missed.join(", "):"All four checks completed.",
     attempts>1?"Unnecessary changes added "+(attempts-1)*5+" minutes. Compare the failing probe with the change log before acting.":"The first change restored service.",

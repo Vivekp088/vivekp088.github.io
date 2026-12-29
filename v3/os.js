@@ -58,8 +58,9 @@
     pairActions.append(btn(label,launchPair));
     add("Tools",label+" + Notebook","Paired workspace",launchPair,"pair-"+key);
   }
-  add("Arcade","Pit Link","Route telemetry around a network outage",pitLink,"pitlink");
-  add("Arcade","After Hours","Games, photography and community",()=>afterHours(timing.show,()=>{panel.close();open(findApp("night"));}),"after");
+  const lounge=()=>afterHours(timing.show,()=>{panel.close();open(findApp("night"));});
+  add("Arcade","Pit Link","Route telemetry around a network outage",()=>pitLink(lounge),"pitlink");
+  add("Arcade","After Hours","Games, photography and community",lounge,"after");
   const pins = [
     ["profile","Profile","#4487e0","M4 21v-1a8 6 0 0 1 16 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"],
     ["apps","Projects","#e28145","M3 6h7l2 3h9v11H3ZM3 11h18"],

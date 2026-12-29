@@ -114,8 +114,9 @@ function systemMonitor(manager){
     finally{clearTimeout(timeout);ctrl.abort();probe.disabled=false;}
   });
   actions.append(pause,probe,btn("Mission Control",()=>one("#switchApps").click()));
-  box.append(el("p","VivekOS · "+manager.windows.size+" open windows"),rows,actions,
-    el("p","Each graph scales to its last 45 readings. Frame rate follows this tab. Heap is a browser estimate. Test response times one request to this site, including server processing."));
+  const count=manager.windows.size;
+  box.append(el("p","VivekOS · "+count+" open window"+(count===1?"":"s")),rows,actions,
+    el("p","Graphs show up to 45 readings each. Frame rate follows this tab. Heap is a browser estimate. Test response measures one request to this site, including server processing."));
   show("System Monitor",box);
   document.addEventListener("visibilitychange",update,{signal:abort.signal});update();
   release=()=>{abort.abort();cancelAnimationFrame(frame);};
