@@ -47,7 +47,7 @@ function desktopPower({website,shutdown,isOS,reboot}) {
       if(isOS() && animate && !reduced.matches)
         one("#desktop").animate([{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:290,easing:"cubic-bezier(.2,.8,.2,1)"});
     }
-    if(isOS())one("#osHome").focus({preventScroll:true});
+    if(isOS())one("#desktop").focus({preventScroll:true});
     activity();
   }
   function start(force=false){

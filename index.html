@@ -64,9 +64,9 @@
     <script defer src="/v3/windows.js?v=7"></script>
     <script defer src="/v3/pitboard.js"></script>
     <link rel="stylesheet" href="/v3/desktop.css?v=7">
-    <script defer src="/v3/horizons.js"></script>
+    <script defer src="/v3/horizons.js?v=7"></script>
     <script defer src="/v3/power.js?v=7"></script>
-    <link rel="stylesheet" href="/v3/desk-tools.css">
+    <link rel="stylesheet" href="/v3/desk-tools.css?v=7">
     <link rel="stylesheet" href="/v3/shell.css">
     <script defer src="/v3/desk-tools.js"></script>
     <script defer src="/v3/os.js?v=7"></script>
@@ -138,11 +138,11 @@
           <div><img width="82" height="82" src="/mark.svg?v=7" alt=""><h2>VivekOS is off</h2>
           <button id="wakeOS">Power on</button><button id="offSite">Standard website</button></div>
         </dialog>
-        <div id="desktop" hidden>
+        <div id="desktop" role="region" aria-label="VivekOS desktop" tabindex="-1" hidden>
           <div id="wallpaper" aria-hidden="true"></div>
           <div class="osBar">
             <button id="osHome" title="Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
-            <button id="switchApps" hidden>Switch<span></span></button>
+            <button id="switchApps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Switch<span></span></button>
             <button id="commandsButton" aria-label="Commands" title="Commands (Ctrl or Cmd + K)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             </button>
@@ -152,7 +152,7 @@
             <button id="clock" title="Open lap timer" aria-label="Open lap timer"></button>
             <button id="osResume" hidden>Resume app</button>
             <button id="osShell">&gt;_ Console</button>
-            <button id="osExit">Website</button><button id="powerMenu" aria-label="Power" title="Power">⏻</button>
+            <button id="osExit">Website</button><button id="powerMenu" aria-label="Power" title="Power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.5 5.5a9 9 0 1 0 11 0"/></svg></button>
           </div>
           <div id="osBrowser">
             <div class="osSidebar" role="group" aria-label="Browse applications"></div>

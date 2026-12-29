@@ -129,7 +129,6 @@
 @media(max-width:368px){
  #desktop .osBar:has(#switchApps:not([hidden])) #osHome span{display:none}
  #desktop .osBar #osHome{min-width:40px}
- #desktop #dock>button span{font-size:9px}
 }
 @media(prefers-reduced-motion:no-preference){
  #bootScreen[open] .bootMark path{stroke-dasharray:1;animation:traceVP .89s cubic-bezier(.54,.09,.25,1) both}
@@ -150,4 +149,17 @@
 }
 @media(prefers-reduced-transparency:reduce){
  #desktop .osBar,#desktop #dock,#desktop #osDisplay{background:#111a29;backdrop-filter:none}
+}
+#desktop:focus{outline:0}
+#desktop #dock>button svg{grid-row:1}
+#desktop #dock>button span{grid-row:2}
+#desktop .osBar #powerMenu{display:grid;place-items:center}
+#desktop #switchApps svg{display:none}
+@media(max-width:760px),(max-height:480px){
+ #desktop .osBar #switchApps:not([hidden]){display:flex;align-items:center}
+ #desktop #switchApps svg{display:block;width:18px}
+ #desktop #dock>button span{font:500 10px/1.25 system-ui}
+}
+@media(min-width:761px) and (max-width:1060px){
+ #desktop #pairActions small{display:none}
 }

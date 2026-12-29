@@ -42,7 +42,7 @@ function horizon(g,kind,w,h,t,seed) {
     box(-10,-13,20,26,"#dbc5aa");box(-10,-13,20,7,"#fff4dc");box(-6,13,12,5,"#8c87a2");
     disc(0,1,5,"#232c50");g.restore();return;
   }
-  const rail=h*.76;
+  const rail=h*.825;
   disc(w*.72,h*.49,unit*.082,"#ffdcab");
   for(let layer=0;layer<3;layer++){
     g.beginPath();g.moveTo(0,h);

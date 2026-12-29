@@ -49,7 +49,7 @@
   add("Tools","Lap timer","Stopwatch, splits and personal best",timing.show,"timer");
   const pairs=[["Network","speed"],["SOC","soc"],["Service desk","tools"]];
   const pairActions=one("#pairActions");
-  pairActions.append(el("small","With Notebook"));
+  pairActions.append(el("small","Open with Notebook"));
   for(const [label,key] of pairs){
     const launchPair=()=>manager.pair(findApp(key),findApp("notebook"));
     pairActions.append(btn(label,launchPair));
@@ -292,7 +292,7 @@
     }
     browse(name);
     if(fresh)startDesktop();
-    if(!one("#bootScreen").open)one("#osHome").focus({preventScroll:true});
+    if(!one("#bootScreen").open)desktop.focus({preventScroll:true});
   }
   function exit(){expand(false);}
   window.leaveDesktop=()=>{

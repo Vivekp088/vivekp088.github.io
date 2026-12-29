@@ -29,7 +29,6 @@
 @media(max-width:760px),(max-height:480px){
  #desktop .osBar #osShell{display:none}
  #desktop .osBar #switchApps{font-size:0}
- #desktop .osBar #switchApps:before{content:"❐";font:18px system-ui}
  #desktop .osBar #switchApps span{font:600 12px system-ui;margin-left:3px}
  #desktop .osBar button{min-height:44px}
  #desktop .osBar #osHome{padding:5px}

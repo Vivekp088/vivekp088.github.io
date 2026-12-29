@@ -25,6 +25,7 @@ const { chromium } = require("playwright"),
     await idlePage.goto(base);
     await idlePage.waitForSelector("#bootScreen[open]");
     assert.equal(await idlePage.locator(".bootMark path").count(),1);
+    await idlePage.screenshot({path:"vivekos-startup.png",animations:"disabled"});
     await idlePage.click("#skipBoot");
     await idlePage.clock.fastForward(150000);
     assert.equal(await idlePage.isVisible("#sleepScreen"),false);
@@ -51,6 +52,13 @@ const { chromium } = require("playwright"),
     };
     await fitsPhone();
     await phone.screenshot({path:"vivekos-phone.png"});
+    for(const sel of ["#wallMenu","#osOptions","#osBack","#notesApp","#phoneConsole"]){
+      const control=phone.locator(sel);
+      const icon=await control.locator("svg").boundingBox();
+      const label=await control.locator("span").boundingBox();
+      assert(icon && label && icon.y+icon.height<=label.y+1,sel+" icon above label");
+    }
+    assert(await phone.isVisible("#powerMenu svg"));
     await phone.tap("#arrangeApps");
     const tiles=phone.locator(".pinGrid button");
     await tiles.nth(3).tap();
