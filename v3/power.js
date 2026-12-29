@@ -42,7 +42,11 @@ function desktopPower({website,shutdown,isOS,reboot}) {
   document.addEventListener("visibilitychange",activity);
   function ready(){
     clearTimeout(bootEnd);
-    if(boot.open)boot.close();
+    if(boot.open){
+      boot.close();
+      if(isOS() && animate && !reduced.matches)
+        one("#desktop").animate([{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:290,easing:"cubic-bezier(.2,.8,.2,1)"});
+    }
     if(isOS())one("#osHome").focus({preventScroll:true});
     activity();
   }
@@ -52,7 +56,7 @@ function desktopPower({website,shutdown,isOS,reboot}) {
     try{seen=sessionStorage.getItem("vivekos.booted")==="yes";sessionStorage.setItem("vivekos.booted","yes");}catch{}
     if((seen&&!force)||reduced.matches||!animate||(!force&&preference("startup")==="off"))return;
     boot.showModal();
-    bootEnd=setTimeout(ready,1400);
+    bootEnd=setTimeout(ready,1650);
   }
   boot.oncancel=e=>{e.preventDefault();ready();};
   one("#skipBoot").onclick=ready;

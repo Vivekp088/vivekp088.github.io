@@ -49,12 +49,6 @@
 .osCurtain h2{font:550 21px/1.5 system-ui;margin:14px 0}
 .osCurtain button{background:#132338;color:white;border:1px solid #526682;border-radius:10px;padding:12px;margin:5px;font:550 15px system-ui}
 .osCurtain button:focus-visible{outline:2px solid #91ebd4}
-.bootLine{margin:20px auto 28px;background:#344158;border-radius:2px;width:190px;overflow:hidden}
-.bootLine:before{display:block;content:"";height:3px;background:linear-gradient(90deg,#a3affc,#78eacb);transform-origin:left}
-@media(prefers-reduced-motion:no-preference){
- .bootLine:before{animation:vpBoot 1.3s ease-out both}
- @keyframes vpBoot{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-}
 #sleepScreen #skyline{position:absolute;inset:0;width:100%;height:100%;mask:none}
 #sleepScreen>div{background:#061124c7;border-radius:24px}
 #sleepTime{display:block;font:550 clamp(34px,8vw,94px)/1.3 system-ui;font-variant-numeric:tabular-nums}
@@ -98,6 +92,6 @@
  #desktop:has(#osWindow:not([hidden])) #wallpaper{display:none}
 }
 html[data-starting]::after{
- content:"VP_";position:fixed;inset:0;display:grid;place-items:center;z-index:10000;
- background:#09101d;color:#91ebd4;font:700 58px/1 monospace;pointer-events:none
+ content:"";position:fixed;inset:0;display:grid;place-items:center;z-index:10000;
+ background:#090e1a;pointer-events:none
 }

@@ -24,6 +24,7 @@ const { chromium } = require("playwright"),
     await idlePage.clock.install();
     await idlePage.goto(base);
     await idlePage.waitForSelector("#bootScreen[open]");
+    assert.equal(await idlePage.locator(".bootMark path").count(),1);
     await idlePage.click("#skipBoot");
     await idlePage.clock.fastForward(150000);
     assert.equal(await idlePage.isVisible("#sleepScreen"),false);
@@ -49,6 +50,7 @@ const { chromium } = require("playwright"),
         assert(scroll<=width+1,JSON.stringify({sel,width,scroll,children}));
     };
     await fitsPhone();
+    await phone.screenshot({path:"vivekos-phone.png"});
     await phone.tap("#arrangeApps");
     const tiles=phone.locator(".pinGrid button");
     await tiles.nth(3).tap();
@@ -90,6 +92,21 @@ const { chromium } = require("playwright"),
     await p.waitForSelector("#osBrowser.desktopHome");
     assert.equal(await p.locator("[data-pin]").count(),12);
     assert(!(await p.isVisible("#bootScreen")));
+    await p.screenshot({path:"vivekos-desktop.png"});
+    for(const width of [320,390,768,1024,1366]){
+      await p.setViewportSize({width,height:800});
+      const bounds=await p.evaluate(()=>{
+        const grid=document.querySelector("#osList");
+        const pins=[...grid.children].map(pin=>pin.getBoundingClientRect());
+        return {columns:pins.filter(r=>r.top===pins[0].top).length,
+          overflow:document.querySelector("#osBrowser").scrollWidth>innerWidth+1,
+          covered:pins.some(r=>r.bottom>document.querySelector("#dock").getBoundingClientRect().top)};
+      });
+      assert.deepEqual(bounds,{columns:width<=760?4:6,overflow:false,covered:false},"Desktop at "+width);
+    }
+    await p.keyboard.press("/");
+    await p.waitForSelector(".commandBox");
+    await p.click("#closePanel");
     await p.setViewportSize({width:320,height:680});
     await p.click("#wallMenu");
     await p.locator("#osList button").filter({hasText:"Low Earth orbit"}).click();

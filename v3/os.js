@@ -49,26 +49,44 @@
   add("Tools","Lap timer","Stopwatch, splits and personal best",timing.show,"timer");
   const pairs=[["Network","speed"],["SOC","soc"],["Service desk","tools"]];
   const pairActions=one("#pairActions");
-  pairActions.append(el("small","OPEN WITH NOTEBOOK"));
+  pairActions.append(el("small","With Notebook"));
   for(const [label,key] of pairs){
     const launchPair=()=>manager.pair(findApp(key),findApp("notebook"));
     pairActions.append(btn(label,launchPair));
     add("Tools",label+" + Notebook","Paired workspace",launchPair,"pair-"+key);
   }
   const pins = [
-    ["profile","Profile","#326cb2","M8 17a4 4 0 1 1 8 0m-10 4v-2a6 6 0 0 1 12 0v2M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"],
-    ["apps","Projects","#bd6834","M3 6h7l2 3h9v11H3ZM3 11h18"],
-    ["skills","Skills","#138274","M4 19V12h4v7zm6 0V8h4v11zm6 0V4h4v15z"],
-    ["resume","Resume","#536bb4","M5 3h10l4 4v14H5ZM9 12h6m-6 4h4M14 3v5h5"],
-    ["contact","Contact","#9b4e76","M3 5h18v14H3Zm0 1 9 7 9-7"],
-    ["journal","Journal","#7554af","M4 4h16v16H4ZM8 4v16m3-11h6m-6 4h4"],
-    ["notebook","Notebook","#b06330","M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"],
-    ["speed","Network","#127392","M2 12h5l3-8 4 16 3-8h5"],
-    ["shift","IT lab","#475593","M3 4h18v13H3ZM8 21h8m-4-4v4M7 8l3 3-3 3m6-1h4"],
-    ["soc","Security","#177766","M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"],
-    ["timer","Timer","#a74944","M12 21a8 8 0 1 1 0-16 8 8 0 1 1 0 16M9 2h6m-3 7v4l3 2"],
-    ["explorer","Explorer","#26638f","M10 17a7 7 0 1 1 0-14 7 7 0 1 1 0 14m5-2 6 6"]
+    ["profile","Profile","#4487e0","M4 21v-1a8 6 0 0 1 16 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"],
+    ["apps","Projects","#e28145","M3 6h7l2 3h9v11H3ZM3 11h18"],
+    ["skills","Skills","#18a891","M4 19V12h4v7zm6 0V8h4v11zm6 0V4h4v15z"],
+    ["resume","Resume","#677deb","M5 3h10l4 4v14H5ZM9 12h6m-6 4h4M14 3v5h5"],
+    ["contact","Contact","#d36083","M3 5h18v14H3Zm0 1 9 7 9-7"],
+    ["journal","Journal","#9066db","M4 4h16v16H4ZM8 4v16m3-11h6m-6 4h4"],
+    ["notebook","Notebook","#d69042","M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"],
+    ["speed","Network","#209abb","M2 12h5l3-8 4 16 3-8h5"],
+    ["shift","IT lab","#475383","M3 4h18v13H3ZM8 21h8m-4-4v4M7 8l3 3-3 3m6-1h4"],
+    ["soc","Security","#1fa98e","M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"],
+    ["timer","Timer","#e36055","M12 21a8 8 0 1 1 0-16 8 8 0 1 1 0 16M9 2h6m-3 7v4l3 2"],
+    ["explorer","Explorer","#447fd4","M10 17a7 7 0 1 1 0-14 7 7 0 1 1 0 14m5-2 6 6"]
   ];
+  const dockIcons={
+    osBack:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    exploreFiles:"M3 6h7l2 3h9v11H3ZM3 11h18",
+    netApp:"M2 12h5l3-8 4 16 3-8h5",
+    notesApp:"M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4",
+    phoneConsole:"M4 6l6 6-6 6m9-1h7"
+  };
+  for(const [id,d] of Object.entries(dockIcons)){
+    const b=one("#"+id),name=b.getAttribute("aria-label")||b.textContent;
+    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+    const path=document.createElementNS(ns,"path");
+    path.setAttribute("d",d);svg.setAttribute("viewBox","0 0 24 24");
+    svg.setAttribute("aria-hidden","true");svg.append(path);
+    b.replaceChildren(svg,el("span",name));
+  }
+  for(const button of one("#dock").querySelectorAll(":scope > button")){
+    button.title=button.textContent;button.setAttribute("aria-label",button.textContent);
+  }
   const activity=activityCenter(one("#activityButton"));
   const layout=iconLayout(pins,list,render,activity.record);
   add("Tools","Arrange apps","Customize desktop icon order",layout.edit,"arrange");
@@ -114,7 +132,7 @@
     const items = q ? entries.filter(a=>[a.name,a.group,a.detail,a.key].join(" ").toLowerCase().includes(q))
       : category === "Home" ? layout.items().map(k=>entries.find(a=>a.key===k)) : entries.filter(a=>a.group===category);
     for (const b of sidebar.children) b.setAttribute("aria-pressed",String(!q && category===b.dataset.category));
-    one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Vivek’s desk" : category;
+    one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Vivek Patel" : category;
     const home=!q && category==="Home";
     browser.classList.toggle("desktopHome",home);
     pairActions.hidden=!home;
@@ -183,8 +201,8 @@
     one("#osResume").hidden=!manager.windows.size;
     if(!preserve) search.value="";
     render();
-    shell.scrollTop=0;
-    if(preserve) search.focus({preventScroll:true});
+    shell.scrollTop=0;browser.scrollTop=0;
+    if(preserve)(browser.classList.contains("desktopHome")?one("#osHome"):search).focus({preventScroll:true});
   }
   function consoleView() {
     manager.hide();
@@ -243,11 +261,12 @@
       preference("startup",value?"on":"off");intro=value;
     });
     options.append(el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
-      el("p","Use Ctrl or Cmd + K for commands, / to search, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
+      el("p","Use Ctrl or Cmd + K or / for commands, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
       btn("Arrange apps",layout.edit),btn("Display preferences",display),btn("Change wallpaper",()=>{panel.close();browse("Scenes");}),feedback);
     show("VivekOS settings",options);
   }
   function clock(){
+    one("#deskDate").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
     one("#clock").textContent=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
   }
   window.addEventListener("pagehide",()=>{if(isOS())saveSession();});
@@ -289,7 +308,7 @@
   };
   window.syncDesktopScene=()=>{
     one("#backDesk").textContent=isOS()?"← Desktop":"← Portfolio";
-    one("#osCaption").textContent=world==="classic"?"Vivek Patel":worldNames[world];
+    one("#wallMenu").title="Wallpaper · "+worldNames[world];
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
     one("#osPause").textContent=frozen?"Play":"Pause";
   };
@@ -337,7 +356,7 @@
     manager.context(e.clientX,e.clientY,[["Applications",()=>browse("Home")],["Console",consoleView],["Arrange apps",layout.edit],
       ["Wallpapers",()=>browse("Scenes")],["Settings",settings]]);
   };
-  one("#osScenes").onclick=()=>browse("Scenes");
+
   one("#osPause").onclick=pauseSky;
   one("#osView").onclick=()=>focusSky(true);
   search.oninput=render;
@@ -381,8 +400,7 @@
       else website();
     }else if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,select,textarea,[contenteditable]")){
       e.preventDefault();e.stopImmediatePropagation();
-      if(browser.hidden)browse(category);
-      search.focus();
+      palette();
     }
   },true);
 })();
