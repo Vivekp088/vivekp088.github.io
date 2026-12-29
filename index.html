@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="/v3/folio.css?skills3">
     <script defer src="/v3/catalog.js?os4"></script>
     <link rel="stylesheet" href="/v3/os.css?v=5">
-    <script defer src="/v3/windows.js?v=7"></script>
+    <script defer src="/v3/windows.js?v=10"></script>
     <script defer src="/v3/pitboard.js"></script>
     <link rel="stylesheet" href="/v3/desktop.css?v=7">
     <script defer src="/v3/horizons.js?v=7"></script>
@@ -69,8 +69,10 @@
     <link rel="stylesheet" href="/v3/desk-tools.css?v=7">
     <link rel="stylesheet" href="/v3/shell.css?v=9">
     <script defer src="/v3/desk-tools.js?v=8"></script>
-    <script defer src="/v3/after.js"></script>
-    <script defer src="/v3/os.js?v=9"></script>
+    <link rel="stylesheet" href="/v3/control.css">
+    <script defer src="/v3/control.js"></script>
+    <script defer src="/v3/after.js?v=10"></script>
+    <script defer src="/v3/os.js?v=10"></script>
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -143,7 +145,7 @@
           <div id="wallpaper" aria-hidden="true"></div>
           <div class="osBar">
             <button id="osHome" title="Vivek Patel · Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
-            <button id="switchApps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Switch<span></span></button>
+            <button id="switchApps" title="Mission Control (Alt + Shift + W)" aria-label="Mission Control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Mission Control<span></span></button>
             <button id="commandsButton" aria-label="Commands" title="Commands (Ctrl or Cmd + K)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             </button>

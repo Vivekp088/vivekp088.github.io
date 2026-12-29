@@ -1,5 +1,5 @@
 "use strict";
-function afterHours(timer){
+function afterHours(timer,night){
   const wrap=el("div"), games=el("div"), stories=el("div");
   wrap.className="offDuty";
   const feature=btn("",pitLink);
@@ -10,6 +10,7 @@ function afterHours(timer){
     ...Object.entries(gamesList).map(([id,[name,detail]])=>[name,detail,()=>launchGame(id)]),
     ["Lap timer","Record splits and personal bests",timer]
   ];
+  if(night)choices.unshift(["The Night Shift","Investigate a 2:13 AM outage",night]);
   for(const [name,detail,play] of choices){
     const b=btn("",play);
     b.append(el("strong",name),el("span",detail));

@@ -46,6 +46,9 @@
   add("Tools","Desktop settings","Restore apps, wallpaper and keyboard shortcuts",settings,"settings");
   const timing = pitBoard(desktop);
   const switcher = one("#switchApps");
+  add("Tools","Mission Control","Switch windows and arrange workspaces",()=>switcher.click(),"mission");
+  add("Tools","System Monitor","Frame rate, heap and network timing",()=>systemMonitor(manager),"monitor-os");
+  add("Labs","The Night Shift","Investigate a simulated overnight outage","/night/","night");
   add("Tools","Lap timer","Stopwatch, splits and personal best",timing.show,"timer");
   const pairs=[["Network","speed"],["SOC","soc"],["Service desk","tools"]];
   const pairActions=one("#pairActions");
@@ -56,7 +59,7 @@
     add("Tools",label+" + Notebook","Paired workspace",launchPair,"pair-"+key);
   }
   add("Arcade","Pit Link","Route telemetry around a network outage",pitLink,"pitlink");
-  add("Arcade","After Hours","Games, photography and community",()=>afterHours(timing.show),"after");
+  add("Arcade","After Hours","Games, photography and community",()=>afterHours(timing.show,()=>{panel.close();open(findApp("night"));}),"after");
   const pins = [
     ["profile","Profile","#4487e0","M4 21v-1a8 6 0 0 1 16 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"],
     ["apps","Projects","#e28145","M3 6h7l2 3h9v11H3ZM3 11h18"],
@@ -160,20 +163,7 @@
     list.scrollTop=0;
   }
   const findApp = key => entries.find(a=>a.key===key);
-  switcher.onclick=()=>{
-    const box=el("div");
-    box.className="taskOverview";
-    for(const w of [...manager.windows.values()].sort((a,b)=>b.z-a.z)){
-      const choose=btn(w.item.name,()=>{
-        panel.close();
-        manager.open(w.item);
-        w.win.querySelector("strong").focus({preventScroll:true});
-      });
-      choose.append(el("small",w.win.hidden?"Minimized":w.win.dataset.mode));
-      box.append(choose);
-    }
-    show("Open windows",box);
-  };
+  switcher.onclick=()=>missionControl(manager,findApp);
   let resumeSky=false;
   const power=desktopPower({website,isOS,reboot(){
     timing.start();if(resumeSky&&frozen&&!reduced.matches&&animate)pauseSky();
@@ -393,6 +383,8 @@
       return true;
     }
     if(!isOS())return false;
+    if(cmd==="mission"){switcher.click();return true;}
+    if(cmd==="sysmon"){systemMonitor(manager);return true;}
     if(cmd==="home"||cmd==="desktop"){returnHome();return true;}
     if(cmd==="website"){website();return true;}
     if(cmd==="timer"){timing.show();return true;}

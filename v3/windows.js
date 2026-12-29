@@ -20,10 +20,9 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     w.zoom.title=w.zoom.ariaLabel=mode==="free"?"Maximize":"Restore size";
   }
   function refreshCount(){
-    switcher.hidden=!windows.size;
     const number=switcher.querySelector("span");
-    number.textContent=windows.size;
-    switcher.setAttribute("aria-label","Switch windows ("+windows.size+" open)");
+    number.textContent=windows.size||"";
+    switcher.setAttribute("aria-label","Mission Control ("+windows.size+" open)");
     if(windows.size && animate && !reduced.matches)
       number.animate([{transform:"translateY(4px)",opacity:.2},{transform:"none",opacity:1}],{duration:180});
   }
@@ -176,7 +175,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
       e.preventDefault();e.stopImmediatePropagation();palette();return;
     }
-    if(e.altKey && e.shiftKey && e.code==="KeyW" && windows.size){
+    if(e.altKey && e.shiftKey && e.code==="KeyW"){
       e.preventDefault();
       switcher.click();
       return;
@@ -190,9 +189,9 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     if(compact.matches && current)foreground(current);
     windows.forEach(layout);
   });
-  return {open,pair,context,shortcuts,windows,
+  return {open,pair,context,shortcuts,windows,snap,compact,
     resume(){foreground(current||top()||[...windows.values()].at(-1));},
     hide(){layer.hidden=true;},
-    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();switcher.hidden=true;current=null;layer.hidden=menu.hidden=true;}
+    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;}
   };
 }
