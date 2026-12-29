@@ -191,6 +191,13 @@
 #desktop #dock #exploreFiles{color:#a7caff}
 #desktop #dock #notesApp{color:#ffcd91}
 #desktop #dock #phoneConsole{color:#adf2cf}
+.shell.osConsole #desktop #dock #consoleHome,
+.shell.osConsole #desktop #osHome{background:#a1f4dc;color:#102736}
+.shell.osConsole #desktop #osHome span{display:inline;color:inherit}
+.shell.osConsole #desktop #osHome img,.shell.osConsole #desktop #osShell{display:none}
+.shell.osConsole #desktop #osHome:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:6px}
+.shell.osConsole #desktop #osHome{padding-inline:8px 12px;min-height:44px}
+.shell.osConsole #desktop :is(#osHome,#consoleHome):focus-visible{outline:2px solid #143850;outline-offset:-4px}
 #desktop #dock{background:#0a1328b8;border-radius:25px;box-shadow:0 10px 32px #01092155,inset 0 1px #fff1}
 #desktop #dock #tasks:empty{display:none}
 #desktop #osDisplay:not(.hideCompact){flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}

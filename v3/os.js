@@ -76,7 +76,8 @@
     exploreFiles:"M3 6h7l2 3h9v11H3ZM3 11h18",
 
     notesApp:"M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4",
-    phoneConsole:"M4 6l6 6-6 6m9-1h7"
+    phoneConsole:"M4 6l6 6-6 6m9-1h7",
+    consoleHome:"M3 10l9-7 9 7v10H15v-7H9v7H3Z"
   };
   for(const [id,d] of Object.entries(dockIcons)){
     const b=one("#"+id),name=b.getAttribute("aria-label")||b.textContent;
@@ -186,7 +187,7 @@
     switcher,
     onShow(){
       browser.hidden=true;
-      shell.classList.remove("osConsole");
+      setConsole(false);
       one("#osResume").hidden=true;
     },
     onEmpty(){browse(category,true);},
@@ -198,7 +199,7 @@
   }
   function browse(name,preserve=false) {
     manager.hide();
-    shell.classList.remove("osConsole");
+    setConsole(false);
     browser.hidden=false;
     category=name;
     one("#osResume").hidden=!manager.windows.size;
@@ -207,11 +208,23 @@
     shell.scrollTop=0;browser.scrollTop=0;
     if(preserve)(browser.classList.contains("desktopHome")?one("#osHome"):search).focus({preventScroll:true});
   }
+  function setConsole(active){
+    shell.classList.toggle("osConsole",active);
+    one("#phoneConsole").hidden=active;
+    one("#consoleHome").hidden=!active;
+    const home=one("#osHome");
+    home.querySelector("span").textContent=active?"Home":"VivekOS";
+    home.setAttribute("aria-label",active?"Back to desktop":"VivekOS");
+  }
+  function returnHome(){
+    browse("Home");
+    one("#osHome").focus({preventScroll:true});
+  }
   function consoleView() {
     manager.hide();
     one("#osResume").hidden=!manager.windows.size;
     browser.hidden=true;
-    shell.classList.add("osConsole");
+    setConsole(true);
     input.focus();
   }
   const saveKey="vivekos.layout.v1";
@@ -306,7 +319,8 @@
     if (url.searchParams.get("view") === "terminal") url.searchParams.delete("view");
     if (url.href !== location.href) history.replaceState(null, "", url);
     desktop.hidden=true;
-    shell.classList.remove("os","osConsole");
+    setConsole(false);
+    shell.classList.remove("os");
     placeScene();
     (previousFocus?.closest(".shell") ? previousFocus : launch).focus({preventScroll:true});
   };
@@ -344,7 +358,7 @@
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
   delete document.documentElement.dataset.starting;
-  one("#osHome").onclick=()=>browse("Home");
+  one("#consoleHome").onclick=one("#osHome").onclick=returnHome;
   one("#osBack").onclick=()=>browse(category==="Home"?"Portfolio":category);
   one("#wallMenu").onclick=()=>browse("Scenes");
   one("#osExit").onclick=website;
@@ -379,6 +393,8 @@
       return true;
     }
     if(!isOS())return false;
+    if(cmd==="home"||cmd==="desktop"){returnHome();return true;}
+    if(cmd==="website"){website();return true;}
     if(cmd==="timer"){timing.show();return true;}
     if(cmd==="exit"){exit();return true;}
     const item=entries.find(a=>a.key===cmd);
@@ -397,8 +413,8 @@
     if(e.key==="Escape"){
       e.stopImmediatePropagation();
       if(!one("#desktopMenu").hidden)one("#desktopMenu").hidden=true;
-      else if(manager.windows.size && shell.classList.contains("osConsole"))manager.resume();
-      else if(!viewer.hidden || shell.classList.contains("osConsole"))browse(category,true);
+      else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
+      else if(!viewer.hidden)browse(category,true);
       else if(search.value){search.value="";render();}
       else if(category!=="Home")browse("Home");
       else website();

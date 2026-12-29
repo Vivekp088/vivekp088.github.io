@@ -59,6 +59,20 @@ const { chromium } = require("playwright"),
       assert(icon && label && icon.y+icon.height<=label.y+1,sel+" icon above label");
     }
     assert(await phone.isVisible("#powerMenu svg"));
+    await phone.tap("#phoneConsole");
+    await fitsPhone();
+    await phone.screenshot({path:"vivekos-console.png"});
+    assert(await phone.getByRole("button",{name:"Back to desktop"}).isVisible());
+    await phone.tap("#consoleHome");
+    await phone.waitForSelector("#osBrowser.desktopHome");
+    await phone.tap("#phoneConsole");
+    await phone.tap("#osHome");
+    await phone.waitForSelector("#osBrowser.desktopHome");
+    await phone.tap("#phoneConsole");
+    await phone.fill("#command","home");
+    await phone.press("#command","Enter");
+    await phone.waitForSelector("#osBrowser.desktopHome");
+    assert.equal(await phone.evaluate(()=>document.activeElement.id),"osHome");
     await phone.tap("[data-pin=after]");
     await phone.tap(".offDuty > button");
     await phone.waitForSelector(".telemetryGame");
@@ -262,6 +276,11 @@ const { chromium } = require("playwright"),
     await p.press("#osSearch", "Enter");
     const app = p.frameLocator("#osWindow iframe");
     await app.getByRole("heading", { name: "Work the incident." }).waitFor();
+    await p.click("#osShell");
+    await p.keyboard.press("Escape");
+    await p.waitForSelector("#osBrowser.desktopHome");
+    assert.equal(await p.inputValue("#osSearch"),"");
+    assert.equal(await p.locator("#osWindow iframe").count(),1);
     await p.click("#osShell");
     await p.click("#osResume");
     assert(await app.getByRole("heading", { name: "Work the incident." }).isVisible());
