@@ -52,13 +52,20 @@ const { chromium } = require("playwright"),
     };
     await fitsPhone();
     await phone.screenshot({path:"vivekos-phone.png"});
-    for(const sel of ["#wallMenu","#osOptions","#osBack","#notesApp","#phoneConsole"]){
+    for(const sel of ["#exploreFiles","#osOptions","#osBack","#notesApp","#phoneConsole"]){
       const control=phone.locator(sel);
       const icon=await control.locator("svg").boundingBox();
       const label=await control.locator("span").boundingBox();
       assert(icon && label && icon.y+icon.height<=label.y+1,sel+" icon above label");
     }
     assert(await phone.isVisible("#powerMenu svg"));
+    await phone.tap("[data-pin=after]");
+    await phone.tap(".offDuty > button");
+    await phone.waitForSelector(".telemetryGame");
+    assert(await phone.evaluate(()=>document.querySelector("#panel").scrollWidth<=document.querySelector("#panel").clientWidth));
+    await phone.tap(".telemetryGame button:enabled");
+    await phone.getByRole("button",{name:"Retry",exact:true}).tap();
+    await phone.tap("#closePanel");
     await phone.tap("#arrangeApps");
     const tiles=phone.locator(".pinGrid button");
     await tiles.nth(3).tap();
@@ -267,6 +274,8 @@ const { chromium } = require("playwright"),
     await p.click("#osResume");
     await p.click('[data-app=soc] [aria-label^="Close"]');
     await p.click("#osHome");
+    await p.click("#osBack");
+    await p.click('[data-category="Tools"]');
     await p.click("#osArt");
     const keys = p.locator(".pitKeys button");
     await keys.first().click();
@@ -286,6 +295,8 @@ const { chromium } = require("playwright"),
     await p.waitForSelector(".taskOverview");
     assert.equal(await p.locator(".taskOverview button").count(), 2);
     await p.locator(".taskOverview button").last().click();
+    await p.click("#osBack");
+    await p.click('[data-category="Tools"]');
     await p.click("#netApp");
     await p.click("#notesApp");
     const scratch = p.frameLocator('iframe[name="vivekos-notebook"]').locator("#notes");

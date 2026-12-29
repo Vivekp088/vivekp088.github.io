@@ -67,9 +67,10 @@
     <script defer src="/v3/horizons.js?v=7"></script>
     <script defer src="/v3/power.js?v=7"></script>
     <link rel="stylesheet" href="/v3/desk-tools.css?v=7">
-    <link rel="stylesheet" href="/v3/shell.css">
-    <script defer src="/v3/desk-tools.js"></script>
-    <script defer src="/v3/os.js?v=7"></script>
+    <link rel="stylesheet" href="/v3/shell.css?v=8">
+    <script defer src="/v3/desk-tools.js?v=8"></script>
+    <script defer src="/v3/after.js"></script>
+    <script defer src="/v3/os.js?v=8"></script>
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -141,7 +142,7 @@
         <div id="desktop" role="region" aria-label="VivekOS desktop" tabindex="-1" hidden>
           <div id="wallpaper" aria-hidden="true"></div>
           <div class="osBar">
-            <button id="osHome" title="Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
+            <button id="osHome" title="Vivek Patel · Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
             <button id="switchApps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Switch<span></span></button>
             <button id="commandsButton" aria-label="Commands" title="Commands (Ctrl or Cmd + K)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -157,7 +158,7 @@
           <div id="osBrowser">
             <div class="osSidebar" role="group" aria-label="Browse applications"></div>
             <div class="osWork">
-              <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><time id="deskDate"></time></div><button id="arrangeApps">Arrange</button></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><time id="deskDate"></time></div><div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
               <div class="osDesk">
                 <div><small id="osCount" role="status"></small><div id="osList"></div></div>
                 <div id="osDisplay">
@@ -179,17 +180,17 @@
                     </svg>
                     <span class="trackLine"><span id="timeChip">Lap timer</span><span id="lapFlag">Open ↗</span></span>
                   </button>
-                  <div id="osSceneBar"><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div>
-                  <div id="pairActions"></div>
+
+                  <div id="pairActions"></div><button id="netApp">Network diagnostics</button>
                 </div>
               </div>
             </div>
           </div>
           <div id="osWindow" hidden></div>
           <div id="dock" role="group" aria-label="Desktop dock">
-            <button id="osBack" aria-label="Apps">Apps</button><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button>
+            <button id="osBack" aria-label="Apps">Apps</button>
             <button id="exploreFiles">Explorer</button>
-            <button id="netApp">Network</button>
+
             <button id="notesApp">Notebook</button><button id="phoneConsole" aria-label="Console" title="Console">&gt;_</button>
             <button id="osOptions" aria-label="Settings"><span>Settings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
             <div id="tasks"></div>
@@ -241,7 +242,7 @@
             <small>Independent engineering</small>
             <h3>F1 Race Intelligence</h3>
             <p>Did the quicker car lose time in traffic? I matched OpenF1 lap and tyre records by session so you can check a pit call against the laps on either side.</p>
-            <a href="/f1-race-intelligence/">Explore race data</a> <a href="?build=open#race">Inside the build</a>
+            <a href="https://vivekp088.github.io/f1-race-intelligence/">Explore race data</a> <a href="?build=open#race">Inside the build</a>
           </div>
           <div>
             <small>IT operations</small>

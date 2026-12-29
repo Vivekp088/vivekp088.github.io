@@ -45,7 +45,7 @@ function iconLayout(pins,list,redraw,record){
   const labels=new Map(pins.map(([id,name])=>[id,name]));
   let order=defaults.slice(),dragged;
   try{
-    const saved=JSON.parse(localStorage.getItem(storage));
+    const saved=JSON.parse(localStorage.getItem(storage))?.map(id=>id==="timer"?"pitlink":id==="explorer"?"after":id);
     if(Array.isArray(saved)&&saved.length===defaults.length&&defaults.every(id=>saved.includes(id)))order=saved;
   }catch{}
   function set(next){

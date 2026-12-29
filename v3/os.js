@@ -55,6 +55,8 @@
     pairActions.append(btn(label,launchPair));
     add("Tools",label+" + Notebook","Paired workspace",launchPair,"pair-"+key);
   }
+  add("Arcade","Pit Link","Route telemetry around a network outage",pitLink,"pitlink");
+  add("Arcade","After Hours","Games, photography and community",()=>afterHours(timing.show),"after");
   const pins = [
     ["profile","Profile","#4487e0","M4 21v-1a8 6 0 0 1 16 0v1M12 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8"],
     ["apps","Projects","#e28145","M3 6h7l2 3h9v11H3ZM3 11h18"],
@@ -66,13 +68,13 @@
     ["speed","Network","#209abb","M2 12h5l3-8 4 16 3-8h5"],
     ["shift","IT lab","#475383","M3 4h18v13H3ZM8 21h8m-4-4v4M7 8l3 3-3 3m6-1h4"],
     ["soc","Security","#1fa98e","M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"],
-    ["timer","Timer","#e36055","M12 21a8 8 0 1 1 0-16 8 8 0 1 1 0 16M9 2h6m-3 7v4l3 2"],
-    ["explorer","Explorer","#447fd4","M10 17a7 7 0 1 1 0-14 7 7 0 1 1 0 14m5-2 6 6"]
+    ["pitlink","Pit Link","#0989a8","M8 6h8M6 8v8m2 2h8M18 8v8M8 8l8 8M8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"],
+    ["after","After Hours","#ad59ce","M7 6h10q3 0 4 6l1 5q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 4-6M6 11h4m-2-2v4m7-1h.3m2-2h.3"]
   ];
   const dockIcons={
     osBack:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
     exploreFiles:"M3 6h7l2 3h9v11H3ZM3 11h18",
-    netApp:"M2 12h5l3-8 4 16 3-8h5",
+
     notesApp:"M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4",
     phoneConsole:"M4 6l6 6-6 6m9-1h7"
   };
@@ -132,11 +134,12 @@
     const items = q ? entries.filter(a=>[a.name,a.group,a.detail,a.key].join(" ").toLowerCase().includes(q))
       : category === "Home" ? layout.items().map(k=>entries.find(a=>a.key===k)) : entries.filter(a=>a.group===category);
     for (const b of sidebar.children) b.setAttribute("aria-pressed",String(!q && category===b.dataset.category));
-    one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Vivek Patel" : category;
+    one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Desktop" : category;
     const home=!q && category==="Home";
     browser.classList.toggle("desktopHome",home);
-    pairActions.hidden=!home;
-    one("#osDisplay").classList.toggle("hideCompact",!home);
+    const tools=!q && category==="Tools";
+    pairActions.hidden=!tools;
+    one("#osDisplay").classList.toggle("hideCompact",!tools);
     one("#osCount").textContent = items.length ? (q ? items.length+(items.length===1?" result":" results") : category==="Home" ? "Quick launch" : items.length+" items") : "No matches. Try SQL, QR or SOC.";
     list.replaceChildren();
     for (const item of items) {
@@ -274,11 +277,12 @@
     timing.start();clock();timer=setInterval(clock,15000);
     if(!initialized){
       initialized=true;
-      let initial="rail";
+      let initial="classic";
       try{initial=localStorage.getItem("vivekos.wall")||initial;}catch{}
-      if(world==="classic")setWorld(Object.hasOwn(worldNames,initial)?initial:"rail");
+      if(world==="classic")setWorld(Object.hasOwn(worldNames,initial)?initial:"classic");
       if(restore)restoreSession();
     }
+    window.syncDesktopScene();
     power.start();
   }
   function enter(name="Home") {
