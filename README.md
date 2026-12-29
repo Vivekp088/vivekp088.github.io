@@ -51,7 +51,7 @@ node tests/storage.cjs
 
 The [checks workflow](.github/workflows/checks.yml) records browser versions, accessibility checks and source revisions. Update a workspace in its own repository first. After it passes, update the matching pin in the manifest and the workflow together. [Photo publishing](safari/) is maintained separately.
 
-## Eight projects
+## Project walkthroughs
 
 [Open the project directory](https://vivekp088.github.io/apps/)
 
@@ -88,9 +88,27 @@ Minimizing keeps notes in memory. Export notes before closing an app, leaving Vi
 
 Network Diagnostics also opens independently at `/network/`. Measurements require an explicit start. Browser timing includes the path to the test service and cannot isolate Wi-Fi performance. Local history is optional and holds up to five results. The separate public address lookup is masked and excluded from exports.
 
+### Investigate an outage
+
+Serve this branch using the [local setup](#preview-and-test). Open [VivekOS locally](http://127.0.0.1:8921/?view=terminal) and select **Mission Control → The Night Shift**. A service is down. Is it a missing DNS record, a failed release or a switch port on the wrong VLAN?
+
+1. Check the gateway, name lookup and service health. Compare the results with recent changes.
+2. Pick a repair. An incorrect change costs five simulated minutes.
+3. Verify recovery before closing the incident. Download the report to review missed clues and prevention steps.
+
+The [simulation](night/night.js) uses synthetic events and runs locally. The console accepts a fixed set of actions. It cannot change a real network.
+
+| Terminal command | What to try |
+| --- | --- |
+| `mission` | Drag a window preview onto a screen position or select a window and choose a layout. Previews sketch the layout without copying notes or form values. |
+| `sysmon` | Compare frame rate and estimated JavaScript heap usage where supported. **Test response** times one request to this site. It includes server time and cannot measure bandwidth. |
+| `night` | Open the incident simulator. Tap the checks or type commands such as `lookup` and `changes`. |
+
+[Window and monitor code](v3/control.js) · [Browser regression tests](tests/browser.cjs)
+
 ### Paired workspaces and timing
 
-From Home, choose Network, SOC or Service desk under **Open with Notebook**. Desktop windows snap side by side. On phones, use **Switch** to move between them. Existing notes stay in memory. Alt + Shift + W opens the window list.
+Open **Mission Control** from the top bar or press Alt + Shift + W. Choose **SOC + Notebook** to place the evidence and your notes side by side. On a phone, tap the overlapping windows to switch apps. Your notes stay in memory.
 
 The clock, Tools menu and console command `timer` open the same stopwatch. It uses elapsed time, retains the last 20 splits and shows the best split since reset. Closing the panel keeps time running. Exiting the desktop pauses it. Refreshing clears it. Optional mouse ripples are off by default and follow reduced-motion preferences.
 
