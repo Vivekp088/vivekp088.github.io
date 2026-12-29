@@ -338,6 +338,7 @@ const { chromium } = require("playwright"),
     await p.keyboard.press("Alt+Shift+w");
     await p.waitForSelector(".taskOverview");
     assert.equal(await p.locator(".taskOverview button").count(), 2);
+    assert.equal(await p.locator(".taskOverview canvas").first().evaluate(c=>getComputedStyle(c).zIndex), "auto");
     await p.screenshot({path:"vivekos-mission.png"});
     await p.locator(".taskOverview button").last().click();
     await p.click("#osBack");
