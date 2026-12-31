@@ -44,6 +44,19 @@ const assert=require("node:assert/strict");
       assert((await p.locator("#output>div").last().innerText()).includes(answer),command);
     }
     assert.equal(network.length,before);
+    await p.click("#termHelp");
+    await p.selectOption("#commandCategory",{label:"Networking"});
+    await p.fill("#commandQuery","dns cache");
+    await p.click("#examples button");
+    assert(await p.isHidden("#guide"));
+    await p.click("#termZoom");await p.click("#termZoom");
+    await p.click("#termMin");await p.click("#launchTerminal");
+    assert.match(await p.innerText("#output"),/flushdns/);
+    await p.click("#termClose");
+    await p.click("#closeWelcome");
+    assert(await p.isVisible("#shelf5 #restoreWelcome"));
+    await p.click("#restoreWelcome");
+
     await p.goto(base+"?open=netlab");
     await p.locator("#output").getByText(/after a migration/).waitFor();
     await p.goto(base+"widgets/");

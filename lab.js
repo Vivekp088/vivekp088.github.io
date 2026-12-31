@@ -177,18 +177,45 @@ const commands = [
   ["home", "Return to the top"],
 ];
 const guide = one("#guide");
-for (const [example, info] of commands) {
-  const row = document.createElement("button");
-  const label = document.createElement("b");
-  label.textContent = example;
-  row.append(label, document.createTextNode(info));
-  row.onclick = () => {
-    guide.hidden = true;
-    input.focus({ preventScroll: true });
-    run(example);
-  };
-  one("#examples").append(row);
+const commandGroups = {
+  "Networking": "netlab ipconfig ping tracert nslookup ifconfig netstat arp packet subnet speed dns ip",
+  "Troubleshooting": "practice case progress enterprise audit shift labs",
+  "Projects": "builds os build projects git changelog apps launch ls cd cat find random",
+  "Profile": "feedback skills tour career profile resume journal contact about",
+  "Race strategy": "calendar pitwall race lights atlas grandprix racegame timer",
+  "Utilities": "uuid hash json base64 diff qr timestamp sha256 weather widgets",
+  "Appearance": "appearance theme scenes scene summit matrix aquarium winter hacker aurora classic coffee crt settings dusk",
+  "Games": "games pong golf after-hours",
+  "Terminal": "exit menu neofetch status uptime achievements date pwd history clear home sysmon mission"
+};
+const commandPicker=one("#commandCategory"),queryField=one("#commandQuery");
+for(const title of ["All categories",...Object.keys(commandGroups)])
+  commandPicker.add(new Option(title,title));
+const commandCatalog=[...commands,["ipconfig /flushdns","Clear the simulated DNS cache"],["ipconfig /renew","Renew the simulated lease"],["ipconfig /displaydns","Read cached lab addresses"],["case security","Investigate a simulated alert"],["case dns","Diagnose a name lookup"],["progress","Review quick cases"],["timer","Start the lap timer"],["sysmon","Review browser performance"],["mission","Switch windows"]];
+function matchCommands(){
+  const words=queryField.value.toLowerCase().trim().split(/\s+/);
+  const examples=one("#examples");
+  examples.replaceChildren();
+  for(const [group,keys] of Object.entries(commandGroups)){
+    if(commandPicker.selectedIndex && commandPicker.value!==group)continue;
+    const matches=commandCatalog.filter(([name,info])=>keys.split(" ").includes(name.split(" ")[0])&&words.every(word=>(group+" "+name+" "+info).toLowerCase().includes(word)));
+    if(!matches.length)continue;
+    examples.append(el("h3",group));
+    for(const [name,info] of matches){
+      const row=btn("",()=>{guide.hidden=true;input.focus({preventScroll:true});run(name)});
+      row.append(el("b",name),el("span",info));examples.append(row);
+    }
+  }
+  one("#noCommands").hidden=!!examples.childElementCount;
+  examples.scrollTop=0;
 }
+commandPicker.onchange=queryField.oninput=matchCommands;
+function commandDirectory(){
+  queryField.value="";commandPicker.selectedIndex=0;
+  matchCommands();guide.hidden=false;queryField.focus({preventScroll:true});
+}
+one("#termHelp").onclick=()=>guide.hidden?commandDirectory():one("#dismiss").click();
+queryField.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();one("#examples button")?.click()}};
 one("#dismiss").onclick = () => {
   guide.hidden = true;
   input.focus();
@@ -327,6 +354,7 @@ function run(value) {
     output.replaceChildren();
     return;
   }
+  if(shell.classList.contains("osConsole")&&["help","guide","?"].includes(cmd)){commandDirectory();return}
   write("$ " + labelText);
   if (window.networkShell?.(cmd,words.slice(1))) return;
   if (window.desktopCommand?.(cmd, words.slice(1))) return;
@@ -350,7 +378,7 @@ function run(value) {
   else if (["hello", "hi", "whoami"].includes(cmd)) {
     write("Vivek Patel · IT operations, security and networking. Try “packet” to troubleshoot a connection or “pitwall” to compare race strategies.");
   } else if (cmd === "help" || cmd === "?") {
-    guide.hidden = false;
+    commandDirectory();
     write("Select any example below to run it. Tab completes commands.");
     guide.scrollIntoView({ block: "nearest" });
     return;

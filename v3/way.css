@@ -8,10 +8,10 @@ body.workspace6 h1{font:660 clamp(31px,4vw,48px)/1.12 system-ui;letter-spacing:-
 body.workspace6 details.collection{padding:12px 18px;margin:12px 0;border:var(--thin);border-radius:15px}
 .collection>summary{padding:10px 0;font:600 17px system-ui;cursor:pointer}
 nav.way,#desktop #launchpad nav.way{
- display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;align-self:stretch;flex-wrap:nowrap;
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;align-self:stretch;flex-wrap:nowrap;height:auto;max-height:none;
  width:auto;gap:3px;position:static;transform:none;margin:0;padding:20px 12px;border:0;border-right:var(--thin);border-radius:0;background:var(--rail);box-shadow:none;
 }
-.workspace6 nav.way{position:sticky;top:0;height:100dvh;padding-top:36px}
+.workspace6 nav.way{position:static;align-self:stretch;padding-top:36px}
 nav.way a,#desktop #launchpad nav.way a{
  display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:0 12px;min-width:0;min-height:42px;border:none;box-shadow:none;
  font:500 15px/1.2 system-ui;letter-spacing:-.013em;text-decoration:none;background:transparent;color:var(--railInk)!important;border-radius:9px
@@ -122,4 +122,25 @@ html[data-look=light] body.workspace6 header:not(.race){box-shadow:none;backgrou
 @media(prefers-reduced-transparency:reduce){
  #desktop #osBrowser.desktopHome #launchpad{background:#171b22!important}
  html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{background:#fafbfd!important}
+}
+/* On standalone pages navigation scrolls away with the content. */
+body.workspace6{display:block}
+body.workspace6 nav.way{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;height:auto;gap:6px;padding:10px;background:none;border-right:0;border-bottom:var(--thin)}
+body.workspace6 main{max-width:1120px;padding-top:24px}
+body.workspace6 header.race img{vertical-align:middle;margin-right:10px;border-radius:11px}
+body.workspace6 header.race{background-position:right center;background-size:cover,48% auto,cover}
+body.workspace6 header.race :is(h1,#raceTimer,#start){max-width:60%}
+#desktop #launchpad nav.way{height:auto;max-height:none;box-sizing:border-box}
+#desktop #launchpad nav.way a{width:100%}
+@media(max-width:850px){
+ body.workspace6 nav.way{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;gap:3px}
+ body.workspace6 nav.way a{font-size:13px;min-height:42px}
+ body.workspace6 header.race img{width:32px;height:32px}
+}
+@media(max-width:570px){
+ body.workspace6 header.race{background-size:cover,45% auto,cover;background-position:center,right 12px top 12px,center}
+ body.workspace6 header.race small{display:block;margin-top:10px}
+ body.workspace6 header.race :is(h1,#raceTimer,#start){max-width:none}
+ body.workspace6 header.race h1{font-size:30px}
+ nav.way a img{display:none}
 }

@@ -1,18 +1,23 @@
-/* Main start gantry. Each column contains a dormant upper pair and two red LED arrays. */
-#bootScreen[open]{background:radial-gradient(ellipse at 50% 52%,#18222c,#06080c 72%)}
+/* Main start gantry. Each column contains one unlit lens above one red LED array. */
+#bootScreen[open]{background:radial-gradient(ellipse at 50% 52%,#461719,#160a0e 64%,#070709)}
 #bootScreen[open]:before{display:none}
 #bootScreen .bootStage{display:flex;flex-direction:column;align-items:center}
 #bootScreen .bootMark{width:clamp(54px,10vh,94px)}
 #bootScreen h2{font-size:clamp(19px,3vh,30px)}
 #bootScreen[open] .gridLights{
- --lens:min(10vw,10vh,83px);
+ --lens:min(10.8vw,14vh,125px);
  position:relative;isolation:isolate;gap:calc(var(--lens)*.25);margin:4vh auto 7vh;padding:0;
  background:none;border:0;animation:none;filter:drop-shadow(0 12px 22px #000b)
 }
-#bootScreen .gridLights:before{content:"";position:absolute;inset:8% -11%;z-index:-1;border-block:5px solid #36404a;background:repeating-linear-gradient(45deg,transparent 0 10%,#252931 10% 11%,transparent 11% 20%),repeating-linear-gradient(-45deg,transparent 0 10%,#252931 10% 11%,transparent 11% 20%)}
-#bootScreen[open] .gridLights i{display:grid;gap:calc(var(--lens)*.16);width:auto;aspect-ratio:auto;padding:calc(var(--lens)*.14);border:1px solid #3f454b;border-radius:9px;animation:none;background:linear-gradient(110deg,#24282d,#090b0d 60%);box-shadow:inset 0 2px #ffffff21,0 5px 4px #000}
+#bootScreen .gridLights:before,#bootScreen .gridLights:after{content:"";position:absolute;inset:19% -5% auto;z-index:-1;height:6%;border-radius:4px;background:linear-gradient(#5a5c65,#181820 55%,#09090b)}
+#bootScreen .gridLights:after{top:76%}
+#bootScreen h2 span{color:#ff5145}
+#bootScreen .bootMark{filter:grayscale(1) brightness(2)}
+#bootScreen .bootMark circle{fill:#ff3527}
+#bootScreen[open] #skipBoot{background:#c92119;color:white}
+#bootScreen[open] .gridLights i{display:grid;gap:calc(var(--lens)*.16);width:auto;aspect-ratio:auto;padding:calc(var(--lens)*.14);border:1px solid #3f454b;border-radius:16%;animation:none;background:linear-gradient(110deg,#24282d,#090b0d 60%);box-shadow:inset 0 2px #ffffff21,0 5px 4px #000}
 #bootScreen .gridLights b{width:var(--lens);aspect-ratio:1;border-radius:50%;background:radial-gradient(#31353a 22%,transparent 33%) 0 0/8% 8%,#121518;box-shadow:0 -3px 0 #030404,0 1px #ffffff45,inset 0 5px 9px black}
-#bootScreen .gridLights .lit b:nth-last-child(-n+2){background:radial-gradient(#fff4cd 6%,#ff8570 26%,#ff3023 48%,#f30909 66%) 0 0/8% 8%;box-shadow:0 0 10px #ff2817,0 0 32px #ff120baa,inset 0 0 6px #ff746c}
+#bootScreen .gridLights .lit b:last-child{background:radial-gradient(#ffe3ae 8%,transparent 24%) center/9% 9%,radial-gradient(#ff6651,#ff200e 59%,#860400 70%);box-shadow:0 0 10px #ff2817,0 0 32px #ff120baa,inset 0 3px 10px #270000aa}
 @media(max-height:520px){#bootScreen .bootMark,#bootScreen h2{display:none}#bootScreen[open] .gridLights{--lens:min(9vw,11vh);margin:0 0 16vh}#bootScreen .bootActions{bottom:2vh}}
 /* The desktop remains visible around the portfolio window. */
 #menuStrip,#shortDate{display:none}
@@ -90,3 +95,59 @@ html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#f5f7fbe
  #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)){--dock:75px}
  #desktop #shelf5 .appArt{width:28px;height:28px}
 }
+/* Terminal uses a bounded viewport and moves independently of the wallpaper. */
+#termBar{display:none}
+.shell.osConsole #consolePane{
+ position:fixed;left:50%;top:calc(50% - 12px);transform:translate(-50%,-50%);z-index:7;
+ width:min(860px,95vw);height:min(540px,100dvh - 160px);max-width:97vw;max-height:calc(100dvh - 151px);
+ min-width:min(360px,94vw);min-height:min(235px,100dvh - 151px);
+ resize:both;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff40;border-radius:16px;
+ background:#101318f7;color:#e3e9f1;box-shadow:0 25px 80px #0008;isolation:isolate
+}
+.shell.osConsole #consolePane.maxTerm{height:calc(100dvh - 151px)!important;width:97vw!important;resize:none}
+.shell.osConsole #termBar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#373a43,#282a32);padding:0 12px;min-height:46px;cursor:grab;touch-action:none;user-select:none;position:relative;font:600 14px system-ui}
+#termBar>div{display:flex}
+#termBar>div button{padding:0;width:29px;min-width:0;height:40px;border:none;box-shadow:none;color:transparent!important;background:radial-gradient(circle,var(--c) 6.5px,transparent 7px)!important}
+#termBar>div:hover button{color:#161616!important}
+#termClose{--c:#ff5f57}#termMin{--c:#ffbd2e}#termZoom{--c:#30cf55}
+#termBar #termHelp{font:500 13px system-ui;background:#ffffff15;border:1px solid #ffffff24;color:white;padding:5px 10px;min-height:32px;border-radius:8px}
+.shell.osConsole #consolePane .sessions{flex:none;gap:4px;background:#1b2029;padding:3px 12px}
+.shell.osConsole #consolePane .sessions>button:not(#addTab),.shell.osConsole #consolePane .hints{display:none!important}
+.shell.osConsole #consolePane #output{display:block;overflow:auto;flex:1;max-height:none;min-height:0;padding:14px 18px;margin:0;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.shell.osConsole #consolePane #prompt{display:flex;gap:10px;padding:8px 16px;flex:none;background:#0a0e15;border-top:1px solid #ffffff25}
+.shell.osConsole #prompt #command{min-width:0;width:0;flex:1;font-size:16px}
+.shell.osConsole #guide:not([hidden]){position:absolute;inset:46px 0 0;display:flex;flex-direction:column;gap:9px;overflow:auto;background:#121720;z-index:4;padding:12px 18px;color:#dfe7f6}
+#commandFilters{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0}
+#commandFilters :is(input,select){min-width:0;flex:1 1 135px;border:1px solid #ffffff36;background:#222c39;color:#fff;font:14px system-ui;padding:9px;border-radius:9px}
+#commandFilters input{flex-grow:2}
+#commandFilters input::placeholder{color:#c3cede}
+#guide #examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:0;overflow:auto;align-content:start;min-height:100px}
+#examples h3{grid-column:1/-1;color:#90c6ff;font:600 15px system-ui;margin:7px 0 1px}
+#guide #examples button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.4;min-width:0;overflow-wrap:anywhere;text-align:left;background:#1d2735;border:1px solid #ffffff19}
+#guide #examples button:hover{background:#273f59}
+#guide #examples span{font:13px/1.4 system-ui;color:#c1cede}
+#guide #examples button b{color:#e9f4ff;font:600 14px ui-monospace,monospace}
+#desktop #shelf5 button{box-shadow:none!important;background:none!important;border:none!important;border-radius:0}
+#desktop #shelf5 .appArt{filter:none;box-shadow:0 3px 7px #0004}
+#desktop #shelf5 #restoreWelcome{display:grid;margin:0}
+#desktop #shelf5 #restoreWelcome[hidden]{display:none!important}
+#desktop #shelf5 #launchTerminal.parked span:after{content:" •"}
+@media(max-width:720px){
+ .shell.osConsole #consolePane{resize:none;width:96vw;height:calc(100dvh - 154px);min-height:0}
+ .shell.osConsole #consolePane #prompt{gap:6px;padding:6px}
+ .shell.osConsole #prompt label{font-size:0}
+ .shell.osConsole #prompt label b{font-size:14px}
+ .shell.osConsole #termBar{padding:0 6px;font-size:13px}
+ .shell.osConsole #guide:not([hidden]){padding:8px}
+ .shell.osConsole #guide>p{display:none}
+ .shell.osConsole #commandFilters input{font-size:16px}
+}
+@media(max-width:850px){
+ #desktop #shelf5:has(#restoreWelcome:not([hidden])) [data-quick=journal]{display:none}
+}
+@media(max-height:520px){
+ .shell.osConsole #guide>p{display:none}
+ .shell.osConsole #guide:not([hidden]){padding:4px 10px;gap:1px}
+ .shell.osConsole #guide .guideTop{display:none}
+}
+.shell.osConsole #guide #examples{max-height:none;flex:1}.shell.osConsole #guide #examples:empty{display:none}

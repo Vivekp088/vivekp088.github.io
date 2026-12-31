@@ -223,6 +223,8 @@
   }
   function setConsole(active){
     shell.classList.toggle("osConsole",active);
+    if(!active)guide.hidden=true;
+    else one("#launchTerminal").classList.remove("parked");
     one("#phoneConsole").hidden=active;
     one("#consoleHome").hidden=!active;
     const home=one("#osHome");
@@ -238,7 +240,8 @@
     one("#osResume").hidden=!manager.windows.size;
     browser.hidden=true;
     setConsole(true);
-    input.focus();
+    if(!output.childElementCount)write("Choose Commands to browse by category, or type help.");
+    input.focus({preventScroll:true});
   }
   const saveKey="vivekos.layout.v1";
   let restore=false, intro=preference("startup")!=="off", initialized=false;
@@ -472,13 +475,15 @@
   }
   const welcome=one("#launchpad"),bar=one("#titleStrip"),restoreButton=one("#restoreWelcome");
   function centerWelcome(){welcome.style.translate=""}
+  one("#shelf5").prepend(restoreButton);
+  restoreButton.replaceChildren(appArtwork("desktop"),el("span","Portfolio"));
   function restoreWelcome(){
     welcome.classList.remove("tucked");restoreButton.hidden=true;
   }
   function tuck(close){
     if(close){centerWelcome();welcome.classList.remove("zoomed")}
     welcome.classList.add("tucked");restoreButton.hidden=false;
-    restoreButton.textContent=close?"Open portfolio":"Restore portfolio";
+    restoreButton.title=close?"Open portfolio":"Restore portfolio";
     restoreButton.focus();
   }
   function zoomWelcome(){
@@ -487,7 +492,7 @@
   one("#closeWelcome").onclick=()=>tuck(true);
   one("#minWelcome").onclick=()=>tuck(false);
   one("#zoomWelcome").onclick=zoomWelcome;
-  restoreButton.onclick=()=>{restoreWelcome();one("#launchTerminal").focus()};
+  restoreButton.onclick=()=>{restoreWelcome();one("#osHome").focus()};
   bar.ondblclick=e=>{if(!e.target.closest("button"))zoomWelcome()};
   bar.onpointerdown=e=>{
     if(e.button!==0||e.target.closest("button")||welcome.classList.contains("zoomed")||innerWidth<850)return;
@@ -527,6 +532,45 @@
     const key=new Map([["/apps/","apps"],["/practice/","practice"],["/monitor/","builds"],["/calendar/","calendar"]]).get(dest);
     if(key)launchDesk(key);
   });
+  const term=one("#consolePane"),handle=one("#termBar");
+  function resetTerm(){term.style.removeProperty("left");term.style.removeProperty("top")}
+  function enlarge(){
+    const large=term.classList.toggle("maxTerm");
+    one("#termZoom").title=one("#termZoom").ariaLabel=large?"Restore Terminal size":"Maximize Terminal";
+    resetTerm();
+  }
+  one("#termZoom").onclick=enlarge;
+  one("#termClose").onclick=()=>{
+    term.classList.remove("maxTerm");resetTerm();
+    term.style.removeProperty("width");term.style.removeProperty("height");
+    one("#termZoom").title=one("#termZoom").ariaLabel="Maximize Terminal";
+    returnHome();
+  };
+  one("#termMin").onclick=()=>{
+    returnHome();one("#launchTerminal").classList.add("parked");
+    one("#launchTerminal").focus();
+  };
+  handle.ondblclick=e=>{if(!e.target.closest("button"))enlarge()};
+  handle.onpointerdown=e=>{
+    if(e.button!==0||e.target.closest("button")||term.classList.contains("maxTerm")||innerWidth<=720)return;
+    const r=term.getBoundingClientRect();
+    handle.setPointerCapture(e.pointerId);
+    handle.onpointermove=ev=>{
+      const clamp=(n,max)=>Math.max(0,Math.min(n,max));
+      const w=term.offsetWidth,h=term.offsetHeight;
+      term.style.left=clamp(r.x+ev.clientX-e.clientX,innerWidth-w)+w/2+"px";
+      term.style.top=54+clamp(r.y-54+ev.clientY-e.clientY,innerHeight-h-142)+h/2+"px";
+    };
+    handle.onlostpointercapture=()=>{handle.onpointermove=null};
+  };
+  window.addEventListener("resize",resetTerm);
+  const resizeTerm=new ResizeObserver(()=>{
+    if(!shell.classList.contains("osConsole")||term.classList.contains("maxTerm"))return;
+    const r=term.getBoundingClientRect();
+    if(r.x<0||r.right>innerWidth||r.y<0||r.bottom>innerHeight)resetTerm();
+  });
+  resizeTerm.observe(term);
+  matchCommands();
   function openRequestedDesktop(){
     if(nested)return;
     const params=new URLSearchParams(location.search);
@@ -641,6 +685,7 @@
     if(e.key==="Escape"){
       e.stopImmediatePropagation();
       if(!one("#desktopMenu").hidden)one("#desktopMenu").hidden=true;
+      else if(shell.classList.contains("osConsole")&&!guide.hidden){e.preventDefault();one("#dismiss").click();}
       else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
       else if(!viewer.hidden)browse(category,true);
       else if(search.value){search.value="";render();}
