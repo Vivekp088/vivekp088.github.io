@@ -128,3 +128,80 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
 @media(max-width:355px){
  #desktop #shelf5 button:is([data-quick=apps],[data-quick=console],[data-quick=settings]){flex-grow:1.16}
 }
+
+/* Applications share one search field and one ordered collection. */
+#desktop .osBar #editTiles{
+ display:inline-flex;align-items:center;min-height:0;height:var(--bar);padding:0 7px;
+ font:550 13px system-ui;background:none;border:0;box-shadow:none;color:inherit;white-space:nowrap
+}
+#desktop .osBar #editTiles:hover{background:#8199bf33}
+#desktop #glance.empty{display:none!important}
+#desktop #osBrowser.library5.desktopHome:not([hidden]){
+ --size:clamp(46px,4.2vw,58px);
+ & .osWork{width:min(100%,920px);padding-inline:clamp(14px,3vw,36px);box-sizing:border-box;min-width:0}
+ & .osDesk,& .osDesk>div{min-width:0;max-width:100%;box-sizing:border-box}
+ & #padTop{display:grid;grid-template-columns:auto minmax(0,1fr) 38px;gap:16px;align-items:center;padding:18px 0 12px}
+ & #padTop h2{font-size:22px;letter-spacing:-.035em}
+ & #find9{width:100%;max-width:440px;justify-self:center;box-sizing:border-box;border-radius:14px;outline-offset:1px}
+ & #find9:focus{outline:2px solid #499bfb}
+ & #filters9{align-items:center;justify-content:start;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid #91a8cb38}
+ & #filters9 select{min-height:36px;border-radius:11px;font:550 14px system-ui;color:var(--label);padding:0 8px;background:#8298bf1f;border:1px solid #8194b23b}
+ & #filters9 option{background:var(--surface);color:var(--label)}
+ & #matchCount{font:13px system-ui;color:var(--quiet)}
+ & #filters9 div{margin-left:auto;display:flex;background:#869ec528;padding:3px;border-radius:12px}
+ & #filters9 button{display:grid;place-items:center;min-height:32px;width:42px;padding:0;border-radius:9px}
+ & #filters9 button[aria-pressed=true]{background:var(--surface);color:var(--label);box-shadow:0 1px 4px #06152d35}
+ & #filters9 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ & #osCount{font-size:14px;margin:14px 0 8px}
+ & :is(#groups9,#osList){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px 6px;padding:0 0 14px}
+ & #groups9{padding-top:12px}
+ & .filtered :is(#osList,#osCount){display:none}
+ & :not(.filtered)>#groups9:before{content:"More apps";grid-column:1/-1;border-top:1px solid #91a8cb38;padding-top:14px;font:600 14px system-ui;color:var(--quiet)}
+ & :is([data-pin],[data-key]):not([hidden]){border-radius:15px;padding:9px 3px;gap:7px;box-sizing:border-box}
+ & :is([data-pin],[data-key]):is(:hover,:focus-visible){background:#739be124}
+ & :is([data-pin],[data-key]) strong{font-size:13px;font-weight:520}
+ & :is([data-pin],[data-key]) small{display:none}
+ & .appRows :is(#groups9,#osList){grid-template-columns:1fr;gap:0}
+ & .appRows :is([data-pin],[data-key]):not([hidden]){
+  display:grid;grid-template-columns:40px minmax(0,1fr);text-align:left;gap:2px 12px;align-items:center;padding:9px 10px
+ }
+ & .appRows .appArt{width:38px;height:38px;grid-row:1/3}
+ & .appRows :is([data-pin],[data-key]) strong{font:600 15px system-ui}
+ & .appRows :is([data-pin],[data-key]) small{display:block;grid-column:2;color:var(--quiet);font:13px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+ #desktop #osBrowser.library5.desktopHome:not([hidden]){
+  --size:clamp(40px,11vw,51px);
+  & .osWork{padding-inline:10px}
+  & #padTop{gap:8px;padding:10px 0}
+  & #padTop h2{font-size:17px}
+  & #find9{padding:9px 8px}
+  & #filters9{gap:5px}
+  & #filters9 select{font-size:13px}
+  & :is([data-pin],[data-key]) strong{font-size:12px}
+  & :is(#groups9,#osList){gap:4px}
+ }
+}
+@media(max-width:380px){
+ #desktop #matchCount{display:none}
+ #desktop .osBar #editTiles{font-size:12px;padding-inline:3px}
+}
+/* Put both strokes and circle on the same center, independent of font baselines. */
+#desktop #launchpad #titleStrip .traffic button,#desktop #osWindow .windowBar button,.shell.osConsole #termBar>div button{
+ font-size:0!important;line-height:0;position:relative;margin:0;transform:none;
+ --symbol:linear-gradient(#241920 0 0) center/8px 2px no-repeat;
+ background:var(--symbol),radial-gradient(circle,var(--signal,var(--c,#30cf55)) 7px,transparent 7.6px)!important
+}
+:is(#closeWelcome,#termClose,#desktop #osWindow .windowBar button:last-child){
+ --symbol:linear-gradient(45deg,transparent 41%,#241920 42% 58%,transparent 59%) center/7px 7px no-repeat,linear-gradient(-45deg,transparent 41%,#241920 42% 58%,transparent 59%) center/7px 7px no-repeat!important
+}
+:is(#zoomWelcome,#termZoom,#desktop #osWindow .windowBar button[aria-label^="Maximize"],#desktop #osWindow .windowBar button[aria-label^="Restore"]){
+ --symbol:linear-gradient(#122a19 0 0) center/8px 2px no-repeat,linear-gradient(#122a19 0 0) center/2px 8px no-repeat!important
+}
+#desktop:not(:has(#osBrowser.desktopHome:not([hidden],.library5))) .osBar #editTiles{display:none}
+#desktop #osBrowser.library5.desktopHome:not([hidden]) #appCategory{width:auto;max-width:50%;min-width:0}
+#desktop #osBrowser.library5 .appRows #groups9 small,#desktop #osBrowser.library5 .appRows #osList small{text-transform:none;letter-spacing:normal}
+@media(max-width:460px){
+ #desktop .osBar #osExit{padding-inline:5px;font-size:12px;white-space:nowrap}
+ #desktop .osBar #shortDate{display:none}
+}
