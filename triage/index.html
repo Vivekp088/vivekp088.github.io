@@ -6,12 +6,19 @@
 <title>IT troubleshooting and race data challenges | Vivek Patel</title>
 <meta name="description" content="Investigate a disk alert, PowerShell event and DNS outage, then test a service desk metric and compare F1 lap times in five short cases by Vivek Patel.">
 <link rel="canonical" href="https://vivekp088.github.io/triage/">
-<link rel="stylesheet" href="triage.css">
+<link rel="stylesheet" href="triage.css?v=3">
 <meta property="og:title" content="Your first move? Five interactive cases by Vivek Patel">
 <meta property="og:image" content="https://vivekp088.github.io/social.png">
 <meta property="og:url" content="https://vivekp088.github.io/triage/">
-<script defer src="/privacy.js?v=e8c462fe0687"></script>
-<script defer src="triage.js"></script>
+<script>
+if(window===window.top) document.addEventListener("DOMContentLoaded",()=>{
+  const consent=document.createElement("script");
+  consent.src="/privacy.js?v=e8c462fe0687";
+  document.head.append(consent);
+});
+</script>
+<script defer src="triage.js?v=3"></script>
+<script defer src="workbench.js"></script>
 </head>
 <body>
 <header><a href="/">❯_ Vivek Patel</a><a href="/apps/">Projects</a><a href="/profile/">Profile</a><a href="/Vivek-Patel.pdf">Resume</a></header>
@@ -19,10 +26,11 @@
 <small>VIVEKOS &nbsp; / &nbsp; IT TROUBLESHOOTING</small>
 <h1>Your first move<span>?</span></h1>
 <p>Choose a first move, then compare it with mine. Your first answer counts. You can open both explanations. All five cases use simulated data.</p>
-<nav aria-label="Choose a case"><a href="#support">Support</a><a href="#security">SOC</a><a href="#outage">DNS</a><a href="#data">Data</a><a href="#pace">Race pace</a></nav>
+<nav aria-label="Choose a case"><a href="#support">Support</a><a href="#security">SOC</a><a href="#outage">DNS</a><a href="#data">Data</a><a href="#pace">Race pace</a><a href="#finish">Progress</a></nav>
 <a id="daily" hidden></a>
 <div class="meter" hidden><progress max="5" value="0" aria-label="Cases tried"></progress><output aria-live="polite">0 of 5 tried</output></div>
 <label hidden id="remember"><input type="checkbox"> Save my progress on this device</label>
+<div id="awards" role="status"></div>
 <section id="support" aria-labelledby="support-label">
 <small>01 / IT support</small>
 <h2 id="support-label">Is this really a disk emergency?</h2>
@@ -66,9 +74,9 @@
 <p>The driver entered the pits on the faster lap. You’re comparing uninterrupted laps. Which time do you keep?</p>
 <details name="pace" data-best><summary>88.2 seconds</summary><p>Lap 14 followed the normal racing line through the finish. I’d flag the pit entry separately and look for more clean laps before estimating stint pace.</p></details>
 <details name="pace"><summary>87.4 seconds</summary><p>That’s the smaller number, but pit entry changes the path to the timing line. The two laps don’t cover equivalent runs.</p></details>
-<footer><a href="/journal/pace/">Read my lap analysis ↗</a><a href="/f1-race-intelligence/">Explore Race Intelligence ↗</a><a href="#finish">Wrap up ↓</a></footer>
+<footer><a href="/journal/pace/">Read my lap analysis ↗</a><a href="https://vivekp088.github.io/f1-race-intelligence/">Explore Race Intelligence ↗</a><a href="#finish">Wrap up ↓</a></footer>
 </section>
-<section id="finish"><p id="result" role="status"></p><small>FIELD NOTES</small><h2>What I’d put in the handoff</h2>
+<section id="finish"><small>YOUR SHIFT</small><h2>Case dashboard</h2><div id="stats"></div><ul id="review"></ul><p id="result" role="status"></p><small>FIELD NOTES</small><h2>What I’d put in the handoff</h2>
 <p>I’d record the last good reading, the first failed check and the next test. For the outage, I’d include the resolver and the exact answer it returned so the next technician can repeat the comparison.</p>
 <footer><a href="/shift/">Try a full IT shift ↗</a><a href="/Vivek-Patel.pdf">Resume ↗</a><button id="reset" type="button" hidden>Start over</button></footer>
 </section>

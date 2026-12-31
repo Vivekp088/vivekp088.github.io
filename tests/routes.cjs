@@ -1,0 +1,36 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.LOCAL_CHROME||undefined});
+  try{
+    const p=await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:800}});
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.setDefaultTimeout(7000);
+    await p.goto('http://127.0.0.1:8921/?case=pace');
+    const frame=p.frameLocator('iframe[name="vivekos-triage"]');
+    await frame.locator('#pace').waitFor();
+    await frame.locator('#pace [data-best] summary').click();
+    await frame.getByText(/First response/).waitFor();
+    await p.click('#phoneConsole');
+    await p.fill('#command','case dns');
+    await p.press('#command','Enter');
+    await frame.locator('#outage').waitFor();
+    await frame.getByText(/First response/).waitFor();
+    await p.setViewportSize({width:1280,height:720});
+    await frame.locator('#outage').waitFor();
+    await p.getByRole('button',{name:'Close Case console'}).click();
+    await p.click('[data-desk="brief"]');
+    await p.frameLocator('iframe[name="vivekos-brief"]').getByText('View Resume ↗').waitFor();
+    await p.getByRole('button',{name:'Close Recruiter view'}).click();
+    await p.route('https://api.github.com/**',route=>route.request().url().includes('soc-detection')?route.abort():route.fulfill({
+      json:[{sha:'a'.repeat(40),commit:{message:'Test message',committer:{date:'2026-12-31T00:00:00Z'}}}]
+    }));
+    await p.click('[data-desk="pulse"]');
+    const pulse=p.frameLocator('iframe[name="vivekos-pulse"]');
+    await pulse.locator('#refresh').click();
+    await pulse.getByText(/2 of 3 loaded/).waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('Deep link, terminal, preserved score, resize, recruiter view and partial GitHub response OK');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
