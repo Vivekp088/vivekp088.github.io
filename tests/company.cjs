@@ -85,6 +85,7 @@ const { chromium } = require("playwright"),
         assert(box && box.y + box.height <= 810 && box.x >= 0 && box.x + box.width <= width, selector + " at " + width);
       }
       await p.click(".bio .primary");
+      await p.getByText("Guided practice and walkthroughs", {exact:true}).click();
       await p.waitForSelector(".enterprise .start");
       await p.click(".allLabs summary");
       const paths = await p.locator(".allLabs a").evaluateAll(links => links.map(a => a.pathname));

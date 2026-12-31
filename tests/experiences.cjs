@@ -28,6 +28,7 @@ const { chromium } = require("playwright"),
       const click = (s) => p.click(s),
         text = (s) => p.innerText(s);
       await go("apps/");
+      await p.getByText("Guided practice and walkthroughs", {exact:true}).click();
       for (let k = 0; k < 8; k++) {
         await p.locator("#switcher button").nth(k).click();
         await p.waitForFunction(
