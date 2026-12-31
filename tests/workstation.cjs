@@ -116,11 +116,20 @@ const assert=require("node:assert/strict");
       assert(await p.evaluate(()=>document.querySelector("#launchpad").getBoundingClientRect().bottom<=document.querySelector("#shelf5").getBoundingClientRect().top+1),"dock at "+width);
     }
     await p.click("#minWelcome");await p.click("#restoreWelcome");
-    for(const slug of ["apps/","practice/","monitor/","calendar/",""]){
+    const dock=await p.locator("#shelf5 button:visible").allTextContents();
+    assert.equal(dock.length,6);
+    for(const slug of ["apps/","practice/","monitor/","calendar/"]){
       await p.locator('.way a[href="/'+slug+'"]').click();
-      await p.waitForURL(base+slug);
+      const current=p.locator("#osWindow .front iframe");
+      await current.waitFor();
+      assert.equal(await current.getAttribute("src"),"/"+slug);
+      assert.equal(p.url(),base);
+      assert.deepEqual(await p.locator("#shelf5 button:visible").allTextContents(),dock);
+      await p.click("#restoreWelcome");
+      await p.goto(base+slug);
       assert.equal(await p.locator(".way [aria-current]").getAttribute("href"),"/"+slug);
       assert.equal(await p.locator(".way a").count(),6);
+      await p.goto(base);
     }
     assert.deepEqual(errors,[]);
     console.log("Calendar rollover, ICS, terminal, widgets, 6 labs, repository links and responsive layout passed");

@@ -62,7 +62,7 @@ window.appArtwork=(()=>{
     explorer:"M7 7h34v34H7zM17 7v34m7-24h10m-10 8h8",
     dns:"M6 21a15 15 0 1 0 30 0 15 15 0 1 0-30 0M32 32l10 10M13 21h16",
     timer:"M24 12a15 15 0 1 0 .1 0M19 6h10m-5 0v6m0 15 7-7",
-    settings:"M7 13h34M7 24h34M7 35h34M16 9v8m16 3v8m-13 3v8",
+    settings:"M6 12h8m9 0h19M6 24h19m9 0h8M6 36h10m9 0h17M14 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M25 24a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M16 36a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0",
     cube:"M24 5l17 10v19L24 44 7 34V15zM7 15l17 10 17-10M24 25v18M15 10l17 10v19M7 25l17 10 17-10",
     drive:"M6 23l6-12h24l6 12v13H6zM6 23h36M11 30h5m16 0h5M11 37v3m26-3v3",
     labs:"M9 38V9q9-5 16 0t15 0v17q-8 5-15 0t-16 0M18 9v16m14-13v15M9 17l31 3"
@@ -76,7 +76,7 @@ window.appArtwork=(()=>{
     else if(key==="desktop")icon.src="/mark.svg";
     else{
       const seed=Array.from(key).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0);
-      const index=({profile:0,apps:6,practice:1,console:7,journal:1,notebook:6,widgets:2,builds:2,more:4,soc:2,contact:5})[key]??seed%8;
+      const index=({profile:0,apps:0,settings:7,practice:1,console:7,journal:1,notebook:6,widgets:2,builds:2,more:4,soc:2,contact:5})[key]??seed%8;
       const path=glyphs[key]||glyphs[key.replace(/^pair-/,"")]||glyphs.wallpapers;
       const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x2=".28" y2="1"><stop stop-color="${colors[index]}"/><stop offset="1" stop-color="#0a1124"/></linearGradient></defs><rect x=".5" y=".5" width="47" height="47" rx="12" fill="url(#g)" stroke="#ffffff55"/><path d="M1 21V13Q1 1 13 1h22q12 0 12 12Q24 12 1 29" fill="#ffffff16"/><path transform="translate(5 5) scale(.79)" d="${path}" stroke="${['console','builds'].includes(key)?'#8affe0':'white'}" fill="none" stroke-width="${key==="more"?7:3}" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
       icon.src="data:image/svg+xml,"+encodeURIComponent(svg);

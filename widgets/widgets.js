@@ -41,6 +41,9 @@ $("forecast").onsubmit=async e=>{
     const place=result.results?.[0];
     if(!place){$("weather").textContent="City not found. Try the nearest larger city.";return}
     const {current:w,current_units:u}=await json("https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m&temperature_unit="+unit+"&wind_speed_unit=mph&timezone=auto");
+    if(window.frameElement?.name==="vivekos-widgets"){
+      parent.postMessage({desktopWeather:place.name+" · "+w.temperature_2m+" "+u.temperature_2m+" · "+w.time.split("T").pop()},location.origin);
+    }
     $("weather").textContent=[place.name,place.admin1,place.country].filter(Boolean).join(", ")+" · "+w.temperature_2m+" "+u.temperature_2m+" · "+w.relative_humidity_2m+"% humidity · "+w.wind_speed_10m+" mph wind · "+w.time.replace("T"," ")+" local";
   }catch{$("weather").textContent="Weather unavailable. Please retry."}finally{button.disabled=false}
 };

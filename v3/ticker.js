@@ -2,9 +2,11 @@
 (()=>{
   const button=document.getElementById("showTape"),strip=document.getElementById("marketBar");
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const symbols=[["AMEX:SPY","SPY"],["SP:SPX","S&P 500"],["NASDAQ:IXIC","Nasdaq Composite"]];
+  const symbols=[["AMEX:SPY","SPY"],["SP:SPX","S&P 500"],["NASDAQ:QQQ","QQQ"],["NASDAQ:AAPL","Apple"],["NASDAQ:NVDA","NVIDIA"],["NASDAQ:MSFT","Microsoft"],["NASDAQ:AMZN","Amazon"],["NASDAQ:TSLA","Tesla"]];
   function change(enabled){
     strip.hidden=!enabled;
+    document.querySelector("#markets8 small").textContent=enabled?"Hide ticker":"Show ticker ↗";
+    document.querySelector("#markets8").setAttribute("aria-expanded",String(enabled));
     button.setAttribute("aria-expanded",String(enabled));
     if(enabled&&!motion.matches){
       const frame=document.createElement("iframe");

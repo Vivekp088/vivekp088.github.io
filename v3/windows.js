@@ -1,4 +1,16 @@
 "use strict";
+// Coalesce pointer events and move a composited layer, committing geometry on release.
+function smoothMove(handle,target,paint,finish){
+  let frame=0,last;
+  const draw=()=>{frame=0;if(last)paint(last);last=null};
+  target.classList.add("moving");
+  handle.onpointermove=e=>{last=e;if(!frame)frame=requestAnimationFrame(draw)};
+  handle.onlostpointercapture=()=>{
+    cancelAnimationFrame(frame);draw();finish?.();
+    target.classList.remove("moving");
+    handle.onpointermove=handle.onpointerup=handle.onlostpointercapture=null;
+  };
+}
 // Only local apps registered by the portfolio can become windows.
 function windowManager({onShow, onEmpty, onLink, switcher, track, record, palette}) {
   const layer=one("#osWindow"), tasks=one("#tasks"), menu=one("#desktopMenu");
@@ -9,6 +21,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
   function layout(w) {
     const width=layer.clientWidth,height=layer.clientHeight;
     if(!width || !height)return;
+    if(!w.custom){w.width=Math.min(1620,width*.94);w.x=(width-w.width)/2;w.height=Math.max(300,height*.935);w.y=(height-w.height)/2}
     const mode=compact.matches?"full":w.mode;
     const split=mode==="left"||mode==="right";
     const wide=mode==="free"?clamp(w.width,340,width):split?width/2:width;
@@ -83,25 +96,31 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
       const dx=e.clientX-rect.left,dy=e.clientY-rect.top;
       const x=e.clientX,y=e.clientY;
       node.setPointerCapture(e.pointerId);
-      node.onpointermove=event=>{
-        if(!node.hasPointerCapture(e.pointerId))return;
+      let snapTo=null;
+      smoothMove(node,w.win,event=>{
         if(Math.abs(event.clientX-x)+Math.abs(event.clientY-y)<3)return;
-        w.mode="free";
-        if(resize) {
+        w.custom=true;
+        if(w.mode!=="free"){
+          w.mode="free";
+          w.x=rect.left-base.left;w.y=rect.top-base.top;
+          w.width=rect.width;w.height=rect.height;
+        }
+        if(resize){
           w.width=clamp(rect.width+event.clientX-x,340,base.right-rect.left);
           w.height=clamp(rect.height+event.clientY-y,260,base.bottom-rect.top);
+          layout(w);
         }else{
-          w.x=event.clientX-base.left-Math.min(dx,w.width-65);
-          w.y=event.clientY-base.top-dy;
+          w.x=clamp(event.clientX-base.left-dx,0,base.width-rect.width);
+          w.y=clamp(event.clientY-base.top-dy,0,base.height-rect.height);
+          w.win.style.translate=(w.x+base.left-rect.left)+"px "+(w.y+base.top-rect.top)+"px";
         }
-        layout(w);
-      };
+      },()=>{
+        w.win.style.translate="";
+        if(snapTo)snap(w,snapTo);else layout(w);
+      });
       node.onpointerup=event=>{
-        if(!resize && event.clientX<20)snap(w,"left");
-        else if(!resize && event.clientX>base.right-20)snap(w,"right");
-        else if(!resize && event.clientY<base.top+6)snap(w,"full");
+        if(!resize)snapTo=event.clientX<20?"left":event.clientX>base.right-20?"right":event.clientY<base.top+6?"full":null;
       };
-      node.onlostpointercapture=()=>{node.onpointermove=node.onpointerup=null;};
     };
   }
   function open(item,mode="free") {
@@ -109,8 +128,8 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     if(!/^\/(?!\/)/.test(item.action))return;
     const win=el("div"),bar=el("div"),frame=el("iframe"),grip=el("span");
     const task=btn(item.name,()=>foreground(w));
-    const w={win,frame,item,task,mode,width:Math.min(1080,innerWidth*.8),height:Math.max(420,innerHeight*.74),
-      x:40+(windows.size%5)*32,y:18+(windows.size%5)*23};
+    const w={win,frame,item,task,mode,width:Math.min(1620,innerWidth*.94),height:Math.max(420,innerHeight*.8),
+      x:Math.max(innerWidth*.03,(innerWidth-1620)/2),y:8+(windows.size%3)*10};
     task.setAttribute("aria-label","Switch to "+item.name);
     task.title=item.name;
     windows.set(item.key,w);
@@ -161,7 +180,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     win.append(bar,frame,grip);
     layer.append(win);tasks.append(task);
     foreground(w);
-    task.scrollIntoView({block:"nearest",inline:"nearest"});
+
     bar.firstChild.tabIndex=-1;
     bar.firstChild.focus({preventScroll:true});
   }
