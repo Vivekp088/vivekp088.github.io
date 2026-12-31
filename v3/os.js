@@ -225,6 +225,7 @@
     if(!preserve) search.value="";
     render();
     shell.scrollTop=0;browser.scrollTop=0;
+    if(name==="Home")positionWidgets();
     if(preserve)(browser.classList.contains("desktopHome")?one("#osHome"):search).focus({preventScroll:true});
   }
   function setConsole(active){
@@ -751,7 +752,7 @@
     if(close){centerWelcome();welcome.classList.remove("zoomed")}
     welcome.classList.add("tucked");restoreButton.hidden=false;
     restoreButton.title=close?"Open portfolio":"Restore portfolio";
-    restoreButton.focus();
+    restoreButton.focus();positionWidgets();
   }
   function zoomWelcome(){
     centerWelcome();welcome.classList.toggle("zoomed");

@@ -163,6 +163,14 @@ const assert=require("node:assert/strict");
     await p.waitForSelector('#widgetPlane #next8');
     assert(await aboveRace(".window"));
     await p.click("#restoreWelcome");
+    await p.setViewportSize({width:390,height:844});
+    const mobile=await clock.boundingBox();
+    await dragWidget("#worldNow",mobile.x,mobile.y+80);
+    const dropped=await clock.boundingBox();
+    await p.click("#minWelcome");
+    assert(Math.abs((await clock.boundingBox()).y-dropped.y)<1,"Minimizing preserves mobile drop position");
+    await p.click("#restoreWelcome");
+    await p.setViewportSize({width:1366,height:768});
     const dock=await p.locator("#shelf5 button:visible").allTextContents();
     assert.equal(dock.length,6);
     for(const slug of ["apps/","practice/","monitor/","calendar/"]){
