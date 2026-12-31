@@ -96,20 +96,20 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
-  ["builds","Inspect public workflows"],
+  ["builds","Check which projects passed their tests"],
   ["feedback","Open feedback form"],
   ["appearance light","Choose light, dark or system appearance"],
-  ["netlab","Solve a simulated DNS ticket"],
-  ["ipconfig /all","View the simulated adapter, DHCP and DNS"],
-  ["ping portal.test","Try a simulated host"],
-  ["tracert pit.test","Trace simulated hops"],
-  ["nslookup portal.test","Query the lab resolver"],
-  ["ifconfig","Show the simulated network interface"],
+  ["netlab","Fix a website that won’t load in a practice network"],
+  ["ipconfig /all","View the practice computer’s network settings"],
+  ["ping portal.test","Check whether the practice website responds"],
+  ["tracert pit.test","Follow the path to a practice website"],
+  ["nslookup portal.test","Find the address of a practice website"],
+  ["ifconfig","View the practice network connection"],
   ["netstat","Show lab connections"],
-  ["arp -a","List lab neighbors"],
+  ["arp -a","List nearby devices in the practice network"],
   ["calendar","F1 calendar and local race times"],
   ["widgets","World clocks, weather and markets"],
-  ["practice","Six interactive labs"],
+  ["practice","Try six hands-on challenges"],
   ["os", "Open Terminal OS"],
   ["os projects", "Browse the project launcher"],
   ["os tools", "Find utilities and experiments"],
@@ -118,7 +118,7 @@ const commands = [
   ["pitwall", "Compare two race strategies lap by lap"],
   ["skills security", "Find tools and examples by discipline"],
   ["build","Behind the current project"],["enterprise","Open the simulated company"],["audit","Test an access control"],
-  ["tour","Pick a route through my work"],["shift","Take over a warehouse shift"],["career","My work and training"],["projects --security","Explore by role"],["race next","Check the next lights out"],["race replay","Join race control"],["photo safari","Open the field journal"],["theme ferrari","Visit the paddock"],["git log","Recent builds"],["status","Browser status"],["uptime","Time at the terminal"],["achievements","Places you’ve visited"],["changelog","What I shipped"],
+  ["tour","Pick a route through my work"],["shift","Take over a warehouse shift"],["career","My work and training"],["projects --security","Explore by role"],["race next","See when the next race starts"],["race replay","Join race control"],["photo safari","Open the field journal"],["theme ferrari","Visit the paddock"],["git log","Recent builds"],["status","Browser status"],["uptime","Time at the terminal"],["achievements","Places you’ve visited"],["changelog","What I shipped"],
   ["menu", "Search commands and sections"],
   ["neofetch", "Show my system card"],
   ["profile", "Professional view"],
@@ -126,10 +126,10 @@ const commands = [
   ["labs", "Try an exercise"],
   ["journal", "Read field notes"],
   ["apps", "Launch the application directory"],
-  ["scenes", "Choose a scene for the terminal"],
+  ["scenes", "Change the terminal background"],
   ["scene f1", "Watch the sunset race"],
   ["summit", "Visit the mountain observatory"],
-  ["lights", "Test your reaction at lights out"],
+  ["lights", "Test your reaction time when the lights go out"],
   ["atlas", "Fly between circuits on the F1 globe"],
   ["launch", "List apps you can launch directly"],
   ["matrix", "Green digital rain"],
@@ -177,18 +177,45 @@ const commands = [
   ["home", "Return to the top"],
 ];
 const guide = one("#guide");
-for (const [example, info] of commands) {
-  const row = document.createElement("button");
-  const label = document.createElement("b");
-  label.textContent = example;
-  row.append(label, document.createTextNode(info));
-  row.onclick = () => {
-    guide.hidden = true;
-    input.focus({ preventScroll: true });
-    run(example);
-  };
-  one("#examples").append(row);
+const commandGroups = {
+  "Networking": "netlab ipconfig ping tracert nslookup ifconfig netstat arp packet subnet speed dns ip",
+  "Troubleshooting": "practice case progress enterprise audit shift labs",
+  "Projects": "builds os build projects git changelog apps launch ls cd cat find random",
+  "Profile": "photo feedback skills tour career profile resume journal contact about",
+  "Race strategy": "calendar pitwall race lights atlas grandprix racegame timer",
+  "Utilities": "uuid hash json base64 diff qr timestamp sha256 weather widgets",
+  "Appearance": "appearance theme scenes scene summit matrix aquarium winter hacker aurora classic coffee crt settings dusk",
+  "Games": "games pong golf after-hours",
+  "Terminal": "exit menu neofetch status uptime achievements date pwd history clear home sysmon mission"
+};
+const commandPicker=one("#commandCategory"),queryField=one("#commandQuery");
+for(const title of ["All categories",...Object.keys(commandGroups)])
+  commandPicker.add(new Option(title,title));
+const commandCatalog=[...commands,["ipconfig /flushdns","Clear the simulated DNS cache"],["ipconfig /renew","Renew the simulated lease"],["ipconfig /displaydns","Read cached lab addresses"],["case security","Investigate a simulated alert"],["case dns","Diagnose a name lookup"],["progress","Review quick cases"],["timer","Start the lap timer"],["sysmon","Review browser performance"],["mission","Switch windows"]];
+function matchCommands(){
+  const words=queryField.value.toLowerCase().trim().split(/\s+/);
+  const examples=one("#examples");
+  examples.replaceChildren();
+  for(const [group,keys] of Object.entries(commandGroups)){
+    if(commandPicker.selectedIndex && commandPicker.value!==group)continue;
+    const matches=commandCatalog.filter(([name,info])=>keys.split(" ").includes(name.split(" ")[0])&&words.every(word=>(group+" "+name+" "+info).toLowerCase().includes(word)));
+    if(!matches.length)continue;
+    examples.append(el("h3",group));
+    for(const [name,info] of matches){
+      const row=btn("",()=>{guide.hidden=true;input.focus({preventScroll:true});run(name)});
+      row.append(el("span",info),el("b",name));examples.append(row);
+    }
+  }
+  one("#noCommands").hidden=!!examples.childElementCount;
+  examples.scrollTop=0;
 }
+commandPicker.onchange=queryField.oninput=matchCommands;
+function commandDirectory(){
+  queryField.value="";commandPicker.selectedIndex=0;
+  matchCommands();guide.hidden=false;queryField.focus({preventScroll:true});
+}
+one("#termHelp").onclick=()=>guide.hidden?commandDirectory():one("#dismiss").click();
+queryField.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();one("#examples button")?.click()}};
 one("#dismiss").onclick = () => {
   guide.hidden = true;
   input.focus();
@@ -314,6 +341,7 @@ function run(value) {
   const text = value.trim();
   input.value = "";
   if (!text) return;
+  if(output.querySelector(".firstTasks"))output.replaceChildren();
   guide.hidden = true;
   const labelText = /^(sha256|qr|json|base64|diff|hash|weather|dns)\s/i.test(text)
     ? text.split(/\s/)[0]
@@ -327,6 +355,7 @@ function run(value) {
     output.replaceChildren();
     return;
   }
+  if(shell.classList.contains("osConsole")&&["help","guide","?"].includes(cmd)){commandDirectory();return}
   write("$ " + labelText);
   if (window.networkShell?.(cmd,words.slice(1))) return;
   if (window.desktopCommand?.(cmd, words.slice(1))) return;
@@ -350,7 +379,7 @@ function run(value) {
   else if (["hello", "hi", "whoami"].includes(cmd)) {
     write("Vivek Patel · IT operations, security and networking. Try “packet” to troubleshoot a connection or “pitwall” to compare race strategies.");
   } else if (cmd === "help" || cmd === "?") {
-    guide.hidden = false;
+    commandDirectory();
     write("Select any example below to run it. Tab completes commands.");
     guide.scrollIntoView({ block: "nearest" });
     return;

@@ -27,10 +27,11 @@ const { chromium } = require("playwright"),
     await idlePage.waitForSelector("#bootScreen[open]");
     assert.equal(await idlePage.locator(".bootMark path").count(),1);
     await idlePage.screenshot({path:"vivekos-startup.png",animations:"disabled"});
-    assert.equal(await idlePage.locator(".gridLights i b").count(),20);
+    assert.equal(await idlePage.locator(".gridLights i b").count(),10);
     await idlePage.clock.runFor(270);
     for(let bank=1;bank<=5;bank++){
       assert.equal(await idlePage.locator(".gridLights i.lit").count(),bank);
+      assert.equal(await idlePage.locator(".gridLights .lit b:last-child").count(),bank);
       if(bank<5)await idlePage.clock.runFor(1000);
     }
     await idlePage.clock.runFor(2100);

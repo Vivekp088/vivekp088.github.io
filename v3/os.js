@@ -223,6 +223,8 @@
   }
   function setConsole(active){
     shell.classList.toggle("osConsole",active);
+    if(!active)guide.hidden=true;
+    else one("#launchTerminal").classList.remove("parked");
     one("#phoneConsole").hidden=active;
     one("#consoleHome").hidden=!active;
     const home=one("#osHome");
@@ -233,12 +235,51 @@
     restoreWelcome();browser.classList.remove("library5");browse("Home");
     one("#osHome").focus({preventScroll:true});
   }
+  function startWalkthrough(){
+    const steps=[
+      ["A website moved. Your laptop can’t open it. Can it reach the new address directly?", "Test the new address", "ping 198.51.100.17"],
+      ["The server replied. Let’s see where the website name takes us.", "Try the website name", "ping portal.test"],
+      ["Your laptop tried an address ending in .8. Which address does the directory list?", "Look up the current address", "nslookup portal.test"],
+      ["The directory says .17. The laptop remembered the old address.", "Forget the old address", "ipconfig /flushdns"],
+      ["The saved address is gone. Will the name work now?", "Try the website again", "ping portal.test"]
+    ];
+    run("netlab reset");
+    output.replaceChildren();
+    write("Practice only. Nothing changes on your device.");
+    function next(i){
+      const box=el("div");
+      box.className="firstTasks";
+      if(i===steps.length){
+        write("You fixed it! The laptop found the new server once you cleared the old address.");
+        box.append(btn("Try another task",commandDirectory));
+      }else{
+        const [hint,label,command]=steps[i];
+        write((i+1)+" of "+steps.length+" · "+hint);
+        box.append(btn(label,()=>{box.remove();run(command);next(i+1)}));
+      }
+      output.append(box);
+      output.scrollTop=output.scrollHeight;
+      box.firstChild.focus({preventScroll:true});
+    }
+    next(0);
+  }
   function consoleView() {
     manager.hide();
     one("#osResume").hidden=!manager.windows.size;
     browser.hidden=true;
     setConsole(true);
-    input.focus();
+    if(!output.childElementCount){
+      write("What would you like to try?");
+      const start=el("div");
+      start.className="firstTasks";
+      for(const [label,action] of [
+        ["Fix a website that won’t load",startWalkthrough],
+        ["Test your reaction time",()=>run("lights")],
+        ["Browse all commands",commandDirectory]
+      ])start.append(btn(label,action));
+      output.append(start);
+    }
+    input.focus({preventScroll:true});
   }
   const saveKey="vivekos.layout.v1";
   let restore=false, intro=preference("startup")!=="off", initialized=false;
@@ -400,10 +441,10 @@
   }
   const previews = [
     ["security","Security","Would you close this alert?","PowerShell ran an encoded command. The parent process is missing.","Investigate"],
-    ["outage","Network","The site is up. Why can’t you reach it?","The IP address works, but the name fails. Compare two DNS resolvers.","Trace DNS"],
+    ["outage","Network","The site is up. Why can’t you reach it?","The IP address works, but the name fails. Compare two DNS resolvers.","Find the cause"],
     ["support","IT support","Is the disk really full?","15% free. A 10% alert threshold. Change the policy to reproduce the warning.","Check the rule"],
-    ["data","Data","Can you trust a 95% score?","Twenty tickets have no deadline. See how the missing data changes the result.","Audit the rate"],
-    ["pace","Race Intelligence","Where did 0.8 seconds go?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
+    ["data","Data","Can you trust a 95% score?","Twenty tickets have no deadline. See how the missing data changes the result.","Check the score"],
+    ["pace","Race Intelligence","Where did the driver lose 0.8 seconds?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
   ];
   // Calendar snapshot from Race Intelligence. Use local calendar days, including across DST.
   const weekends=season27.map(r=>[r.start_date,r.end_date]);
@@ -472,13 +513,15 @@
   }
   const welcome=one("#launchpad"),bar=one("#titleStrip"),restoreButton=one("#restoreWelcome");
   function centerWelcome(){welcome.style.translate=""}
+  one("#shelf5").prepend(restoreButton);
+  restoreButton.replaceChildren(appArtwork("desktop"),el("span","Portfolio"));
   function restoreWelcome(){
     welcome.classList.remove("tucked");restoreButton.hidden=true;
   }
   function tuck(close){
     if(close){centerWelcome();welcome.classList.remove("zoomed")}
     welcome.classList.add("tucked");restoreButton.hidden=false;
-    restoreButton.textContent=close?"Open portfolio":"Restore portfolio";
+    restoreButton.title=close?"Open portfolio":"Restore portfolio";
     restoreButton.focus();
   }
   function zoomWelcome(){
@@ -487,7 +530,7 @@
   one("#closeWelcome").onclick=()=>tuck(true);
   one("#minWelcome").onclick=()=>tuck(false);
   one("#zoomWelcome").onclick=zoomWelcome;
-  restoreButton.onclick=()=>{restoreWelcome();one("#launchTerminal").focus()};
+  restoreButton.onclick=()=>{restoreWelcome();one("#osHome").focus()};
   bar.ondblclick=e=>{if(!e.target.closest("button"))zoomWelcome()};
   bar.onpointerdown=e=>{
     if(e.button!==0||e.target.closest("button")||welcome.classList.contains("zoomed")||innerWidth<850)return;
@@ -527,6 +570,45 @@
     const key=new Map([["/apps/","apps"],["/practice/","practice"],["/monitor/","builds"],["/calendar/","calendar"]]).get(dest);
     if(key)launchDesk(key);
   });
+  const term=one("#consolePane"),handle=one("#termBar");
+  function resetTerm(){term.style.removeProperty("left");term.style.removeProperty("top")}
+  function enlarge(){
+    const large=term.classList.toggle("maxTerm");
+    one("#termZoom").title=one("#termZoom").ariaLabel=large?"Restore Terminal size":"Maximize Terminal";
+    resetTerm();
+  }
+  one("#termZoom").onclick=enlarge;
+  one("#termClose").onclick=()=>{
+    term.classList.remove("maxTerm");resetTerm();
+    term.style.removeProperty("width");term.style.removeProperty("height");
+    one("#termZoom").title=one("#termZoom").ariaLabel="Maximize Terminal";
+    returnHome();
+  };
+  one("#termMin").onclick=()=>{
+    returnHome();one("#launchTerminal").classList.add("parked");
+    one("#launchTerminal").focus();
+  };
+  handle.ondblclick=e=>{if(!e.target.closest("button"))enlarge()};
+  handle.onpointerdown=e=>{
+    if(e.button!==0||e.target.closest("button")||term.classList.contains("maxTerm")||innerWidth<=720)return;
+    const r=term.getBoundingClientRect();
+    handle.setPointerCapture(e.pointerId);
+    handle.onpointermove=ev=>{
+      const clamp=(n,max)=>Math.max(0,Math.min(n,max));
+      const w=term.offsetWidth,h=term.offsetHeight;
+      term.style.left=clamp(r.x+ev.clientX-e.clientX,innerWidth-w)+w/2+"px";
+      term.style.top=54+clamp(r.y-54+ev.clientY-e.clientY,innerHeight-h-142)+h/2+"px";
+    };
+    handle.onlostpointercapture=()=>{handle.onpointermove=null};
+  };
+  window.addEventListener("resize",resetTerm);
+  const resizeTerm=new ResizeObserver(()=>{
+    if(!shell.classList.contains("osConsole")||term.classList.contains("maxTerm"))return;
+    const r=term.getBoundingClientRect();
+    if(r.x<0||r.right>innerWidth||r.y<0||r.bottom>innerHeight)resetTerm();
+  });
+  resizeTerm.observe(term);
+  matchCommands();
   function openRequestedDesktop(){
     if(nested)return;
     const params=new URLSearchParams(location.search);
@@ -641,6 +723,7 @@
     if(e.key==="Escape"){
       e.stopImmediatePropagation();
       if(!one("#desktopMenu").hidden)one("#desktopMenu").hidden=true;
+      else if(shell.classList.contains("osConsole")&&!guide.hidden){e.preventDefault();one("#dismiss").click();}
       else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
       else if(!viewer.hidden)browse(category,true);
       else if(search.value){search.value="";render();}

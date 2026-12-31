@@ -12,6 +12,9 @@
   Array.from(nav.querySelectorAll("a")).forEach((link,i)=>{
     const title=link.textContent.trim();
     link.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="'+glyphs[i]+'"/></svg>';
+    if(link.pathname==="/calendar/"){
+      const mark=new Image(21,21);mark.src="/v3/race-mark.svg";mark.alt="";link.replaceChildren(mark);
+    }
     link.append(document.createTextNode(title));
   });
   if(!nav.closest("#desktop")){

@@ -2,15 +2,15 @@
 window.appArtwork=(()=>{
   const colors=["#3387ee","#7450d6","#078972","#db583e","#186baa","#ad4081","#ba7017","#253d56"];
   const glyphs={
-    profile:"M12 5h24v30H12z M15 30q9-13 18 0 M24 12a5 5 0 1 0 .1 0",
+    profile:"M24 7a7 7 0 1 0 .1 0M9 40a15 13 0 0 1 30 0Z",
     apps:"M5 12h13l4 5h20v21H5z M5 22l37-2",
     practice:"M18 6h12m-9 0v13L9 37q-2 5 5 5h20q7 0 5-5L27 19V6M16 28q6-4 16 0M22 34h.5m6 3h.5",
     console:"M10 13l11 11-11 11m15 0h13",
     builds:"M5 26h9l5-13 8 25 5-16 3 4h8M10 8h.2m6 0h.2",
-    more:"M9 9h11v11H9z M28 9h11v11H28z M9 28h11v11H9z M28 28h11v11H28z",
+    more:"M9 10h1m13 0h1m13 0h1M9 24h1m13 0h1m13 0h1M9 38h1m13 0h1m13 0h1",
     contact:"M6 12h36v25H6z M6 13l18 14 18-14",
     skills:"M9 38V25h6v13zM21 38V16h6v22zM33 38V8h6v30z",
-    journal:"M7 10q9-4 17 2 8-6 17-2v27q-9-4-17 2-8-6-17-2zM24 12v27",
+    journal:"M10 6h28v36H10zM17 6v36M23 15h9m-9 7h6",
     notebook:"M12 34l-2 6 7-2L40 15l-7-7zM28 13l7 7M23 40h16",
     GS:"M6 7h36v25H6zM24 32v10m-9 0h18M19 14l10 6-10 6z",
     Jv:"M7 20h27q0 17-13 17T7 20M34 23q15 0-2 10M17 14q-6-4 0-9m9 9q-6-4 0-9M8 42h29",
@@ -55,7 +55,7 @@ window.appArtwork=(()=>{
     pitlink:"M8 9h9v9H8zM31 30h9v9h-9zM17 14h17v8M31 35H13v-9M17 18l14 12",
     after:"M15 14h18q6 0 9 18 1 10-9 2l-4-4H19l-4 4q-10 8-9-2 3-18 9-18M12 23h8m-4-4v8m14-3h.5m4-4h.5",
     feedback:"M6 9h36v24H21l-9 7v-7H6zM15 18h18m-18 7h11",
-    widgets:"M18 12a12 12 0 1 0 .1 0M18 17v7l5 3M34 13h7m-7 11h7m-7 11h7",
+    widgets:"M6 7h15v34H6zM28 7h14v13H28zM28 28h14v13H28z",
     pulse:"M6 34l12-14 9 7 14-17m-12 0h12v12",
     triage:"M9 10h30v31H9zM18 6h12v9H18zM16 26l6 6 11-11",
     brief:"M7 14h34v25H7zM17 14V8h14v6M7 24h34m-17-3v7",
@@ -76,9 +76,9 @@ window.appArtwork=(()=>{
     else if(key==="desktop")icon.src="/mark.svg";
     else{
       const seed=Array.from(key).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0);
-      const index=({profile:0,apps:6,practice:1,console:7,builds:2,more:4,soc:2,contact:5})[key]??seed%8;
+      const index=({profile:0,apps:6,practice:1,console:7,journal:1,notebook:6,widgets:2,builds:2,more:4,soc:2,contact:5})[key]??seed%8;
       const path=glyphs[key]||glyphs[key.replace(/^pair-/,"")]||glyphs.wallpapers;
-      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x2=".28" y2="1"><stop stop-color="${colors[index]}"/><stop offset="1" stop-color="#0a1124"/></linearGradient></defs><rect x=".5" y=".5" width="47" height="47" rx="12" fill="url(#g)" stroke="#ffffff55"/><path d="M1 21V13Q1 1 13 1h22q12 0 12 12Q24 12 1 29" fill="#ffffff16"/><path transform="translate(5 5) scale(.79)" d="${path}" stroke="${['console','builds'].includes(key)?'#8affe0':'white'}" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x2=".28" y2="1"><stop stop-color="${colors[index]}"/><stop offset="1" stop-color="#0a1124"/></linearGradient></defs><rect x=".5" y=".5" width="47" height="47" rx="12" fill="url(#g)" stroke="#ffffff55"/><path d="M1 21V13Q1 1 13 1h22q12 0 12 12Q24 12 1 29" fill="#ffffff16"/><path transform="translate(5 5) scale(.79)" d="${path}" stroke="${['console','builds'].includes(key)?'#8affe0':'white'}" fill="none" stroke-width="${key==="more"?7:3}" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
       icon.src="data:image/svg+xml,"+encodeURIComponent(svg);
     }
     return icon;

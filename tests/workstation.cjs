@@ -44,6 +44,25 @@ const assert=require("node:assert/strict");
       assert((await p.locator("#output>div").last().innerText()).includes(answer),command);
     }
     assert.equal(network.length,before);
+    await p.click("#termHelp");
+    await p.selectOption("#commandCategory",{label:"Networking"});
+    await p.fill("#commandQuery","dns cache");
+    await p.click("#examples button");
+    assert(await p.isHidden("#guide"));
+    await p.click("#termZoom");await p.click("#termZoom");
+    await p.click("#termMin");await p.click("#launchTerminal");
+    assert.match(await p.innerText("#output"),/flushdns/);
+    await p.click("#termClose");
+    await p.click("#closeWelcome");
+    assert(await p.isVisible("#shelf5 #restoreWelcome"));
+    await p.click("#restoreWelcome");
+
+    await p.reload();
+    await p.click("#launchTerminal");
+    await p.click(".firstTasks button:first-child");
+    for(let step=0;step<5;step++)await p.click(".firstTasks button");
+    assert.match(await p.innerText("#output"),/You fixed it!/);
+    assert.match(await p.innerText("#output"),/Ticket solved/);
     await p.goto(base+"?open=netlab");
     await p.locator("#output").getByText(/after a migration/).waitFor();
     await p.goto(base+"widgets/");
