@@ -9,13 +9,13 @@
   const page = (name, detail, path, key) => add("Portfolio", name, detail, path, key);
   add("Tools","F1 calendar","Race countdown and weekend times","/calendar/","calendar");
   add("Tools","Widgets","World clocks, weather and markets","/widgets/","widgets");
-  add("Labs","Practice","Six interactive engineering simulations","/practice/","practice");
+  add("Labs","Labs","Six interactive engineering simulations","/practice/","practice");
   page("Feedback","Compose feedback by email","/feedback/","feedback");
-  page("Engineering monitor","Public builds and deployments","/monitor/","builds");
+  page("Build status","Public builds and deployments","/monitor/","builds");
   page("Professional profile", "Experience, education and Resume", "/profile/", "profile");
   page("Skills in practice", "Explore five disciplines", "/profile/#skills", "skills");
   page("Engineering journal", "Experiments and decisions", "/journal/", "journal");
-  page("Project library", "Demos, evidence and upcoming work", "/apps/", "apps");
+  page("Projects", "Demos, evidence and upcoming work", "/apps/", "apps");
   function showSection(title, selector) {
     const section = one(selector);
     const marker = document.createComment(title);
@@ -230,7 +230,7 @@
     home.setAttribute("aria-label",active?"Back to desktop":"VivekOS");
   }
   function returnHome(){
-    browser.classList.remove("library5");browse("Home");
+    restoreWelcome();browser.classList.remove("library5");browse("Home");
     one("#osHome").focus({preventScroll:true});
   }
   function consoleView() {
@@ -291,7 +291,10 @@
     toggle("Show startup once per tab",intro,value=>{
       preference("startup",value?"on":"off");intro=value;
     });
-    options.append(el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
+    const replay=btn("Replay race start",()=>{panel.close();power.start(true)});
+    replay.disabled=reduced.matches||!animate;
+    if(replay.disabled)replay.textContent="Race start disabled by motion settings";
+    options.append(replay,el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
       el("p","Use Ctrl or Cmd + K or / for commands, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
       btn("Arrange apps",layout.edit),btn("Display preferences",display),btn("Change wallpaper",()=>{panel.close();browse("Scenes");}),feedback);
     show("VivekOS settings",options);
@@ -305,6 +308,7 @@
     const format={hour:"numeric",minute:"2-digit"};
     one("#clock").textContent=one("#deskTime").textContent=now.toLocaleTimeString([],format);
     one("#deskDate").textContent=now.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
+    one("#shortDate").textContent=now.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
     one("#deskDate").dateTime=one("#deskTime").dateTime=now.toISOString();
   }
   window.addEventListener("pagehide",()=>{if(isOS())saveSession();});
@@ -360,15 +364,13 @@
     playback.querySelector("path").setAttribute("d",frozen?"M6 4v16l13-8Z":"M8 5v14M16 5v14");
   };
   launch.hidden=nested;
-  function rememberView(value){
-    try{localStorage.setItem("vivekos.view",value);}catch{}
-  }
+
   function website(){
-    rememberView("site");exit();
+    exit();
     if(!location.hash)window.scrollTo(0,0);
   }
   launch.onclick=()=>{
-    rememberView("desktop");
+
     const url=new URL(location.href);
     if(url.searchParams.get("view")==="site"){url.searchParams.delete("view");history.replaceState(null,"",url);}
     enter();
@@ -421,7 +423,7 @@
   }
   setInterval(raceTick,1000);
   document.addEventListener("visibilitychange",raceTick);
-  one("#launchTerminal").onclick=consoleView;
+
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     ["id -un","echo $USER","whoami"].forEach((command,i)=>{
       setTimeout(()=>{
@@ -434,7 +436,7 @@
     selected=(selected+step+previews.length)%previews.length;
     const [id,area,title,description,action]=previews[selected];
     one("#casePicker").dataset.topic=id;
-    one("#caseLabel").textContent=area+" lab";
+    one("#caseLabel").textContent=area;
     one("#caseQuestion").textContent=title;
     one("#caseSignal").textContent=description;
     one(".caseLaunch").textContent=action+" →";
@@ -459,22 +461,79 @@
     one("#browseAll").focus({preventScroll:true});
   }
   one("#preferences5").onclick=settings;
-  one("#browseAll").onclick=()=>browse("Portfolio");
-  for(const [key,label] of [["profile","Profile"],["practice","Labs"],["builds","Monitor"],["calendar","F1 calendar"],["journal","Journal"],["more","All apps"]]){
+  one("#browseAll").onclick=()=>{browse("Portfolio");search.focus()};
+  for(const [key,label] of [["console","Terminal"],["profile","Profile"],["journal","Journal"],["notebook","Notebook"],["widgets","Widgets"],["more","All apps"]]){
     const shortcut=btn("",key==="more"?library:()=>launchDesk(key));
     if(key==="more")shortcut.id="homeApps";
+    if(key==="console")shortcut.id="launchTerminal";
     shortcut.dataset.quick=key;
     shortcut.append(appArtwork(key),el("span",label));
     one("#shelf5").append(shortcut);
   }
+  const welcome=one("#launchpad"),bar=one("#titleStrip"),restoreButton=one("#restoreWelcome");
+  function centerWelcome(){welcome.style.translate=""}
+  function restoreWelcome(){
+    welcome.classList.remove("tucked");restoreButton.hidden=true;
+  }
+  function tuck(close){
+    if(close){centerWelcome();welcome.classList.remove("zoomed")}
+    welcome.classList.add("tucked");restoreButton.hidden=false;
+    restoreButton.textContent=close?"Open portfolio":"Restore portfolio";
+    restoreButton.focus();
+  }
+  function zoomWelcome(){
+    centerWelcome();welcome.classList.toggle("zoomed");
+  }
+  one("#closeWelcome").onclick=()=>tuck(true);
+  one("#minWelcome").onclick=()=>tuck(false);
+  one("#zoomWelcome").onclick=zoomWelcome;
+  restoreButton.onclick=()=>{restoreWelcome();one("#launchTerminal").focus()};
+  bar.ondblclick=e=>{if(!e.target.closest("button"))zoomWelcome()};
+  bar.onpointerdown=e=>{
+    if(e.button!==0||e.target.closest("button")||welcome.classList.contains("zoomed")||innerWidth<850)return;
+    const frame=welcome.getBoundingClientRect(),bounds=browser.getBoundingClientRect();
+    if(frame.height>bounds.height)return;
+    const [x,y]=welcome.style.translate.split(" ").map(parseFloat);
+    const clamp=(delta,min,max)=>Math.max(min,Math.min(max,delta));
+    bar.setPointerCapture(e.pointerId);
+    bar.onpointermove=ev=>{
+      const dx=clamp(ev.clientX-e.clientX,bounds.left-frame.left,bounds.right-frame.right);
+      const dy=clamp(ev.clientY-e.clientY,bounds.top-frame.top,bounds.bottom-frame.bottom);
+      welcome.style.translate=((x||0)+dx)+"px "+((y||0)+dy)+"px";
+    };
+    bar.onlostpointercapture=()=>{bar.onpointermove=null};
+  };
+  window.addEventListener("resize",centerWelcome);
+  const menu=one("#menuStrip");
+  function dismiss(except){
+    for(const d of menu.querySelectorAll("details[open]"))if(d!==except)d.open=false;
+  }
+  document.addEventListener("click",e=>dismiss(e.target.closest("#menuStrip summary")?.parentElement),true);
+  menu.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();e.target.closest("details").querySelector("summary").focus();dismiss()}
+  });
+  one("#chooseScene").onclick=()=>browse("Scenes");
+  one("#themeToggle").onclick=()=>applyLook(document.documentElement.dataset.look==="light"?"dark":"light");
+  one("#replayStart").onclick=()=>reduced.matches||!animate?settings():power.start(true);
+  one("#classicView").onclick=website;
+  one("#showWelcome").onclick=returnHome;
+  one("#manageWindows").onclick=()=>switcher.click();
+
+
+  window.addEventListener("message",e=>{
+    if(e.origin!==location.origin||!isOS()||!Array.from(manager.windows.values()).some(w=>w.frame.contentWindow===e.source))return;
+    const dest=e.data?.portfolioRoute;
+    if(dest==="/")returnHome();
+    const key=new Map([["/apps/","apps"],["/practice/","practice"],["/monitor/","builds"],["/calendar/","calendar"]]).get(dest);
+    if(key)launchDesk(key);
+  });
   function openRequestedDesktop(){
     if(nested)return;
     const params=new URLSearchParams(location.search);
     const direct=location.hash==="#terminal-os" || (!location.hash && params.get("view")==="terminal");
-    let standard=false;
-    try{standard=localStorage.getItem("vivekos.view")==="site";}catch{}
+
     const landing=!location.hash && !params.has("view") && !params.has("role") && !params.has("build");
-    if(!isOS() && (direct || (landing && !standard)))enter();
+    if(!isOS() && (direct || landing))enter();
     else if(isOS() && location.hash && !direct)exit();
   }
   window.addEventListener("hashchange",openRequestedDesktop);
@@ -585,7 +644,8 @@
       else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
       else if(!viewer.hidden)browse(category,true);
       else if(search.value){search.value="";render();}
-      else if(category!=="Home"||browser.classList.contains("library5"))returnHome();
+      else if(menu.querySelector("details[open]"))dismiss();
+      else if(!restoreButton.hidden||category!=="Home"||browser.classList.contains("library5"))returnHome();
       else website();
     }else if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,select,textarea,[contenteditable]")){
       e.preventDefault();e.stopImmediatePropagation();

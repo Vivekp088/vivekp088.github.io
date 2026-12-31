@@ -27,6 +27,17 @@ const { chromium } = require("playwright"),
     await idlePage.waitForSelector("#bootScreen[open]");
     assert.equal(await idlePage.locator(".bootMark path").count(),1);
     await idlePage.screenshot({path:"vivekos-startup.png",animations:"disabled"});
+    assert.equal(await idlePage.locator(".gridLights i b").count(),20);
+    await idlePage.clock.runFor(270);
+    for(let bank=1;bank<=5;bank++){
+      assert.equal(await idlePage.locator(".gridLights i.lit").count(),bank);
+      if(bank<5)await idlePage.clock.runFor(1000);
+    }
+    await idlePage.clock.runFor(2100);
+    assert(await idlePage.isHidden("#bootScreen"));
+    assert.equal(await idlePage.locator(".gridLights .lit").count(),0);
+    await idlePage.locator("#menuStrip summary").filter({hasText:"View"}).click();
+    await idlePage.click("#replayStart");
     await idlePage.click("#skipBoot");
     await idlePage.clock.fastForward(150000);
     assert.equal(await idlePage.isVisible("#sleepScreen"),false);
@@ -198,7 +209,10 @@ const { chromium } = require("playwright"),
     await p.click("#osExit");
     await p.setViewportSize({width:1280,height:740});
     await p.reload();
+    await p.waitForSelector("#launchpad");
+    await p.goto(base+"?view=site");
     assert(await p.isVisible(".hero"));
+    await p.evaluate(()=>history.replaceState(null,"","/"));
     const cmd = async (v) => {
       await p.fill("#command", v);
       await p.press("#command", "Enter");

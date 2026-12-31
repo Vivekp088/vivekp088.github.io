@@ -42,10 +42,11 @@ function desktopPower({website,shutdown,isOS,reboot}) {
   document.addEventListener("visibilitychange",activity);
   function ready(){
     clearTimeout(bootEnd);
+    boot.querySelectorAll(".lit").forEach(bank=>bank.classList.remove("lit"));
     if(boot.open){
       boot.close();
       if(isOS() && animate && !reduced.matches)
-        one("#desktop").animate([{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:290,easing:"cubic-bezier(.2,.8,.2,1)"});
+        one("#desktop").animate([{opacity:.35},{opacity:1}],{duration:290,easing:"cubic-bezier(.2,.8,.2,1)"});
     }
     if(isOS())one("#desktop").focus({preventScroll:true});
     activity();
@@ -56,7 +57,18 @@ function desktopPower({website,shutdown,isOS,reboot}) {
     try{seen=sessionStorage.getItem("vivekos.booted")==="yes";sessionStorage.setItem("vivekos.booted","yes");}catch{}
     if((seen&&!force)||reduced.matches||!animate||(!force&&preference("startup")==="off"))return;
     boot.showModal();
-    bootEnd=setTimeout(ready,1650);
+    const banks=[...boot.querySelectorAll(".gridLights i")];
+    let step=0;
+    function advance(){
+      if(step===banks.length){
+        banks.forEach(bank=>bank.classList.remove("lit"));
+        bootEnd=setTimeout(ready,330);
+        return;
+      }
+      banks[step++].classList.add("lit");
+      bootEnd=setTimeout(advance,step===banks.length?1000+Math.random()*700:1000);
+    }
+    bootEnd=setTimeout(advance,250);
   }
   boot.oncancel=e=>{e.preventDefault();ready();};
   one("#skipBoot").onclick=ready;

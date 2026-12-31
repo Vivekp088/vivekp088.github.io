@@ -1,0 +1,114 @@
+/* Shared navigation and page frame */
+:root{--railInk:#f2f5ff;--rail:#212832;--blue:#81bbff;--thin:1px solid #97a9c02e;--active:#4c86de4f}
+:root[data-look=light]{--railInk:#141d29;--rail:#ecf0f5;--blue:#075fd2;--active:#2e6cc51c}
+body.workspace6{display:grid;grid-template-columns:205px minmax(0,1fr);max-width:1340px;margin:auto;min-height:100dvh;background:none;color:var(--railInk);font:16px/1.5 system-ui}
+body.workspace6 main{min-width:0;width:100%;margin:0 auto;padding:clamp(20px,4vw,60px);max-width:1100px}
+body.workspace6 header:not(.race){border:none;box-shadow:none;background:none;padding:0;margin-bottom:22px}
+body.workspace6 h1{font:660 clamp(31px,4vw,48px)/1.12 system-ui;letter-spacing:-.045em;color:var(--railInk)}
+body.workspace6 details.collection{padding:12px 18px;margin:12px 0;border:var(--thin);border-radius:15px}
+.collection>summary{padding:10px 0;font:600 17px system-ui;cursor:pointer}
+nav.way,#desktop #launchpad nav.way{
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;align-self:stretch;flex-wrap:nowrap;
+ width:auto;gap:3px;position:static;transform:none;margin:0;padding:20px 12px;border:0;border-right:var(--thin);border-radius:0;background:var(--rail);box-shadow:none;
+}
+.workspace6 nav.way{position:sticky;top:0;height:100dvh;padding-top:36px}
+nav.way a,#desktop #launchpad nav.way a{
+ display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:0 12px;min-width:0;min-height:42px;border:none;box-shadow:none;
+ font:500 15px/1.2 system-ui;letter-spacing:-.013em;text-decoration:none;background:transparent;color:var(--railInk)!important;border-radius:9px
+}
+nav.way a svg,#desktop #launchpad nav.way svg{flex:none;color:var(--blue)!important}
+nav.way a[aria-current],nav.way a:hover,#desktop #launchpad nav.way a:is([aria-current],:hover){background:var(--active);font-weight:620}
+#desktop #osBrowser.desktopHome #launchpad{grid-template-columns:200px minmax(0,1fr);max-width:980px;margin:auto;--base:#171b22f5}
+html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#fafbfdf7}
+#desktop #launchpad .canvas6{display:grid;align-content:center;gap:24px;padding:clamp(24px,3.2vw,46px);min-width:0}
+#desktop #launchpad .bio6{display:grid;gap:13px;justify-items:start;background:none;border:none;box-shadow:none;padding:0;text-shadow:none;overflow:visible}
+#desktop #launchpad .bio6 .name5{font:660 clamp(44px,4.5vw,67px)/1.07 system-ui;letter-spacing:-.06em;color:var(--ink);margin:0}
+#desktop #launchpad .bio6 :is(.prompt5,#promptText){color:var(--accent)!important;font-size:14px}
+#desktop #launchpad .bio6 p{font:450 clamp(16px,1.38vw,20px)/1.46 system-ui;color:var(--muted);max-width:46ch;margin:0}
+#desktop #launchpad .actions6{display:flex;gap:10px;margin-top:5px}
+#desktop #launchpad .actions6 :is(a,button){display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 17px;border:var(--thin);background:#899ab526;box-shadow:none;font:550 15px system-ui;border-radius:11px;color:var(--ink)!important;text-decoration:none}
+#desktop #launchpad .actions6 a{background:#096ee2;color:white!important}
+#desktop #osBrowser.desktopHome #launchpad #casePicker{
+ display:grid;grid-template-columns:39% 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:5px 16px;margin:0;padding:12px 18px 12px 10px;min-width:0
+}
+#desktop #launchpad #casePicker #caseArt{grid-row:1/4;grid-column:1;height:110px;min-width:0;width:100%;border-radius:12px}
+#desktop #launchpad #casePicker .caseHead{grid-column:2;gap:5px}
+#desktop #launchpad #casePicker #caseLabel{font:550 13px system-ui;color:var(--muted);white-space:normal}
+#desktop #launchpad #casePicker #caseQuestion{font-size:clamp(19px,1.7vw,25px);line-height:1.19}
+#desktop #launchpad #casePicker .caseLaunch{min-height:40px;font-size:15px}
+#desktop #launchpad #caseDots{display:none}
+#desktop #osBrowser.desktopHome:has(.zoomed) #launchpad{max-width:none}
+#desktop #launchpad.zoomed .canvas6{max-width:840px;margin:auto;width:100%}
+#desktop #osBrowser.desktopHome #launchpad.tucked{display:none}
+@media(max-width:850px){
+ body.workspace6{display:block}
+ .workspace6 nav.way, #desktop #launchpad nav.way{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;height:auto;gap:3px;border:0;border-bottom:var(--thin)}
+ #desktop #launchpad nav.way{align-self:start}
+ .workspace6 nav.way a,#desktop #launchpad nav.way a{justify-content:center;gap:5px;font-size:13px;padding:0;min-height:41px}
+ .workspace6 nav.way svg,#desktop #launchpad nav.way svg{width:15px}
+ #desktop #osBrowser.desktopHome #launchpad{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+ #desktop #launchpad .canvas6{gap:16px;padding:18px}
+ #desktop #launchpad .bio6{gap:10px}
+ #desktop #launchpad .bio6 .name5{font-size:clamp(36px,8vw,48px)}
+ #desktop #launchpad .bio6 p{font-size:16px}
+ #desktop #launchpad .actions6 :is(a,button){min-height:44px;font-size:14px}
+ #desktop #launchpad .bio6 .prompt5{display:none}
+ #desktop #osBrowser.desktopHome #launchpad #casePicker{grid-template-columns:32% 1fr;gap:4px 10px;padding:8px 12px}
+ #desktop #launchpad #casePicker .caseHead{grid-column:1/-1}
+ #desktop #launchpad #casePicker #caseArt{grid-row:2/4;height:74px}
+ #desktop #launchpad #casePicker #caseQuestion{font-size:18px}
+ #desktop #launchpad #casePicker .caseLaunch{min-height:42px}
+ #desktop #shelf5 :is([data-quick=widgets],[data-quick=notebook]){display:none}
+ #desktop #shelf5 [data-quick=journal]{display:grid}
+ #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)) #shelf5{width:min(94vw,400px)}
+}
+@media(max-width:425px){
+ .workspace6 nav.way a,#desktop #launchpad nav.way a{font-size:12px;min-height:40px}
+ #desktop #launchpad nav.way svg,.workspace6 nav.way svg{display:none}
+ #desktop #launchpad .canvas6{padding:15px;gap:12px}
+ #desktop #launchpad .bio6 p{font-size:15px}
+ #desktop #launchpad .actions6 :is(a,button){padding-inline:12px}
+ #desktop #titleStrip{height:38px}
+}
+@media(max-height:760px){
+ #desktop #osBrowser.desktopHome:not(.library5) .osWork{padding-block:10px}
+ #desktop #launchpad .canvas6{gap:14px;padding-block:15px}
+ #desktop #launchpad .bio6{gap:8px}
+ #desktop #launchpad .bio6 .name5{font-size:clamp(34px,4.5vw,50px)}
+ #desktop #launchpad .bio6 p{font-size:15px;line-height:1.35}
+}
+@media(max-width:365px){
+ #desktop #launchpad .canvas6{padding:10px;gap:10px}
+ #desktop #launchpad .actions6{margin-top:0}
+ #desktop #launchpad #casePicker .caseHead button{min-height:36px;height:36px}
+ #desktop #osBrowser.desktopHome #launchpad #casePicker{padding-block:4px}
+}
+@media(max-height:550px) and (min-width:620px){
+ #desktop #osBrowser.desktopHome:not(.library5) .osWork{max-width:none;padding-inline:12px}
+ #desktop #osBrowser.desktopHome #launchpad{grid-template-columns:143px minmax(0,1fr);grid-template-rows:auto 1fr}
+ #desktop #launchpad nav.way{display:flex;flex-direction:column;align-self:stretch;padding:4px}
+ #desktop #launchpad nav.way a{min-height:34px}
+ #desktop #launchpad .canvas6{grid-template-columns:1fr 1fr;align-items:center;padding:10px}
+ #desktop #launchpad .bio6 .name5{font-size:28px}
+ #desktop #launchpad .bio6 p{font-size:14px}
+ #desktop #launchpad .bio6 .prompt5{display:none}
+ #desktop #launchpad .actions6 :is(a,button){font-size:12px;padding:0 8px}
+ #desktop #osBrowser.desktopHome #launchpad #casePicker{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:7px}
+ #desktop #launchpad #casePicker #caseArt{height:52px}
+ #desktop #launchpad #casePicker #caseQuestion{font-size:17px}
+ #desktop #titleStrip{height:36px}
+}
+html[data-look=dark]:has(body.workspace6),html[data-look=dark] body.workspace6{background:#10141b;color:#f0f5ff}
+body.workspace6 #public-demos{color:var(--railInk)}
+#desktop #launchpad :is(.canvas6,#titleStrip){border-radius:0;box-shadow:none;border:0;background:none}
+#desktop #launchpad #titleStrip{border-bottom:var(--thin);background:#8291a30c}
+#desktop #osBrowser.desktopHome #launchpad #casePicker{border-radius:16px;box-shadow:none}
+#desktop #osBrowser.desktopHome:not(.library5){height:calc(100dvh - var(--bar) - var(--dock) - env(safe-area-inset-bottom));overscroll-behavior:contain;scrollbar-width:thin}
+#desktop:has(#osBrowser.desktopHome:not([hidden],.library5)) #shelf5{bottom:calc(10px + env(safe-area-inset-bottom))}
+@media(max-height:550px) and (min-width:620px){
+ #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)){--bar:36px;--dock:65px}
+ #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)) #shelf5{bottom:calc(3px + env(safe-area-inset-bottom));padding:5px 12px}
+ #desktop #osBrowser.desktopHome:not(.library5) .osWork{padding-block:4px}
+ #desktop #launchpad nav.way a{min-height:30px}
+ #desktop #launchpad .canvas6{padding:8px}
+}
