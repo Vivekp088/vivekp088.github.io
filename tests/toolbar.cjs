@@ -4,8 +4,19 @@ const assert=require("node:assert/strict");
   const b=await chromium.launch({executablePath:process.env.LOCAL_CHROME||undefined});
   try{
     const p=await b.newPage({reducedMotion:"reduce"});
+    await p.clock.setFixedTime(new Date(2027,0,1,12));
     p.setDefaultTimeout(9000);
     await p.goto("http://127.0.0.1:8921/");
+    for(const [month,day,hour,topic,period] of [
+      [0,2,18,"outage","dusk"],[2,12,3,"pace","night"],[2,14,13,"pace","day"],[0,1,12,"security","day"]
+    ]){
+      await p.clock.setFixedTime(new Date(2027,month,day,hour));
+      await p.reload();
+      await p.waitForSelector(".caseLaunch");
+      assert.equal(await p.getAttribute("#casePicker","data-topic"),topic);
+      assert.equal(await p.getAttribute("#desktop","data-period"),period);
+      assert.equal(await p.innerText("#promptText"),"whoami");
+    }
     await p.click("#wallMenu");
     await p.locator("#osList button").filter({hasText:"Alpine winter"}).click();
     for(const [width,height] of [[320,680],[390,844],[768,800],[844,390],[1024,768],[1366,800]]){

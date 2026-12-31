@@ -279,6 +279,8 @@
   }
   function clock(){
     const now=new Date();
+    const hour=now.getHours();
+    desktop.dataset.period=hour<6||hour>=21?"night":hour<17?"day":"dusk";
     const format={hour:"numeric",minute:"2-digit"};
     one("#clock").textContent=one("#deskTime").textContent=now.toLocaleTimeString([],format);
     one("#deskDate").textContent=now.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
@@ -325,6 +327,7 @@
   };
   window.syncDesktopScene=()=>{
     one("#backDesk").textContent=isOS()?"← Desktop":"← Portfolio";
+    desktop.toggleAttribute("data-custom",world!=="classic");
     one("#wallMenu").title="Wallpaper · "+worldNames[world];
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
     const playback=one("#osPause");
@@ -373,14 +376,31 @@
     ["outage","Network","The site is up. Why can’t you reach it?","The IP address works, but the name fails. Compare two DNS resolvers.","Trace DNS"],
     ["support","IT support","Is the disk really full?","15% free. A 10% alert threshold. Change the policy to reproduce the warning.","Check the rule"],
     ["data","Data","Can you trust a 95% score?","Twenty tickets have no deadline. See how the missing data changes the result.","Audit the rate"],
-    ["pace","Motorsport","Which lap would you keep?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
+    ["pace","Race Intelligence","Where did 0.8 seconds go?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
   ];
-  let selected=0;
+  // Calendar snapshot from Race Intelligence. Use local calendar days, including across DST.
+  const weekends=[["2027-03-12", "2027-03-14"], ["2027-03-19", "2027-03-21"], ["2027-04-02", "2027-04-04"], ["2027-04-09", "2027-04-11"], ["2027-04-16", "2027-04-18"], ["2027-04-30", "2027-05-02"], ["2027-05-21", "2027-05-23"], ["2027-06-04", "2027-06-06"], ["2027-06-18", "2027-06-20"], ["2027-07-02", "2027-07-04"], ["2027-07-09", "2027-07-11"], ["2027-07-23", "2027-07-25"], ["2027-07-30", "2027-08-01"], ["2027-09-03", "2027-09-05"], ["2027-09-10", "2027-09-12"], ["2027-09-24", "2027-09-26"], ["2027-10-01", "2027-10-03"], ["2027-10-08", "2027-10-10"], ["2027-10-22", "2027-10-24"], ["2027-10-29", "2027-10-31"], ["2027-11-05", "2027-11-07"], ["2027-11-18", "2027-11-20"], ["2027-12-03", "2027-12-05"], ["2027-12-10", "2027-12-12"]];
+  const visit=new Date();
+  const day=Date.UTC(visit.getFullYear(),visit.getMonth(),visit.getDate());
+  const dateKey=new Date(day).toISOString().slice(0,10);
+  const race=weekends.some(([start,end])=>start<=dateKey && dateKey<=end);
+  const offset=(day-Date.UTC(2027,0,1))/86400000;
+  const featured=race?4:((offset%5)+5)%5;
+  let selected=featured;
+  one("#launchTerminal").onclick=consoleView;
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    ["id -un","echo $USER","whoami"].forEach((command,i)=>{
+      setTimeout(()=>{
+        if(!matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden)
+          one("#promptText").textContent=command;
+      },(i+1)*1500);
+    });
+  }
   function preview(step){
     selected=(selected+step+previews.length)%previews.length;
     const [id,area,title,description,action]=previews[selected];
     one("#casePicker").dataset.topic=id;
-    one("#caseLabel").textContent="0"+(selected+1)+" / 05 · "+area;
+    one("#caseLabel").textContent=(selected===featured?"Today’s case":"0"+(selected+1)+" / 05")+" / "+area;
     one("#caseQuestion").textContent=title;
     one("#caseSignal").textContent=description;
     one(".caseLaunch").textContent=action+" →";

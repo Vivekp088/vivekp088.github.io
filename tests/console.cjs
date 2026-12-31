@@ -8,6 +8,7 @@ const assert=require('node:assert/strict');
       const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
       const errors=[];
       p.on('pageerror',e=>errors.push(e.message));
+      await p.clock.setFixedTime(new Date(2027,0,1,12));
       p.setDefaultTimeout(4500);
       await p.goto('http://127.0.0.1:8921/');
       await p.waitForSelector('.desktopHome .caseLaunch');

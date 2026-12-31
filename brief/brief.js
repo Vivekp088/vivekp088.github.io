@@ -37,6 +37,12 @@ refresh.onclick = async () => {
   refresh.disabled = false;
 };
 
+function loadPulse(){
+  if(location.hash==="#activity" && !refresh.disabled && !feed.children.length) refresh.click();
+}
+window.addEventListener("hashchange",loadPulse);
+loadPulse();
+
 const demos = [...document.querySelectorAll('.cards a')];
 const filters = document.querySelector('#filters');
 for(const [index,label] of ['All','Support','Security','Networks','Analytics'].entries()){
