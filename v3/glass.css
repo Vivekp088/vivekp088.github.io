@@ -1,0 +1,92 @@
+/* Main start gantry. Each column contains a dormant upper pair and two red LED arrays. */
+#bootScreen[open]{background:radial-gradient(ellipse at 50% 52%,#18222c,#06080c 72%)}
+#bootScreen[open]:before{display:none}
+#bootScreen .bootStage{display:flex;flex-direction:column;align-items:center}
+#bootScreen .bootMark{width:clamp(54px,10vh,94px)}
+#bootScreen h2{font-size:clamp(19px,3vh,30px)}
+#bootScreen[open] .gridLights{
+ --lens:min(10vw,10vh,83px);
+ position:relative;isolation:isolate;gap:calc(var(--lens)*.25);margin:4vh auto 7vh;padding:0;
+ background:none;border:0;animation:none;filter:drop-shadow(0 12px 22px #000b)
+}
+#bootScreen .gridLights:before{content:"";position:absolute;inset:8% -11%;z-index:-1;border-block:5px solid #36404a;background:repeating-linear-gradient(45deg,transparent 0 10%,#252931 10% 11%,transparent 11% 20%),repeating-linear-gradient(-45deg,transparent 0 10%,#252931 10% 11%,transparent 11% 20%)}
+#bootScreen[open] .gridLights i{display:grid;gap:calc(var(--lens)*.16);width:auto;aspect-ratio:auto;padding:calc(var(--lens)*.14);border:1px solid #3f454b;border-radius:9px;animation:none;background:linear-gradient(110deg,#24282d,#090b0d 60%);box-shadow:inset 0 2px #ffffff21,0 5px 4px #000}
+#bootScreen .gridLights b{width:var(--lens);aspect-ratio:1;border-radius:50%;background:radial-gradient(#31353a 22%,transparent 33%) 0 0/8% 8%,#121518;box-shadow:0 -3px 0 #030404,0 1px #ffffff45,inset 0 5px 9px black}
+#bootScreen .gridLights .lit b:nth-last-child(-n+2){background:radial-gradient(#fff4cd 6%,#ff8570 26%,#ff3023 48%,#f30909 66%) 0 0/8% 8%;box-shadow:0 0 10px #ff2817,0 0 32px #ff120baa,inset 0 0 6px #ff746c}
+@media(max-height:520px){#bootScreen .bootMark,#bootScreen h2{display:none}#bootScreen[open] .gridLights{--lens:min(9vw,11vh);margin:0 0 16vh}#bootScreen .bootActions{bottom:2vh}}
+/* The desktop remains visible around the portfolio window. */
+#menuStrip,#shortDate{display:none}
+#desktop:has(#osBrowser.desktopHome:not([hidden],.library5)){
+ --bar:38px;--dock:106px;
+ & .osBar{height:var(--bar);padding:0 16px;gap:4px;background:#101319a6!important;overflow:visible;z-index:12;position:relative}
+ & .osBar :is(#clock,#osHome,#preferences5,#commandsButton){height:var(--bar);min-height:0;background:transparent;border:0;box-shadow:none;margin:0;padding:0 8px;font:500 14px system-ui}
+ & .osBar #osHome{font-weight:700}
+ & #commandsButton{margin-left:auto!important}
+ & #shortDate{display:block;color:#fff;font:500 14px system-ui;order:10}
+ & #clock{order:11}
+ & #menuStrip{display:flex;align-items:center;color:#fff}
+ & #shelf5{bottom:max(12px,env(safe-area-inset-bottom));padding:9px 15px 7px;gap:6px;border:1px solid #ffffff55;border-radius:24px;background:#2734409c;backdrop-filter:blur(34px) saturate(155%);box-shadow:inset 0 1px 1px #ffffff35,0 10px 32px #0004}
+}
+#desktop #menuStrip details{position:relative;background:none;box-shadow:none;border:0;padding:0;margin:0}
+#menuStrip summary{display:block;cursor:pointer}
+#menuStrip summary::-webkit-details-marker{display:none}
+#desktop #menuStrip :is(summary,a,button){display:flex;align-items:center;text-decoration:none;color:white!important;text-align:left;font:500 14px system-ui;letter-spacing:0;padding:0 10px;min-height:32px;border:0;box-shadow:none;border-radius:6px;background:none;white-space:nowrap}
+#desktop #menuStrip summary:hover,#desktop #menuStrip [open] summary{background:#ffffff26}
+#desktop #menuStrip details>div{position:absolute;z-index:10;top:100%;left:0;display:grid;width:213px;padding:5px;border-radius:12px;border:1px solid #ffffff38;background:#202329fb;box-shadow:0 12px 28px #0006}
+#desktop #menuStrip div :is(a,button):is(:hover,:focus-visible){background:#146fe5}
+#desktop #shelf5 button{width:76px;font-size:12px;gap:4px;border-radius:15px}
+#desktop #shelf5 .appArt{width:48px;height:48px;box-shadow:inset 0 1px 1px #fff7,0 3px 4px #0003}
+#desktop #osBrowser.desktopHome:not(.library5) .osWork{max-width:1210px;padding:26px 6vw}
+#desktop #osBrowser.desktopHome #launchpad{
+ --base:#151a22ed;--ink:#f8faff;--muted:#d1d8e3;--line:#ffffff20;--pane:#080d16bb;--accent:#87cdff;
+ display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr;align-items:center;gap:0;
+ background:var(--base)!important;color:var(--ink);border:1px solid #ffffff42;border-radius:22px;overflow:hidden;
+ box-shadow:0 36px 85px #0006,0 5px 13px #0003,inset 0 1px #ffffff21;backdrop-filter:blur(36px) saturate(150%);-webkit-backdrop-filter:blur(36px) saturate(150%);
+}
+html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#f5f7fbed;--ink:#121923;--muted:#39485c;--line:#131a2226;--pane:#fff9;--accent:#065db8}
+#desktop #osBrowser.desktopHome #launchpad.tucked{display:none}
+#restoreWelcome{margin:auto}
+#desktop #osBrowser:not(.desktopHome) #restoreWelcome,#desktop #osBrowser.library5 #restoreWelcome{display:none}
+#desktop #osBrowser.desktopHome:not(.library5):has(.zoomed) .osWork{max-width:none;padding:6px}
+#desktop #osBrowser.desktopHome #launchpad.zoomed{min-height:calc(100dvh - var(--bar) - var(--dock) - 14px)}
+#titleStrip{grid-column:1/-1;position:relative;height:46px;display:flex;justify-content:center;align-items:center;background:#879bb412;border-bottom:1px solid var(--line);user-select:none;cursor:grab;touch-action:none}
+#titleStrip:active{cursor:grabbing}
+#desktop #launchpad #titleStrip strong{font:600 14px system-ui;color:var(--muted)}
+#titleStrip .traffic{position:absolute;left:12px;display:flex}
+#desktop #launchpad #titleStrip button,#desktop .windowBar button{
+ min-width:24px;width:24px;min-height:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:0;box-shadow:none;
+ background:radial-gradient(circle,var(--signal,#30cf55) 6.4px,transparent 7.2px)!important;color:transparent!important;font:bold 12px/1 system-ui;
+}
+#desktop #closeWelcome,#desktop .windowBar button:last-child{--signal:#ff5f57;order:-3}
+#desktop #minWelcome,#desktop .windowBar button[aria-label=Minimize]{--signal:#ffbd2e;order:-2}
+#desktop .windowBar button{order:-1}
+#desktop #launchpad #titleStrip .traffic:hover button,#desktop .windowBar button:is(:hover,:focus-visible){color:#161616!important}
+#desktop .windowBar strong{margin-inline:auto}
+#desktop #osBrowser #launchpad #launchTerminal{background:#8390a52b;color:var(--ink)!important;border-color:var(--line)}
+#desktop #osBrowser.desktopHome #launchpad #casePicker{border-radius:16px;background:var(--pane)!important;box-shadow:0 1px 3px #0001;margin:24px 24px 24px 0;padding:20px;border-color:var(--line);backdrop-filter:none}
+#desktop #launchpad #casePicker #caseQuestion{font-size:clamp(22px,2vw,31px);letter-spacing:-.04em;color:var(--ink)}
+#desktop #launchpad #casePicker .caseHead button{border-radius:50%;width:36px;height:36px;min-width:36px;min-height:36px}
+#desktop #launchpad #casePicker #caseArt{height:clamp(105px,16vh,160px)}
+#desktop #launchpad #casePicker .caseLaunch{color:var(--accent)!important}
+@media(max-width:850px){
+ #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)){--bar:46px;--dock:98px}
+ #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)) :is(#menuStrip,#shortDate){display:none}
+ #desktop #osBrowser.desktopHome:not(.library5) .osWork{padding:16px;max-width:590px}
+ #desktop #osBrowser.desktopHome #launchpad{grid-template-columns:1fr;border-radius:19px}
+ #desktop #osBrowser.desktopHome #launchpad #casePicker{margin:0 14px 14px;padding:10px 14px;gap:4px}
+ #desktop #launchpad #casePicker #caseArt{height:90px}
+ #desktop #launchpad #casePicker .caseHead button{width:44px;height:44px}
+ #desktop #launchpad #titleStrip button,#desktop .windowBar button{width:32px;min-width:32px;height:40px}
+ #desktop #titleStrip .traffic{left:5px}
+ #desktop #shelf5 button{width:23%}
+ #desktop #shelf5 .appArt{width:42px;height:42px}
+}
+@media(max-width:360px){
+ #desktop #osBrowser.desktopHome:not(.library5) .osWork{padding:9px}
+ #desktop #launchpad #casePicker #caseArt{height:65px}
+ #desktop #launchpad #casePicker #caseQuestion{font-size:19px}
+}
+@media(max-height:540px){
+ #desktop:has(#osBrowser.desktopHome:not([hidden],.library5)){--dock:75px}
+ #desktop #shelf5 .appArt{width:28px;height:28px}
+}

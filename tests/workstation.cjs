@@ -72,7 +72,7 @@ const assert=require("node:assert/strict");
       await p.goto(base+path);
       if(path==="apps/"){
         assert.equal(await p.locator('#repos a[href^="https://github.com/"]').count(),16);
-        assert.equal(await p.locator('#repos a[href^="#up-"]').count(),3);
+        assert.equal(await p.locator('#coming-soon h3[id^="up-"]').count(),3);
       }
       for(const width of [320,390,768,1366]){
         await p.setViewportSize({width,height:820});
@@ -90,6 +90,19 @@ const assert=require("node:assert/strict");
     assert.equal(await p.innerText("#to"),"theracedecoded@gmail.com");
     await p.selectOption("#area",{index:0});
     assert.equal(await p.innerText("#to"),"vp376826@gmail.com");
+    await p.goto(base);
+    for(const [width,height] of [[320,680],[390,844],[844,390],[1024,600],[1366,768]]){
+      await p.setViewportSize({width,height});
+      await p.waitForSelector("#launchpad");
+      assert(await p.evaluate(()=>document.querySelector("#launchpad").getBoundingClientRect().bottom<=document.querySelector("#shelf5").getBoundingClientRect().top+1),"dock at "+width);
+    }
+    await p.click("#minWelcome");await p.click("#restoreWelcome");
+    for(const slug of ["apps/","practice/","monitor/","calendar/",""]){
+      await p.locator('.way a[href="/'+slug+'"]').click();
+      await p.waitForURL(base+slug);
+      assert.equal(await p.locator(".way [aria-current]").getAttribute("href"),"/"+slug);
+      assert.equal(await p.locator(".way a").count(),6);
+    }
     assert.deepEqual(errors,[]);
     console.log("Calendar rollover, ICS, terminal, widgets, 6 labs, repository links and responsive layout passed");
   }finally{await browser.close()}
