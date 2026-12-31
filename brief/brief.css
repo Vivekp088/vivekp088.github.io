@@ -20,3 +20,26 @@ section{padding:2rem 0;border-top:1px solid #3a4c66;margin-top:2rem}
 #feed a{margin:.6rem 0;overflow-wrap:anywhere}
 #feed strong{display:block;color:#99f5de}
 button:hover,a:hover,:focus-visible{outline:2px solid #ffca96;outline-offset:3px}
+.intro{border:1px solid #475975;border-radius:24px;padding:clamp(18px,4vw,36px);background:linear-gradient(90deg,#0b1729 15%,#0d192ecf 47%,#0b1c3405 77%),url(/v3/sentinel.svg) 83% 0 / auto 260px no-repeat,#0b1729}
+.intro p{max-width:58%;text-wrap:pretty}
+.intro h1{letter-spacing:-.065em;font-weight:680}
+.intro .fine{max-width:none;margin-bottom:0}
+.cards a:hover{background:#1b314c}
+.cards a:nth-child(2) small{color:#b7bdff}
+.cards a:nth-child(3) small{color:#8edcff}
+.cards a:nth-child(4) small{color:#ffca9e}
+#work .links{margin:1rem 0}
+#work button{font-size:.91rem;min-height:44px;padding:8px 14px}
+#work button[aria-pressed="false"]{background:#112035;color:white;border-color:#364d6c}
+.cards a[hidden]{display:none}
+header a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){
+ .intro{background-size:100% 100%,auto 132px;background-position:center,84% top;background-image:linear-gradient(0deg,#0b1729 calc(100% - 135px),transparent calc(100% - 95px)),url(/v3/sentinel.svg)}
+ .intro small{display:block;max-width:52%;font-size:11px}
+ .intro h1{font-size:clamp(24px,6.7vw,42px);margin:12px 0 40px}
+ .intro p{max-width:none}
+ .links{gap:6px}
+ .links a{font-size:.87rem;padding:.7rem .65rem}
+ header{padding:6px 0;gap:10px;font-size:14px;margin-bottom:18px}
+}
+@media(max-width:395px){header a[href="#work"]{display:none}.intro h1{margin-bottom:46px}}

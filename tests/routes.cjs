@@ -22,7 +22,12 @@ const assert=require('node:assert/strict');
     await p.getByRole('button',{name:'Close Case console'}).click();
     await p.click('[data-desk="brief"]');
     await p.frameLocator('iframe[name="vivekos-brief"]').getByText('View Resume ↗').waitFor();
-    await p.getByRole('button',{name:'Close Recruiter view'}).click();
+    const overview=p.frameLocator('iframe[name="vivekos-brief"]');
+    await overview.getByRole('button',{name:'Security'}).click();
+    assert.equal(await overview.locator('.cards a:visible').count(),1);
+    await overview.getByRole('button',{name:'All',exact:true}).click();
+    assert.equal(await overview.locator('.cards a:visible').count(),4);
+    await p.getByRole('button',{name:'Close Overview'}).click();
     await p.route('https://api.github.com/**',route=>route.request().url().includes('soc-detection')?route.abort():route.fulfill({
       json:[{sha:'a'.repeat(40),commit:{message:'Test message',committer:{date:'2026-12-31T00:00:00Z'}}}]
     }));
@@ -31,6 +36,6 @@ const assert=require('node:assert/strict');
     await pulse.locator('#refresh').click();
     await pulse.getByText(/2 of 3 loaded/).waitFor();
     assert.deepEqual(errors,[]);
-    console.log('Deep link, terminal, preserved score, resize, recruiter view and partial GitHub response OK');
+    console.log('Deep link, terminal, preserved score, resize, overview and partial GitHub response OK');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

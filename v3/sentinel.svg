@@ -1,0 +1,35 @@
+<svg viewBox="0 0 940 264" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMaxYMid slice">
+<defs>
+  <linearGradient id="base" x1="0" x2="1" y2=".32"><stop stop-color="#071421"/><stop offset=".5" stop-color="#11203a"/><stop offset="1" stop-color="#242456"/></linearGradient>
+  <radialGradient id="mist"><stop stop-color="#0fd6d4" stop-opacity=".46"/><stop offset="1" stop-color="#0cc4f1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x2=".76" y2="1"><stop stop-color="#e4fcff"/><stop offset=".34" stop-color="#51ffde"/><stop offset=".64" stop-color="#69caff"/><stop offset="1" stop-color="#bd98ff"/></linearGradient>
+  <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#58e0e6"/><stop offset=".22" stop-color="#115479"/><stop offset=".67" stop-color="#112b54"/><stop offset="1" stop-color="#4945a8"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="#081423"/><stop offset=".32" stop-color="#091626" stop-opacity=".95"/><stop offset=".66" stop-color="#0b142b" stop-opacity="0"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#95ccea" opacity=".32"/></pattern>
+  <path id="wave" d="M260 180Q452 339 575 156T851 130T1020 56"/>
+  <g id="band" fill="none" stroke="url(#edge)" stroke-width=".9">
+    <use xlink:href="#wave"/><use xlink:href="#wave" y="5"/><use xlink:href="#wave" y="10"/><use xlink:href="#wave" y="15"/>
+  </g>
+  <path id="shield" d="M0-83Q24-64 69-55V-8Q69 46 0 86Q-69 46-69-8V-55Q-24-64 0-83Z"/>
+</defs>
+<path fill="url(#base)" d="M0 0H940V264H0z"/>
+<ellipse cx="707" cy="120" rx="320" ry="215" fill="url(#mist)"/>
+<path fill="url(#dots)" d="M0 0H940V264H0z"/>
+<g opacity=".38">
+<use xlink:href="#band" y="-20"/><use xlink:href="#band"/><use xlink:href="#band" y="20"/><use xlink:href="#band" y="40"/>
+</g>
+<g transform="translate(742 130)">
+  <g fill="none" stroke="#9eecff">
+    <circle r="112" opacity=".43" stroke-dasharray="1 6" stroke-width="4"/>
+    <circle r="100" opacity=".28"/>
+    <circle r="135" opacity=".17"/>
+    <path stroke-width="2" d="M-100 0h-24M100 0h24M0-100v-22M0 100v22" opacity=".55"/>
+  </g>
+  <g fill="#a0fff4"><circle cx="100" r="3"/><circle cy="-100" r="3"/><circle cx="-100" r="3"/></g>
+  <use xlink:href="#shield" y="6" fill="#081d42" stroke="#9084ff" stroke-width="2"/>
+  <use xlink:href="#shield" fill="url(#glass)" stroke="url(#edge)" stroke-width="4" stroke-linejoin="round"/>
+  <use xlink:href="#shield" transform="scale(.87)" fill="#081c39" fill-opacity=".66" stroke="#b2fdff" stroke-opacity=".55"/>
+  <path fill="none" stroke="#d9fffa" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" d="M-26-23l22 20-22 20M6 17h24"/>
+</g>
+<path fill="url(#fade)" d="M0 0H940V264H0z"/>
+</svg>

@@ -84,5 +84,6 @@
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',()=>display(true));
+  window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)),{once:true});
   display(false);
 })();

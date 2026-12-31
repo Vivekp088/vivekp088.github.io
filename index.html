@@ -55,7 +55,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="studio.css?v=evening1" />
     <script defer src="/v3/console.js"></script>
-    <script defer src="studio.js?launch6"></script>
+    <script defer src="studio.js?launch7"></script>
     <script defer src="play.js?v=skills3"></script>
   <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?os5"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=e8c462fe0687"></script>
   <link rel="stylesheet" href="/v3/folio.css?skills3">
@@ -67,13 +67,13 @@
     <script defer src="/v3/horizons.js?v=7"></script>
     <script defer src="/v3/power.js?v=7"></script>
     <link rel="stylesheet" href="/v3/desk-tools.css?v=7">
-    <link rel="stylesheet" href="/v3/shell.css?v=9">
+    <link rel="stylesheet" href="/v3/shell.css?v=10">
     <script defer src="/v3/desk-tools.js?v=8"></script>
     <link rel="stylesheet" href="/v3/control.css">
     <script defer src="/v3/control.js"></script>
     <script defer src="/v3/after.js?v=10"></script>
-    <script defer src="/v3/os.js?v=12"></script>
-  <link rel="stylesheet" href="/triage/launch.css?v=2">
+    <script defer src="/v3/os.js?v=13"></script>
+  <link rel="stylesheet" href="/triage/launch.css?v=3">
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -113,11 +113,11 @@
           <div class="bio">
             <div class="cmd"><b>~ $</b> whoami</div>
             <h1>Vivek Patel<span>.</span></h1>
-            <p>IT operations · Security · Networking</p>
+            <p>IT operations · Cybersecurity · Automation</p>
             <div>
-              I support Windows and Microsoft 365 users and help install networks. When a fix works, I want to know why. I use my labs to test my assumptions and write about what I got right, what I missed and what I’d try next.
+              I troubleshoot Windows and Microsoft 365, investigate alerts and automate routine checks. Try a case to see which evidence I’d look at first.
             </div>
-            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="/triage/" data-desk="triage">Open cases</a><a href="/brief/">Recruiter view</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
+            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="/triage/" data-desk="triage">Open cases</a><a href="/brief/">Overview</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
           </div>
         </div>
         <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>Open VivekOS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button></div>
@@ -161,16 +161,32 @@
           <div id="osBrowser">
             <div class="osSidebar" role="group" aria-label="Browse applications"></div>
             <div class="osWork">
-              <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><time id="deskDate"></time></div><div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><div class="deskStamp"><time id="deskDate"></time><time id="deskTime"></time></div></div><div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="osView" title="Full screen" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Full screen</span></button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><span>Arrange</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
               <div id="launchpad">
-                <span class="sig">VIVEK PATEL &nbsp; / &nbsp; NJ</span>
-                <strong class="lead">Take the controls.</strong>
-                <p>Five cases from IT support to race strategy.</p>
-                <div class="links">
-                  <a class="caseLaunch" href="/triage/" data-desk="triage">Open cases →</a>
-                  <a href="/brief/" data-desk="brief">Recruiter view</a>
-                  <a href="/brief/#activity" data-desk="pulse">Project pulse</a>
-                  <a href="/journal/" data-desk="journal">Journal</a>
+                <div class="identity">
+                  <span class="sig"><span>vivek@os</span> <b>~</b> $ whoami</span>
+                  <strong class="lead">Vivek Patel</strong>
+                  <p>IT operations · Cybersecurity · Automation</p>
+                  <div class="links">
+                    <a href="/brief/" data-desk="brief">Overview</a>
+                    <a href="/brief/#activity" data-desk="pulse">Project pulse</a>
+                    <a href="/journal/" data-desk="journal">Journal</a>
+                  </div>
+                </div>
+                <div id="casePicker" role="group" aria-label="Interactive cases">
+                  <div class="caseHead">
+                    <span id="caseLabel">01 / 05 · Security</span>
+                    <button type="button" id="prevCase" aria-label="Previous case">‹</button>
+                    <button type="button" id="nextCase" aria-label="Next case">›</button>
+                  </div>
+                  <div aria-live="polite" aria-atomic="true">
+                    <strong id="caseQuestion">Would you close this alert?</strong>
+                    <p id="caseSignal">PowerShell ran an encoded command. The parent process is missing.</p>
+                  </div>
+                  <div class="caseBase">
+                    <a class="caseLaunch" href="/triage/#security">Investigate →</a>
+                    <div id="caseDots" aria-hidden="true"></div>
+                  </div>
                 </div>
               </div>
               <div class="osDesk">
@@ -1457,7 +1473,7 @@ added = after.keys() - before.keys()</code></pre>
         <div class="bench">
           <div>
             <small>Practice with synthetic data</small>
-            <h3>Take the controls.</h3>
+            <h3>Vivek Patel</h3>
             <p>
               Choose a problem, test a decision and see what changes. Everything stays in this
               browser.
@@ -1527,7 +1543,7 @@ added = after.keys() - before.keys()</code></pre>
                 </svg>
                 <small>&gt;_ vivek@patel</small>
                 <h3>Vivek Patel</h3>
-                <p>IT operations · Security · Networking</p>
+                <p>IT operations · Cybersecurity · Automation</p>
                 <a id="mailAddress" href="mailto:vp376826@gmail.com">vp376826@gmail.com</a>
                 <div class="social"><a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a><a href="https://github.com/Vivekp088">GitHub ↗</a></div>
               </div>

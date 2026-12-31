@@ -1,40 +1,160 @@
-#launchpad{display:none}
-#desktop #osBrowser.desktopHome .osWork{width:100%;max-width:1020px;padding:clamp(8px,2vh,24px) clamp(12px,3vw,36px);margin:auto}
-#desktop .desktopHome #launchpad{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid #aec2ff4d;background:#0b1730;box-shadow:0 14px 50px #07122b66;margin:8px 0 18px;text-align:left;padding:clamp(18px,3.1vh,36px) clamp(20px,3vw,38px)}
-#launchpad:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#091931 4%,#0e1b39ed 28%,transparent 70%),url(/v3/highway.svg) right center/cover}
-#desktop #launchpad .sig{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.14em;color:#90f5de}
-#desktop #launchpad .lead{font:700 clamp(32px,4.6vw,58px)/1.07 system-ui;letter-spacing:-.055em;color:white;display:block;margin:7px 0}
-#desktop #launchpad p{font:500 15px/1.4 system-ui;color:#e0e6ff;margin:0 0 18px}
-#desktop #launchpad .links{display:flex;gap:8px;flex-wrap:wrap}
-#desktop #launchpad a,#desktop #launchpad button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#0e203bee;color:#f2f6ff;border:1px solid #8ba0c680;padding:8px 15px;border-radius:13px;text-decoration:none;font:650 14px/1.25 system-ui;cursor:pointer}
-#desktop #launchpad .caseLaunch{color:#062532;background:#89f4dc;border-color:transparent}
-#desktop #launchpad :is(a,button):is(:hover,:focus-visible){outline:2px solid #ffe1ad;outline-offset:2px}
-#desktop .desktopHome #osList{background:#08132c69;backdrop-filter:blur(16px);border:1px solid #bcd5ff2e;border-radius:22px;padding:14px 6px;row-gap:12px}
-#desktop .desktopHome #osList i{width:clamp(46px,4.3vw,60px)}
-#desktop .desktopHome #osList>*{gap:5px;padding-block:4px}
-#desktop .desktopHome .osDesk{margin-top:0}
-#desktop .desktopHome .deskTitle{padding:0 4px}
-@media(max-width:760px){
- #desktop .desktopHome #launchpad{padding:16px;margin:4px 0 12px;border-radius:18px}
- #launchpad:before{background:linear-gradient(0deg,#08152b 5%,transparent 74%),linear-gradient(90deg,#08152bd9,transparent 84%),url(/v3/highway.svg) 86% center/auto 100%}
- #desktop #launchpad .lead{font-size:clamp(26px,7vw,35px);margin:4px 0}
- #desktop #launchpad p{font-size:13px;margin-bottom:12px;text-shadow:0 1px 4px #020613}
- #desktop #launchpad .links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- #desktop #launchpad a{padding:6px 2px;font-size:13px}
- #desktop .desktopHome #osList{row-gap:6px;padding:8px 0}
- #desktop .desktopHome #osList i{width:clamp(40px,11vw,52px)}
+/* VivekOS home. Keep controls independent of wallpaper luminance. */
+#launchpad,.deskStamp{display:none}
+#desktop{--surface:rgba(10,19,35,.93);--hairline:1px solid #d1e3ff38;--ice:#93f4db}
+#desktop #osBrowser.desktopHome .osWork{width:100%;max-width:1140px;padding:clamp(8px,2vh,24px) clamp(12px,3vw,36px);margin:auto}
+#desktop .osBar,#desktop #dock{background:var(--surface);color:white}
+#desktop .osBar button,#desktop .osBar #switchApps,#desktop #dock>button{color:#f5f8ff}
+#desktop .osBar svg,#desktop #dock>button svg{width:22px;height:22px;stroke-width:1.95}
+#desktop .osBar #clock{font:650 16px/1.2 system-ui;font-variant-numeric:tabular-nums;color:white}
+#desktop .desktopHome .deskTitle,#desktop .desktopHome #osList,#desktop #launchpad>div{
+  background:var(--surface);border:var(--hairline);border-radius:23px;
+  box-shadow:0 12px 30px #030c202b,inset 0 1px #ffffff0a;
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)
 }
-@media(max-height:620px){
- #desktop #osBrowser.desktopHome .osWork{margin-block:0}
- #desktop .desktopHome #launchpad{padding-block:10px}
- #desktop #launchpad .lead{font-size:26px}
- #desktop #launchpad p{margin-bottom:8px}
+#desktop .desktopHome .deskTitle{padding:6px 8px 6px 20px;border-radius:18px;gap:6px;flex-wrap:wrap}
+.desktopHome .deskStamp{display:flex;align-items:center;gap:14px}
+#desktop #osBrowser.desktopHome .deskTitle #deskDate,#desktop #deskTime{display:block;color:#fff;font:650 17px/1.25 system-ui;letter-spacing:-.02em;margin:0}
+#desktop #deskTime{color:var(--ice);font-variant-numeric:tabular-nums;white-space:nowrap}
+#desktop .deskControls,#desktop .deskControls #osSceneBar{margin:0;gap:6px}
+#desktop .deskControls{margin-left:auto}
+#desktop .deskControls #osSceneBar:has(#osView[hidden]){display:none}
+#desktop .deskControls :is(#arrangeApps,#wallMenu,#osView,#osPause){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;
+  padding:8px 13px;border:1px solid #c6e1ff36;border-radius:12px;background:#24344c;color:#fff;font:600 14px/1.2 system-ui
 }
-@media(max-width:440px){
- #desktop #launchpad p{font-size:13px;max-width:22ch;color:white;margin-bottom:10px}
- #desktop #launchpad .lead{font-size:clamp(24px,6.8vw,30px)}
- #desktop .desktopHome #launchpad{padding:13px}
- #launchpad:before{background:linear-gradient(0deg,#08152b 4%,transparent 70%),linear-gradient(90deg,#08152bf5 12%,#08152bb0 54%,transparent 94%),url(/v3/highway.svg) 90% center/auto 100%}
+#desktop .deskControls :is(#arrangeApps,#wallMenu) span{display:block;order:2}
+#desktop .deskControls :is(#arrangeApps,#wallMenu,#osView,#osPause) svg{
+  display:block;width:21px;height:21px;fill:none;stroke:#adf7ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round
 }
-#desktop[data-dusk] #launchpad:before{filter:hue-rotate(115deg)}
+#desktop .deskControls button:is(:hover,:focus-visible){background:#385579}
+#desktop :is(.deskControls,#launchpad,#osList,#dock,.osBar) :focus-visible{outline:3px solid #a4f6ea;outline-offset:2px}
+#desktop .desktopHome #launchpad{display:grid;grid-template-columns:1.64fr 1fr;gap:14px;margin:14px 0;text-align:left;letter-spacing:normal}
+#desktop #launchpad>div{position:relative;min-width:0;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+#desktop #launchpad .identity{justify-content:center;padding:clamp(18px,2.7vw,34px)}
+.identity:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071623 3%,#091727c4 40%,transparent 70%),url(/v3/sentinel.svg) 92% center/cover}
+#desktop[data-dusk] .identity:before{filter:hue-rotate(115deg)}
 #desktop[data-dusk] #wallpaper{filter:hue-rotate(70deg)}
+#desktop #launchpad .sig,#desktop #caseLabel{font:600 14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e1ecff}
+#desktop #launchpad .sig span,#desktop #caseLabel{color:var(--ice)}
+#desktop #launchpad .sig b{color:#afb7ff}
+#desktop #launchpad .lead{display:block;color:white;font:680 clamp(40px,5.4vw,68px)/1.04 system-ui;letter-spacing:-.065em;margin:9px 0}
+#desktop #launchpad p{margin:0;color:#dae4f5;font:500 15px/1.45 system-ui;max-width:44ch}
+#desktop #launchpad .identity p{max-width:70%;text-wrap:balance}
+#desktop #launchpad .links,.caseBase,.caseHead,#caseDots{display:flex;align-items:center;gap:7px}
+#desktop #launchpad .links{margin-top:24px;flex-wrap:wrap}
+#desktop #launchpad a,#desktop #launchpad button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;
+  color:white;background:#172942f2;border:1px solid #bddaff52;border-radius:13px;
+  font:610 14px/1.3 system-ui;text-decoration:none;padding:9px 15px
+}
+#desktop #launchpad .links a:first-child{background:#f2f6ff;color:#102039}
+#desktop #launchpad #casePicker{padding:14px clamp(16px,2vw,24px) 20px;background:linear-gradient(120deg,#102e37f7,#0a182cfa)}
+#desktop #launchpad .caseHead button{font:400 26px/1 system-ui;width:44px;border-radius:50%;padding:0 0 4px;background:#ffffff0b}
+#caseLabel{margin-right:auto}
+#desktop #launchpad #caseQuestion{display:block;color:white;font:650 clamp(21px,2.2vw,28px)/1.1 system-ui;letter-spacing:-.04em;margin:8px 0}
+.caseBase{justify-content:space-between;margin-top:auto;padding-top:15px}
+#desktop #launchpad .caseLaunch{color:#072a30;background:var(--ice);border:0}
+#caseDots i{display:block;width:6px;height:6px;background:#82a0b6;border-radius:8px}
+#caseDots .selected{background:var(--ice);width:19px}
+#desktop .desktopHome .osDesk{margin-top:0}
+#desktop .desktopHome #osList{background:#0a1428da;padding:16px 8px;row-gap:12px}
+#desktop .desktopHome #osList>*{gap:7px;padding-block:6px}
+#desktop .desktopHome #osList i{
+  width:clamp(46px,4.6vw,58px);border-radius:28%;background:linear-gradient(150deg,#ffffff25,transparent 63%),color-mix(in srgb,var(--tile) 32%,#071425);
+  border:1px solid color-mix(in srgb,var(--tile) 64%,white);box-shadow:inset 0 1px 3px #ffffff20,0 6px 15px #02071757
+}
+#desktop .desktopHome #osList svg{stroke:color-mix(in srgb,var(--tile) 38%,white);width:59%;stroke-width:1.85}
+#desktop .desktopHome #osList strong{font:600 14px/1.35 system-ui;color:#fff;text-shadow:none}
+@media(hover:hover){
+ #desktop #launchpad :is(a,button):hover{box-shadow:0 0 0 2px #9cd7ff;filter:brightness(1.13)}
+ #desktop .desktopHome #osList>*:hover{background:#ffffff13}
+}
+@media(prefers-reduced-motion:no-preference){
+ #desktop #launchpad :is(a,button),#caseDots i{transition:box-shadow .16s,width .2s,transform .16s}
+ #desktop #launchpad :is(a,button):active{transform:scale(.96)}
+}
+@media(min-width:901px){#desktop #deskTime{display:none}}
+@media(max-width:940px){
+ #desktop .deskControls :is(#arrangeApps,#wallMenu,#osPause,#osView) span{display:none}
+ #desktop .deskControls :is(#arrangeApps,#wallMenu,#osPause,#osView){padding:7px}
+ #desktop #launchpad .links a{padding-inline:10px;font-size:13px}
+ #desktop .desktopHome #launchpad{grid-template-columns:1.35fr 1fr}
+ #desktop .desktopHome .deskStamp{gap:8px}
+ #desktop #launchpad .identity p{max-width:62%}
+ .identity:before{background-position:82% center}
+}
+@media(max-width:760px){
+ #desktop #osBrowser.desktopHome .osWork{padding:8px 10px}
+ #desktop .desktopHome .deskTitle{padding:5px 6px 5px 12px;border-radius:16px}
+ #desktop .desktopHome .deskStamp{flex-direction:column-reverse;align-items:start;gap:1px}
+ #desktop #osBrowser.desktopHome .deskTitle #deskDate{font-size:13px}
+ #desktop #deskTime{font-size:18px}
+ #desktop .deskControls,#desktop .deskControls #osSceneBar{gap:3px}
+ #desktop .desktopHome #launchpad{grid-template-columns:1fr;gap:9px;margin:9px 0}
+ #desktop #launchpad>div,#desktop .desktopHome #osList{border-radius:18px}
+ #desktop #launchpad .identity{padding:15px}
+ .identity:before{background-position:88% center}
+ #desktop #launchpad .lead{font-size:clamp(31px,8vw,43px);margin:4px 0}
+ #desktop #launchpad .sig,#desktop #caseLabel{font-size:12px}
+ #desktop #launchpad p{font-size:13px}
+ #desktop #launchpad .identity p{max-width:68%;line-height:1.3}
+ #desktop #launchpad .links{margin-top:10px;gap:6px;flex-wrap:nowrap}
+ #desktop #launchpad .links a{flex:auto;white-space:nowrap;font-size:13px;padding:7px 5px}
+ #desktop #launchpad #casePicker{padding:5px 14px 12px}
+ #desktop #launchpad #caseQuestion{margin:0;font-size:21px}
+ #desktop #launchpad #caseSignal{margin-top:5px}
+ .caseBase{padding-top:8px}
+ #desktop .desktopHome #osList{padding:8px 1px;row-gap:5px}
+ #desktop .desktopHome #osList i{width:clamp(40px,11vw,48px)}
+ #desktop .desktopHome #osList>*{gap:4px;padding:4px 0}
+ #desktop .desktopHome #osList strong{font-size:12px}
+}
+@media(max-width:430px){
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])) .deskStamp{flex-direction:row;align-items:center;width:100%;justify-content:space-between}
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])){padding:8px}
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])) .deskControls{width:100%;gap:5px}
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])) .deskControls :is(button,#osSceneBar){flex:1}
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])) .deskControls #osSceneBar{flex:2.1}
+}
+@media(max-width:760px) and (max-height:820px){
+ #desktop #launchpad .identity{padding:10px 12px}
+ #desktop #launchpad #caseSignal{display:none}
+ #desktop #launchpad .links{margin-top:6px}
+ #desktop #launchpad #caseQuestion{font-size:19px}
+}
+@media(prefers-reduced-transparency:reduce){#desktop .desktopHome #osList,#desktop .desktopHome .deskTitle{background:#0b1628}}
+#desktop .osBar #clock{border:1px solid #ffffff29;background:#203550;min-height:40px;letter-spacing:.015em}
+#desktop .osBar #clock:hover{background:#2b4769}
+#desktop .desktopHome #osList svg{stroke-width:2}
+#desktop .desktopHome #osList i{background:linear-gradient(155deg,#ffffff23,transparent 64%),color-mix(in srgb,var(--tile) 40%,#061a30)}
+@media(max-width:760px){
+ #desktop .desktopHome #osList{row-gap:3px;padding-block:6px}
+ #desktop .desktopHome #launchpad{margin-block:7px;gap:7px}
+ #desktop .desktopHome #osList>*{gap:3px}
+ .identity:before{background-size:100% 100%,auto 83%;background-position:center,84% 12%;background-repeat:no-repeat;background-color:#0c1830}
+ #desktop #launchpad .identity{background:#0c1830}
+ #desktop #launchpad .identity p{max-width:62%}
+ #desktop #launchpad .identity:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,#0c1830 82%)}
+}
+@media(max-width:430px){
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden]))>div:first-child{width:100%}
+ #desktop .desktopHome .deskTitle:has(#osView:not([hidden])){padding:5px 8px;gap:4px}
+ #desktop #deskTime{font-size:16px}
+ #desktop .desktopHome #osList i{width:40px}
+}
+@media(min-width:761px) and (max-width:940px){
+ #desktop #launchpad .identity{padding:16px}
+ .identity:before{background-position:76% center}
+}
+#desktop #casePicker[data-topic=outage]{background:linear-gradient(135deg,#1a3556,#10172b)}
+#desktop #casePicker[data-topic=support]{background:linear-gradient(135deg,#2b2953,#10192e)}
+#desktop #casePicker[data-topic=data]{background:linear-gradient(135deg,#143948,#101c2c)}
+#desktop #casePicker[data-topic=pace]{background:linear-gradient(135deg,#452138,#141a34)}
+#desktop #casePicker[data-topic=pace] .caseLaunch{background:#ffc9a8}
+@media(prefers-reduced-motion:no-preference){
+ #desktop .desktopHome #osList>*:hover i{transform:translateY(-3px)}
+}
+.shell:not(.os) .hero .bio h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.06em}
+.shell:not(.os) .hero .bio :is(h1 span,.cmd b){color:#8bf4de}
+.shell:not(.os) .hero .vp-actions a{border-radius:13px;min-height:44px;font-weight:600}
+.shell:not(.os) .hero .vp-actions .primary{background:#98f4de;border-color:#98f4de;color:#091f2b}

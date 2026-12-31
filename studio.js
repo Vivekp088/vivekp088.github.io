@@ -548,7 +548,7 @@ function extension(cmd, text) {
   if (cmd === "uuid") return crypto.randomUUID();
   if (cmd === "neofetch")
     return (
-      "▟██▙   vivek@patel\n▌••▐   NJ · Rutgers\n ▀▀\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
+      "▟██▙   vivek@patel\n▌••▐   Rutgers\n ▀▀\nOS     VivekOS · Browser workspace\nFocus  IT operations / security / analytics\nBuild  " +
       cards.length +
       " case study groups · 12 projects\nStack  Python / PowerShell / SQL / JavaScript / D3 / Three.js"
     );
