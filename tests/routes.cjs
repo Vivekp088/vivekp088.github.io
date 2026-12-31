@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
     await p.setViewportSize({width:1280,height:720});
     await frame.locator('#outage').waitFor();
     await p.getByRole('button',{name:'Close Case console'}).click();
-    await p.click('#homeApps');await p.click('[data-desk="brief"]');
+    await p.click('#homeApps');await p.click('[data-key="brief"]');
     await p.frameLocator('iframe[name="vivekos-brief"]').getByText('View Resume ↗').waitFor();
     const overview=p.frameLocator('iframe[name="vivekos-brief"]');
     await overview.getByRole('button',{name:'Security'}).click();
@@ -31,7 +31,7 @@ const assert=require('node:assert/strict');
     await p.route('https://api.github.com/**',route=>route.request().url().includes('soc-detection')?route.abort():route.fulfill({
       json:[{sha:'a'.repeat(40),commit:{message:'Test message',committer:{date:'2026-12-31T00:00:00Z'}}}]
     }));
-    await p.click('[data-desk="pulse"]');
+    await p.click('[data-key="pulse"]');
     const pulse=p.frameLocator('iframe[name="vivekos-pulse"]');
     await pulse.getByText(/2 of 3 loaded/).waitFor();
     await pulse.locator('#refresh').click();

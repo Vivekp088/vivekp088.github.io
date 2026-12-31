@@ -1,0 +1,58 @@
+#padTop,#groups9,#filters9{display:none}
+#desktop #osBrowser.library5.desktopHome:not([hidden]){
+ display:block;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:clamp(8px,2vw,26px);
+ --surface:#151c2cf7;--label:#f6f9ff;--quiet:#c7d4e5;--cols:6;--size:clamp(50px,5vw,72px);
+ & .osWork{display:flex;flex-direction:column;margin:0 auto;width:min(100%,1120px);padding:0 clamp(12px,3vw,40px) 20px;gap:0;background:var(--surface);color:var(--label);border-radius:30px;border:1px solid #a3b4d343;box-shadow:0 15px 42px #01071652;overflow:visible;height:auto}
+ & .osDesk{order:-1;display:block;width:100%;margin:0;overflow:visible}
+ & :is(.quickTools,.deskTitle>div:first-child,#osDisplay,#osSearch,.drawerLinks a){display:none!important}
+ & :is(.osHead,.deskTitle,.drawerLinks,.deskControls){display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;background:none!important;box-shadow:none;border:0;min-height:0;width:100%;backdrop-filter:none}
+ & .osHead{padding:16px 0 4px;border-top:1px solid #869bb738}
+ & :is(.deskControls,.drawerLinks) button{color:var(--quiet)!important;font:500 14px system-ui;background:none;border:none;box-shadow:none;min-height:44px;min-width:44px}
+ & #padTop{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;background:var(--surface);z-index:4;padding:20px 0 14px}
+ & #padTop h2{font:650 clamp(20px,2.5vw,30px) system-ui;letter-spacing:-.04em;white-space:nowrap;margin:0;text-shadow:none;color:var(--label)}
+ & #find9{width:min(420px,55%);background:#8098bb1f;border:1px solid #98acd34a;border-radius:15px;padding:10px 15px;font:16px system-ui;color:var(--label);min-width:0}
+ & #find9::placeholder{color:var(--quiet)}
+ & #close9{width:36px;height:36px;flex:none;border:0;border-radius:50%;font:22px system-ui;color:var(--label);background:#8098bb30;padding:0}
+ & #filters9{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:12px}
+ & #filters9 button{min-height:36px;font:550 14px system-ui;padding:6px 13px;background:transparent;border:0;color:var(--quiet);box-shadow:none;border-radius:20px}
+ & #filters9 button[aria-pressed=true]{background:#1767d2;color:white}
+ & #groups9{display:block}
+ & #groups9 section:not([hidden]){display:block;padding:0;margin:0;min-height:0;border-top:1px solid #94aacf30;content-visibility:auto;contain-intrinsic-size:auto 250px}
+ & :is(#osCount,#groups9 h3){display:block;color:var(--quiet);font:600 16px system-ui;letter-spacing:-.01em;text-transform:none;margin:16px 0}
+ & :is(#osList,#groups9 section>div){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:18px 6px;margin:0;padding:0 0 22px;max-height:none;height:auto;overflow:visible;background:none!important;box-shadow:none;border:0;backdrop-filter:none}
+ & .filtered :is(#osList,#osCount){display:none}
+ & :is([data-key],[data-pin]):not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding:6px 0;min-height:0;min-width:0;width:100%;border:0;background:none;box-shadow:none;text-align:center;color:var(--label)!important}
+ & .appArt{width:var(--size);height:var(--size);border-radius:24%;box-shadow:0 6px 10px #060a162e,0 2px 3px #0003}
+ & :is([data-key],[data-pin]) strong{white-space:normal;font:530 14px/1.22 system-ui;letter-spacing:-.01em;text-shadow:none;color:inherit!important;overflow-wrap:anywhere}
+ & [hidden]{display:none!important}
+}
+html[data-look=light] #desktop #osBrowser.library5.desktopHome:not([hidden]){--surface:#f3f6fcfa;--label:#131c2b;--quiet:#415167}
+@media(max-width:760px){
+ #desktop #osBrowser.library5.desktopHome:not([hidden]){--cols:4;--size:clamp(43px,12vw,57px);
+ & #padTop{gap:6px;padding:12px 0}
+ & #filters9 button{font-size:13px;padding:6px 9px}
+ & :is([data-key],[data-pin]) strong{font-size:12px}
+ & .osWork{border-radius:20px;padding-inline:9px}
+ }}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #desktop .library5 .appArt{transition:transform .14s}
+ #desktop .library5 :is(button,a):hover .appArt{transform:translateY(-3px) scale(1.04)}
+}
+#desktop #glance button{touch-action:none;user-select:none;cursor:grab;z-index:2;transition:none}
+#desktop #glance button.moving{cursor:grabbing;z-index:8;will-change:translate}
+#desktop #glance button .handle9{position:absolute;right:7px;bottom:6px;font:17px/1 system-ui;color:#ffffffa6;cursor:grab}
+#desktop #glance button img{pointer-events:none}
+#desktop #glance button:focus-visible{outline:3px solid #8fceff}
+@media(max-width:1040px){#desktop #glance button .handle9{display:none}}
+#desktop #launchpad.moving,#desktop .window.moving,#consolePane.moving{box-shadow:0 6px 15px #02040b40!important;contain:layout paint;will-change:transform}
+#desktop #shelf5 button .appArt{box-shadow:0 4px 6px #0004,inset 0 1px 1px #ffffff70}
+@media(min-width:1041px){
+ #desktop #osBrowser.desktopHome .osWork:has(.tucked) #glance{margin-right:auto}
+}
+#desktop .library5 #groups9 [data-key] .appArt{flex-shrink:0}
+#desktop #glance button:not(.moving) .handle9{opacity:.8}
+#desktop #glance button:active{cursor:grabbing}
+#desktop #glance button{color-scheme:dark}
+#desktop #glance button strong{color:white!important}
+#desktop #glance button:focus-within{z-index:3}
+#desktop #shelf5 .appArt{border-radius:22%}
