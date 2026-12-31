@@ -96,6 +96,17 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
+  ["netlab","Solve a simulated DNS ticket"],
+  ["ipconfig /all","View the simulated adapter, DHCP and DNS"],
+  ["ping portal.test","Try a simulated host"],
+  ["tracert pit.test","Trace simulated hops"],
+  ["nslookup portal.test","Query the lab resolver"],
+  ["ifconfig","Show the simulated network interface"],
+  ["netstat","Show lab connections"],
+  ["arp -a","List lab neighbors"],
+  ["calendar","F1 calendar and local race times"],
+  ["widgets","World clocks, weather and markets"],
+  ["practice","Six interactive labs"],
   ["os", "Open Terminal OS"],
   ["os projects", "Browse the project launcher"],
   ["os tools", "Find utilities and experiments"],
@@ -314,6 +325,7 @@ function run(value) {
     return;
   }
   write("$ " + labelText);
+  if (window.networkShell?.(cmd,words.slice(1))) return;
   if (window.desktopCommand?.(cmd, words.slice(1))) return;
   if (cmd === "packet" || cmd === "pitwall") {
     openExperiment(cmd);

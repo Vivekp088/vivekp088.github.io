@@ -35,7 +35,14 @@
     </script>
 <script defer src="/privacy.js?v=e8c462fe0687"></script>
     <script defer src="/profile/profile.js"></script>
-  </head>
+  <style>
+      .job{border-left:2px solid #54857f;padding-left:18px;position:relative}
+      .job:before{content:"";position:absolute;top:1.5rem;left:-6px;width:10px;height:10px;border-radius:50%;background:#91f3d5}
+      .profileDemo{display:flex;flex-wrap:wrap;gap:14px;margin-block:20px}
+      .profileDemo a{padding:12px 16px;border:1px solid #6fa39a77;border-radius:13px}
+    </style>
+  <link rel="stylesheet" href="/v3/surfaces.css">
+</head>
   <body>
     <a class="skip" href="#main">Skip to profile</a>
     <header>
@@ -57,11 +64,12 @@
         <div>
           <small id="roleLabel">IT operations · Cybersecurity · Data analytics</small>
           <h1>Vivek Patel</h1>
-          <p id="roleIntro">I work in IT support and business operations. I help people resolve Windows and Microsoft 365 issues and install networks for clients.</p>
+          <p id="roleIntro">I troubleshoot Windows and Microsoft 365, install networks and automate recurring checks. My favorite part of a fix is finding a way to catch the same problem earlier next time.</p>
           <p>Outside of work, I build projects to explore questions that interest me, from how to spot a gap in a security log to where a Formula 1 driver gained time on a lap.</p>
           <div class="actions">
             <a class="cta" href="/Vivek-Patel.pdf" download>Download Resume ↓</a>
             <a href="#contact">Contact</a>
+            <a href="/practice/">Try a lab</a>
             <a href="https://www.linkedin.com/in/vivekp08/">LinkedIn ↗</a>
           </div>
         </div>
@@ -74,6 +82,7 @@
       </section>
       <section id="career">
         <h2>Experience</h2>
+        <div class="profileDemo"><a href="/practice/support/">Triage an outage</a><a href="/practice/automation/">Test an alert rule</a><a href="/practice/systems/">Plan a restore</a></div>
         <article class="job">
           <span>2025 – Present</span>
           <div><h3>Amerise Pharmaceuticals</h3><p>Administrative Executive</p></div>
