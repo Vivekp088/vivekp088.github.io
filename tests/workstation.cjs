@@ -137,6 +137,32 @@ const assert=require("node:assert/strict");
     await p.getByText("Reset widget positions").click();
     await p.keyboard.press("Escape");
     assert(Math.abs((await clock.boundingBox()).x-initial.x)<2);
+    // Drop two widgets near each other and check stacking even when the widget has focus.
+    await p.click("#minWelcome");
+    const dragWidget=async(selector,x,y)=>{
+      const bounds=await p.locator(selector).boundingBox();
+      await p.mouse.move(bounds.x+25,bounds.y+24);
+      await p.mouse.down();
+      await p.mouse.move(x+25,y+24,{steps:6});
+      await p.mouse.up();
+    };
+    await dragWidget("#next8",450,210);
+    const raceBox=await p.locator("#next8").boundingBox();
+    await dragWidget("#markets8",raceBox.x+7,raceBox.y+raceBox.height+15);
+    const marketBox=await p.locator("#markets8").boundingBox();
+    assert(Math.abs(raceBox.x-marketBox.x)<1);
+    assert(Math.abs(marketBox.y-raceBox.y-raceBox.height-12)<1);
+    await p.click("#restoreWelcome");
+    const aboveRace=selector=>p.evaluate(sel=>{
+      const r=document.querySelector("#next8").getBoundingClientRect();
+      return !!document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest(sel);
+    },selector);
+    await p.locator("#next8").focus();
+    assert(await aboveRace("#launchpad"));
+    await p.click('[data-quick=apps]');
+    await p.waitForSelector('#widgetPlane #next8');
+    assert(await aboveRace(".window"));
+    await p.click("#restoreWelcome");
     const dock=await p.locator("#shelf5 button:visible").allTextContents();
     assert.equal(dock.length,6);
     for(const slug of ["apps/","practice/","monitor/","calendar/"]){
