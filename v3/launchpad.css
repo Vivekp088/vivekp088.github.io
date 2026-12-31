@@ -57,7 +57,7 @@ html[data-look=light] #desktop #osBrowser.library5.desktopHome:not([hidden]){--s
 #desktop #glance button:focus-within{z-index:3}
 #desktop #shelf5 .appArt{border-radius:22%}
 /* Reserve the separate privacy button's 44px target on the public site. */
-@media(max-width:610px){
+@media(max-width:670px){
  body:has(#vp-privacy-host) #desktop:has(#osBrowser) #shelf5{
    width:min(470px,calc(100vw - 68px))!important;
    left:calc((100% - 56px)/2);padding-inline:3px!important
@@ -94,7 +94,7 @@ html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#fafbfd}
  #desktop #glance{grid-template-columns:repeat(var(--tiles),minmax(0,1fr))!important}
  #desktop #glance button{overflow-wrap:anywhere}
 }
-#desktop:has(#osBrowser) #shelf5#shelf5{width:min(97vw,550px)!important}
+@media(min-width:671px){#desktop:has(#osBrowser) #shelf5{width:min(96vw,550px)!important}}
 #desktop #shelf5 button .appArt{border-radius:25%;box-shadow:0 3px 6px #03163438,inset 0 1px 1px #fff9}
 @media(max-width:400px){
  #desktop #shelf5 button[data-quick],#desktop #shelf5 #restoreWelcome{font-size:clamp(9px,2.48vw,10px);letter-spacing:-.03em}
@@ -124,4 +124,7 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
 #sleepScreen[data-saver=rain] button{background:#061e16!important;color:#aaffd7!important;border:1px solid #4be89788;border-radius:99px}
 @media(min-width:1041px) and (max-height:750px){
  #desktop #glance:has(#utcClock:not([hidden])) button{padding:9px 12px;gap:2px}
+}
+@media(max-width:355px){
+ #desktop #shelf5 button:is([data-quick=apps],[data-quick=console],[data-quick=settings]){flex-grow:1.16}
 }
