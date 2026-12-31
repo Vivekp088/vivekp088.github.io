@@ -33,6 +33,7 @@ const assert=require('node:assert/strict');
     }));
     await p.click('[data-desk="pulse"]');
     const pulse=p.frameLocator('iframe[name="vivekos-pulse"]');
+    await pulse.getByText(/2 of 3 loaded/).waitFor();
     await pulse.locator('#refresh').click();
     await pulse.getByText(/2 of 3 loaded/).waitFor();
     assert.deepEqual(errors,[]);

@@ -44,9 +44,9 @@ if(window===window.top) document.addEventListener("DOMContentLoaded",()=>{
 <small>02 / Security</small>
 <h2 id="security-label">Would you close this alert?</h2>
 <div class="readout"><b>PowerShell</b><span>Encoded command</span><span>Parent process missing</span></div>
-<p>A maintenance window is open, but the event has no parent process. What does the evidence support?</p>
+<p>A maintenance job was scheduled, but the event has no parent process. What does the evidence support?</p>
 <details name="security" data-best><summary>Keep it open and trace the process</summary><p>Timing alone cannot tie the command to a scheduled task. I’d compare the process tree, account and timestamp with the approved job.</p></details>
-<details name="security"><summary>Close it as routine maintenance</summary><p>A matching time is a clue. Without a process tree or job record, the command is still unverified.</p></details>
+<details name="security"><summary>Close it as routine maintenance</summary><p>A scheduled job is a clue. Without a process tree or job record, the command is still unverified.</p></details>
 <footer><a href="/work/soc/shift.html">Investigate in the SOC lab ↗</a><a href="#outage">Next case ↓</a></footer>
 </section>
 <section id="outage" aria-labelledby="outage-label">
