@@ -36,3 +36,17 @@ refresh.onclick = async () => {
   statusLine.textContent = rows.filter(row=>row.ok).length+' of 3 loaded · Checked '+new Date().toLocaleString();
   refresh.disabled = false;
 };
+
+const demos = [...document.querySelectorAll('.cards a')];
+const filters = document.querySelector('#filters');
+for(const [index,label] of ['All','Support','Security','Networks','Analytics'].entries()){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.setAttribute('aria-pressed',String(index===0));
+  button.onclick=()=>{
+    for(const option of filters.children)option.setAttribute('aria-pressed',String(option===button));
+    demos.forEach((a,i)=>{a.hidden=index!==0 && i!==index-1});
+  };
+  filters.append(button);
+}

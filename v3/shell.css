@@ -212,7 +212,6 @@
  #desktop .desktopHome #osList strong{font-size:clamp(11px,3.15vw,13px)}
  #desktop #dock>button,#desktop #dock #exploreFiles{min-width:0;padding-inline:0}
  #desktop #dock #exploreFiles span{font-size:10px}
- #desktop .desktopHome .deskTitle:has(#osView:not([hidden])) #deskDate{display:none}
 }
 #panel:has(.telemetryGame,.offDuty){width:min(94vw,620px);background:#101a2c;color:#eef5ff;border:1px solid #40516b;border-radius:22px}
 #panel:has(.telemetryGame,.offDuty) #inside{padding:clamp(12px,3vw,22px)}

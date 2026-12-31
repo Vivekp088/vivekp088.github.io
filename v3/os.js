@@ -22,7 +22,7 @@
   page("Download Resume", "PDF", "/Vivek-Patel.pdf", "resume");
   for (const app of window.portfolioApps) add("Projects",app.name,app.stack,app.url,app.slug);
   add("Labs","Case console","Try five cases in IT, security, data and motorsport","/triage/","triage");
-  page("Recruiter view","Experience, skills and selected projects","/brief/","brief");
+  page("Overview","Experience, skills and selected projects","/brief/","brief");
   page("Project pulse","Public engineering activity","/brief/#activity","pulse");
   add("Labs","Race pace","Compare clean laps and pit laps","/triage/#pace","race");
   add("Labs","DNS incident","Trace a failed lookup","/triage/#outage","dns");
@@ -278,8 +278,11 @@
     show("VivekOS settings",options);
   }
   function clock(){
-    one("#deskDate").textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
-    one("#clock").textContent=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    const now=new Date();
+    const format={hour:"numeric",minute:"2-digit"};
+    one("#clock").textContent=one("#deskTime").textContent=now.toLocaleTimeString([],format);
+    one("#deskDate").textContent=now.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
+    one("#deskDate").dateTime=one("#deskTime").dateTime=now.toISOString();
   }
   window.addEventListener("pagehide",()=>{if(isOS())saveSession();});
   function startDesktop(){
@@ -324,7 +327,9 @@
     one("#backDesk").textContent=isOS()?"← Desktop":"← Portfolio";
     one("#wallMenu").title="Wallpaper · "+worldNames[world];
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
-    one("#osPause").textContent=frozen?"Play":"Pause";
+    const playback=one("#osPause");
+    playback.title=playback.ariaLabel=playback.querySelector("span").textContent=frozen?"Play":"Pause";
+    playback.querySelector("path").setAttribute("d",frozen?"M6 4v16l13-8Z":"M8 5v14M16 5v14");
   };
   launch.hidden=nested;
   function rememberView(value){
@@ -363,6 +368,37 @@
     w.frame.src=route;
     w.win.querySelector(".windowBar a").href=route;
   }
+  const previews = [
+    ["security","Security","Would you close this alert?","PowerShell ran an encoded command. The parent process is missing.","Investigate"],
+    ["outage","Network","The site is up. Why can’t you reach it?","The IP address works, but the name fails. Compare two DNS resolvers.","Trace DNS"],
+    ["support","IT support","Is the disk really full?","15% free. A 10% alert threshold. Change the policy to reproduce the warning.","Check the rule"],
+    ["data","Data","Can you trust a 95% score?","Twenty tickets have no deadline. See how the missing data changes the result.","Audit the rate"],
+    ["pace","Motorsport","Which lap would you keep?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
+  ];
+  let selected=0;
+  function preview(step){
+    selected=(selected+step+previews.length)%previews.length;
+    const [id,area,title,description,action]=previews[selected];
+    one("#casePicker").dataset.topic=id;
+    one("#caseLabel").textContent="0"+(selected+1)+" / 05 · "+area;
+    one("#caseQuestion").textContent=title;
+    one("#caseSignal").textContent=description;
+    one(".caseLaunch").textContent=action+" →";
+    one(".caseLaunch").href="/triage/#"+id;
+    one("#caseDots").replaceChildren(...previews.map((_,i)=>{
+      const dot=el("i");
+      if(i===selected)dot.className="selected";
+      return dot;
+    }));
+  }
+  one("#prevCase").onclick=()=>preview(-1);
+  one("#nextCase").onclick=()=>preview(1);
+  one(".caseLaunch").onclick=e=>{
+    if(nested || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+    e.preventDefault();
+    openCase(previews[selected][0]);
+  };
+  preview(0);
   function openRequestedDesktop(){
     if(nested)return;
     const params=new URLSearchParams(location.search);
