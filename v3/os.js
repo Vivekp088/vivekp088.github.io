@@ -21,7 +21,9 @@
   page("Contact", "Email, LinkedIn and contact card", () => showSection("Contact", ".calling"), "contact");
   page("Download Resume", "PDF", "/Vivek-Patel.pdf", "resume");
   for (const app of window.portfolioApps) add("Projects",app.name,app.stack,app.url,app.slug);
-  add("Labs","Troubleshooting challenges","Try five cases in IT, security, data and motorsport","/triage/","triage");
+  add("Labs","Case console","Try five cases in IT, security, data and motorsport","/triage/","triage");
+  page("Recruiter view","Experience, skills and selected projects","/brief/","brief");
+  page("Project pulse","Public engineering activity","/brief/#activity","pulse");
   add("Labs","Race pace","Compare clean laps and pit laps","/triage/#pace","race");
   add("Labs","DNS incident","Trace a failed lookup","/triage/#outage","dns");
   add("Labs","Operations shift","Run a simulated shift","/shift/","shift");
@@ -338,6 +340,29 @@
     if(url.searchParams.get("view")==="site"){url.searchParams.delete("view");history.replaceState(null,"",url);}
     enter();
   };
+  try{desktop.toggleAttribute("data-dusk",localStorage.getItem("vivekos.dusk")==="on");}catch{}
+  function launchDesk(key){
+    const item=findApp(key);
+    if(!item || nested)return;
+    if(!isOS())enter();
+    open(item);
+  }
+  for(const link of document.querySelectorAll("[data-desk]")){
+    link.addEventListener("click",e=>{
+      if(nested || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+      e.preventDefault();
+      launchDesk(link.dataset.desk);
+    });
+  }
+  const dispatch=["support","security","outage","data","pace","finish"];
+  function openCase(id){
+    launchDesk("triage");
+    const w=manager.windows.get("triage");
+    if(!w)return;
+    const route="/triage/#"+id;
+    w.frame.src=route;
+    w.win.querySelector(".windowBar a").href=route;
+  }
   function openRequestedDesktop(){
     if(nested)return;
     const params=new URLSearchParams(location.search);
@@ -351,6 +376,8 @@
   window.addEventListener("hashchange",openRequestedDesktop);
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
+  const target=new URLSearchParams(location.search).get("case");
+  if(!nested && dispatch.includes(target))openCase(target);
   delete document.documentElement.dataset.starting;
   one("#consoleHome").onclick=one("#osHome").onclick=returnHome;
   one("#osBack").onclick=()=>browse(category==="Home"?"Portfolio":category);
@@ -387,6 +414,29 @@
       return true;
     }
     if(!isOS())return false;
+    if(cmd==="cases" || cmd==="case" || cmd==="triage"){
+      if(!args.length){launchDesk("triage");return true;}
+      const id=dispatch.slice(0,5)[Number(args[0])-1] || (args[0]==="dns"?"outage":args[0]);
+      if(dispatch.includes(id))openCase(id);
+      else write("Try case 1–5, case dns, case security, case data or case pace.");
+      return true;
+    }
+    if(cmd==="progress"){openCase("finish");return true;}
+    if(cmd==="dusk"){
+      const active=desktop.toggleAttribute("data-dusk");
+      try{localStorage.setItem("vivekos.dusk",active?"on":"off");}catch{}
+      returnHome();
+      return true;
+    }
+    if(cmd==="pitstop"){
+      write("Box, box! Two seconds to change your mind. Try case pace.");
+      return true;
+    }
+    if(cmd==="help")write("VivekOS · case 1–5, progress, brief, pulse. Type guide for more.");
+    if(cmd==="guide"){
+      write("case 1–5 · progress · brief · pulse · journal · mission · home · dusk");
+      return true;
+    }
     if(cmd==="mission"){switcher.click();return true;}
     if(cmd==="sysmon"){systemMonitor(manager);return true;}
     if(cmd==="home"||cmd==="desktop"){returnHome();return true;}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VivekOS · Engagement review</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;background:#0b1424;color:#e6ecff;padding:5vw;font:16px/1.5 system-ui}
+small,output{color:#94f5da}h1{letter-spacing:-.04em;line-height:1.05}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:14px}
+label,article{display:grid;gap:.3rem;padding:14px;border-radius:12px;background:#1b2b43}
+input,button{font:inherit;color:inherit;background:#101d34;border:1px solid #637493;padding:.55rem;border-radius:7px;width:100%}
+output{font-weight:bold;font-size:1.4rem}button{margin:1rem 0;cursor:pointer}p{color:#c2d1e7}
+</style></head>
+<body>
+<small>VIVEKOS / LOCAL REPORT</small>
+<h1>Are visitors exploring?</h1>
+<p>Enter aggregate values from GA4 for one portfolio date range. Use sessions containing triage_start and triage_complete, counting each session once per event. Use the same filters throughout. Nothing is sent or saved.</p>
+<form autocomplete="off">
+<section id="inputs"></section>
+<h2>Results against proposed targets</h2>
+<section id="results" aria-live="polite"></section>
+<p>Two to four minutes and three to five views are reference ranges. Check Clarity for repeated clicks or confusion before interpreting higher values as improvement. Consent and blocking may limit coverage. Returning users can overlap with new users.</p>
+<button type="reset">Clear report</button>
+</form>
+<script>
+const labels=['Sessions','Total engagement seconds','Page views','Sessions starting a case','Sessions completing all five','Total users','Returning users','Sessions opening Resume from cases','Sessions opening deeper labs'];
+const fields=labels.map((text,i)=>{
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='number';input.min='0';input.step=i===1?'any':'1';
+  label.append(text,input);document.querySelector('#inputs').append(label);return input;
+});
+function render(){
+  const values=fields.map(f=>f.value && f.validity.valid?f.valueAsNumber:null);
+  const results=document.querySelector('#results');results.replaceChildren();
+  function card(title,n,d,scale,unit,target){
+    const article=document.createElement('article'),out=document.createElement('output'),note=document.createElement('small');
+    const a=values[n],b=values[d];
+    out.textContent=a===null||!b?'—':scale===100 && a>b?'Check counts':(scale*a/b).toFixed(1)+unit;
+    note.textContent=target;article.append(title,out,note);results.append(article);
+  }
+  card('Engagement per session',1,0,1/60,' min','Target 2–4 min');
+  card('Views per session',2,0,1,'','Target 3–5');
+  card('Case participation',3,0,100,'%','Target 25%+');
+  card('Returning user share',6,5,100,'%','Target 15%+');
+  card('Completion among starts',4,3,100,'%','Use sessions with both events');
+  card('Resume visits',7,0,100,'%','Share of all sessions');
+  card('Deeper lab visits',8,0,100,'%','Share of all sessions');
+}
+document.querySelector('form').oninput=render;
+document.querySelector('form').onreset=()=>setTimeout(render);
+render();
+</script></body></html>

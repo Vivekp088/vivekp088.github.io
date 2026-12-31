@@ -1,10 +1,40 @@
-.caseLaunch{display:none}
-#desktop .desktopHome .caseLaunch{
- display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .8rem;
- margin:1rem auto .4rem;padding:.8rem 1rem;max-width:100%;color:#fff;
- border:1px solid #68dfc183;border-radius:16px;background:linear-gradient(105deg,#123e40,#101b32);
- text-decoration:none;font:600 .95rem/1.45 system-ui,sans-serif
+#launchpad{display:none}
+#desktop #osBrowser.desktopHome .osWork{width:100%;max-width:1020px;padding:clamp(8px,2vh,24px) clamp(12px,3vw,36px);margin:auto}
+#desktop .desktopHome #launchpad{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid #aec2ff4d;background:#0b1730;box-shadow:0 14px 50px #07122b66;margin:8px 0 18px;text-align:left;padding:clamp(18px,3.1vh,36px) clamp(20px,3vw,38px)}
+#launchpad:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#091931 4%,#0e1b39ed 28%,transparent 70%),url(/v3/highway.svg) right center/cover}
+#desktop #launchpad .sig{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.14em;color:#90f5de}
+#desktop #launchpad .lead{font:700 clamp(32px,4.6vw,58px)/1.07 system-ui;letter-spacing:-.055em;color:white;display:block;margin:7px 0}
+#desktop #launchpad p{font:500 15px/1.4 system-ui;color:#e0e6ff;margin:0 0 18px}
+#desktop #launchpad .links{display:flex;gap:8px;flex-wrap:wrap}
+#desktop #launchpad a,#desktop #launchpad button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#0e203bee;color:#f2f6ff;border:1px solid #8ba0c680;padding:8px 15px;border-radius:13px;text-decoration:none;font:650 14px/1.25 system-ui;cursor:pointer}
+#desktop #launchpad .caseLaunch{color:#062532;background:#89f4dc;border-color:transparent}
+#desktop #launchpad :is(a,button):is(:hover,:focus-visible){outline:2px solid #ffe1ad;outline-offset:2px}
+#desktop .desktopHome #osList{background:#08132c69;backdrop-filter:blur(16px);border:1px solid #bcd5ff2e;border-radius:22px;padding:14px 6px;row-gap:12px}
+#desktop .desktopHome #osList i{width:clamp(46px,4.3vw,60px)}
+#desktop .desktopHome #osList>*{gap:5px;padding-block:4px}
+#desktop .desktopHome .osDesk{margin-top:0}
+#desktop .desktopHome .deskTitle{padding:0 4px}
+@media(max-width:760px){
+ #desktop .desktopHome #launchpad{padding:16px;margin:4px 0 12px;border-radius:18px}
+ #launchpad:before{background:linear-gradient(0deg,#08152b 5%,transparent 74%),linear-gradient(90deg,#08152bd9,transparent 84%),url(/v3/highway.svg) 86% center/auto 100%}
+ #desktop #launchpad .lead{font-size:clamp(26px,7vw,35px);margin:4px 0}
+ #desktop #launchpad p{font-size:13px;margin-bottom:12px;text-shadow:0 1px 4px #020613}
+ #desktop #launchpad .links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #desktop #launchpad a{padding:6px 2px;font-size:13px}
+ #desktop .desktopHome #osList{row-gap:6px;padding:8px 0}
+ #desktop .desktopHome #osList i{width:clamp(40px,11vw,52px)}
 }
-#desktop .caseLaunch span{color:#95f6d8;font:700 .85rem ui-monospace,monospace}
-#desktop .caseLaunch:is(:hover,:focus-visible){outline:2px solid #8ce8d6;outline-offset:2px}
-@media(max-width:480px){#desktop .desktopHome .caseLaunch{font-size:.85rem;margin-top:.5rem}}
+@media(max-height:620px){
+ #desktop #osBrowser.desktopHome .osWork{margin-block:0}
+ #desktop .desktopHome #launchpad{padding-block:10px}
+ #desktop #launchpad .lead{font-size:26px}
+ #desktop #launchpad p{margin-bottom:8px}
+}
+@media(max-width:440px){
+ #desktop #launchpad p{font-size:13px;max-width:22ch;color:white;margin-bottom:10px}
+ #desktop #launchpad .lead{font-size:clamp(24px,6.8vw,30px)}
+ #desktop .desktopHome #launchpad{padding:13px}
+ #launchpad:before{background:linear-gradient(0deg,#08152b 4%,transparent 70%),linear-gradient(90deg,#08152bf5 12%,#08152bb0 54%,transparent 94%),url(/v3/highway.svg) 90% center/auto 100%}
+}
+#desktop[data-dusk] #launchpad:before{filter:hue-rotate(115deg)}
+#desktop[data-dusk] #wallpaper{filter:hue-rotate(70deg)}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Vivek Patel. IT operations, security monitoring, PowerShell automation, network design and data analytics. Explore working examples and reproducible tests."
+      content="Vivek Patel. IT operations, security monitoring, PowerShell automation, network design and data analytics. Try five interactive cases, review my Resume and explore working projects."
     />
     <meta name="author" content="Vivek Patel" />
     <meta name="theme-color" content="#0c0e16" />
@@ -72,8 +72,8 @@
     <link rel="stylesheet" href="/v3/control.css">
     <script defer src="/v3/control.js"></script>
     <script defer src="/v3/after.js?v=10"></script>
-    <script defer src="/v3/os.js?v=11"></script>
-  <link rel="stylesheet" href="/triage/launch.css">
+    <script defer src="/v3/os.js?v=12"></script>
+  <link rel="stylesheet" href="/triage/launch.css?v=2">
   </head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
@@ -117,7 +117,7 @@
             <div>
               I support Windows and Microsoft 365 users and help install networks. When a fix works, I want to know why. I use my labs to test my assumptions and write about what I got right, what I missed and what I’d try next.
             </div>
-            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="/triage/">Try a challenge</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
+            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="/triage/" data-desk="triage">Open cases</a><a href="/brief/">Recruiter view</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
           </div>
         </div>
         <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>Open VivekOS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button></div>
@@ -162,9 +162,20 @@
             <div class="osSidebar" role="group" aria-label="Browse applications"></div>
             <div class="osWork">
               <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><time id="deskDate"></time></div><div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden>Pause</button><button id="osView" hidden>Full screen</button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div id="launchpad">
+                <span class="sig">VIVEK PATEL &nbsp; / &nbsp; NJ</span>
+                <strong class="lead">Take the controls.</strong>
+                <p>Five cases from IT support to race strategy.</p>
+                <div class="links">
+                  <a class="caseLaunch" href="/triage/" data-desk="triage">Open cases →</a>
+                  <a href="/brief/" data-desk="brief">Recruiter view</a>
+                  <a href="/brief/#activity" data-desk="pulse">Project pulse</a>
+                  <a href="/journal/" data-desk="journal">Journal</a>
+                </div>
+              </div>
               <div class="osDesk">
                 <div><small id="osCount" role="status"></small><div id="osList"></div>
-                  <a class="caseLaunch" href="/triage/"><span>Try a case</span><strong>Five decisions from IT to pit lane →</strong></a></div>
+                  </div>
                 <div id="osDisplay">
                   <button id="osArt" aria-label="Open lap timer">
                     <svg viewBox="0 0 336 145" aria-hidden="true">
@@ -217,12 +228,13 @@
               autocapitalize="none"
               id="command"
               maxlength="96"
-              placeholder="Try os, packet or help"
+              placeholder="Try case 1, guide or pulse"
               aria-label="Portfolio command"
             /><button>Run ↵</button>
           </form>
           <div class="hints" hidden>
             <small>Run</small>
+            <button data-run="case 1">Open cases</button>
             <button data-run="packet">Trace a packet</button>
             <button data-run="pitwall">Pit strategy</button>
             <button data-run="lights">Lights out</button>

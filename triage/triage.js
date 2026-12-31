@@ -16,10 +16,11 @@
 
   function measure(event) {
     try {
+      const metrics = window.parent;
       if (localStorage.getItem('vp-analytics-consent-portfolio-v3') !== 'yes' ||
-          !window.__vpAnalyticsStarted || window['ga-disable-G-NNEPWDRP66'] ||
-          typeof window.gtag !== 'function') return;
-      window.gtag('event', event, {send_to:'G-NNEPWDRP66'});
+          !metrics.__vpAnalyticsStarted || metrics['ga-disable-G-NNEPWDRP66'] ||
+          typeof metrics.gtag !== 'function') return;
+      metrics.gtag('event', event, {send_to:'G-NNEPWDRP66'});
     } catch { /* The exercises also work with browser storage blocked. */ }
   }
   function save() {
@@ -40,6 +41,16 @@
     for (const item of cases) {
       document.querySelector('nav a[href="#' + item.id + '"]').classList.toggle('done', answers.has(item.id));
     }
+    document.querySelector('#review').replaceChildren(...cases.map(item=>{
+      const row=document.createElement('li');
+      const link=document.createElement('a');
+      link.href='#'+item.id;
+      link.textContent=document.querySelector('nav a[href="#'+item.id+'"]').textContent;
+      const state=document.createElement('span');
+      state.textContent=!answers.has(item.id)?'Not tried':answers.get(item.id)?'Matched':'Review';
+      row.append(link,state);
+      return row;
+    }));
     result.textContent = tried === cases.length ?
       'Shift complete · ' + score + '/' + tried + ' first choices matched. ' +
       (score === tried ? 'All five matched. Try the full shift.' : 'Review the highlighted explanations or start over.') : '';
@@ -78,6 +89,10 @@
     answers.clear();
     if (remember.checked) save();
     render();
+    document.querySelectorAll('.probe select').forEach(el => {
+      el.selectedIndex=0;
+      el.dispatchEvent(new Event('change'));
+    });
     location.hash = cases[0].id;
     document.querySelector('summary').focus();
   };
