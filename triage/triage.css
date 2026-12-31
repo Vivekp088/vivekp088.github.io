@@ -30,3 +30,16 @@ progress{accent-color:#8ce8d6;flex:1;min-width:6rem}
  details[open] p{animation:appear .2s ease-out}
  @keyframes appear{from{opacity:0;transform:translateY(4px)}}
 }
+nav{display:flex;flex-wrap:wrap;gap:.45rem}
+nav a{padding:.6rem .8rem;border-radius:1rem;background:#19283e;color:#e6efff;text-decoration:none}
+nav a.done::before{content:"✓ ";color:#8ce8d6}
+nav a:hover,nav a.done{background:#18423e}
+#daily{display:inline-block;margin:1rem 0}
+#daily[hidden]{display:none}
+#remember{font-size:.9rem;color:#c6d2e3;cursor:pointer}
+#remember input{accent-color:#86e5d2;width:1rem;height:1rem;vertical-align:middle}
+#result:not(:empty){color:#91efda;font-weight:700}
+details[open] p::before{content:"Worth checking · ";color:#ffbd92;font-weight:700}
+details[data-best][open] p::before{content:"My first choice · ";color:#8ce8d6}
+details[open]:not([data-best]){border-color:#ffbd92;background:#2e2625}
+@media(max-width:480px){header{gap:.65rem;font-size:.86rem;margin-bottom:1rem}header a{padding:.4rem 0}footer a{padding:.4rem 0}}

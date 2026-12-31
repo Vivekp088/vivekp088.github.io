@@ -1,0 +1,10 @@
+.caseLaunch{display:none}
+#desktop .desktopHome .caseLaunch{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .8rem;
+ margin:1rem auto .4rem;padding:.8rem 1rem;max-width:100%;color:#fff;
+ border:1px solid #68dfc183;border-radius:16px;background:linear-gradient(105deg,#123e40,#101b32);
+ text-decoration:none;font:600 .95rem/1.45 system-ui,sans-serif
+}
+#desktop .caseLaunch span{color:#95f6d8;font:700 .85rem ui-monospace,monospace}
+#desktop .caseLaunch:is(:hover,:focus-visible){outline:2px solid #8ce8d6;outline-offset:2px}
+@media(max-width:480px){#desktop .desktopHome .caseLaunch{font-size:.85rem;margin-top:.5rem}}
