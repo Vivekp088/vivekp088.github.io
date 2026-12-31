@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT troubleshooting and race data challenges | Vivek Patel</title>
+<meta name="description" content="Investigate a disk alert, PowerShell event and DNS outage, then test a service desk metric and compare F1 lap times in five short cases by Vivek Patel.">
+<link rel="canonical" href="https://vivekp088.github.io/triage/">
+<link rel="stylesheet" href="triage.css">
+<meta property="og:title" content="Your first move? Five interactive cases by Vivek Patel">
+<meta property="og:image" content="https://vivekp088.github.io/social.png">
+<meta property="og:url" content="https://vivekp088.github.io/triage/">
+<script defer src="/privacy.js?v=e8c462fe0687"></script>
+<script defer src="triage.js"></script>
+</head>
+<body>
+<header><a href="/">❯_ Vivek Patel</a><a href="/apps/">Projects</a><a href="/profile/">Profile</a><a href="/Vivek-Patel.pdf">Resume</a></header>
+<main>
+<small>VIVEKOS &nbsp; / &nbsp; IT TROUBLESHOOTING</small>
+<h1>Your first move<span>?</span></h1>
+<p>Choose a first move, then compare it with mine. Your first answer counts. You can open both explanations. All five cases use simulated data.</p>
+<nav aria-label="Choose a case"><a href="#support">Support</a><a href="#security">SOC</a><a href="#outage">DNS</a><a href="#data">Data</a><a href="#pace">Race pace</a></nav>
+<a id="daily" hidden></a>
+<div class="meter" hidden><progress max="5" value="0" aria-label="Cases tried"></progress><output aria-live="polite">0 of 5 tried</output></div>
+<label hidden id="remember"><input type="checkbox"> Save my progress on this device</label>
+<section id="support" aria-labelledby="support-label">
+<small>01 / IT support</small>
+<h2 id="support-label">Is this really a disk emergency?</h2>
+<div class="readout"><b>Laptop 07</b><span>15% free</span><span>Alert below 10%</span></div>
+<p>A ticket says the disk is critically low. The latest reading shows 15% free. What would you do first?</p>
+<details name="support"><summary>Delete temporary files</summary><p>That changes the device before you know why the alert fired. Check the sample time and active policy first.</p></details>
+<details name="support" data-best><summary>Check the policy and timestamp</summary><p>The current reading is above the 10% threshold. The alert may be older or tied to a different policy. I’d compare both readings before touching the disk.</p></details>
+<footer><a href="/work/tools/queue.html">Work the ticket queue ↗</a><a href="#security">Next case ↓</a></footer>
+</section>
+<section id="security" aria-labelledby="security-label">
+<small>02 / Security</small>
+<h2 id="security-label">Would you close this alert?</h2>
+<div class="readout"><b>PowerShell</b><span>Encoded command</span><span>Parent process missing</span></div>
+<p>A maintenance window is open, but the event has no parent process. What does the evidence support?</p>
+<details name="security" data-best><summary>Keep it open and trace the process</summary><p>Timing alone cannot tie the command to a scheduled task. I’d compare the process tree, account and timestamp with the approved job.</p></details>
+<details name="security"><summary>Close it as routine maintenance</summary><p>A matching time is a clue. Without a process tree or job record, the command is still unverified.</p></details>
+<footer><a href="/work/soc/shift.html">Investigate in the SOC lab ↗</a><a href="#outage">Next case ↓</a></footer>
+</section>
+<section id="outage" aria-labelledby="outage-label">
+<small>03 / Networking</small>
+<h2 id="outage-label">Did the release break the site?</h2>
+<div class="readout"><b>After deployment</b><span>Name lookup fails</span><span>Direct health check passes</span></div>
+<p>The service responds at its expected IP, but an office laptop cannot resolve its name. Where would you look first?</p>
+<details name="outage"><summary>Roll back the application</summary><p>A rollback could interrupt a working service. The failing lookup points to a test you can run before changing anything.</p></details>
+<details name="outage" data-best><summary>Compare DNS answers</summary><p>I’d compare the office resolver with a known working resolver and check the expected record. A healthy endpoint narrows the search, but it doesn’t prove the whole app works.</p></details>
+<footer><a href="/night/">Run The Night Shift ↗</a><a href="#data">Next case ↓</a></footer>
+</section>
+<section id="data" aria-labelledby="data-label">
+<small>04 / Data analytics</small>
+<h2 id="data-label">Can you report 95% on time?</h2>
+<div class="readout"><b>100 tickets</b><span>76 on time</span><span>4 late</span><span>20 missing deadlines</span></div>
+<p>The service desk lead wants an on-time rate. Which description could a teammate reproduce?</p>
+<details name="data"><summary>95% of all tickets met the deadline</summary><p>Only 76 tickets have a confirmed on-time result. The 20 missing deadlines could change the overall rate.</p></details>
+<details name="data" data-best><summary>95% of the 80 measurable tickets met the deadline</summary><p>76 divided by 80 gives 95%. I’d show the 20 unknowns beside the rate so changes in data quality stay visible.</p></details>
+<footer><a href="/work/bi/pipeline.html">Inspect the data pipeline ↗</a><a href="#pace">Next case ↓</a></footer>
+</section>
+<section id="pace" aria-labelledby="pace-label">
+<small>05 / Motorsport</small>
+<h2 id="pace-label">Which lap belongs in the pace comparison?</h2>
+<div class="readout"><b>Same stint</b><span>Lap 14 · 88.2 s</span><span>Lap 15 · 87.4 s · pit entry</span></div>
+<p>The driver entered the pits on the faster lap. You’re comparing uninterrupted laps. Which time do you keep?</p>
+<details name="pace" data-best><summary>88.2 seconds</summary><p>Lap 14 followed the normal racing line through the finish. I’d flag the pit entry separately and look for more clean laps before estimating stint pace.</p></details>
+<details name="pace"><summary>87.4 seconds</summary><p>That’s the smaller number, but pit entry changes the path to the timing line. The two laps don’t cover equivalent runs.</p></details>
+<footer><a href="/journal/pace/">Read my lap analysis ↗</a><a href="/f1-race-intelligence/">Explore Race Intelligence ↗</a><a href="#finish">Wrap up ↓</a></footer>
+</section>
+<section id="finish"><p id="result" role="status"></p><small>FIELD NOTES</small><h2>What I’d put in the handoff</h2>
+<p>I’d record the last good reading, the first failed check and the next test. For the outage, I’d include the resolver and the exact answer it returned so the next technician can repeat the comparison.</p>
+<footer><a href="/shift/">Try a full IT shift ↗</a><a href="/Vivek-Patel.pdf">Resume ↗</a><button id="reset" type="button" hidden>Start over</button></footer>
+</section>
+</main></body></html>

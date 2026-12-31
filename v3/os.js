@@ -21,6 +21,9 @@
   page("Contact", "Email, LinkedIn and contact card", () => showSection("Contact", ".calling"), "contact");
   page("Download Resume", "PDF", "/Vivek-Patel.pdf", "resume");
   for (const app of window.portfolioApps) add("Projects",app.name,app.stack,app.url,app.slug);
+  add("Labs","Troubleshooting challenges","Try five cases in IT, security, data and motorsport","/triage/","triage");
+  add("Labs","Race pace","Compare clean laps and pit laps","/triage/#pace","race");
+  add("Labs","DNS incident","Trace a failed lookup","/triage/#outage","dns");
   add("Labs","Operations shift","Run a simulated shift","/shift/","shift");
   add("Labs","Enterprise IT","Accounts, access and audits","/shift/company.html","enterprise");
   add("Labs","Trace a packet","Diagnose a simulated network fault",()=>openExperiment("packet"),"packet");
