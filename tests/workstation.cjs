@@ -20,7 +20,7 @@ const assert=require("node:assert/strict");
     });
     await p.clock.setFixedTime(new Date("2027-03-14T14:59:59Z"));
     await p.goto(base);
-    await p.waitForSelector("#gp");
+    await p.click("#homeApps");await p.waitForSelector("#gp");
     assert.equal(await p.innerText("#gpTime"),"0d 00:00:01");
     assert.equal(await p.evaluate(()=>raceClock(Date.parse("2027-03-14T15:00:00Z")).race.name),"Saudi Arabia");
     assert.equal(await p.evaluate(()=>raceClock(Date.parse("2027-12-13")).timer),"Race archive");
@@ -37,7 +37,7 @@ const assert=require("node:assert/strict");
     const [download]=await Promise.all([p.waitForEvent("download"),cal.locator("details button").first().click()]);
     assert.match(require("fs").readFileSync(await download.path(),"utf8"),/DTSTART:20270314T150000Z/);
     await p.getByRole("button",{name:"Close F1 calendar"}).click();
-    await p.click("#launchTerminal");
+    await p.click("#osHome");await p.click("#launchTerminal");
     const before=network.length;
     for(const [command,answer] of [["ipconfig /all","192.0.2.24"],["ping portal.test","timed out"],["nslookup portal.test","198.51.100.17"],["ipconfig /flushdns","cleared"],["ping portal.test","Ticket solved"],["ping other.test","Outside the lab"],["tracert pit.test","203.0.113.1"],["ipconfig /release","released"],["ping pit.test","No network route"],["ipconfig /renew","192.0.2.24"]]){
       await p.fill("#command",command);await p.press("#command","Enter");
@@ -54,7 +54,7 @@ const assert=require("node:assert/strict");
     assert.equal(await p.locator("#quotes iframe").count(),3);await p.click("#load");
     assert.equal(await p.locator("#quotes iframe").count(),0);
     await p.emulateMedia({reducedMotion:"no-preference"});
-    await p.goto(base);await p.click("#showTape");
+    await p.goto(base);await p.click("#homeApps");await p.click("#showTape");
     assert.match(await p.getAttribute("#marketBar iframe","src"),/ticker-tape/);
     await p.click("#hideTape");assert(!await p.isVisible("#marketBar"));
     for(const [key,expected] of Object.entries({security:0,support:2,network:0,automation:0,pace:1,systems:0})){

@@ -53,6 +53,8 @@ const { chromium } = require("playwright"),
     };
     await fitsPhone();
     await phone.screenshot({path:"vivekos-phone.png"});
+    assert.equal(await phone.locator("#shelf5 button:visible").count(),4);
+    await phone.tap("#homeApps");
     for(const sel of ["#exploreFiles","#osOptions","#osBack","#notesApp","#phoneConsole"]){
       const control=phone.locator(sel);
       const icon=await control.locator("svg").boundingBox();
@@ -60,20 +62,21 @@ const { chromium } = require("playwright"),
       assert(icon && label && icon.y+icon.height<=label.y+1,sel+" icon above label");
     }
     assert(await phone.isVisible("#powerMenu svg"));
-    await phone.tap("#phoneConsole");
+    await phone.tap(await phone.isVisible("#launchTerminal")?"#launchTerminal":"#phoneConsole");
     await fitsPhone();
     await phone.screenshot({path:"vivekos-console.png"});
     assert(await phone.getByRole("button",{name:"Back to desktop"}).isVisible());
     await phone.tap("#consoleHome");
     await phone.waitForSelector("#osBrowser.desktopHome");
-    await phone.tap("#phoneConsole");
+    await phone.tap(await phone.isVisible("#launchTerminal")?"#launchTerminal":"#phoneConsole");
     await phone.tap("#osHome");
     await phone.waitForSelector("#osBrowser.desktopHome");
-    await phone.tap("#phoneConsole");
+    await phone.tap(await phone.isVisible("#launchTerminal")?"#launchTerminal":"#phoneConsole");
     await phone.fill("#command","home");
     await phone.press("#command","Enter");
     await phone.waitForSelector("#osBrowser.desktopHome");
     assert.equal(await phone.evaluate(()=>document.activeElement.id),"osHome");
+    await phone.tap("#homeApps");
     await phone.tap("[data-pin=after]");
     await phone.tap(".offDuty > button");
     await phone.waitForSelector(".telemetryGame");
@@ -148,6 +151,7 @@ const { chromium } = require("playwright"),
     assert.equal(await p.locator("[data-pin]").count(),12);
     assert(!(await p.isVisible("#bootScreen")));
     await p.screenshot({path:"vivekos-desktop.png"});
+    await p.click("#homeApps");
     for(const width of [320,390,768,1024,1366]){
       await p.setViewportSize({width,height:800});
       const bounds=await p.evaluate(()=>{
@@ -166,6 +170,7 @@ const { chromium } = require("playwright"),
     await p.click("#wallMenu");
     await p.locator("#osList button").filter({hasText:"Low Earth orbit"}).click();
     assert.equal(await p.getAttribute("body","data-world"),"orbit");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osView");
     await p.waitForSelector("#backDesk");
     await p.keyboard.press("Escape");
@@ -177,8 +182,10 @@ const { chromium } = require("playwright"),
     await p.waitForSelector("#sleepScreen[open]");
     await p.keyboard.press("Escape");
     assert.equal(await pad.inputValue(),"keep this");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
     await p.click("#osLaunch");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#notesApp");
     assert.equal(await pad.inputValue(),"keep this");
     await p.click("#powerMenu");
@@ -187,6 +194,7 @@ const { chromium } = require("playwright"),
     await p.waitForSelector("#offScreen[open]");
     assert.equal(await p.locator("#osWindow iframe").count(),0);
     await p.click("#wakeOS");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
     await p.setViewportSize({width:1280,height:740});
     await p.reload();
@@ -205,11 +213,13 @@ const { chromium } = require("playwright"),
       );
     await p.goto(base + "#terminal-os");
     await p.waitForSelector("#osBrowser");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
     assert.equal(p.url(), base);
     await p.goto(base + "terminal/");
     await p.waitForSelector("#osBrowser");
     assert.equal(p.url(), base + "?view=terminal");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
     assert.equal(p.url(), base);
     await p.click(".lights button:first-child");
@@ -293,6 +303,7 @@ const { chromium } = require("playwright"),
       assert(scene.x >= bio.x + bio.width - 1 || scene.y >= bio.y + bio.height - 1, "intro stays readable");
     }
     await p.click("#osLaunch");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osBack");
     await p.click('[data-category="Projects"]');
     assert.equal(await p.locator("#osList > *").count(), 12);
@@ -300,25 +311,30 @@ const { chromium } = require("playwright"),
     await p.press("#osSearch", "Enter");
     const app = p.frameLocator("#osWindow iframe");
     await app.getByRole("heading", { name: "Work the incident." }).waitFor();
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osShell");
     await p.keyboard.press("Escape");
     await p.waitForSelector("#osBrowser.desktopHome");
     assert.equal(await p.inputValue("#osSearch"),"");
     assert.equal(await p.locator("#osWindow iframe").count(),1);
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osShell");
     await p.click("#osResume");
     assert(await app.getByRole("heading", { name: "Work the incident." }).isVisible());
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osBack");
     await p.fill("#osSearch", "packet");
     await p.press("#osSearch", "Enter");
     await p.waitForSelector("#panel[open]");
     await close();
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
     await cmd("os tools");
     assert.equal(await p.locator("#osWindow iframe").count(),1);
     await p.click("#osResume");
     await p.click('[data-app=soc] [aria-label^="Close"]');
     await p.click("#osHome");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osBack");
     await p.click('[data-category="Tools"]');
     await p.click("#osArt");
@@ -342,15 +358,18 @@ const { chromium } = require("playwright"),
     assert.equal(await p.locator(".taskOverview canvas").first().evaluate(c=>getComputedStyle(c).zIndex), "auto");
     await p.screenshot({path:"vivekos-mission.png"});
     await p.locator(".taskOverview button").last().click();
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osBack");
     await p.click('[data-category="Tools"]');
     await p.click("#netApp");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#notesApp");
     const scratch = p.frameLocator('iframe[name="vivekos-notebook"]').locator("#notes");
     await scratch.fill("local practice");
     await scratch.press("Alt+Shift+ArrowRight");
     assert.equal(await p.getAttribute("[data-app=notebook]", "data-mode"), "right");
     await p.click("[data-app=notebook] [aria-label=Minimize]");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#notesApp");
     assert.equal(await scratch.inputValue(), "local practice");
     await p.setViewportSize({width:320,height:680});
@@ -359,15 +378,19 @@ const { chromium } = require("playwright"),
     await fits("mobile window switching");
     assert.equal(await scratch.inputValue(), "local practice");
     await p.setViewportSize({width:1280,height:740});
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osBack");
     await p.fill("#osSearch", "contact");
     await p.press("#osSearch", "Enter");
     await p.waitForSelector("#inside .calling");
     await close();
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#notesApp");
     assert.equal(await scratch.inputValue(), "local practice");
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osBack");
     assert(await p.isVisible("#osBrowser"));
+    if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
     assert.equal(await p.locator(".hero #skyline").count(), 1);
     await cmd("lights");

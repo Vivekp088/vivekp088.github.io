@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
     await p.setViewportSize({width:1280,height:720});
     await frame.locator('#outage').waitFor();
     await p.getByRole('button',{name:'Close Case console'}).click();
-    await p.click('[data-desk="brief"]');
+    await p.click('#homeApps');await p.click('[data-desk="brief"]');
     await p.frameLocator('iframe[name="vivekos-brief"]').getByText('View Resume ↗').waitFor();
     const overview=p.frameLocator('iframe[name="vivekos-brief"]');
     await overview.getByRole('button',{name:'Security'}).click();

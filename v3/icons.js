@@ -1,0 +1,86 @@
+// Artwork for the launcher, project library and dock. All paths are local.
+window.appArtwork=(()=>{
+  const colors=["#3387ee","#7450d6","#078972","#db583e","#186baa","#ad4081","#ba7017","#253d56"];
+  const glyphs={
+    profile:"M12 5h24v30H12z M15 30q9-13 18 0 M24 12a5 5 0 1 0 .1 0",
+    apps:"M5 12h13l4 5h20v21H5z M5 22l37-2",
+    practice:"M18 6h12m-9 0v13L9 37q-2 5 5 5h20q7 0 5-5L27 19V6M16 28q6-4 16 0M22 34h.5m6 3h.5",
+    console:"M10 13l11 11-11 11m15 0h13",
+    builds:"M5 26h9l5-13 8 25 5-16 3 4h8M10 8h.2m6 0h.2",
+    more:"M9 9h11v11H9z M28 9h11v11H28z M9 28h11v11H9z M28 28h11v11H28z",
+    contact:"M6 12h36v25H6z M6 13l18 14 18-14",
+    skills:"M9 38V25h6v13zM21 38V16h6v22zM33 38V8h6v30z",
+    journal:"M7 10q9-4 17 2 8-6 17-2v27q-9-4-17 2-8-6-17-2zM24 12v27",
+    notebook:"M12 34l-2 6 7-2L40 15l-7-7zM28 13l7 7M23 40h16",
+    GS:"M6 7h36v25H6zM24 32v10m-9 0h18M19 14l10 6-10 6z",
+    Jv:"M7 20h27q0 17-13 17T7 20M34 23q15 0-2 10M17 14q-6-4 0-9m9 9q-6-4 0-9M8 42h29",
+    enterprise:"M7 40h34M11 40V7h19v33m0-20h8v20M17 14h6m-6 8h6m-6 8h6",
+    packet:"M5 11h16v12H5zM27 25h16v12H27zM24 14h13l-4-4M24 34H11l4 4",
+    pitwall:"M8 39V9h32l-6 8 6 8H8m10-16v16m10-16v16M8 17h26",
+    quickcases:"M7 12l4 4 6-8m5 5h18M7 25l4 4 6-8m5 5h18M8 38h32",
+    json:"M19 6Q12 6 14 16T7 24q9 0 7 8t5 10M29 6q7 0 5 10t7 8q-9 0-7 8t-5 10",
+    diff:"M8 16h32l-8-8M40 32H8l8 8",
+    qr:"M6 6h13v13H6zM29 6h13v13H29zM6 29h13v13H6zM30 30v10h10m0-10h.2",
+    base64:"M14 14L4 24l10 10m20-20 10 10-10 10M28 7l-8 34",
+    timestamp:"M13 6h22M13 42h22M16 6q0 10 8 18-8 8-8 18M32 6q0 10-8 18 8 8 8 18",
+    hash:"M20 6l-7 36M35 6l-7 36M7 17h35M5 31h35",
+    display:"M24 7a17 17 0 1 0 .1 0M24 7v34m5-28v22m5-18v14",
+    saved:"M12 7h24v34L24 30 12 41z",
+    lights:"M6 14h36v20H6zM13 24h1m9 0h1m9 0h1",
+    racegame:"M19 7L6 41M29 7l13 34M24 9v4m0 7v6m0 8v7",
+    pong:"M7 9v18M41 21v18M19 22a4 4 0 1 0 .1 0M26 22l9-7",
+    golf:"M18 36V6l20 8-20 7M10 35q-12 7 10 7t7-7M36 28h1",
+    grandprix:"M6 31L23 9q9-6 15 1t-3 11L22 36Q8 45 6 31z",
+    mission:"M5 8h17v32H5zM28 8h15v13H28zM28 27h15v13H28z",
+    "monitor-os":"M6 9h36v26H6zM16 41h16M11 23h6l5-7 5 12 5-7h5",
+    night:"M31 7A18 18 0 1 0 41 30 16 16 0 0 1 31 7M14 20h7m-4-4v8",
+    arrange:"M24 5v38M5 24h38M18 11l6-6 6 6M18 37l6 6 6-6M11 18l-6 6 6 6M37 18l6 6-6 6",
+    notifications:"M7 34h34l-5-8q1-17-12-17T12 26zM20 39q4 6 8 0",
+    wallpapers:"M5 9h38v30H5zM6 33l11-13 6 8 8-6 11 11M30 15h1",
+    website:"M24 6a18 18 0 1 0 .1 0M24 6q-15 18 0 36 15-18 0-36M6 24h36",
+    soc:"M24 5l16 7v10q0 13-16 21Q8 35 8 22V12zM17 23l5 5 10-10",
+    speed:"M7 32a18 18 0 1 1 34 0M24 28l11-12M12 21h2m10-10v3m-4 21h8",
+    tools:"M28 8a11 11 0 0 0-12 14L6 33l8 8 11-12A11 11 0 0 0 40 16l-8 6-7-7z",
+    shift:"M9 26v-5a15 15 0 0 1 30 0v11q0 7-10 7h-6M7 22h7v10H7zM34 22h7v10h-7z",
+    network:"M18 5h12v10H18zM24 15v9M11 31v-7h26v7M5 31h12v10H5zM31 31h12v10H31z",
+    onboarding:"M8 10h32v28H8zM17 17a4 4 0 1 0 .1 0M12 32q5-10 10 0M27 21h7m-7 6h4",
+    desk:"M6 13h36v7q-8 4 0 8v7H6v-7q8-4 0-8zM29 15v4m0 5v2m0 5v3",
+    assurance:"M7 19a17 17 0 1 1 2 14M6 10v11h11M24 14v11l8 5",
+    consent:"M23 6a18 18 0 1 0 19 19Q28 25 31 15 23 16 23 6M15 21h1m5 10h1m9 2h1M36 9h1",
+    samples:"M12 6h24M16 6v28a8 8 0 0 0 16 0V6M16 23h16m-16-7h5m-5 14h5",
+    inventory:"M24 6l17 9v19l-17 9-17-9V15zM7 15l17 9 17-9M24 24v19M16 11l17 9",
+    bi:"M24 6v18h18A18 18 0 1 1 24 6M30 7v11h11Q39 10 30 7",
+    latency:"M6 11h36v26H6zM8 28h8l5-10 7 13 4-7h7",
+    resume:"M11 6h17l9 10v26H11zM27 7v10h9M17 24h13m-13 7h9",
+    pitlink:"M8 9h9v9H8zM31 30h9v9h-9zM17 14h17v8M31 35H13v-9M17 18l14 12",
+    after:"M15 14h18q6 0 9 18 1 10-9 2l-4-4H19l-4 4q-10 8-9-2 3-18 9-18M12 23h8m-4-4v8m14-3h.5m4-4h.5",
+    feedback:"M6 9h36v24H21l-9 7v-7H6zM15 18h18m-18 7h11",
+    widgets:"M18 12a12 12 0 1 0 .1 0M18 17v7l5 3M34 13h7m-7 11h7m-7 11h7",
+    pulse:"M6 34l12-14 9 7 14-17m-12 0h12v12",
+    triage:"M9 10h30v31H9zM18 6h12v9H18zM16 26l6 6 11-11",
+    brief:"M7 14h34v25H7zM17 14V8h14v6M7 24h34m-17-3v7",
+    explorer:"M7 7h34v34H7zM17 7v34m7-24h10m-10 8h8",
+    dns:"M6 21a15 15 0 1 0 30 0 15 15 0 1 0-30 0M32 32l10 10M13 21h16",
+    timer:"M24 12a15 15 0 1 0 .1 0M19 6h10m-5 0v6m0 15 7-7",
+    settings:"M7 13h34M7 24h34M7 35h34M16 9v8m16 3v8m-13 3v8",
+    cube:"M24 5l17 10v19L24 44 7 34V15zM7 15l17 10 17-10M24 25v18M15 10l17 10v19M7 25l17 10 17-10",
+    drive:"M6 23l6-12h24l6 12v13H6zM6 23h36M11 30h5m16 0h5M11 37v3m26-3v3",
+    labs:"M9 38V9q9-5 16 0t15 0v17q-8 5-15 0t-16 0M18 9v16m14-13v15M9 17l31 3"
+  };
+  const aliases={monitor:"latency",OS:"desktop",VP:"profile",SOC:"soc",IT:"tools",IP:"network",ms:"latency",ID:"onboarding",SD:"desk",BI:"bi",QC:"samples",Rx:"inventory",BA:"assurance",CC:"consent",F1:"calendar",FL:"labs",IQ:"cube",AD:"drive"};
+  return function art(key){
+    key=aliases[key]||key;
+    const icon=document.createElement("img");
+    icon.alt="";icon.className="appArt";icon.width=icon.height=48;
+    if(["race","calendar","pace"].includes(key))icon.src="/v3/race-mark.svg";
+    else if(key==="desktop")icon.src="/mark.svg";
+    else{
+      const seed=Array.from(key).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0);
+      const index=({profile:0,apps:6,practice:1,console:7,builds:2,more:4,soc:2,contact:5})[key]??seed%8;
+      const path=glyphs[key]||glyphs[key.replace(/^pair-/,"")]||glyphs.wallpapers;
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x2=".28" y2="1"><stop stop-color="${colors[index]}"/><stop offset="1" stop-color="#0a1124"/></linearGradient></defs><rect x=".5" y=".5" width="47" height="47" rx="12" fill="url(#g)" stroke="#ffffff55"/><path d="M1 21V13Q1 1 13 1h22q12 0 12 12Q24 12 1 29" fill="#ffffff16"/><path transform="translate(5 5) scale(.79)" d="${path}" stroke="${['console','builds'].includes(key)?'#8affe0':'white'}" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+      icon.src="data:image/svg+xml,"+encodeURIComponent(svg);
+    }
+    return icon;
+  };
+})();

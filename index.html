@@ -61,7 +61,7 @@
     <script defer src="play.js?v=skills3"></script>
   <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?os5"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=e8c462fe0687"></script>
   <link rel="stylesheet" href="/v3/folio.css?skills3">
-    <script defer src="/v3/catalog.js?v=4"></script>
+    <script defer src="/v3/icons.js"></script><script defer src="/v3/catalog.js?v=5"></script>
     <link rel="stylesheet" href="/v3/os.css?v=5">
     <script defer src="/v3/windows.js?v=10"></script>
     <script defer src="/v3/pitboard.js"></script>
@@ -74,14 +74,14 @@
     <link rel="stylesheet" href="/v3/control.css">
     <script defer src="/v3/control.js"></script>
     <script defer src="/v3/after.js?v=10"></script>
-    <script defer src="/v3/os.js?v=15"></script>
+    <script defer src="/v3/os.js?v=16"></script>
   <link rel="stylesheet" href="/triage/launch.css?v=5">
   <link rel="stylesheet" href="/v3/workstation.css">
   <link rel="stylesheet" href="/v3/projects.css">
   <script defer src="/v3/ticker.js"></script>
   <link rel="stylesheet" href="/v3/surfaces.css">
 <link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
-</head>
+<link rel="stylesheet" href="/v3/focus.css"></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#selected" class="skip">Skip to projects</a>
@@ -124,7 +124,7 @@
             <div>
               I troubleshoot Windows and Microsoft 365, investigate alerts and automate routine checks. Try a case to see which evidence I’d look at first.
             </div>
-            <span class="vp-actions"><a class="primary" href="apps/">View projects ↗</a><a href="/triage/" data-desk="triage">Open cases</a><a href="/practice/">Hands-on labs</a><a href="/monitor/">Public builds</a><a href="/widgets/">Widgets</a><a href="/brief/">Overview</a><a href="Vivek-Patel.pdf" download>Resume ↓</a><a href="#contact">Contact</a></span>
+            <span class="vp-actions"><a class="primary" href="apps/">View projects →</a><a href="/practice/">Labs</a><a href="Vivek-Patel.pdf" download>Resume</a><a href="#contact">Contact</a></span>
           </div>
         </div>
         <div role="navigation" class="floor" aria-label="Quick paths"><button id="osLaunch" hidden>Open VivekOS</button><a href="#skills">Skills</a><a href="#vp-trial">Try a case</a><a href="#coming-soon">Coming soon</a><button id="walk">Take a tour</button></div>
@@ -154,7 +154,7 @@
           <div id="wallpaper" aria-hidden="true"></div>
           <div class="osBar">
             <button id="osHome" title="Vivek Patel · Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
-            <button id="switchApps" title="Mission Control (Alt + Shift + W)" aria-label="Mission Control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Mission Control<span></span></button>
+            <button id="preferences5" aria-label="Settings">Settings</button><button id="switchApps" title="Mission Control (Alt + Shift + W)" aria-label="Mission Control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M20 8v10a2 2 0 0 1-2 2H8"/></svg>Mission Control<span></span></button>
             <button id="commandsButton" aria-label="Commands" title="Commands (Ctrl or Cmd + K)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             </button>
@@ -172,27 +172,19 @@
             <div class="osWork">
               <div class="osHead"><div class="deskTitle"><div><h2>Applications</h2><div class="deskStamp"><time id="deskDate"></time><time id="deskTime"></time></div></div>
               <div class="quickTools">
-                <a data-desk="calendar" href="/calendar/" id="gp" title="Open the F1 calendar"><i class="formula">F1</i><span><b id="gpName">F1 calendar</b><time id="gpTime" role="timer"></time></span></a>
+                <a data-desk="calendar" href="/calendar/" id="gp" title="Open the F1 calendar"><img src="/v3/race-mark.svg" alt="" width="34" height="34"><span><b id="gpName">F1 calendar</b><time id="gpTime" role="timer"></time></span></a>
                 <a data-desk="widgets" href="/widgets/" title="World clocks, weather and markets"><span class="sun" aria-hidden="true">☀</span> Widgets</a>
                 <button id="showTape" aria-controls="marketBar" aria-expanded="false" title="Load market quotes from TradingView, which receives your IP address">Markets</button>
               </div>
               <div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="osView" title="Full screen" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Full screen</span></button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><span>Arrange</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
+              <div class="drawerLinks"><a href="/brief/" data-desk="brief">Overview</a><a href="/brief/#activity" data-desk="pulse">Commit history</a><a href="/monitor/" data-desk="builds">Build monitor</a><a href="/feedback/" data-desk="feedback">Feedback</a><button id="browseAll">Browse all apps →</button></div>
               <div id="launchpad">
-                <div class="identity">
-                  <span class="sig"><span>vivek@os</span> <b>~</b> $ <span id="promptText">whoami</span></span>
-                  <strong class="lead">Vivek Patel</strong>
-                  <p>IT operations · Security · Automation</p>
-                  <div class="links">
-                    <a href="/apps/" data-desk="apps">Explore work <svg width="16" height="16" style="margin-left:6px" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-                    <button id="launchTerminal">Open terminal</button>
-                  </div>
-                  <div class="shortcuts">
-                    <a href="/Vivek-Patel.pdf" target="_blank" rel="noopener">Resume</a>
-                    <a href="/brief/" data-desk="brief">Overview</a>
-                    <a href="/monitor/" data-desk="builds">Public builds</a>
-                    <a href="/journal/" data-desk="journal">Journal</a>
-                    <a href="/brief/#activity" data-desk="pulse">Pulse</a>
-                  </div>
+                <div class="intro5">
+                  <span class="prompt5">vivek@os ~ $ <span id="promptText">whoami</span></span>
+                  <div class="name5" role="heading" aria-level="1">Vivek Patel</div>
+                  <p>I troubleshoot networks, investigate security alerts and automate the fixes that keep coming up.</p>
+                  <div class="primary5"><a href="/apps/" data-desk="apps">View projects <span aria-hidden="true">→</span></a><button id="launchTerminal">&gt;_ Terminal</button></div>
+                  <div class="quick5"><a href="/Vivek-Patel.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Vivekp088" target="_blank" rel="noopener">GitHub</a><button data-desk="contact">Contact</button></div>
                 </div>
                 <div id="casePicker" role="group" aria-label="Interactive cases">
                   <div class="caseHead">
@@ -267,7 +259,7 @@
             </div>
           </div>
           <div id="osWindow" hidden></div>
-          <div id="dock" role="group" aria-label="Desktop dock">
+          <div id="shelf5" role="navigation" aria-label="Quick launch"></div><div id="dock" role="group" aria-label="Desktop dock">
             <button id="osBack" aria-label="Apps">Apps</button>
             <button id="exploreFiles">Explorer</button>
 
@@ -326,7 +318,7 @@
             <small>Independent engineering</small>
             <h3>F1 Race Intelligence</h3>
             <p>Did the quicker car lose time in traffic? I matched OpenF1 lap and tyre records by session so you can check a pit call against the laps on either side.</p>
-            <a href="https://vivekp088.github.io/f1-race-intelligence/">Explore race data</a> <a href="/calendar/"><i class="formula">F1</i> Race calendar</a> <a href="?build=open#race">Inside the build</a>
+            <a href="https://vivekp088.github.io/f1-race-intelligence/">Explore race data</a> <a href="/calendar/"><img src="/v3/race-mark.svg" alt="" width="34" height="34"> Race calendar</a> <a href="?build=open#race">Inside the build</a>
           </div>
           <div>
             <small>IT operations</small>

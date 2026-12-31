@@ -16,6 +16,16 @@
     const script=document.createElement("script");script.src="/privacy.js?v=e8c462fe0687";document.head.append(script);
   }
   if(!id){
+    function savedCases(){
+      try{
+        const rows=JSON.parse(localStorage.getItem("vivekos.cases.v1"));
+        const count=new Set((Array.isArray(rows)?rows:[]).filter(r=>Array.isArray(r)&&["security","outage","support","data","pace"].includes(r[0])&&typeof r[1]==="boolean").map(r=>r[0])).size;
+        $("shortCases").textContent="Quick cases"+(count?" · "+count+"/5 saved":"");
+      }catch{}
+    }
+    window.addEventListener("pageshow",savedCases);
+    window.addEventListener("storage",savedCases);
+    savedCases();
     const links=[...document.querySelectorAll(".tile")];
     const t=new Date(),day=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000);
     const today=links[day%links.length];
