@@ -1,39 +1,62 @@
 #padTop,#groups9,#filters9{display:none}
 #desktop #osBrowser.library5.desktopHome:not([hidden]){
- display:block;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:clamp(8px,2vw,26px);
- --surface:#151c2cf7;--label:#f6f9ff;--quiet:#c7d4e5;--cols:6;--size:clamp(50px,5vw,72px);
- & .osWork{display:flex;flex-direction:column;margin:0 auto;width:min(100%,1120px);padding:0 clamp(12px,3vw,40px) 20px;gap:0;background:var(--surface);color:var(--label);border-radius:30px;border:1px solid #a3b4d343;box-shadow:0 15px 42px #01071652;overflow:visible;height:auto}
- & .osDesk{order:-1;display:block;width:100%;margin:0;overflow:visible}
+ display:grid;place-items:center;overflow:hidden;overscroll-behavior:contain;padding:8px;
+ --surface:#252731db;--label:#fff;--quiet:#e1e4ee;--cols:6;--size:52px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
+ & .osWork{display:flex;flex-direction:column;margin:0 auto;width:min(100%,690px);padding:0;gap:0;background:var(--surface);color:var(--label);border-radius:30px;border:1px solid #a3b4d343;box-shadow:0 15px 42px #01071652;overflow:hidden;height:min(100%,598px);min-height:0;max-height:100%;box-sizing:border-box}
+ & .osDesk{order:-1;display:flex;flex-direction:column;width:100%;margin:0;overflow:hidden;gap:0;flex:1;min-height:0;align-items:stretch}
  & :is(.quickTools,.deskTitle>div:first-child,#osDisplay,#osSearch,.drawerLinks a){display:none!important}
  & :is(.osHead,.deskTitle,.drawerLinks,.deskControls){display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;background:none!important;box-shadow:none;border:0;min-height:0;width:100%;backdrop-filter:none}
- & .osHead{padding:16px 0 4px;border-top:1px solid #869bb738}
+ & .osHead{padding:0;flex:none;border-top:1px solid #869bb738}
  & :is(.deskControls,.drawerLinks) button{color:var(--quiet)!important;font:500 14px system-ui;background:none;border:none;box-shadow:none;min-height:44px;min-width:44px}
- & #padTop{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;background:var(--surface);z-index:4;padding:20px 0 14px}
- & #padTop h2{font:650 clamp(20px,2.5vw,30px) system-ui;letter-spacing:-.04em;white-space:nowrap;margin:0;text-shadow:none;color:var(--label)}
- & #find9{width:min(420px,55%);background:#8098bb1f;border:1px solid #98acd34a;border-radius:15px;padding:10px 15px;font:16px system-ui;color:var(--label);min-width:0}
- & #find9::placeholder{color:var(--quiet)}
- & #close9{width:36px;height:36px;flex:none;border:0;border-radius:50%;font:22px system-ui;color:var(--label);background:#8098bb30;padding:0}
- & #filters9{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:12px}
- & #filters9 button{min-height:36px;font:550 14px system-ui;padding:6px 13px;background:transparent;border:0;color:var(--quiet);box-shadow:none;border-radius:20px}
- & #filters9 button[aria-pressed=true]{background:#1767d2;color:white}
- & #groups9{display:block}
- & #groups9 section:not([hidden]){display:block;padding:0;margin:0;min-height:0;border-top:1px solid #94aacf30;content-visibility:auto;contain-intrinsic-size:auto 250px}
- & :is(#osCount,#groups9 h3){display:block;color:var(--quiet);font:600 16px system-ui;letter-spacing:-.01em;text-transform:none;margin:16px 0}
- & :is(#osList,#groups9 section>div){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:18px 6px;margin:0;padding:0 0 22px;max-height:none;height:auto;overflow:visible;background:none!important;box-shadow:none;border:0;backdrop-filter:none}
- & .filtered :is(#osList,#osCount){display:none}
- & :is([data-key],[data-pin]):not([hidden]){display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding:6px 0;min-height:0;min-width:0;width:100%;border:0;background:none;box-shadow:none;text-align:center;color:var(--label)!important}
- & .appArt{width:var(--size);height:var(--size);border-radius:24%;box-shadow:0 6px 10px #060a162e,0 2px 3px #0003}
- & :is([data-key],[data-pin]) strong{white-space:normal;font:530 14px/1.22 system-ui;letter-spacing:-.01em;text-shadow:none;color:inherit!important;overflow-wrap:anywhere}
- & [hidden]{display:none!important}
+ & .osWork{backdrop-filter:blur(30px) saturate(145%);-webkit-backdrop-filter:blur(30px) saturate(145%);box-shadow:0 18px 60px #0005,inset 0 1px 0 #fff3}
+ & [hidden],& #osCount,& #matchCount,& #osList small,& .filtered #osList{display:none!important}
+ & #padTop{display:flex;align-items:center;gap:5px;padding:7px 12px 3px;position:relative;flex:none;z-index:3}
+ & #padTop h2{display:grid;place-items:center;width:32px;margin:0}
+ & #padTop svg{width:22px;height:22px}
+ & #padTop :is(input,button){background:none;border:0;box-shadow:none;color:var(--label);font:400 21px/1.15 system-ui;padding:0;margin:0;min-height:40px}
+ & #padTop button{display:grid;place-items:center;width:36px;min-width:32px;border-radius:50%}
+ & #padTop button:hover{background:#8494b738}
+ & #find9{flex:1;width:0;min-width:0;text-align:left;letter-spacing:-.035em}
+ & #find9::placeholder{color:var(--label);opacity:1}
+ & #find9:focus{outline:none}
+ & #padTop:has(input:focus-visible) h2{color:#73baff}
+ & #viewChoices{position:absolute;top:46px;right:34px;width:136px;padding:5px;background:#343641;border:1px solid #ffffff33;border-radius:15px;box-shadow:0 8px 30px #0004}
+ & #viewChoices button{display:flex;width:100%;border-radius:10px;color:white;font:14px system-ui;min-height:35px;text-align:left}
+ & #viewChoices button:before{content:"";width:26px;text-align:center}
+ & #viewChoices button[aria-pressed=true]:before{content:"✓"}
+ & #filters9{display:flex;overflow-x:auto;gap:6px;scrollbar-width:thin;flex:none;padding:3px 16px 10px}
+ & #filters9 button{flex:none;white-space:nowrap;border:1px solid #9ba6ba38;background:#9096a526;box-shadow:none;color:var(--label);font:500 13px system-ui;border-radius:40px;padding:5px 13px;min-height:30px}
+ & #filters9 button[aria-pressed=true]{background:var(--label);color:var(--surface)}
+ & #results9{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 10px;scroll-padding-block:6px}
+ & :is(#groups9,#osList){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;margin:0;padding:5px 0 11px;height:auto;max-height:none;overflow:visible;box-shadow:none;background:none!important;border:0;backdrop-filter:none}
+ & #results9:not(.filtered) #groups9{border-top:1px solid #94a0bb50;padding-top:12px}
+ & :is([data-pin],[data-key]):not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;min-width:0;min-height:0;width:100%;padding:9px 2px;gap:7px;background:none;box-shadow:none;border:none;border-radius:14px;color:var(--label)!important}
+ & :is([data-pin],[data-key]):is(:hover,:focus-visible){background:#819bd536}
+ & :is([data-pin],[data-key]) strong{font:500 12px/1.22 -apple-system,system-ui,sans-serif;letter-spacing:-.01em;white-space:normal;overflow-wrap:anywhere;color:inherit!important;text-shadow:none}
+ & .appArt{width:var(--size);height:var(--size);border-radius:24%;box-shadow:0 2px 4px #07142940}
+ & .appRows #groups9{grid-template-columns:1fr;gap:1px}
+ & .appRows #groups9 [data-key]{flex-direction:row;align-items:center;padding:6px 12px;gap:13px;border-radius:11px;text-align:left}
+ & .appRows #groups9 strong{font-size:14px}
+ & .appRows #groups9 .appArt{width:32px;height:32px}
+ & #empty9{text-align:center;color:var(--quiet)}
+ & :is(.osHead,.deskTitle,.deskControls,.drawerLinks,#osSceneBar){width:auto;gap:2px;flex-wrap:nowrap}
+ & .osHead{width:100%}
+ & .osHead button{display:flex;justify-content:center;align-items:center;gap:5px;font:500 12px system-ui;padding:0 6px}
+ & .osHead svg{width:16px;height:16px}
 }
-html[data-look=light] #desktop #osBrowser.library5.desktopHome:not([hidden]){--surface:#f3f6fcfa;--label:#131c2b;--quiet:#415167}
+html[data-look=light] #desktop #osBrowser.library5.desktopHome:not([hidden]){--surface:#f3f4f7e8;--label:#151619;--quiet:#364050}
 @media(max-width:760px){
- #desktop #osBrowser.library5.desktopHome:not([hidden]){--cols:4;--size:clamp(43px,12vw,57px);
- & #padTop{gap:6px;padding:12px 0}
- & #filters9 button{font-size:13px;padding:6px 9px}
- & :is([data-key],[data-pin]) strong{font-size:12px}
- & .osWork{border-radius:20px;padding-inline:9px}
- }}
+ #desktop #osBrowser.library5.desktopHome:not([hidden]){--cols:4;--size:clamp(42px,12vw,52px)}
+}
+@media(max-width:540px){
+ #desktop #osBrowser.library5.desktopHome:not([hidden]){
+  & .osWork{border-radius:23px}
+  & .deskControls button span{display:none}
+  & #results9{padding-inline:5px}
+  & #padTop{padding-inline:8px}
+  & #find9{font-size:18px}
+ }
+}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  #desktop .library5 .appArt{transition:transform .14s}
  #desktop .library5 :is(button,a):hover .appArt{transform:translateY(-3px) scale(1.04)}
@@ -136,56 +159,6 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
 }
 #desktop .osBar #editTiles:hover{background:#8199bf33}
 #desktop #glance.empty{display:none!important}
-#desktop #osBrowser.library5.desktopHome:not([hidden]){
- --size:clamp(46px,4.2vw,58px);
- & .osWork{width:min(100%,920px);padding-inline:clamp(14px,3vw,36px);box-sizing:border-box;min-width:0}
- & .osDesk,& .osDesk>div{min-width:0;max-width:100%;box-sizing:border-box}
- & #padTop{display:grid;grid-template-columns:auto minmax(0,1fr) 38px;gap:16px;align-items:center;padding:18px 0 12px}
- & #padTop h2{font-size:22px;letter-spacing:-.035em}
- & #find9{width:100%;max-width:440px;justify-self:center;box-sizing:border-box;border-radius:14px;outline-offset:1px}
- & #find9:focus{outline:2px solid #499bfb}
- & #filters9{align-items:center;justify-content:start;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid #91a8cb38}
- & #filters9 select{min-height:36px;border-radius:11px;font:550 14px system-ui;color:var(--label);padding:0 8px;background:#8298bf1f;border:1px solid #8194b23b}
- & #filters9 option{background:var(--surface);color:var(--label)}
- & #matchCount{font:13px system-ui;color:var(--quiet)}
- & #filters9 div{margin-left:auto;display:flex;background:#869ec528;padding:3px;border-radius:12px}
- & #filters9 button{display:grid;place-items:center;min-height:32px;width:42px;padding:0;border-radius:9px}
- & #filters9 button[aria-pressed=true]{background:var(--surface);color:var(--label);box-shadow:0 1px 4px #06152d35}
- & #filters9 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
- & #osCount{font-size:14px;margin:14px 0 8px}
- & :is(#groups9,#osList){display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px 6px;padding:0 0 14px}
- & #groups9{padding-top:12px}
- & .filtered :is(#osList,#osCount){display:none}
- & :not(.filtered)>#groups9:before{content:"More apps";grid-column:1/-1;border-top:1px solid #91a8cb38;padding-top:14px;font:600 14px system-ui;color:var(--quiet)}
- & :is([data-pin],[data-key]):not([hidden]){border-radius:15px;padding:9px 3px;gap:7px;box-sizing:border-box}
- & :is([data-pin],[data-key]):is(:hover,:focus-visible){background:#739be124}
- & :is([data-pin],[data-key]) strong{font-size:13px;font-weight:520}
- & :is([data-pin],[data-key]) small{display:none}
- & .appRows :is(#groups9,#osList){grid-template-columns:1fr;gap:0}
- & .appRows :is([data-pin],[data-key]):not([hidden]){
-  display:grid;grid-template-columns:40px minmax(0,1fr);text-align:left;gap:2px 12px;align-items:center;justify-items:start;padding:9px 10px
- }
- & .appRows .appArt{width:38px;height:38px;grid-row:1/3}
- & .appRows :is([data-pin],[data-key]) strong{font:600 15px system-ui;text-align:left;justify-self:start}
- & .appRows :is([data-pin],[data-key]) small{display:block;grid-column:2;color:var(--quiet);font:13px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere}
-}
-@media(max-width:760px){
- #desktop #osBrowser.library5.desktopHome:not([hidden]){
-  --size:clamp(40px,11vw,51px);
-  & .osWork{padding-inline:10px}
-  & #padTop{gap:8px;padding:10px 0}
-  & #padTop h2{font-size:17px}
-  & #find9{padding:9px 8px}
-  & #filters9{gap:5px}
-  & #filters9 select{font-size:13px}
-  & :is([data-pin],[data-key]) strong{font-size:12px}
-  & :is(#groups9,#osList){gap:4px}
- }
-}
-@media(max-width:380px){
- #desktop #matchCount{display:none}
- #desktop .osBar #editTiles{font-size:12px;padding-inline:3px}
-}
 /* Put both strokes and circle on the same center, independent of font baselines. */
 #desktop #launchpad #titleStrip .traffic button,#desktop #osWindow .windowBar button,.shell.osConsole #termBar>div button{
  font-size:0!important;line-height:0;position:relative;margin:0;transform:none;
@@ -199,9 +172,20 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
  --symbol:linear-gradient(#122a19 0 0) center/8px 2px no-repeat,linear-gradient(#122a19 0 0) center/2px 8px no-repeat!important
 }
 #desktop:not(:has(#osBrowser.desktopHome:not([hidden],.library5))) .osBar #editTiles{display:none}
-#desktop #osBrowser.library5.desktopHome:not([hidden]) #appCategory{width:auto;max-width:50%;min-width:0}
-#desktop #osBrowser.library5 .appRows #groups9 small,#desktop #osBrowser.library5 .appRows #osList small{text-transform:none;letter-spacing:normal}
 @media(max-width:460px){
  #desktop .osBar #osExit{padding-inline:5px;font-size:12px;white-space:nowrap}
  #desktop .osBar #shortDate{display:none}
 }
+#desktop #osBrowser.library5.desktopHome:not([hidden]) .osWork .osHead{flex-flow:row nowrap!important}
+#desktop #osBrowser.library5.desktopHome:not([hidden]) .osHead :is(.deskTitle,.drawerLinks,.deskControls){width:auto!important;flex:none!important}
+#desktop #osBrowser.library5.desktopHome:not([hidden]) #filters9 button{border-radius:999px!important}
+#desktop #osBrowser.library5.desktopHome:not([hidden]){
+ & .osWork{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 45px}
+ & .osDesk{grid-column:1/-1;grid-row:1;min-width:0;height:100%}
+ & .osHead{grid-row:2;grid-column:1;justify-content:flex-start!important;padding-left:10px}
+ & .drawerLinks{grid-row:2;grid-column:2;border-top:1px solid #869bb738;padding-right:10px;border-radius:0}
+ & .drawerLinks button{font-size:12px}
+ & #filters9 button{corner-shape:round}
+ & #filters9 button:focus-visible{outline-offset:0}
+}
+#matchCount{display:none}

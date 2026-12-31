@@ -89,7 +89,7 @@
     ["resume","Resume","#677deb","M5 3h10l4 4v14H5ZM9 12h6m-6 4h4M14 3v5h5"],
     ["contact","Contact","#d36083","M3 5h18v14H3Zm0 1 9 7 9-7"],
     ["journal","Journal","#9066db","M4 4h16v16H4ZM8 4v16m3-11h6m-6 4h4"],
-    ["notebook","Notebook","#d69042","M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"],
+    ["notebook","Notes","#d69042","M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"],
     ["speed","Network","#209abb","M2 12h5l3-8 4 16 3-8h5"],
     ["shift","IT lab","#475383","M3 4h18v13H3ZM8 21h8m-4-4v4M7 8l3 3-3 3m6-1h4"],
     ["soc","Security","#1fa98e","M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"],
@@ -723,32 +723,47 @@
     openCase(previews[selected][0]);
   };
   preview(0);
-  const groups=one("#groups9"), categoryPicker=one("#appCategory"), find=one("#find9");
+  const groups=one("#groups9"), categoryPicker=one("#filters9"), find=one("#find9");
   let scope="All";
+  const results=one("#results9"),views=one("#viewChoices"),moreViews=one("#moreViews");
+  function toggleViews(open){
+    views.hidden=!open;moreViews.setAttribute("aria-expanded",String(open));
+  }
+  moreViews.onclick=()=>toggleViews(views.hidden);
+  document.addEventListener("pointerdown",e=>{
+    if(!views.hidden&&!e.target.closest("#viewChoices,#moreViews"))toggleViews(false);
+  });
   function setAppView(mode){
     const rows=mode==="list";
-    groups.parentElement.classList.toggle("appRows",rows);
+    results.classList.toggle("appRows",rows);
     one("#appGrid").setAttribute("aria-pressed",String(!rows));
     one("#appList").setAttribute("aria-pressed",String(rows));
   }
   for(const mode of ["grid","list"]){
     one(mode==="grid"?"#appGrid":"#appList").onclick=()=>{
-      save("appView",mode);setAppView(mode);browser.scrollTop=0;
+      save("launcherLayout",mode);setAppView(mode);toggleViews(false);filterApps();moreViews.focus();
     };
   }
-  categoryPicker.onchange=()=>{scope=categoryPicker.value;filterApps()};
   function filterApps(){
     const words=find.value.toLowerCase().trim().split(/\s+/);
-    const favorites=scope==="All"&&!find.value.trim();
+    const favorites=scope==="All"&&!find.value.trim()&&!results.classList.contains("appRows");
     const pinned=new Set([...list.children].map(row=>row.dataset.pin));
+    // Exact names win over descriptions and paired workspaces.
+    const query=find.value.trim().toLowerCase();
+    const rank=icon=>!query?0:icon.dataset.key===query||icon.textContent.toLowerCase()===query?0:
+      icon.textContent.toLowerCase().startsWith(query)?1:2;
+    const ordered=[...groups.children].sort((a,b)=>rank(a)-rank(b)||Number(a.dataset.index)-Number(b.dataset.index));
+    groups.replaceChildren(...ordered);
     let total=0;
     for(const icon of groups.children){
-      const show=!(favorites&&pinned.has(icon.dataset.key))&&
+      const show=!(scope==="All"&&(icon.dataset.group==="Wallpapers"||(!query&&icon.dataset.shortcut)))&&!(favorites&&pinned.has(icon.dataset.key))&&
         (scope==="All"||scope===icon.dataset.group)&&words.every(w=>icon.dataset.match.includes(w));
       icon.hidden=!show;
       if(show)total++;
     }
-    categoryPicker.value=scope;
+    for(const button of categoryPicker.children)
+      button.setAttribute("aria-pressed",String(button.textContent===scope));
+    results.scrollTop=0;
     list.parentNode.classList.toggle("filtered",!favorites);
     one("#empty9").hidden=!!total||favorites;
     const count=total+(favorites?pinned.size:0);
@@ -756,12 +771,17 @@
     browser.scrollTop=0;
   }
   function buildApps(){
-    setAppView(pref("appView","grid"));
+    setAppView(pref("launcherLayout","grid"));
     if(groups.children.length)return;
     const favorites=new Map(pins.map(([key,name])=>[key,name]));
     const labels={Portfolio:"Portfolio",Projects:"Projects",Labs:"Labs",Tools:"Tools",Arcade:"Games",Scenes:"Wallpapers"};
-    categoryPicker.add(new Option("All categories","All"));
-    for(const label of Object.values(labels))categoryPicker.add(new Option(label,label));
+    for(const label of ["All",...Object.values(labels)]){
+      const choice=btn(label,()=>{
+        scope=label;filterApps();
+        choice.scrollIntoView({inline:"nearest",block:"nearest"});
+      });
+      categoryPicker.append(choice);
+    }
     const seen=new Set(),rows=[];
     for(const item of entries){
       const title=labels[item.group];
@@ -773,23 +793,41 @@
       if(pdf)row.download="Vivek-Patel.pdf";
       if(external){row.target="_blank";row.rel="noopener noreferrer"}
       row.dataset.key=item.key;row.dataset.group=title;
+      if(item.key.startsWith("pair-")||["desktop","arrange","website","wallpapers","mission"].includes(item.key))row.dataset.shortcut="true";
       row.dataset.match=[item.key,label,item.name,item.detail,title].join(" ").toLowerCase();
-      row.title=item.detail;
-      row.append(appArtwork(item.key),el("strong",label),el("small",item.detail));
+      row.setAttribute("aria-description",item.detail);
+      row.append(appArtwork(item.key),el("strong",label));
       rows.push({label,row});
     }
     rows.sort((a,b)=>a.label.localeCompare(b.label,"en",{numeric:true}));
-    groups.append(...rows.map(item=>item.row));
+    rows.forEach(({row},index)=>{row.dataset.index=index;groups.append(row)});
   }
   find.oninput=filterApps;
+  function visibleApps(){
+    return [...results.querySelectorAll("[data-pin],[data-key]")].filter(n=>n.offsetWidth);
+  }
   find.onkeydown=e=>{
-    if(e.key==="Enter"&&!e.isComposing)groups.querySelector("[data-key]:not([hidden])")?.click();
+    if(e.isComposing)return;
+    if(e.key==="Enter")visibleApps()[0]?.click();
+    if(e.key==="ArrowDown"){e.preventDefault();visibleApps()[0]?.focus()}
   };
+  results.addEventListener("keydown",e=>{
+    if(!e.key.startsWith("Arrow")||e.altKey||e.metaKey||e.ctrlKey)return;
+    const apps=visibleApps(),index=apps.indexOf(e.target);
+    if(index<0)return;
+    const cols=results.classList.contains("appRows")?1:Number(getComputedStyle(browser).getPropertyValue("--cols"));
+    e.preventDefault();
+    const next=index+({ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols})[e.key];
+    if(next<0)find.focus();else apps[next]?.focus();
+  });
+  browser.addEventListener("click",e=>{
+    if(e.target===browser&&browser.classList.contains("library5"))returnHome();
+  });
   one("#close9").onclick=returnHome;
   function library(){
     browse("Home");
     browser.classList.add("library5");
-    raceTick();buildApps();scope="All";find.value="";filterApps();
+    raceTick();buildApps();toggleViews(false);categoryPicker.scrollLeft=0;scope="All";find.value="";filterApps();
     one("#osCount").textContent="Favorites";
     if(matchMedia("(pointer:fine)").matches)find.focus({preventScroll:true});
     else one("#close9").focus({preventScroll:true});
@@ -1020,7 +1058,8 @@
     manager.shortcuts(e);
     if(e.key==="Escape"){
       e.stopImmediatePropagation();
-      if(!one("#desktopMenu").hidden)one("#desktopMenu").hidden=true;
+      if(!views.hidden){toggleViews(false);moreViews.focus()}
+      else if(!one("#desktopMenu").hidden)one("#desktopMenu").hidden=true;
       else if(shell.classList.contains("osConsole")&&!guide.hidden){e.preventDefault();one("#dismiss").click();}
       else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
       else if(!viewer.hidden)browse(category,true);
