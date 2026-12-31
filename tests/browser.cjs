@@ -523,7 +523,8 @@ const { chromium } = require("playwright"),
         .readFileSync("sitemap.xml", "utf8")
         .matchAll(/<loc>https:\/\/vivekp088.github.io\/(.*?)<\/loc>/g),
     ].map((m) => m[1]);
-    assert.equal(urls.length, 33);
+    assert.equal(urls.length, 38);
+    assert.equal(new Set(urls).size, urls.length);
     for (const url of urls) {
       await p.goto(base + url);
       await fits(url);
