@@ -66,4 +66,6 @@ function refresh(){
   filterNotes();
 }
 get("search").oninput=filterNotes;
+// Preserve typing that arrived while the deferred editor script was downloading.
+if(notes.value)drafts.set(topic.value,notes.value);
 displayTopic();

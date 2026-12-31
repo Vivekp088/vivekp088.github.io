@@ -221,8 +221,15 @@ const assert=require("node:assert/strict");
       assert.equal(await p.locator(".way a").count(),6);
       await p.goto(base);
     }
-    await p.goto(base+"notebook/");
-    await p.fill("#notes","Check the restore path");
+    // Delay the editor bundle until the first draft already has content.
+    let loaded;
+    const bundleReady=new Promise(resolve=>{loaded=resolve});
+    await p.route("**/notebook/notebook.js*",async route=>{
+      await bundleReady;
+      await route.continue();
+    });
+    await p.goto(base+"notebook/",{waitUntil:"commit"});
+    try{await p.fill("#notes","Check the restore path")}finally{loaded()}
     await p.locator("#topics button").filter({hasText:"Race pace"}).click();
     assert.equal(await p.inputValue("#notes"),"");
     await p.click("#template");
