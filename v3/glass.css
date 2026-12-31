@@ -116,7 +116,7 @@ html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#f5f7fbe
 .shell.osConsole #consolePane #output{display:block;overflow:auto;flex:1;max-height:none;min-height:0;padding:14px 18px;margin:0;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
 .shell.osConsole #consolePane #prompt{display:flex;gap:10px;padding:8px 16px;flex:none;background:#0a0e15;border-top:1px solid #ffffff25}
 .shell.osConsole #prompt #command{min-width:0;width:0;flex:1;font-size:16px}
-.shell.osConsole #guide:not([hidden]){position:absolute;inset:46px 0 0;display:flex;flex-direction:column;gap:9px;overflow:auto;background:#121720;z-index:4;padding:12px 18px;color:#dfe7f6}
+.shell.osConsole #guide:not([hidden]){position:absolute;inset:46px 0 0;max-height:none;height:auto;display:flex;flex-direction:column;gap:9px;overflow:auto;background:#121720;z-index:4;padding:12px 18px;color:#dfe7f6}
 #commandFilters{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0}
 #commandFilters :is(input,select){min-width:0;flex:1 1 135px;border:1px solid #ffffff36;background:#222c39;color:#fff;font:14px system-ui;padding:9px;border-radius:9px}
 #commandFilters input{flex-grow:2}
