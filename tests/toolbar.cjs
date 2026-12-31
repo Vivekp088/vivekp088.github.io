@@ -23,8 +23,8 @@ const assert=require("node:assert/strict");
     for(const [width,height] of [[320,680],[390,844],[768,800],[844,390],[1024,768],[1366,800]]){
       await p.setViewportSize({width,height});
       await p.waitForSelector("#osView");
-      assert(await p.isVisible("#deskDate"));
-      assert(await p.isVisible("#deskTime")||await p.isVisible("#clock"));
+      assert(await p.isVisible("#find9"));
+      assert(await p.locator("#groups9 [data-key]").count()>30);
       for(const id of ["wallMenu","arrangeApps","osPause","osView"]){
         const box=await p.locator("#"+id).boundingBox();
         assert(box.width>=44 && box.height>=44 && box.x>=0 && box.x+box.width<=width,id);

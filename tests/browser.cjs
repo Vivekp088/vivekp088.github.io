@@ -99,7 +99,7 @@ const { chromium } = require("playwright"),
     await phone.getByRole("button",{name:"Retry",exact:true}).tap();
     await phone.tap("#closePanel");
     await phone.tap("#switchApps");
-    await phone.getByRole("button",{name:"System Monitor",exact:true}).tap();
+    await phone.locator("#panel").getByRole("button",{name:"System Monitor",exact:true}).tap();
     await phone.waitForFunction(()=>document.querySelector(".scopeLine strong")?.textContent.includes("fps"));
     await phone.getByText("Test response",{exact:true}).tap();
     await phone.waitForFunction(()=>document.querySelectorAll(".scopeLine strong")[2].textContent.includes("ms"));
@@ -175,6 +175,7 @@ const { chromium } = require("playwright"),
       });
       assert.deepEqual(bounds,{columns:width<=760?4:6,overflow:false,covered:false},"Desktop at "+width);
     }
+    await p.click("#padTop h2");
     await p.keyboard.press("/");
     await p.waitForSelector(".commandBox");
     await p.click("#closePanel");

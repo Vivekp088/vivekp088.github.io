@@ -45,7 +45,19 @@
     decorate(node);return node;
   }
   const front=document.querySelector('#selected .selectedWork');
-  if(front)front.replaceChildren(...[0,1,9].map(i=>card(i,true)));
+  if(front){
+    const load=()=>front.replaceChildren(...[0,1,9].map(i=>card(i,true)));
+    if(window===window.top&&!location.hash&&!location.search){
+      const shell=document.querySelector(".shell");
+      const observe=new MutationObserver(()=>{
+        if(!shell.classList.contains("os")){observe.disconnect();load()}
+      });
+      observe.observe(shell,{attributes:true,attributeFilter:["class"]});
+      document.addEventListener("DOMContentLoaded",()=>{
+        if(!shell.classList.contains("os")){observe.disconnect();load()}
+      },{once:true});
+    }else load();
+  }
   if(!root)return;
   const form=root.querySelector('form'), output=root.querySelector('[role=status]'), results=root.querySelector('.vp-grid');
   function render(){

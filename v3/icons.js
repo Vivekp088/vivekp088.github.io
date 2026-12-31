@@ -1,7 +1,8 @@
 // Artwork for the launcher, project library and dock. All paths are local.
 window.appArtwork=(()=>{
-  const colors=["#3387ee","#7450d6","#078972","#db583e","#186baa","#ad4081","#ba7017","#253d56"];
+  const cache=new Map();
   const glyphs={
+    github:"M15 14V8l7 4h5l7-4v7c8 11 1 18-7 18v8m-6 0v-8C10 33 6 23 15 14m5 24c-11 2-7-6-13-6",
     profile:"M24 7a7 7 0 1 0 .1 0M9 40a15 13 0 0 1 30 0Z",
     apps:"M5 12h13l4 5h20v21H5z M5 22l37-2",
     practice:"M18 6h12m-9 0v13L9 37q-2 5 5 5h20q7 0 5-5L27 19V6M16 28q6-4 16 0M22 34h.5m6 3h.5",
@@ -70,17 +71,26 @@ window.appArtwork=(()=>{
   const aliases={monitor:"latency",OS:"desktop",VP:"profile",SOC:"soc",IT:"tools",IP:"network",ms:"latency",ID:"onboarding",SD:"desk",BI:"bi",QC:"samples",Rx:"inventory",BA:"assurance",CC:"consent",F1:"calendar",FL:"labs",IQ:"cube",AD:"drive"};
   return function art(key){
     key=aliases[key]||key;
+    if(cache.has(key))return cache.get(key).cloneNode();
     const icon=document.createElement("img");
     icon.alt="";icon.className="appArt";icon.width=icon.height=48;
     if(["race","calendar","pace"].includes(key))icon.src="/v3/race-mark.svg";
     else if(key==="desktop")icon.src="/mark.svg";
     else{
       const seed=Array.from(key).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0);
-      const index=({profile:0,apps:0,settings:7,practice:1,console:7,journal:1,notebook:6,widgets:2,builds:2,more:4,soc:2,contact:5})[key]??seed%8;
       const path=glyphs[key]||glyphs[key.replace(/^pair-/,"")]||glyphs.wallpapers;
-      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x2=".28" y2="1"><stop stop-color="${colors[index]}"/><stop offset="1" stop-color="#0a1124"/></linearGradient></defs><rect x=".5" y=".5" width="47" height="47" rx="12" fill="url(#g)" stroke="#ffffff55"/><path d="M1 21V13Q1 1 13 1h22q12 0 12 12Q24 12 1 29" fill="#ffffff16"/><path transform="translate(5 5) scale(.79)" d="${path}" stroke="${['console','builds'].includes(key)?'#8affe0':'white'}" fill="none" stroke-width="${key==="more"?7:3}" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+      const hue=({github:225,console:212,settings:217,apps:205,notebook:35,profile:218,skills:164,more:251,soc:169,contact:345})[key]??seed%360;
+      const dark=["github","console","settings"].includes(key);
+      const color=dark?35:64;
+      const shape="M24 1C43 1 47 5 47 24S43 47 24 47 1 43 1 24 5 1 24 1Z";
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>
+      <linearGradient id="g" x2=".25" y2="1"><stop stop-color="hsl(${hue},${dark?28:89}%,${color+10}%)"/><stop offset=".56" stop-color="hsl(${hue+8},${dark?30:85}%,${color-9}%)"/><stop offset="1" stop-color="hsl(${hue+18},${dark?42:76}%,${color-25}%)"/></linearGradient>
+      <linearGradient id="rim" x2=".3" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".58" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+      <path id="mark" transform="translate(5 5) scale(.79)" d="${path}" fill="none" stroke-width="${key==="more"?7:3.1}" stroke-linejoin="round" stroke-linecap="round"/></defs>
+      <path d="${shape}" fill="url(#g)" stroke="url(#rim)"/><path d="M4 22Q3 4 19 4H30Q42 4 44 14Q19 12 4 26" fill="url(#rim)" opacity=".28"/>
+      <use href="#mark" y="1.4" stroke="#001434" opacity=".33"/><use href="#mark" stroke="${key==="console"?"#87ffdf":"white"}"/></svg>`;
       icon.src="data:image/svg+xml,"+encodeURIComponent(svg);
     }
-    return icon;
+    cache.set(key,icon);return icon;
   };
 })();
