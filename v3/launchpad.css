@@ -163,10 +163,10 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
  & :is([data-pin],[data-key]) small{display:none}
  & .appRows :is(#groups9,#osList){grid-template-columns:1fr;gap:0}
  & .appRows :is([data-pin],[data-key]):not([hidden]){
-  display:grid;grid-template-columns:40px minmax(0,1fr);text-align:left;gap:2px 12px;align-items:center;padding:9px 10px
+  display:grid;grid-template-columns:40px minmax(0,1fr);text-align:left;gap:2px 12px;align-items:center;justify-items:start;padding:9px 10px
  }
  & .appRows .appArt{width:38px;height:38px;grid-row:1/3}
- & .appRows :is([data-pin],[data-key]) strong{font:600 15px system-ui}
+ & .appRows :is([data-pin],[data-key]) strong{font:600 15px system-ui;text-align:left;justify-self:start}
  & .appRows :is([data-pin],[data-key]) small{display:block;grid-column:2;color:var(--quiet);font:13px/1.35 system-ui;white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-width:760px){
