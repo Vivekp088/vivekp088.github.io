@@ -12,7 +12,7 @@ const assert=require('node:assert/strict');
     await frame.locator('#pace').waitFor();
     await frame.locator('#pace [data-best] summary').click();
     await frame.getByText(/First response/).waitFor();
-    await p.click('#phoneConsole');
+    await p.click('#launchTerminal');
     await p.fill('#command','case dns');
     await p.press('#command','Enter');
     await frame.locator('#outage').waitFor();

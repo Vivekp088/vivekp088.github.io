@@ -51,10 +51,10 @@
     try{localStorage.setItem("vivekos.wall",key)}catch{}
   }
   for(const [key,title] of Object.entries(photos))add("Scenes",title,"Motorsport · Wallpaper",()=>{
-    setPhoto(key);activity.record("Wallpaper · "+title);browse("Home");
+    stopSlides();setPhoto(key);activity.record("Wallpaper · "+title);browse("Home");
   },"wall-"+key);
   for(const [key,title] of Object.entries(worldNames)) add("Scenes",title,key==="classic"?"Restore original artwork":"Preview scene",()=>{
-    delete desktop.dataset.photo;
+    stopSlides();delete desktop.dataset.photo;
     setWorld(key);window.syncDesktopScene?.();
     activity.record("Wallpaper · "+title);
     try{localStorage.setItem("vivekos.wall",key);}catch{}
@@ -204,7 +204,7 @@
       one("#osResume").hidden=true;
     },
     onEmpty(){browse(category,true);},
-    onLink(hash){exit();if(hash)location.hash=hash;}
+    onLink(hash){if(!hash)returnHome();else{exit();location.hash=hash;}}
   });
   function open(item) {
     if(typeof item.action==="function")return item.action();
@@ -308,6 +308,48 @@
         manager.open(item,["left","right","free","full"].includes(mode)?mode:"free");
     }
   }
+  const glance=one("#glance"), slide=one("#slide");
+  function pref(key,fallback){
+    try{return localStorage.getItem("vivekos."+key)??fallback}catch{return fallback}
+  }
+  function save(key,value){try{localStorage.setItem("vivekos."+key,String(value))}catch{}}
+  glance.hidden=pref("glance","on")==="off";
+  const cities=["London","Tokyo","New York","Kolkata"];
+  const zones=["Europe/London","Asia/Tokyo","America/New_York","Asia/Kolkata"];
+  let city=pref("city","London");
+  function updateGlance(){
+    if(glance.hidden||document.hidden||browser.hidden)return;
+    const now=new Date(),format=timeZone=>now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone});
+    one("#today8").textContent=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+    one("#local8").textContent=format();
+    one("#abroad8").textContent=city+" · "+format(zones[cities.indexOf(city)]);
+    const race=raceClock();
+    one("#next8 strong").textContent=race.label;
+    one("#next8 small").textContent=race.timer;
+  }
+  one("#markets8").onclick=()=>one("#showTape").click();
+  let rotating=pref("rotate","on")==="on", photoIndex=0,revision=0;
+  function stopSlides(){
+    revision++;slide.classList.remove("visible");rotating=false;save("rotate","off");
+  }
+  async function rotate(){
+    if(!rotating||document.querySelector(".moving")||document.hidden||!animate||reduced.matches||!isOS()||desktop.hasAttribute("data-custom")||document.querySelector("dialog[open]"))return;
+    const keys=Object.keys(photos);
+    let key=keys[photoIndex++%keys.length];
+    if(key===desktop.dataset.photo)key=keys[photoIndex++%keys.length];
+    const token=++revision, image=new Image();
+    image.src="/v3/"+key+".webp";
+    try{await image.decode()}catch{return}
+    if(token!==revision||!rotating||!isOS())return;
+    slide.style.backgroundImage="url("+image.src+")";slide.classList.add("visible");
+    setTimeout(()=>{
+      if(token!==revision)return;
+      desktop.dataset.photo=key;
+      if(world!=="classic")setWorld("classic");
+      slide.classList.remove("visible");
+    },750);
+  }
+  setInterval(rotate,10000);
   function settings(){
     const options=el("div");
     options.className="desktopOptions";
@@ -321,9 +363,18 @@
       label.append(check,document.createTextNode(text));
       options.append(label);
     }
+    options.append(el("h3","Desktop"));
     const styleLabel=el("label","Appearance ");
     styleLabel.append(window.appearancePicker());options.append(styleLabel);
-    toggle("Restore wallpaper and up to eight open apps next time",restore,value=>{
+    toggle("Show desktop widgets",!glance.hidden,on=>{glance.hidden=!on;save("glance",on?"on":"off");updateGlance()});
+    const zone=el("label","World clock"),pick=el("select");
+    cities.forEach(c=>pick.add(new Option(c,c,false,c===city)));
+    pick.onchange=()=>{city=pick.value;save("city",city);updateGlance()};
+    zone.append(pick);options.append(zone);
+    toggle("Rotate wallpapers every 10 seconds",rotating,on=>{if(on){rotating=true;save("rotate","on");rotate()}else stopSlides()});
+    if(reduced.matches||!animate)options.append(el("small","Wallpaper rotation pauses with reduced motion."));
+    options.append(btn("Choose wallpaper",()=>{panel.close();browse("Scenes")}),btn(one("#marketBar").hidden?"Show market ticker":"Hide market ticker",()=>{panel.close();one("#showTape").click()}),el("h3","Startup and effects"));
+    toggle("Reopen my apps next time",restore,value=>{
       restore=value;
       if(!saveSession()){restore=!value;throw Error();}
     });
@@ -335,9 +386,9 @@
     const replay=btn("Replay race start",()=>{panel.close();power.start(true)});
     replay.disabled=reduced.matches||!animate;
     if(replay.disabled)replay.textContent="Race start disabled by motion settings";
-    options.append(replay,el("p","Restoration saves app names and layout modes on this device. Form contents and console history are excluded. Individual labs have their own storage settings."),
-      el("p","Use Ctrl or Cmd + K or / for commands, Alt + Shift + W to switch windows or Esc to return. Alt + Shift + arrow keys snap, maximize or restore an app. Double-click a title bar to maximize. Right-click it for window options."),
-      btn("Arrange apps",layout.edit),btn("Display preferences",display),btn("Change wallpaper",()=>{panel.close();browse("Scenes");}),feedback);
+    const more=el("details");
+    more.append(el("summary","Keyboard shortcuts and privacy"),el("p","Press Esc to go back, Ctrl or ⌘ + K to search, or Alt + Shift + W to switch windows. Double-click a title bar to maximize."),el("p","App names and layouts stay on this device. Form entries and terminal history are excluded. Opening the market ticker connects to TradingView. Quotes may be delayed."));
+    options.append(replay,btn("Arrange apps",layout.edit),btn("Display preferences",display),more,feedback);
     show("VivekOS settings",options);
   }
   function clock(){
@@ -423,6 +474,13 @@
     if(!isOS())enter();
     open(item);
   }
+  const routes=new Map([["/apps/","apps"],["/practice/","practice"],["/monitor/","builds"],["/calendar/","calendar"]]);
+  one("#launchpad .way").addEventListener("click",e=>{
+    const a=e.target.closest("a");
+    if(!a||a.origin!==location.origin||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+    if(a.pathname==="/"){e.preventDefault();returnHome()}
+    else if(routes.has(a.pathname)){e.preventDefault();launchDesk(routes.get(a.pathname))}
+  });
   for(const link of document.querySelectorAll("[data-desk]")){
     link.addEventListener("click",e=>{
       if(nested || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
@@ -462,6 +520,7 @@
     one("#gpName").textContent=label;
     one("#gpTime").textContent=timer;
   }
+  updateGlance();setInterval(updateGlance,1000);
   setInterval(raceTick,1000);
   document.addEventListener("visibilitychange",raceTick);
 
@@ -503,7 +562,7 @@
   }
   one("#preferences5").onclick=settings;
   one("#browseAll").onclick=()=>{browse("Portfolio");search.focus()};
-  for(const [key,label] of [["console","Terminal"],["profile","Profile"],["journal","Journal"],["notebook","Notebook"],["widgets","Widgets"],["more","All apps"]]){
+  for(const [key,label] of [["apps","Projects"],["console","Terminal"],["notebook","Notes"],["settings","Settings"],["more","All apps"]]){
     const shortcut=btn("",key==="more"?library:()=>launchDesk(key));
     if(key==="more")shortcut.id="homeApps";
     if(key==="console")shortcut.id="launchTerminal";
@@ -514,9 +573,9 @@
   const welcome=one("#launchpad"),bar=one("#titleStrip"),restoreButton=one("#restoreWelcome");
   function centerWelcome(){welcome.style.translate=""}
   one("#shelf5").prepend(restoreButton);
-  restoreButton.replaceChildren(appArtwork("desktop"),el("span","Portfolio"));
+  restoreButton.replaceChildren(appArtwork("desktop"),el("span","Home"));restoreButton.hidden=false;restoreButton.title="Return to portfolio";
   function restoreWelcome(){
-    welcome.classList.remove("tucked");restoreButton.hidden=true;
+    welcome.classList.remove("tucked");restoreButton.hidden=false;
   }
   function tuck(close){
     if(close){centerWelcome();welcome.classList.remove("zoomed")}
@@ -530,7 +589,7 @@
   one("#closeWelcome").onclick=()=>tuck(true);
   one("#minWelcome").onclick=()=>tuck(false);
   one("#zoomWelcome").onclick=zoomWelcome;
-  restoreButton.onclick=()=>{restoreWelcome();one("#osHome").focus()};
+  restoreButton.onclick=returnHome;
   bar.ondblclick=e=>{if(!e.target.closest("button"))zoomWelcome()};
   bar.onpointerdown=e=>{
     if(e.button!==0||e.target.closest("button")||welcome.classList.contains("zoomed")||innerWidth<850)return;
@@ -539,12 +598,11 @@
     const [x,y]=welcome.style.translate.split(" ").map(parseFloat);
     const clamp=(delta,min,max)=>Math.max(min,Math.min(max,delta));
     bar.setPointerCapture(e.pointerId);
-    bar.onpointermove=ev=>{
+    smoothMove(bar,welcome,ev=>{
       const dx=clamp(ev.clientX-e.clientX,bounds.left-frame.left,bounds.right-frame.right);
       const dy=clamp(ev.clientY-e.clientY,bounds.top-frame.top,bounds.bottom-frame.bottom);
       welcome.style.translate=((x||0)+dx)+"px "+((y||0)+dy)+"px";
-    };
-    bar.onlostpointercapture=()=>{bar.onpointermove=null};
+    });
   };
   window.addEventListener("resize",centerWelcome);
   const menu=one("#menuStrip");
@@ -565,9 +623,13 @@
 
   window.addEventListener("message",e=>{
     if(e.origin!==location.origin||!isOS()||!Array.from(manager.windows.values()).some(w=>w.frame.contentWindow===e.source))return;
+    if(typeof e.data?.desktopWeather==="string"&&manager.windows.get("widgets")?.frame.contentWindow===e.source){
+      one("#weather8").textContent=e.data.desktopWeather.slice(0,70)+" local";
+      return;
+    }
     const dest=e.data?.portfolioRoute;
     if(dest==="/")returnHome();
-    const key=new Map([["/apps/","apps"],["/practice/","practice"],["/monitor/","builds"],["/calendar/","calendar"]]).get(dest);
+    const key=routes.get(dest);
     if(key)launchDesk(key);
   });
   const term=one("#consolePane"),handle=one("#termBar");
@@ -593,13 +655,14 @@
     if(e.button!==0||e.target.closest("button")||term.classList.contains("maxTerm")||innerWidth<=720)return;
     const r=term.getBoundingClientRect();
     handle.setPointerCapture(e.pointerId);
-    handle.onpointermove=ev=>{
+    smoothMove(handle,term,ev=>{
       const clamp=(n,max)=>Math.max(0,Math.min(n,max));
-      const w=term.offsetWidth,h=term.offsetHeight;
-      term.style.left=clamp(r.x+ev.clientX-e.clientX,innerWidth-w)+w/2+"px";
-      term.style.top=54+clamp(r.y-54+ev.clientY-e.clientY,innerHeight-h-142)+h/2+"px";
-    };
-    handle.onlostpointercapture=()=>{handle.onpointermove=null};
+      const w=r.width,h=r.height;
+      term.style.translate=(clamp(r.x+ev.clientX-e.clientX,innerWidth-w)-r.x)+"px "+(54+clamp(r.y-54+ev.clientY-e.clientY,innerHeight-h-154)-r.y)+"px";
+    },()=>{
+      const end=term.getBoundingClientRect();term.style.translate="";
+      term.style.left=end.x+end.width/2+"px";term.style.top=end.y+end.height/2+"px";
+    });
   };
   window.addEventListener("resize",resetTerm);
   const resizeTerm=new ResizeObserver(()=>{
@@ -728,7 +791,7 @@
       else if(!viewer.hidden)browse(category,true);
       else if(search.value){search.value="";render();}
       else if(menu.querySelector("details[open]"))dismiss();
-      else if(!restoreButton.hidden||category!=="Home"||browser.classList.contains("library5"))returnHome();
+      else if(welcome.classList.contains("tucked")||category!=="Home"||browser.classList.contains("library5"))returnHome();
       else website();
     }else if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,select,textarea,[contenteditable]")){
       e.preventDefault();e.stopImmediatePropagation();

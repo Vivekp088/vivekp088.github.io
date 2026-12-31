@@ -56,7 +56,7 @@ const { chromium } = require("playwright"),
     await phone.goto(base);
     const fitsPhone=async()=>{
       await phone.waitForSelector("#desktop");
-      const sizes=await phone.evaluate(()=>[".osBar","#osBrowser","#dock"].map(sel=>{
+      const sizes=await phone.evaluate(()=>[".osBar","#osBrowser","#shelf5"].map(sel=>{
         const n=document.querySelector(sel);
         return [sel,n.clientWidth,n.scrollWidth,[...n.children].map(child=>[child.id,child.clientWidth,child.scrollWidth])];
       }));
@@ -65,11 +65,11 @@ const { chromium } = require("playwright"),
     };
     await fitsPhone();
     await phone.screenshot({path:"vivekos-phone.png"});
-    assert.equal(await phone.locator("#shelf5 button:visible").count(),4);
+    assert.equal(await phone.locator("#shelf5 button:visible").count(),6);
     await phone.tap("#homeApps");
-    for(const sel of ["#exploreFiles","#osOptions","#osBack","#notesApp","#phoneConsole"]){
+    for(const sel of ["#restoreWelcome","#launchTerminal","[data-quick=settings]","[data-quick=notebook]","#homeApps","[data-quick=apps]"]){
       const control=phone.locator(sel);
-      const icon=await control.locator("svg").boundingBox();
+      const icon=await control.locator("img").boundingBox();
       const label=await control.locator("span").boundingBox();
       assert(icon && label && icon.y+icon.height<=label.y+1,sel+" icon above label");
     }
@@ -78,7 +78,7 @@ const { chromium } = require("playwright"),
     await fitsPhone();
     await phone.screenshot({path:"vivekos-console.png"});
     assert(await phone.getByRole("button",{name:"Back to desktop"}).isVisible());
-    await phone.tap("#consoleHome");
+    await phone.tap("#restoreWelcome");
     await phone.waitForSelector("#osBrowser.desktopHome");
     await phone.tap(await phone.isVisible("#launchTerminal")?"#launchTerminal":"#phoneConsole");
     await phone.tap("#osHome");
@@ -171,7 +171,7 @@ const { chromium } = require("playwright"),
         const pins=[...grid.children].map(pin=>pin.getBoundingClientRect());
         return {columns:pins.filter(r=>r.top===pins[0].top).length,
           overflow:document.querySelector("#osBrowser").scrollWidth>innerWidth+1,
-          covered:pins.some(r=>r.bottom>document.querySelector("#dock").getBoundingClientRect().top)};
+          covered:pins.some(r=>r.bottom>document.querySelector("#shelf5").getBoundingClientRect().top)};
       });
       assert.deepEqual(bounds,{columns:width<=760?4:6,overflow:false,covered:false},"Desktop at "+width);
     }
@@ -198,7 +198,7 @@ const { chromium } = require("playwright"),
     await p.click("#osExit");
     await p.click("#osLaunch");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#notesApp");
+    await p.click("[data-quick=notebook]");
     assert.equal(await pad.inputValue(),"keep this");
     await p.click("#powerMenu");
     await p.getByRole("button",{name:"Shut down…",exact:true}).click();
@@ -319,7 +319,7 @@ const { chromium } = require("playwright"),
     }
     await p.click("#osLaunch");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#osBack");
+    await p.click("#browseAll");
     await p.click('[data-category="Projects"]');
     assert.equal(await p.locator("#osList > *").count(), 12);
     await p.fill("#osSearch", "soc detection");
@@ -337,7 +337,7 @@ const { chromium } = require("playwright"),
     await p.click("#osResume");
     assert(await app.getByRole("heading", { name: "Work the incident." }).isVisible());
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#osBack");
+    await p.click("#browseAll");
     await p.fill("#osSearch", "packet");
     await p.press("#osSearch", "Enter");
     await p.waitForSelector("#panel[open]");
@@ -350,7 +350,7 @@ const { chromium } = require("playwright"),
     await p.click('[data-app=soc] [aria-label^="Close"]');
     await p.click("#osHome");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#osBack");
+    await p.click("#browseAll");
     await p.click('[data-category="Tools"]');
     await p.click("#osArt");
     const keys = p.locator(".pitKeys button");
@@ -374,18 +374,18 @@ const { chromium } = require("playwright"),
     await p.screenshot({path:"vivekos-mission.png"});
     await p.locator(".taskOverview button").last().click();
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#osBack");
+    await p.click("#browseAll");
     await p.click('[data-category="Tools"]');
     await p.click("#netApp");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#notesApp");
+    await p.click("[data-quick=notebook]");
     const scratch = p.frameLocator('iframe[name="vivekos-notebook"]').locator("#notes");
     await scratch.fill("local practice");
     await scratch.press("Alt+Shift+ArrowRight");
     assert.equal(await p.getAttribute("[data-app=notebook]", "data-mode"), "right");
     await p.click("[data-app=notebook] [aria-label=Minimize]");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#notesApp");
+    await p.click("[data-quick=notebook]");
     assert.equal(await scratch.inputValue(), "local practice");
     await p.setViewportSize({width:320,height:680});
     await p.click("#switchApps");
@@ -394,16 +394,16 @@ const { chromium } = require("playwright"),
     assert.equal(await scratch.inputValue(), "local practice");
     await p.setViewportSize({width:1280,height:740});
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#osBack");
+    await p.click("#browseAll");
     await p.fill("#osSearch", "contact");
     await p.press("#osSearch", "Enter");
     await p.waitForSelector("#inside .calling");
     await close();
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#notesApp");
+    await p.click("[data-quick=notebook]");
     assert.equal(await scratch.inputValue(), "local practice");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("#osBack");
+    await p.click("#browseAll");
     assert(await p.isVisible("#osBrowser"));
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
