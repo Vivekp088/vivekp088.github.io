@@ -139,7 +139,7 @@
     const [,label]=pins.find(pin=>pin[0]===key);
     const icon=appArtwork(key);
     row.dataset.pin=key;row.draggable=true;
-    row.append(icon,el("strong",label));
+    row.append(icon,el("strong",label),el("small",entries.find(x=>x.key===key)?.detail||""));
   }
   let category = "Home", previousFocus, timer;
   const isOS = () => shell.classList.contains("os");
@@ -423,6 +423,10 @@
   observer9.observe(plane);observer9.observe(browser);observer9.observe(glance);
   for(const tile of widgets){
     observer9.observe(tile);
+    tile.oncontextmenu=e=>{
+      e.preventDefault();e.stopPropagation();
+      manager.context(e.clientX,e.clientY,[["Remove widget",()=>setTile(tile,false)],["Edit widgets",()=>settings(true)]]);
+    };
     tile.draggable=false;
     tile.title=(tile.title?tile.title+" · ":"")+"Drag to snap into place. Use Alt + arrows or double-click the grip to reset.";
     const grip=el("span","⠿");grip.className="handle9";grip.ariaHidden="true";tile.append(grip);
@@ -483,7 +487,15 @@
     },750);
   }
   setInterval(rotate,10000);
-  function settings(){
+  function setTile(tile,on){
+    tile.hidden=!on;
+    save("tile."+tile.id,on?"on":"off");
+    if(on){glance.hidden=false;save("glance","on")}
+    sizeGrid();updateGlance();positionWidgets();
+  }
+  one("#editTiles").onclick=()=>settings(true);
+  function settings(widgetsOnly=false){
+    widgetsOnly=widgetsOnly===true;
     const options=el("div");
     options.className="desktopOptions";
     const feedback=el("p");
@@ -499,16 +511,19 @@
     options.append(el("h3","Desktop"));
     const styleLabel=el("label","Appearance ");
     styleLabel.append(window.appearancePicker());options.append(styleLabel);
-    options.append(el("h3","Desktop widgets"));
+    if(widgetsOnly)options.replaceChildren(el("p","Turn a widget on to add it, or off to remove it. Drag widgets to move them."));
+    else options.append(el("h3","Desktop widgets"));
     toggle("Show desktop widgets",!glance.hidden,on=>{glance.hidden=!on;save("glance",on?"on":"off");updateGlance();positionWidgets()});
     const master=options.lastChild.querySelector("input");
     for(const tile of widgets)toggle(widgetNames[tile.id],!tile.hidden,on=>{
-      tile.hidden=!on;
-      save("tile."+tile.id,on?"on":"off");
-      if(on&&!master.checked)master.click();
-      sizeGrid();updateGlance();positionWidgets();
+      setTile(tile,on);master.checked=!glance.hidden;
     });
     options.append(btn("Reset widget positions",resetWidgets));
+    if(widgetsOnly){
+      options.append(btn("Done",()=>panel.close()),feedback);
+      show("Edit widgets",options);
+      return;
+    }
     const zone=el("label","World clock"),pick=el("select");
     cities.forEach(c=>pick.add(new Option(c,c,false,c===city)));
     pick.onchange=()=>{city=pick.value;save("city",city);updateGlance()};
@@ -708,56 +723,67 @@
     openCase(previews[selected][0]);
   };
   preview(0);
-  const groups=one("#groups9"), filters=one("#filters9"), find=one("#find9");
+  const groups=one("#groups9"), categoryPicker=one("#appCategory"), find=one("#find9");
   let scope="All";
+  function setAppView(mode){
+    const rows=mode==="list";
+    groups.parentElement.classList.toggle("appRows",rows);
+    one("#appGrid").setAttribute("aria-pressed",String(!rows));
+    one("#appList").setAttribute("aria-pressed",String(rows));
+  }
+  for(const mode of ["grid","list"]){
+    one(mode==="grid"?"#appGrid":"#appList").onclick=()=>{
+      save("appView",mode);setAppView(mode);browser.scrollTop=0;
+    };
+  }
+  categoryPicker.onchange=()=>{scope=categoryPicker.value;filterApps()};
   function filterApps(){
     const words=find.value.toLowerCase().trim().split(/\s+/);
-    let total=0;
-    for(const group of groups.children){
-      let matches=0;
-      for(const icon of group.lastChild.children){
-        const show=!(scope==="All"&&!find.value.trim()&&icon.dataset.favorite)&&(scope==="All"||scope===group.dataset.group)&&words.every(w=>icon.dataset.match.includes(w));
-        icon.hidden=!show;
-        if(show)matches++;
-      }
-      group.hidden=matches===0;
-      total+=matches;
-    }
     const favorites=scope==="All"&&!find.value.trim();
+    const pinned=new Set([...list.children].map(row=>row.dataset.pin));
+    let total=0;
+    for(const icon of groups.children){
+      const show=!(favorites&&pinned.has(icon.dataset.key))&&
+        (scope==="All"||scope===icon.dataset.group)&&words.every(w=>icon.dataset.match.includes(w));
+      icon.hidden=!show;
+      if(show)total++;
+    }
+    categoryPicker.value=scope;
     list.parentNode.classList.toggle("filtered",!favorites);
     one("#empty9").hidden=!!total||favorites;
-    for(const button of filters.children)button.setAttribute("aria-pressed",String(button.textContent===scope));
+    const count=total+(favorites?pinned.size:0);
+    one("#matchCount").textContent=count+(count===1?" app":" apps");
     browser.scrollTop=0;
   }
   function buildApps(){
+    setAppView(pref("appView","grid"));
     if(groups.children.length)return;
     const favorites=new Map(pins.map(([key,name])=>[key,name]));
     const labels={Portfolio:"Portfolio",Projects:"Projects",Labs:"Labs",Tools:"Tools",Arcade:"Games",Scenes:"Wallpapers"};
-    const seen=new Set();
-    for(const name of ["All",...Object.values(labels)]){
-      filters.append(btn(name,()=>{scope=name;filterApps()}));
+    categoryPicker.add(new Option("All categories","All"));
+    for(const label of Object.values(labels))categoryPicker.add(new Option(label,label));
+    const seen=new Set(),rows=[];
+    for(const item of entries){
+      const title=labels[item.group];
+      if(!title||seen.has(item.key))continue;
+      seen.add(item.key);
+      const label=favorites.get(item.key)||item.name;
+      const pdf=item.key==="resume",external=String(item.action).startsWith("https:");
+      const row=pdf||external?linkTo("",item.action):btn("",()=>open(item));
+      if(pdf)row.download="Vivek-Patel.pdf";
+      if(external){row.target="_blank";row.rel="noopener noreferrer"}
+      row.dataset.key=item.key;row.dataset.group=title;
+      row.dataset.match=[item.key,label,item.name,item.detail,title].join(" ").toLowerCase();
+      row.title=item.detail;
+      row.append(appArtwork(item.key),el("strong",label),el("small",item.detail));
+      rows.push({label,row});
     }
-    for(const [category,title] of Object.entries(labels)){
-      const group=el("section"),grid=el("div");
-      group.dataset.group=title;group.append(el("h3",title),grid);groups.append(group);
-      for(const item of entries.filter(x=>x.group===category)){
-        if(seen.has(item.key))continue;
-        seen.add(item.key);
-        const label=favorites.get(item.key)||item.name;
-        const pdf=item.key==="resume",external=String(item.action).startsWith("https:");
-        const row=pdf||external?linkTo("",item.action):btn("",()=>open(item));
-        if(pdf)row.download="Vivek-Patel.pdf";
-        if(external){row.target="_blank";row.rel="noopener noreferrer"}
-        row.dataset.key=item.key;if(favorites.has(item.key))row.dataset.favorite="yes";
-        row.dataset.match=[item.key,label,item.name,item.detail,title].join(" ").toLowerCase();
-        row.title=item.detail;row.append(appArtwork(item.key),el("strong",label));
-        grid.append(row);
-      }
-    }
+    rows.sort((a,b)=>a.label.localeCompare(b.label,"en",{numeric:true}));
+    groups.append(...rows.map(item=>item.row));
   }
   find.oninput=filterApps;
   find.onkeydown=e=>{
-    if(e.key==="Enter"&&!e.isComposing)groups.querySelector("section:not([hidden]) [data-key]:not([hidden])")?.click();
+    if(e.key==="Enter"&&!e.isComposing)groups.querySelector("[data-key]:not([hidden])")?.click();
   };
   one("#close9").onclick=returnHome;
   function library(){
@@ -916,7 +942,7 @@
   desktop.oncontextmenu=e=>{
     if(e.target.closest("input,a,button,iframe,.window"))return;
     e.preventDefault();
-    manager.context(e.clientX,e.clientY,[["Applications",()=>browse("Home")],["Console",consoleView],["Arrange apps",layout.edit],
+    manager.context(e.clientX,e.clientY,[["Applications",library],["Edit widgets",()=>settings(true)],["Console",consoleView],["Arrange apps",layout.edit],
       ["Wallpapers",()=>browse("Scenes")],["Settings",settings]]);
   };
 
