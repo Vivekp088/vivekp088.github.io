@@ -38,20 +38,24 @@
       .grid > a:first-child{grid-column:1/-1;background:linear-gradient(115deg,#10312f,#101820);border:1px solid #88efd54d;border-radius:18px;padding:clamp(18px,3vw,36px)}
       .grid > a:first-child small:before{content:"Latest note / ";color:#98f5d8}
     </style>
-  </head>
+  <link rel="stylesheet" href="/v3/surfaces.css">
+<link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
+</head>
   <body style="--accent: #ffb17b">
     <header>
       <a href="/">&gt;_ vivek@patel</a><a href="/">Terminal</a><a href="/journal/">Journal</a
       ><a href="/profile/">Profile</a><a href="/#contact">Contact ↗</a>
     </header>
     <main>
-      <small>~/journal · 10 notes</small>
+      <small>~/journal · 12 notes</small>
       <h1>Engineering journal</h1>
       <p>
         Small tests that changed how I read a result. Each note includes the setup, the decision and
         a way to check it.
       </p>
       <div class="grid">
+        <a href="#cache"><small>12 / networking</small><h2>Two answers for the same hostname</h2><p>Why the new server responds while a laptop keeps trying the old address.</p></a>
+        <a href="#pit-window"><small>11 / strategy</small><h2>A pit stop with four tenths to spare</h2><p>Move the stop by one lap to see when the decision changes.</p></a>
         <a href="#sample"><small>10 / reliability</small><h2>A disk alert with room to spare</h2><p>Reproduce a threshold mismatch before deleting a file.</p></a>
         <a href="#denominator"><small>09 / data</small><h2>Is 95% really on time?</h2><p>Twenty missing deadlines change what the score means.</p></a>
         <a href="#dependencies"><small>08 / development</small><h2>When a clean audit broke the build</h2><p>One selector test caught a failure that the dependency audit could not.</p></a>
@@ -94,6 +98,14 @@
           </p></a
         >
       </div>
+      <section id="cache"><small>12 / Networking</small><h2>Two answers for the same hostname</h2>
+        <p>In the terminal lab, the staff portal moves from 198.51.100.8 to 198.51.100.17. A direct ping to the new address succeeds. A ping to portal.test still tries the old address. That difference gives me a specific question to test. Which layer remembers the old address?</p>
+        <p>I compare <code>nslookup portal.test</code> with <code>ipconfig /displaydns</code>. The resolver has the new record, while the simulated laptop has a stale one. I clear the local cache, repeat the test by name and check the address again. In a real ticket I would also verify that the application itself opens.</p>
+        <a href="/?open=netlab" target="_top">Run the simulation →</a></section>
+      <section id="pit-window"><small>11 / Strategy</small><h2>A pit stop with four tenths to spare</h2>
+        <p>Suppose fresh tyres save 1.2 seconds per lap and a stop costs 20 seconds. With 16 laps left the new tyres recover 19.2 seconds, leaving the driver eight tenths behind. One lap earlier, the same calculation gives a four-tenths advantage.</p>
+        <p>That tiny margin is why I check where the car will rejoin. Half a second behind a slower car erases the projected benefit. Try the model at 16 and 17 laps, then decide how much uncertainty you would accept.</p>
+        <a href="/practice/pace/?value=17">Change the pit window →</a></section>
       <section id="dependencies"><small>08 / Development</small>
         <h2>When a clean audit broke the build</h2>
         <p>I updated two dependencies in a newsletter build. The audit found no remaining advisories, but a simple paragraph selector failed. An older adapter still called a function the newer dependency no longer provided.</p>

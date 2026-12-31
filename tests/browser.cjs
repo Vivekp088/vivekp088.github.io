@@ -21,7 +21,8 @@ const { chromium } = require("playwright"),
     // Exercise automatic sleep without a three-minute delay in CI.
     const idlePage = await b.newPage({reducedMotion:"no-preference"});
     idlePage.setDefaultTimeout(5000);
-    await idlePage.clock.install();
+    await idlePage.clock.install({time:new Date("2026-12-31T15:00:00Z")});
+    await idlePage.clock.pauseAt(new Date("2026-12-31T15:00:10Z"));
     await idlePage.goto(base);
     await idlePage.waitForSelector("#bootScreen[open]");
     assert.equal(await idlePage.locator(".bootMark path").count(),1);
@@ -523,7 +524,7 @@ const { chromium } = require("playwright"),
         .readFileSync("sitemap.xml", "utf8")
         .matchAll(/<loc>https:\/\/vivekp088.github.io\/(.*?)<\/loc>/g),
     ].map((m) => m[1]);
-    assert.equal(urls.length, 39);
+    assert.equal(urls.length, 50);
     assert.equal(new Set(urls).size, urls.length);
     for (const url of urls) {
       await p.goto(base + url);
@@ -532,7 +533,7 @@ const { chromium } = require("playwright"),
     }
     assert.deepEqual(errors, []);
     console.log(
-      "Passed utilities, tabs, controls, labs, profile and all 39 pages.",
+      "Passed utilities, tabs, controls, labs, profile and all 50 pages.",
     );
   } finally {
     await b.close();

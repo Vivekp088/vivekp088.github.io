@@ -15,6 +15,7 @@
     ["Lot Ledger","Data","Intermediate","Python · SQLite","Why did an order for 45 fail with 60 in stock?","Follow a held lot and verify the order rolls back. The exercise uses synthetic warehouse records.","/apps/inventory/","inventory","pharma-inventory-intelligence"]
   ];
   window.portfolioApps = rows.map(([name, , , stack, , , url, slug, repo]) => ({name, stack, url, slug, repo}));
+  const marks = {"Vivekp088": ["VP", "#347890"], "vivekp088.github.io": ["OS", "#415ac7"], "soc-detection-lab": ["SOC", "#147269"], "it-automation-toolkit": ["IT", "#3167cb"], "network-infrastructure-lab": ["IP", "#9d5e10"], "network-monitoring-replay": ["ms", "#007086"], "it-onboarding-simulator": ["ID", "#7645b2"], "service-desk-operations": ["SD", "#805d47"], "power-bi-service-desk": ["BI", "#aa6516"], "laboratory-sample-validation": ["QC", "#3f55b9"], "pharma-inventory-intelligence": ["Rx", "#11696a"], "infrastructure-assurance": ["BA", "#7b4879"], "cookie-consent-lab": ["CC", "#ae405f"], "f1-race-intelligence": ["F1", "#df2634"]};
   const root = document.querySelector('[data-library]');
   const colors = {Operations:'#ffb47f', Security:'#6fdfcf', Infrastructure:'#93bdff', Data:'#c4acff', Engineering:'#ff9688'};
   function card(i, feature=false) {
@@ -26,9 +27,13 @@
     const evidence=i===9?'https://github.com/Vivekp088/Vivekp088/blob/main/docs/race-study/README.md':github+'/blob/main/'+(i<10?'docs/case-study/README.md':'CONTRIBUTING.md');
     const visual=i<10?'<img loading="lazy" decoding="async" src="/v3/shots/'+i+'.jpg" alt="'+title+' demo screenshot">':'<canvas aria-hidden="true" width="420" height="200"></canvas>';
     node.innerHTML=`<a class="vp-shot" href="${demo}" aria-label="Launch ${title}">${visual}</a>
-      <small>${domain} &nbsp; / &nbsp; ${stack}</small><h3>${title}</h3>
+      <small>${domain} &nbsp; / &nbsp; ${stack}</small><h3><i class="repoIcon" style="--accent4:${marks[repo][1]}" aria-hidden="true">${marks[repo][0]}</i>${title}</h3>
       <p>${feature?detail:q}</p><div class="vp-links"><a href="${demo}">Try demo ↗</a><a href="/work/${slug}/">Case study</a>
-      ${feature?'':'<a href="'+evidence+'">Evidence</a>'}<a href="${github}">Code ↗</a></div>`;
+      ${feature?'':'<a href="'+evidence+'">Evidence</a>'}<a href="${github}" target="_blank" rel="noopener">Code ↗</a></div>`;
+    if(slug==="race"){
+      const calendar=document.createElement("a");calendar.href="/calendar/";calendar.textContent="Race calendar";
+      node.querySelector(".vp-links").prepend(calendar);
+    }
     if(i>=10 && typeof paint==='function')paint(node.querySelector('canvas'),i===10?'consent':'samples',colors[domain]);
     return node;
   }

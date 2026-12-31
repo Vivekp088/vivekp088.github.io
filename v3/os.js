@@ -7,6 +7,11 @@
   const entries = [];
   const add = (group, name, detail, action, key) => entries.push({group,name,detail,action,key});
   const page = (name, detail, path, key) => add("Portfolio", name, detail, path, key);
+  add("Tools","F1 calendar","Race countdown and weekend times","/calendar/","calendar");
+  add("Tools","Widgets","World clocks, weather and markets","/widgets/","widgets");
+  add("Labs","Practice","Six interactive engineering simulations","/practice/","practice");
+  page("Feedback","Compose feedback by email","/feedback/","feedback");
+  page("Engineering monitor","Public builds and deployments","/monitor/","builds");
   page("Professional profile", "Experience, education and Resume", "/profile/", "profile");
   page("Skills in practice", "Explore five disciplines", "/profile/#skills", "skills");
   page("Engineering journal", "Experiments and decisions", "/journal/", "journal");
@@ -39,8 +44,18 @@
   function shelfFromButton(){one("#shelf").click();}
   add("Arcade","Lights out","Reaction test",lightsOut,"lights");
   for(const [key,[title,detail]] of Object.entries(gamesList)) add("Arcade",title,detail,()=>launchGame(key),key);
+  const photos={monaco:"Monaco blue hour",apex:"Silver Apex",decoded:"The Race Decoded"};
+  function setPhoto(key){
+    desktop.dataset.photo=key;
+    setWorld("classic");window.syncDesktopScene?.();
+    try{localStorage.setItem("vivekos.wall",key)}catch{}
+  }
+  for(const [key,title] of Object.entries(photos))add("Scenes",title,"Motorsport · Wallpaper",()=>{
+    setPhoto(key);activity.record("Wallpaper · "+title);browse("Home");
+  },"wall-"+key);
   for(const [key,title] of Object.entries(worldNames)) add("Scenes",title,key==="classic"?"Restore original artwork":"Preview scene",()=>{
-    setWorld(key);
+    delete desktop.dataset.photo;
+    setWorld(key);window.syncDesktopScene?.();
     activity.record("Wallpaper · "+title);
     try{localStorage.setItem("vivekos.wall",key);}catch{}
     browse("Home");
@@ -163,6 +178,11 @@
       description.append(el("strong",item.name),el("small",item.detail));
       const icon=el("i",sidebar.children[categories.indexOf(item.group)].dataset.symbol);
       icon.setAttribute("aria-hidden","true");
+      if(item.key.startsWith("wall-")){
+        const image=el("img");image.src="/v3/"+item.key.slice(5)+".webp";image.alt="";
+        image.width=65;image.height=43;image.style.cssText="object-fit:cover;border-radius:10px;max-width:100%";
+        icon.replaceChildren(image);icon.style.cssText="width:65px;height:43px;background:none";
+      }
       row.append(icon,description,el("span",external?"↗":pdf?"↓":"›"));
       list.append(row);
     }
@@ -242,7 +262,7 @@
     let data;
     try{data=JSON.parse(localStorage.getItem(saveKey));}catch{return;}
     if(!Array.isArray(data?.apps))return;
-    if(Object.hasOwn(worldNames,data.world))setWorld(data.world);
+    if(!desktop.dataset.photo&&Object.hasOwn(worldNames,data.world))setWorld(data.world);
     for(const pair of data.apps.slice(0,8)){
       if(!Array.isArray(pair))continue;
       const [key,mode]=pair,item=findApp(key);
@@ -263,6 +283,8 @@
       label.append(check,document.createTextNode(text));
       options.append(label);
     }
+    const styleLabel=el("label","Appearance ");
+    styleLabel.append(window.appearancePicker());options.append(styleLabel);
     toggle("Restore wallpaper and up to eight open apps next time",restore,value=>{
       restore=value;
       if(!saveSession()){restore=!value;throw Error();}
@@ -280,6 +302,8 @@
   function clock(){
     const now=new Date();
     const hour=now.getHours();
+    const month=now.getMonth();
+    desktop.dataset.season=["winter","spring","summer","autumn"][Math.floor(((month+1)%12)/3)];
     desktop.dataset.period=hour<6||hour>=21?"night":hour<17?"day":"dusk";
     const format={hour:"numeric",minute:"2-digit"};
     one("#clock").textContent=one("#deskTime").textContent=now.toLocaleTimeString([],format);
@@ -293,7 +317,10 @@
       initialized=true;
       let initial="classic";
       try{initial=localStorage.getItem("vivekos.wall")||initial;}catch{}
-      if(world==="classic")setWorld(Object.hasOwn(worldNames,initial)?initial:"classic");
+      if(world==="classic"){
+        if(Object.hasOwn(photos,initial))setPhoto(initial);
+        else setWorld(Object.hasOwn(worldNames,initial)?initial:"classic");
+      }
       if(restore)restoreSession();
     }
     window.syncDesktopScene();
@@ -328,7 +355,8 @@
   window.syncDesktopScene=()=>{
     one("#backDesk").textContent=isOS()?"← Desktop":"← Portfolio";
     desktop.toggleAttribute("data-custom",world!=="classic");
-    one("#wallMenu").title="Wallpaper · "+worldNames[world];
+    if(world!=="classic")delete desktop.dataset.photo;
+    one("#wallMenu").title="Wallpaper · "+(photos[desktop.dataset.photo]||worldNames[world]);
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
     const playback=one("#osPause");
     playback.title=playback.ariaLabel=playback.querySelector("span").textContent=frozen?"Play":"Pause";
@@ -379,7 +407,7 @@
     ["pace","Race Intelligence","Where did 0.8 seconds go?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
   ];
   // Calendar snapshot from Race Intelligence. Use local calendar days, including across DST.
-  const weekends=[["2027-03-12", "2027-03-14"], ["2027-03-19", "2027-03-21"], ["2027-04-02", "2027-04-04"], ["2027-04-09", "2027-04-11"], ["2027-04-16", "2027-04-18"], ["2027-04-30", "2027-05-02"], ["2027-05-21", "2027-05-23"], ["2027-06-04", "2027-06-06"], ["2027-06-18", "2027-06-20"], ["2027-07-02", "2027-07-04"], ["2027-07-09", "2027-07-11"], ["2027-07-23", "2027-07-25"], ["2027-07-30", "2027-08-01"], ["2027-09-03", "2027-09-05"], ["2027-09-10", "2027-09-12"], ["2027-09-24", "2027-09-26"], ["2027-10-01", "2027-10-03"], ["2027-10-08", "2027-10-10"], ["2027-10-22", "2027-10-24"], ["2027-10-29", "2027-10-31"], ["2027-11-05", "2027-11-07"], ["2027-11-18", "2027-11-20"], ["2027-12-03", "2027-12-05"], ["2027-12-10", "2027-12-12"]];
+  const weekends=season27.map(r=>[r.start_date,r.end_date]);
   const visit=new Date();
   const day=Date.UTC(visit.getFullYear(),visit.getMonth(),visit.getDate());
   const dateKey=new Date(day).toISOString().slice(0,10);
@@ -387,6 +415,15 @@
   const offset=(day-Date.UTC(2027,0,1))/86400000;
   const featured=race?4:((offset%5)+5)%5;
   let selected=featured;
+  desktop.toggleAttribute("data-race",race);
+  function raceTick(){
+    if(document.hidden||desktop.hidden)return;
+    const {label,timer}=raceClock();
+    one("#gpName").textContent=label;
+    one("#gpTime").textContent=timer;
+  }
+  setInterval(raceTick,1000);
+  document.addEventListener("visibilitychange",raceTick);
   one("#launchTerminal").onclick=consoleView;
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     ["id -un","echo $USER","whoami"].forEach((command,i)=>{
@@ -432,6 +469,13 @@
   window.addEventListener("hashchange",openRequestedDesktop);
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
+  raceTick();
+  const request=new URLSearchParams(location.search).get("open");
+  if(!nested && ["practice","calendar","widgets","netlab","builds","feedback"].includes(request)){
+    if(!isOS())enter();
+    if(request==="netlab"){consoleView();run("netlab")}
+    else launchDesk(request);
+  }
   const target=new URLSearchParams(location.search).get("case");
   if(!nested && dispatch.includes(target))openCase(target);
   delete document.documentElement.dataset.starting;
@@ -469,6 +513,12 @@
       if(args.length&&!name){search.value=args.join(" ");render();search.focus();}
       return true;
     }
+    if(["practice","calendar","widgets","f1","markets","clocks","builds","feedback"].includes(cmd)){
+      const key=cmd==="f1"?"calendar":["markets","clocks"].includes(cmd)?"widgets":cmd;
+      if(nested)return false;
+      if(!isOS())enter();
+      browse("Home");launchDesk(key);return true;
+    }
     if(!isOS())return false;
     if(cmd==="cases" || cmd==="case" || cmd==="triage"){
       if(!args.length){launchDesk("triage");return true;}
@@ -484,13 +534,19 @@
       returnHome();
       return true;
     }
+    if(cmd==="appearance" || cmd==="light" || cmd==="dark"){
+      const mode=cmd==="appearance"?args[0]:cmd;
+      if(["light","dark","system"].includes(mode)){window.applyLook(mode);write("Appearance · "+mode)}
+      else write("Try appearance light, appearance dark or appearance system.");
+      return true;
+    }
     if(cmd==="pitstop"){
       write("Box, box! Two seconds to change your mind. Try case pace.");
       return true;
     }
     if(cmd==="help")write("VivekOS · case 1–5, progress, brief, pulse. Type guide for more.");
     if(cmd==="guide"){
-      write("case 1–5 · progress · brief · pulse · journal · mission · home · dusk");
+      write("netlab · ipconfig /all · calendar · widgets · practice · case 1–5 · progress · brief · pulse · journal · mission · home · dusk");
       return true;
     }
     if(cmd==="mission"){switcher.click();return true;}

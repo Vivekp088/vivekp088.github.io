@@ -1,0 +1,96 @@
+const {chromium,firefox,webkit}=require("playwright");
+const assert=require("node:assert/strict");
+(async()=>{
+  const engine={chromium,firefox,webkit}[process.env.ENGINE||"chromium"];
+  const browser=await engine.launch({executablePath:process.env.LOCAL_CHROME||undefined});
+  try{
+    const base="http://127.0.0.1:8921/";
+    const errors=[],network=[];
+    const p=await browser.newPage({reducedMotion:"reduce",timezoneId:"America/New_York",viewport:{width:390,height:844}});
+    p.setDefaultTimeout(9000);
+    p.on("pageerror",e=>errors.push(e.message));
+    await p.route("**/*",route=>{
+      const url=route.request().url();
+      if(url.startsWith(base))return route.continue();
+      if(url.includes("api.github.com/repos/"))return route.fulfill({json:{workflow_runs:["success","failure","cancelled"].map((conclusion,id)=>({conclusion,id,name:"Build",created_at:"2026-12-31T15:00Z"}))}});
+      network.push(url);
+      if(url.includes("geocoding-api.open-meteo.com"))return route.fulfill({json:{results:[{name:"London",country:"UK",latitude:51.5,longitude:0}]}});
+      if(url.includes("api.open-meteo.com"))return route.fulfill({json:{current:{temperature_2m:7,wind_speed_10m:3,relative_humidity_2m:82,time:"2026-12-31T15:00"},current_units:{temperature_2m:"°C"}}});
+      return route.fulfill({body:"External provider fixture",contentType:"text/html"});
+    });
+    await p.clock.setFixedTime(new Date("2027-03-14T14:59:59Z"));
+    await p.goto(base);
+    await p.waitForSelector("#gp");
+    assert.equal(await p.innerText("#gpTime"),"0d 00:00:01");
+    assert.equal(await p.evaluate(()=>raceClock(Date.parse("2027-03-14T15:00:00Z")).race.name),"Saudi Arabia");
+    assert.equal(await p.evaluate(()=>raceClock(Date.parse("2027-12-13")).timer),"Race archive");
+    assert.equal(await p.locator("#bootScreen[open]").count(),0);
+    assert.equal(await p.locator(".gridLights i").count(),5);
+    await p.click("#gp");
+    const cal=p.frameLocator('iframe[name="vivekos-calendar"]');
+    await cal.locator("#rounds summary").first().waitFor();
+    assert.equal(await cal.locator("#rounds details").count(),24);
+    assert.match(await cal.locator("#start").innerText(),/11:00/);
+    await cal.locator("#zone").selectOption("venue");
+    assert.match(await cal.locator("#start").innerText(),/6:00 PM/);
+    await cal.locator("summary").first().click();
+    const [download]=await Promise.all([p.waitForEvent("download"),cal.locator("details button").first().click()]);
+    assert.match(require("fs").readFileSync(await download.path(),"utf8"),/DTSTART:20270314T150000Z/);
+    await p.getByRole("button",{name:"Close F1 calendar"}).click();
+    await p.click("#launchTerminal");
+    const before=network.length;
+    for(const [command,answer] of [["ipconfig /all","192.0.2.24"],["ping portal.test","timed out"],["nslookup portal.test","198.51.100.17"],["ipconfig /flushdns","cleared"],["ping portal.test","Ticket solved"],["ping other.test","Outside the lab"],["tracert pit.test","203.0.113.1"],["ipconfig /release","released"],["ping pit.test","No network route"],["ipconfig /renew","192.0.2.24"]]){
+      await p.fill("#command",command);await p.press("#command","Enter");
+      assert((await p.locator("#output>div").last().innerText()).includes(answer),command);
+    }
+    assert.equal(network.length,before);
+    await p.goto(base+"?open=netlab");
+    await p.locator("#output").getByText(/after a migration/).waitFor();
+    await p.goto(base+"widgets/");
+    assert.equal(await p.locator("#clocks article").count(),6);
+    assert.equal(await p.locator("#quotes iframe").count(),0);
+    await p.selectOption("#unit","celsius");await p.fill("#city","London");await p.click("form button");
+    await p.getByText(/7 °C/).waitFor();await p.click("#load");
+    assert.equal(await p.locator("#quotes iframe").count(),3);await p.click("#load");
+    assert.equal(await p.locator("#quotes iframe").count(),0);
+    await p.emulateMedia({reducedMotion:"no-preference"});
+    await p.goto(base);await p.click("#showTape");
+    assert.match(await p.getAttribute("#marketBar iframe","src"),/ticker-tape/);
+    await p.click("#hideTape");assert(!await p.isVisible("#marketBar"));
+    for(const [key,expected] of Object.entries({security:0,support:2,network:0,automation:0,pace:1,systems:0})){
+      await p.goto(base+"practice/"+key+"/");
+      const count=await p.locator("#choices button").count();
+      await p.locator("#choices button").nth((expected+1)%count).click();
+      assert(!await p.isVisible("#wrap"));
+      await p.locator("#choices button").nth(expected).click();assert(await p.isVisible("#wrap"));
+      await p.focus("#setting");await p.press("#setting","Home");
+      assert(!await p.isVisible("#wrap"));
+    }
+    await p.goto(base+"practice/");assert.match(await p.innerText("#score"),/6 \/ 6/);
+    await p.click("#forget");assert.match(await p.innerText("#score"),/0 \/ 6/);
+    for(const path of ["calendar/","apps/","practice/","practice/pace/","widgets/"]){
+      await p.goto(base+path);
+      if(path==="apps/"){
+        assert.equal(await p.locator('#repos a[href^="https://github.com/"]').count(),16);
+        assert.equal(await p.locator('#repos a[href^="#up-"]').count(),3);
+      }
+      for(const width of [320,390,768,1366]){
+        await p.setViewportSize({width,height:820});
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" "+width);
+        if(process.env.CAPTURE&&[390,1366].includes(width))await p.screenshot({path:"/tmp/"+path.replaceAll("/","-")+width+".png"});
+      }
+    }
+    await p.goto(base+"monitor/");
+    await p.waitForSelector("#history a");
+    assert.match(await p.innerText("#numbers"),/50%/);
+    assert.equal(await p.locator("#history a").count(),3);
+    await p.click("#choices button:last-child");
+    assert.match(await p.innerText("#result"),/viewport/);
+    await p.goto(base+"feedback/#race");
+    assert.equal(await p.innerText("#to"),"theracedecoded@gmail.com");
+    await p.selectOption("#area",{index:0});
+    assert.equal(await p.innerText("#to"),"vp376826@gmail.com");
+    assert.deepEqual(errors,[]);
+    console.log("Calendar rollover, ICS, terminal, widgets, 6 labs, repository links and responsive layout passed");
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

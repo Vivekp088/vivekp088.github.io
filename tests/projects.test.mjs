@@ -176,7 +176,7 @@ test("directory shortcuts resolve to the matching project even without scripts",
   });
   assert.equal(new Set(ids).size, ids.length);
   for (const link of links) {
-    if (["practice", "coming-soon"].includes(link)) {
+    if (["practice", "coming-soon", "public-demos", "up-lab", "up-cubeiq", "up-apexdrive"].includes(link)) {
       assert.equal(html.split(`id="${link}"`).length, 2);
     } else assert.ok(ids.includes(link), link);
   }
@@ -187,7 +187,7 @@ test("the roadmap separates planned work from playable demos", () => {
   for (const page of ["index.html", "apps/index.html"]) {
     const roadmap = portfolioFile(page).split('id="coming-soon"')[1].split("</section>")[0];
     for (const title of ["F1 Engineering Labs", "CubeIQ", "ApexDrive", "Unified Enterprise Intelligence Platform"]) {
-      assert.ok(roadmap.includes("<h3>" + title + "</h3>"));
+      assert.ok(roadmap.replace(/<h3[^>]*>(?:<i [^>]*>[^<]*<\/i>)?/g, "<h3>").includes("<h3>" + title + "</h3>"));
     }
     assert.match(roadmap, /Enterprise · Planned/);
     assert.match(roadmap, /read-only OBD-II/);
@@ -233,7 +233,8 @@ test("the recruiter profile foregrounds experience and keeps future work on the 
   const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(sections, ["career", "projects", "skills", "education", "notes", "contact"]);
   const hero = html.split('<section class="intro"')[1].split("</section>")[0];
-  assert.equal((hero.match(/<a href=|<a class="cta"/g) || []).length, 3);
+  assert.equal((hero.match(/<a href=|<a class="cta"/g) || []).length, 4);
+  assert.ok(hero.includes('href="/practice/"'));
   assert.doesNotMatch(hero, /certification|CompTIA|pharmaceutical|first guess/i);
   assert.doesNotMatch(html, /coming soon/i);
   for (const role of ["all", "it-support", "networking", "analytics", "automation", "security"]) {

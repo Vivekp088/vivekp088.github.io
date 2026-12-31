@@ -1,0 +1,62 @@
+/* Shared depth and curvature. A circular arc remains the fallback on older browsers. */
+:root{
+ --panelCurve:clamp(22px,2.4vw,33px);--controlCurve:15px;
+ --edge4:inset 0 1px 0 #ffffff20,inset 0 -1px 0 #0002;
+ --float4:var(--edge4),0 2px 4px #02060d29,0 16px 36px -14px #0009;
+ --glass4:linear-gradient(150deg,#28343fc9,#13191feb 55%,#0e151be6);
+ --button4:linear-gradient(160deg,#ffffff15,#ffffff04),#161e26;
+}
+:is(button,select,input:not([type=range],[type=checkbox]),dialog,.action,.tile,.vp-shot,.vp-actions a,.repoIcon,.formula,.window,.job,.skill,.links a,.cards a,.grid a,article,section,details,header,.repoLaunch a,#dock,.deskTitle,.identity,#casePicker,#osList,.vp-project,.vp-soon>div,pre,#osList i){
+ corner-shape:squircle
+}
+#desktop #launchpad .identity,#desktop #launchpad #casePicker,#desktop .desktopHome #osList,#desktop .desktopHome .deskTitle,#desktop #dock{
+ border-radius:var(--panelCurve);border-color:#e1efff33;box-shadow:var(--float4);
+ background:var(--glass4);backdrop-filter:blur(30px) saturate(135%);-webkit-backdrop-filter:blur(30px) saturate(135%)
+}
+#desktop #launchpad .identity{background:radial-gradient(ellipse at 0 0,#1e454560,transparent 75%),linear-gradient(145deg,#101c24ed,#090f16df)}
+#desktop #launchpad #casePicker{background:linear-gradient(145deg,#22282eee,#101319f7 72%)}
+#desktop .desktopHome .deskTitle{border-radius:22px}
+#desktop #launchpad :is(.links button,#labShortcut,.caseHead button),#desktop .quickTools a,#desktop #showTape,#desktop .deskControls :is(#arrangeApps,#wallMenu,#osView,#osPause),#desktop .osBar #clock{
+ background:var(--button4);box-shadow:var(--edge4),0 3px 8px #0002;border-radius:var(--controlCurve);border-color:#ffffff20
+}
+#desktop #launchpad .links a:first-child{border-radius:var(--controlCurve);background:linear-gradient(154deg,#fff,#dce9f8);box-shadow:0 2px 5px #0004,0 7px 20px #73bfff20;color:#0b1823}
+#desktop #launchpad .links a:first-child svg{flex-shrink:0}
+#desktop .desktopHome #osList i{
+ border-radius:30%;background:radial-gradient(ellipse at 25% 0%,#ffffff40,transparent 70%),linear-gradient(145deg,color-mix(in srgb,var(--tile) 92%,#151927),color-mix(in srgb,var(--tile) 36%,#08121e));
+ border-color:#ffffff47;box-shadow:inset 0 1px 2px #ffffff66,inset 0 -3px 6px #01081135,0 4px 8px -2px #02060f88
+}
+#desktop .desktopHome #osList svg{stroke:#f7fbff}
+#desktop #dock{border-radius:26px}
+#desktop #dock button,.repoIcon,.formula{border-radius:15px}
+#desktop .formula{border-radius:10px}
+#desktop #osWindow .window[data-mode=free],dialog:not(.osCurtain){border-radius:22px;box-shadow:0 28px 66px #01040d77,0 4px 12px #01040d40,var(--edge4)}
+#desktop #osWindow .windowBar{background:linear-gradient(#27313b,#171e27)}
+#desktop #osWindow .windowBar button{border-radius:11px}
+:where(main) :is(.tile,.cards a,.skill,.grid>a,.links a,article,details,.action,button,select,pre){border-radius:var(--controlCurve);box-shadow:var(--edge4),0 6px 14px -6px #0004}
+main :is(.tile,article,.cards a,.skill,.grid>a){background-image:linear-gradient(145deg,#ffffff09,#ffffff01)}
+main :is(.tile,article,.cards a){border-radius:22px}
+main :is(.race,.sky),main>header,main>section:has(#setting),main>section:has(#quotes){border-radius:var(--panelCurve);box-shadow:var(--float4)}
+#repos,.vp-grid .vp-project,#selected .vp-project,.vp-soon>div{padding:clamp(14px,1.5vw,22px);border:1px solid #ffffff21;border-radius:24px;box-shadow:var(--float4);background:linear-gradient(145deg,#1a212b,#0e141e)}
+#repos{margin-bottom:32px}
+#repos h2{margin:16px 0 0;letter-spacing:-.03em;font:650 23px/1.2 system-ui}
+#repos .repoLaunch{margin:0}
+#repos .repoLaunch a{font-family:system-ui}
+#selected .vp-project .vp-shot,.vp-project .vp-shot{border-radius:16px}
+@supports(corner-shape:squircle){
+ #desktop .desktopHome #osList i,.repoLaunch .repoIcon{border-radius:41%}
+ #desktop #launchpad .identity,#desktop #launchpad #casePicker,#desktop .desktopHome #osList,.tile{border-radius:clamp(28px,3.2vw,46px)}
+ #desktop .desktopHome .deskTitle,#desktop #dock{border-radius:30px}
+}
+@media(max-width:760px){
+ #desktop #launchpad .identity,#desktop #launchpad #casePicker,#desktop .desktopHome #osList,#desktop .desktopHome .deskTitle{border-radius:19px}
+ #desktop .deskControls :is(#arrangeApps,#wallMenu,#osView,#osPause),#desktop .quickTools a,#desktop #showTape{border-radius:12px}
+}
+@media(prefers-reduced-transparency:reduce){
+ #desktop .desktopHome :is(#launchpad .identity,#launchpad #casePicker,#osList,.deskTitle),#desktop #dock{background:#101820}
+}
+#desktop .desktopHome #osList>[data-pin],#desktop :is(.osBar,#dock)>button:not(#clock){box-shadow:none}
+#desktop .desktopHome #osList>[data-pin]:focus-visible{outline:3px solid #abfff1}
+#desktop .osBar button:is(#powerMenu,#commandsButton,#activityButton){border-radius:50%}
+#desktop #launchpad .shortcuts a{box-shadow:none}
+#desktop #launchpad .caseBase #labShortcut{margin-left:6px}
+#repos a:focus-visible{outline:3px solid #b1fff3}
