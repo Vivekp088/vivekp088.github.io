@@ -56,3 +56,10 @@ html[data-look=light] #desktop #osBrowser.library5.desktopHome:not([hidden]){--s
 #desktop #glance button strong{color:white!important}
 #desktop #glance button:focus-within{z-index:3}
 #desktop #shelf5 .appArt{border-radius:22%}
+/* Reserve the separate privacy button's 44px target on the public site. */
+@media(max-width:610px){
+ body:has(#vp-privacy-host) #desktop:has(#osBrowser) #shelf5{
+   width:min(470px,calc(100vw - 68px))!important;
+   left:calc((100% - 56px)/2);padding-inline:3px!important
+ }
+}
