@@ -62,25 +62,25 @@
   <link rel="stylesheet" href="/v3/folio.css?skills3">
     <script defer src="/v3/icons.js?v=9"></script><script defer src="/v3/catalog.js?v=9"></script>
     <link rel="stylesheet" href="/v3/os.css?v=5">
-    <script defer src="/v3/windows.js?v=desktop8"></script>
+    <script defer src="/v3/windows.js?v=desktop12"></script>
     <script defer src="/v3/pitboard.js"></script>
     <link rel="stylesheet" href="/v3/desktop.css?v=7">
     <script defer src="/v3/horizons.js?v=7"></script>
-    <script defer src="/v3/power.js?v=8"></script>
+    <script defer src="/v3/power.js?v=12"></script>
     <link rel="stylesheet" href="/v3/desk-tools.css?v=7">
     <link rel="stylesheet" href="/v3/shell.css?v=10">
     <script defer src="/v3/desk-tools.js?v=8"></script>
     <link rel="stylesheet" href="/v3/control.css">
     <script defer src="/v3/control.js"></script>
     <script defer src="/v3/after.js?v=10"></script>
-    <script defer src="/v3/os.js?v=11"></script>
+    <script defer src="/v3/os.js?v=12"></script>
   <link rel="stylesheet" href="/triage/launch.css?v=5">
   <link rel="stylesheet" href="/v3/workstation.css">
   <link rel="stylesheet" href="/v3/projects.css">
   <script defer src="/v3/ticker.js?v=desktop8"></script>
   <link rel="stylesheet" href="/v3/surfaces.css">
 <link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
-<link rel="stylesheet" href="/v3/focus.css?v=6"><link rel="stylesheet" href="/v3/glass.css?v=7"><link rel="stylesheet" href="/v3/way.css?v=8"><link rel="stylesheet" href="/v3/launchpad.css?v=11"><script defer src="/v3/way.js?v=8"></script></head>
+<link rel="stylesheet" href="/v3/focus.css?v=6"><link rel="stylesheet" href="/v3/glass.css?v=7"><link rel="stylesheet" href="/v3/way.css?v=8"><link rel="stylesheet" href="/v3/launchpad.css?v=12"><script defer src="/v3/way.js?v=8"></script></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#selected" class="skip">Skip to projects</a>
@@ -155,7 +155,7 @@
             <button id="osHome" title="Vivek Patel · Return to desktop" aria-label="VivekOS"><img alt="" width="28" height="28" src="/mark.svg?v=7"><span>VivekOS</span></button>
             <div id="menuStrip">
               <details><summary>File</summary><div><button data-desk="explorer">Open files</button><button data-desk="feedback">Send feedback…</button></div></details>
-              <details><summary>View</summary><div><button id="chooseScene">Change wallpaper…</button><button id="themeToggle">Switch appearance</button><button id="replayStart">Replay race start</button><button id="classicView">Text view</button></div></details>
+              <details><summary>View</summary><div><button id="chooseScene">Change wallpaper…</button><button id="themeToggle">Switch appearance</button><button id="replayStart">Replay race start</button><button id="classicView">Classic View</button></div></details>
               
               <details><summary>Window</summary><div><button id="showWelcome">Show portfolio</button><button id="manageWindows">Mission Control</button></div></details>
             </div>
@@ -187,6 +187,7 @@
               <aside id="glance" aria-label="Desktop widgets">
             <button id="worldNow" data-desk="widgets"><span id="today8"></span><strong id="local8"></strong><span id="abroad8"></span><small id="weather8">Add weather →</small></button>
             <button id="next8" data-desk="calendar"><img src="/v3/race-mark.svg" width="32" height="32" alt=""><span>Next race</span><strong></strong><small></small></button>
+            <button id="utcClock" data-desk="widgets" hidden><span>UTC</span><strong></strong><small></small></button>
             <button id="markets8" aria-controls="marketBar" title="Load quotes from TradingView, which receives your IP address"><span>Markets</span><b>SPY · AAPL · NVDA</b><small>Show ticker ↗</small></button>
           </aside>
           <button id="restoreWelcome" hidden>Portfolio</button>

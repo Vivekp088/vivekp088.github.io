@@ -65,7 +65,7 @@ const { chromium } = require("playwright"),
     };
     await fitsPhone();
     await phone.screenshot({path:"vivekos-phone.png"});
-    assert.equal(await phone.locator("#shelf5 button:visible").count(),6);
+    assert.equal(await phone.locator("#shelf5 button:visible").count(),7);
     await phone.tap("#homeApps");
     for(const sel of ["#restoreWelcome","#launchTerminal","[data-quick=settings]","[data-quick=notebook]","#homeApps","[data-quick=apps]"]){
       const control=phone.locator(sel);

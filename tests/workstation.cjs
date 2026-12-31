@@ -135,6 +135,17 @@ const assert=require("node:assert/strict");
     await p.waitForFunction(()=>!!document.querySelector("#worldNow").style.translate);
     await p.click("[data-quick=settings]");
     await p.getByText("Reset widget positions").click();
+    const utc=p.getByLabel("UTC clock",{exact:true});
+    await utc.check();
+    assert(await p.isVisible("#utcClock"));
+    await utc.uncheck();
+    assert(!await p.isVisible("#utcClock"));
+    await p.click("#previewSaver");
+    await p.waitForSelector("#sleepScreen canvas");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#sleepScreen canvas").count(),0);
+    await p.keyboard.press("Escape");
+    assert(await p.isVisible("#shelf5 [data-quick=website]"));
     await p.keyboard.press("Escape");
     assert(Math.abs((await clock.boundingBox()).x-initial.x)<2);
     // Drop two widgets near each other and check stacking even when the widget has focus.
@@ -148,6 +159,10 @@ const assert=require("node:assert/strict");
     };
     await dragWidget("#next8",450,210);
     const raceBox=await p.locator("#next8").boundingBox();
+    await dragWidget("#markets8",raceBox.x,raceBox.y);
+    const movedBox=await p.locator("#markets8").boundingBox();
+    assert(movedBox.x>=raceBox.x+raceBox.width-.5||raceBox.x>=movedBox.x+movedBox.width-.5||
+      movedBox.y>=raceBox.y+raceBox.height-.5||raceBox.y>=movedBox.y+movedBox.height-.5);
     await dragWidget("#markets8",raceBox.x+7,raceBox.y+raceBox.height+15);
     const marketBox=await p.locator("#markets8").boundingBox();
     assert(Math.abs(raceBox.x-marketBox.x)<1);
@@ -172,7 +187,7 @@ const assert=require("node:assert/strict");
     await p.click("#restoreWelcome");
     await p.setViewportSize({width:1366,height:768});
     const dock=await p.locator("#shelf5 button:visible").allTextContents();
-    assert.equal(dock.length,6);
+    assert.equal(dock.length,7);
     for(const slug of ["apps/","practice/","monitor/","calendar/"]){
       await p.locator('.way a[href="/'+slug+'"]').click();
       const current=p.locator("#osWindow .front iframe");
