@@ -122,7 +122,7 @@
   add("Tools","Wallpapers","Change desktop scene",()=>browse("Scenes"),"wallpapers");
   add("Tools","Console","Open the terminal",consoleView,"console");
   add("Tools","Desktop","Show home screen",()=>browse("Home"),"desktop");
-  add("Tools","Standard website","Switch to portfolio",website,"website");
+  add("Tools","Classic View","Open the portfolio as a standard website",website,"website");
   function palette(){
     commandPalette(entries,item=>{
       if(item.key==="resume"||String(item.action).startsWith("https:")){
@@ -204,7 +204,7 @@
     track:power.track,record:activity.record,palette,
     switcher,
     onShow(){
-      browser.hidden=true;
+      showWindowLayer();
       setConsole(false);
       one("#osResume").hidden=true;
     },
@@ -219,11 +219,13 @@
     manager.hide();
     setConsole(false);
     browser.hidden=false;
+    if(plane.contains(glance))one("#launchpad").before(glance);
     category=name;
     one("#osResume").hidden=!manager.windows.size;
     if(!preserve) search.value="";
     render();
     shell.scrollTop=0;browser.scrollTop=0;
+    if(name==="Home")positionWidgets();
     if(preserve)(browser.classList.contains("desktopHome")?one("#osHome"):search).focus({preventScroll:true});
   }
   function setConsole(active){
@@ -271,7 +273,7 @@
   function consoleView() {
     manager.hide();
     one("#osResume").hidden=!manager.windows.size;
-    browser.hidden=true;
+    showWindowLayer();
     setConsole(true);
     if(!output.childElementCount){
       write("What would you like to try?");
@@ -318,18 +320,26 @@
     try{return localStorage.getItem("vivekos."+key)??fallback}catch{return fallback}
   }
   function save(key,value){try{localStorage.setItem("vivekos."+key,String(value))}catch{}}
+  const plane=one("#widgetPlane");
+  function showWindowLayer(){
+    browser.hidden=true;
+    if(!plane.contains(glance))plane.append(glance);
+  }
+  const widgetBounds=()=> (browser.hidden?plane:browser).getBoundingClientRect();
   glance.hidden=pref("glance","on")==="off";
   const cities=["London","Tokyo","New York","Kolkata"];
   const zones=["Europe/London","Asia/Tokyo","America/New_York","Asia/Kolkata"];
   let city=pref("city","London");
   function updateGlance(){
-    if(glance.hidden||document.hidden||browser.hidden||!shell.classList.contains("os")||browser.classList.contains("library5"))return;
+    if(glance.hidden||document.hidden||!shell.classList.contains("os")||(!browser.hidden&&browser.classList.contains("library5")))return;
     const now=new Date(),format=timeZone=>now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone});
     const key=city+Math.floor(now.getTime()/60000);
     if(glance.dataset.minute!==key){
     glance.dataset.minute=key;
     one("#today8").textContent=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
     one("#local8").textContent=format();
+    one("#utcClock strong").textContent=format("UTC");
+    one("#utcClock small").textContent=now.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"});
     one("#abroad8").textContent=city+" · "+format(zones[cities.indexOf(city)]);
     }
     const race=raceClock();
@@ -339,6 +349,14 @@
   one("#markets8").onclick=()=>one("#showTape").click();
   // Each widget retains its relative location in the usable desktop.
   const widgets=[...glance.children];
+  const widgetNames={worldNow:"Local time and weather",next8:"Next race",markets8:"Markets",utcClock:"UTC clock"};
+  for(const tile of widgets)tile.hidden=pref("tile."+tile.id,tile.hidden?"off":"on")==="off";
+  function sizeGrid(){
+    const count=widgets.filter(t=>!t.hidden).length;
+    glance.style.setProperty("--tiles",Math.max(1,count));
+    glance.classList.toggle("empty",!count);
+  }
+  sizeGrid();
   const smallWidgetLayout=matchMedia("(max-width:1040px)");
   const positionKey=()=>smallWidgetLayout.matches?"positions.mobile":"positions";
   function loadPositions(){
@@ -347,27 +365,66 @@
   let places=loadPositions();
   smallWidgetLayout.addEventListener("change",()=>{places=loadPositions();positionWidgets()});
   const keep=n=>Math.max(0,Math.min(1,n));
-  function positionWidgets(){
-    if(!glance.offsetWidth||glance.querySelector(".moving"))return;
-    const base=browser.getBoundingClientRect();
-    for(const tile of widgets){
-      const place=places[tile.id];
-      if(!place){tile.style.translate="";continue}
-      const rect=tile.getBoundingClientRect();
-      const [x,y]=tile.style.translate.split(" ").map(parseFloat);
-      const dx=base.x+keep(place[0])*(base.width-rect.width)-rect.x+(x||0);
-      const dy=base.y+keep(place[1])*(base.height-rect.height)-rect.y+(y||0);
-      tile.style.translate=Math.round(dx)+"px "+Math.round(dy)+"px";
+  // Project a drop onto the desktop grid, favoring nearby edges and equal gutters.
+  function snapBox(x,y,width,height,base,occupied){
+    const gap=12, step=16, maxX=Math.max(0,base.width-width), maxY=Math.max(0,base.height-height);
+    function choices(v,max,starts,ends){
+      const anchors=[Math.min(gap,max),Math.max(0,max-gap),...starts,...ends].filter(n=>n>=0&&n<=max);
+      const nearest=anchors.reduce((a,b)=>Math.abs(v-b)<Math.abs(v-a)?b:a);
+      const grid=Math.max(0,Math.min(max,gap+step*Math.round((v-gap)/step)));
+      const preferred=Math.abs(v-nearest)<=gap?nearest:grid;
+      return [preferred,...anchors,grid];
     }
+    const xs=choices(x,maxX,occupied.flatMap(r=>[r.x,r.x+r.width-width]),occupied.flatMap(r=>[r.x-width-gap,r.x+r.width+gap]));
+    const ys=choices(y,maxY,occupied.flatMap(r=>[r.y,r.y+r.height-height]),occupied.flatMap(r=>[r.y-height-gap,r.y+r.height+gap]));
+    let best,score=Infinity;
+    for(const left of xs)for(const top of ys){
+      const distance=(left-xs[0])**2+(top-ys[0])**2;
+      if(distance>=score)continue;
+      if(occupied.some(r=>left<r.x+r.width+gap-.5&&left+width+gap>r.x+.5&&top<r.y+r.height+gap-.5&&top+height+gap>r.y+.5))continue;
+      best={x:left,y:top,width,height};score=distance;
+    }
+    return best;
+  }
+  function positionWidgets(dropped){
+    if(!glance.offsetWidth||(!dropped&&glance.querySelector(".moving")))return;
+    const base=widgetBounds(),occupied=[],pending=[];
+    // Read all geometry before committing translations. Unmoved widgets keep their slots.
+    for(const tile of widgets){
+      if(tile.hidden)continue;
+      const r=tile.getBoundingClientRect(),[dx,dy]=tile.style.translate.split(" ").map(parseFloat);
+      const box={x:r.x-base.x-(dx||0),y:r.y-base.y-(dy||0),width:r.width,height:r.height};
+      const place=places[tile.id];
+      if(!Array.isArray(place)||place.length!==2||!place.every(Number.isFinite)){
+        occupied.push(box);tile.style.translate="";continue;
+      }
+      pending.push({tile,box,place});
+    }
+    pending.sort((a,b)=>Number(a.tile===dropped)-Number(b.tile===dropped));
+    for(const {tile,box,place} of pending){
+      const w=base.width-box.width,h=base.height-box.height;
+      const to=snapBox(keep(place[0])*w,keep(place[1])*h,box.width,box.height,base,occupied);
+      // If the remaining space is fragmented, use the non-overlapping CSS grid.
+      // Retain saved coordinates so a larger desktop can restore the layout.
+      if(!to){
+        for(const t of widgets)t.style.translate="";
+        return;
+      }
+      occupied.push(to);
+      tile.style.translate=(to.x-box.x)+"px "+(to.y-box.y)+"px";
+      if(dropped)places[tile.id]=[to.x/Math.max(1,w),to.y/Math.max(1,h)];
+    }
+    if(dropped)save(positionKey(),JSON.stringify(places));
   }
   function resetWidgets(){
     places={};save(positionKey(),"{}");widgets.forEach(t=>t.style.translate="");
   }
-  const observer9=new ResizeObserver(positionWidgets);
-  observer9.observe(browser);observer9.observe(glance);
+  const observer9=new ResizeObserver(()=>positionWidgets());
+  observer9.observe(plane);observer9.observe(browser);observer9.observe(glance);
   for(const tile of widgets){
+    observer9.observe(tile);
     tile.draggable=false;
-    tile.title=(tile.title?tile.title+" · ":"")+"Drag to move. Use Alt + arrows or double-click the grip to reset.";
+    tile.title=(tile.title?tile.title+" · ":"")+"Drag to snap into place. Use Alt + arrows or double-click the grip to reset.";
     const grip=el("span","⠿");grip.className="handle9";grip.ariaHidden="true";tile.append(grip);
     let moved=false;
     tile.addEventListener("click",e=>{
@@ -388,20 +445,20 @@
     tile.onpointerdown=e=>{
       if(e.button!==0||!e.isPrimary)return;
       moved=false;
-      const r=start(),base=browser.getBoundingClientRect();
+      const r=start(),base=widgetBounds();
       const handle=e.target===grip?grip:tile;
       handle.setPointerCapture(e.pointerId);
       smoothMove(handle,tile,ev=>{
         const dx=ev.clientX-e.clientX,dy=ev.clientY-e.clientY;
         if(!moved&&Math.hypot(dx,dy)<5)return;
         moved=true;move(r,base,dx,dy);
-      },()=>{if(moved)save(positionKey(),JSON.stringify(places))});
+      },()=>{if(moved)positionWidgets(tile)});
     };
     tile.onkeydown=e=>{
       if(!e.altKey||!e.key.startsWith("Arrow"))return;
       e.preventDefault();
-      move(start(),browser.getBoundingClientRect(),e.key==="ArrowLeft"?-20:e.key==="ArrowRight"?20:0,e.key==="ArrowUp"?-20:e.key==="ArrowDown"?20:0);
-      save(positionKey(),JSON.stringify(places));
+      move(start(),widgetBounds(),e.key==="ArrowLeft"?-20:e.key==="ArrowRight"?20:0,e.key==="ArrowUp"?-20:e.key==="ArrowDown"?20:0);
+      positionWidgets(tile);
     };
   }
   let rotating=pref("rotate","on")==="on", photoIndex=0,revision=0;
@@ -442,8 +499,16 @@
     options.append(el("h3","Desktop"));
     const styleLabel=el("label","Appearance ");
     styleLabel.append(window.appearancePicker());options.append(styleLabel);
+    options.append(el("h3","Desktop widgets"));
+    toggle("Show desktop widgets",!glance.hidden,on=>{glance.hidden=!on;save("glance",on?"on":"off");updateGlance();positionWidgets()});
+    const master=options.lastChild.querySelector("input");
+    for(const tile of widgets)toggle(widgetNames[tile.id],!tile.hidden,on=>{
+      tile.hidden=!on;
+      save("tile."+tile.id,on?"on":"off");
+      if(on&&!master.checked)master.click();
+      sizeGrid();updateGlance();positionWidgets();
+    });
     options.append(btn("Reset widget positions",resetWidgets));
-    toggle("Show desktop widgets",!glance.hidden,on=>{glance.hidden=!on;save("glance",on?"on":"off");updateGlance()});
     const zone=el("label","World clock"),pick=el("select");
     cities.forEach(c=>pick.add(new Option(c,c,false,c===city)));
     pick.onchange=()=>{city=pick.value;save("city",city);updateGlance()};
@@ -456,7 +521,7 @@
       if(!saveSession()){restore=!value;throw Error();}
     });
     toggle("Click ripples on desktop controls",timing.ripples(),timing.setRipples);
-    toggle("Screensaver after 3 minutes of inactivity",power.idle(),power.setIdle);
+
     toggle("Show startup once per tab",intro,value=>{
       preference("startup",value?"on":"off");intro=value;
     });
@@ -466,6 +531,17 @@
     const more=el("details");
     more.append(el("summary","Keyboard shortcuts and privacy"),el("p","Press Esc to go back, Ctrl or ⌘ + K to search, or Alt + Shift + W to switch windows. Double-click a title bar to maximize."),el("p","App names and layouts stay on this device. Form entries and terminal history are excluded. Opening the market ticker connects to TradingView. Quotes may be delayed."));
     options.append(replay,btn("Arrange apps",layout.edit),btn("Display preferences",display),more,feedback);
+    const label=el("label","Style"),select=el("select");
+    select.id="saverStyle";
+    for(const [value,name] of [["rain","Code rain"],["clock","Clock"]])
+      select.add(new Option(name,value,false,power.style()===value));
+    select.onchange=()=>power.setStyle(select.value);
+    label.append(select);
+    const preview=btn("Preview screensaver",()=>{panel.close();power.preview()});
+    preview.id="previewSaver";
+    options.append(el("h3","Screensaver"),label);
+    toggle("Start after 3 minutes of inactivity",power.idle(),power.setIdle);
+    options.append(preview,feedback);
     show("VivekOS settings",options);
   }
   function clock(){
@@ -694,11 +770,12 @@
   }
   one("#preferences5").onclick=settings;
   one("#browseAll").onclick=()=>{browse("Portfolio");search.focus()};
-  for(const [key,label] of [["apps","Projects"],["console","Terminal"],["notebook","Notes"],["settings","Settings"],["more","All apps"]]){
-    const shortcut=btn("",key==="more"?library:()=>launchDesk(key));
+  for(const [key,label] of [["apps","Projects"],["console","Terminal"],["notebook","Notes"],["settings","Settings"],["website","Classic"],["more","All apps"]]){
+    const shortcut=btn("",key==="more"?library:key==="website"?website:()=>launchDesk(key));
     if(key==="more")shortcut.id="homeApps";
     if(key==="console")shortcut.id="launchTerminal";
     shortcut.dataset.quick=key;
+    if(key==="website")shortcut.title=shortcut.ariaLabel="Classic View";
     shortcut.append(appArtwork(key),el("span",label));
     one("#shelf5").append(shortcut);
   }
@@ -713,7 +790,7 @@
     if(close){centerWelcome();welcome.classList.remove("zoomed")}
     welcome.classList.add("tucked");restoreButton.hidden=false;
     restoreButton.title=close?"Open portfolio":"Restore portfolio";
-    restoreButton.focus();
+    restoreButton.focus();positionWidgets();
   }
   function zoomWelcome(){
     centerWelcome();welcome.classList.toggle("zoomed");
@@ -925,7 +1002,7 @@
       else if(search.value){search.value="";render();}
       else if(menu.querySelector("details[open]"))dismiss();
       else if(welcome.classList.contains("tucked")||category!=="Home"||browser.classList.contains("library5"))returnHome();
-      else website();
+      else e.preventDefault();
     }else if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,select,textarea,[contenteditable]")){
       e.preventDefault();e.stopImmediatePropagation();
       palette();

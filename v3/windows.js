@@ -150,7 +150,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     separate.target="_blank";separate.rel="noopener noreferrer";
     separate.title=separate.ariaLabel="Open separately";
     const zoom=()=>snap(w,w.mode==="free"?"full":"free");
-    w.zoom=control("Maximize","□",zoom);
+    w.zoom=control("Maximize","+",zoom);
     bar.append(el("strong",item.name),separate,control("Minimize","−",()=>minimize(w)),w.zoom,
       control("Close "+item.name,"×",()=>close(w)));
     bar.ondblclick=e=>{if(!e.target.closest("button,a"))zoom();};

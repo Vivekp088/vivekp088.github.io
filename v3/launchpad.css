@@ -57,9 +57,74 @@ html[data-look=light] #desktop #osBrowser.library5.desktopHome:not([hidden]){--s
 #desktop #glance button:focus-within{z-index:3}
 #desktop #shelf5 .appArt{border-radius:22%}
 /* Reserve the separate privacy button's 44px target on the public site. */
-@media(max-width:610px){
+@media(max-width:670px){
  body:has(#vp-privacy-host) #desktop:has(#osBrowser) #shelf5{
    width:min(470px,calc(100vw - 68px))!important;
    left:calc((100% - 56px)/2);padding-inline:3px!important
  }
+}
+/* A widget can rise above a sibling but never above a window. */
+#desktop #glance{isolation:isolate;position:relative;z-index:0}
+#desktop #launchpad{position:relative;z-index:1}
+#desktop #widgetPlane{
+ position:absolute;inset:calc(var(--bar) + var(--tape)) 0 auto;
+ height:calc(100dvh - var(--bar) - var(--dock) - var(--tape) - env(safe-area-inset-bottom));
+ z-index:0;pointer-events:none;display:flex;align-items:center;overflow:hidden;
+ padding-inline:max(3vw,calc((100% - 1620px)/2 + 3vw))
+}
+#desktop #widgetPlane #glance:not([hidden]){display:grid;gap:13px;width:clamp(188px,17vw,254px);pointer-events:auto}
+#desktop #osWindow{z-index:1;pointer-events:none}
+#desktop #osWindow .window{pointer-events:auto}
+@media(max-width:1040px),(max-height:565px){
+ #desktop #widgetPlane{padding:9px 2vw;align-items:flex-start}
+ #desktop #widgetPlane #glance:not([hidden]){width:100%;grid-template-columns:repeat(3,1fr);gap:6px}
+}
+@media(max-height:520px){#desktop #widgetPlane #glance:not([hidden]){display:none}}
+/* Keep the desktop origin stable when the window toolbar is taller. */
+#desktop #widgetPlane{--bar:38px}
+@media(max-width:850px){#desktop #widgetPlane{--bar:46px}}
+@media(max-height:550px) and (min-width:620px){#desktop #widgetPlane{--bar:36px}}
+#desktop .osBar{position:relative;z-index:12}
+#desktop #osBrowser.desktopHome #launchpad{--base:#171b22}
+html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#fafbfd}
+
+#desktop #glance button[hidden],#desktop #glance.empty{display:none!important}
+#desktop #glance #utcClock{background:linear-gradient(140deg,#383162,#141628)}
+@media(max-width:1040px),(max-height:565px){
+ #desktop #glance{grid-template-columns:repeat(var(--tiles),minmax(0,1fr))!important}
+ #desktop #glance button{overflow-wrap:anywhere}
+}
+@media(min-width:671px){#desktop:has(#osBrowser) #shelf5{width:min(96vw,550px)!important}}
+#desktop #shelf5 button .appArt{border-radius:25%;box-shadow:0 3px 6px #03163438,inset 0 1px 1px #fff9}
+@media(max-width:400px){
+ #desktop #shelf5 button[data-quick],#desktop #shelf5 #restoreWelcome{font-size:clamp(9px,2.48vw,10px);letter-spacing:-.03em}
+ #desktop #shelf5 button .appArt{max-width:10vw}
+}
+#desktop #launchpad #titleStrip .traffic button,#desktop #osWindow .windowBar button,.shell.osConsole #termBar>div button{
+ color:#171317!important;font:750 12px/1 system-ui;display:grid;place-items:center;padding:0;text-shadow:none;
+ background:radial-gradient(circle,var(--signal,var(--c,#30cf55)) 6.7px,transparent 7.4px)!important
+}
+#panel:has(.desktopOptions){
+ --sheet:#151b27;--ink:#f4f7ff;--field:#283244;--line:#46536a;color-scheme:dark
+}
+html[data-look=light] #panel:has(.desktopOptions){
+ --sheet:#f4f6fb;--ink:#162238;--field:#fff;--line:#c2ccdc;color-scheme:light
+}
+html #panel:has(.desktopOptions),html #panel:has(.desktopOptions) :is(.bar,#inside){
+ background:var(--sheet)!important;color:var(--ink)!important;border-color:var(--line)!important
+}
+html #panel:has(.desktopOptions) :is(#panelTitle,h3,label,small,summary,p,button,select,option){color:var(--ink)!important}
+html #panel:has(.desktopOptions) :is(button,select,option){background:var(--field)!important;border:1px solid var(--line)!important}
+html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
+#panel .desktopOptions :is(#previewSaver,h3+button){grid-column:1/-1}
+#sleepScreen[data-saver=rain]{background:#010906!important;color:#eafff5!important;color-scheme:dark}
+#sleepScreen[data-saver=rain] canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sleepScreen[data-saver=rain]>div{background:radial-gradient(ellipse,#010906 30%,#010906cc 58%,transparent 72%);padding:10vmin 12vw}
+#sleepScreen[data-saver=rain] #sleepTime{letter-spacing:-.05em;color:#eafff6;text-shadow:0 0 28px #28ff9866}
+#sleepScreen[data-saver=rain] button{background:#061e16!important;color:#aaffd7!important;border:1px solid #4be89788;border-radius:99px}
+@media(min-width:1041px) and (max-height:750px){
+ #desktop #glance:has(#utcClock:not([hidden])) button{padding:9px 12px;gap:2px}
+}
+@media(max-width:355px){
+ #desktop #shelf5 button:is([data-quick=apps],[data-quick=console],[data-quick=settings]){flex-grow:1.16}
 }
