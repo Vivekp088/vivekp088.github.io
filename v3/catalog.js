@@ -16,6 +16,13 @@
   ];
   window.portfolioApps = rows.map(([name, , , stack, , , url, slug, repo]) => ({name, stack, url, slug, repo}));
   const marks = {"Vivekp088": ["VP", "#347890"], "vivekp088.github.io": ["OS", "#415ac7"], "soc-detection-lab": ["SOC", "#147269"], "it-automation-toolkit": ["IT", "#3167cb"], "network-infrastructure-lab": ["IP", "#9d5e10"], "network-monitoring-replay": ["ms", "#007086"], "it-onboarding-simulator": ["ID", "#7645b2"], "service-desk-operations": ["SD", "#805d47"], "power-bi-service-desk": ["BI", "#aa6516"], "laboratory-sample-validation": ["QC", "#3f55b9"], "pharma-inventory-intelligence": ["Rx", "#11696a"], "infrastructure-assurance": ["BA", "#7b4879"], "cookie-consent-lab": ["CC", "#ae405f"], "f1-race-intelligence": ["F1", "#df2634"]};
+  function decorate(node){
+    for(const i of node.querySelectorAll(".repoIcon")){
+      const mark=i.textContent.trim();
+      if(mark)i.replaceChildren(appArtwork(mark));
+    }
+  }
+  decorate(document);
   const root = document.querySelector('[data-library]');
   const colors = {Operations:'#ffb47f', Security:'#6fdfcf', Infrastructure:'#93bdff', Data:'#c4acff', Engineering:'#ff9688'};
   function card(i, feature=false) {
@@ -35,7 +42,7 @@
       node.querySelector(".vp-links").prepend(calendar);
     }
     if(i>=10 && typeof paint==='function')paint(node.querySelector('canvas'),i===10?'consent':'samples',colors[domain]);
-    return node;
+    decorate(node);return node;
   }
   const front=document.querySelector('#selected .selectedWork');
   if(front)front.replaceChildren(...[0,1,9].map(i=>card(i,true)));
@@ -45,6 +52,8 @@
     const {searchText,domain,difficulty}=form.elements;
     const query=searchText.value.toLowerCase().trim().split(/\s+/);
     const matches=rows.flatMap((r,i)=> (!domain.value||r[1]===domain.value)&&(!difficulty.value||r[2]===difficulty.value)&&query.every(w=>r.join(' ').toLowerCase().includes(w))?[i]:[]);
+    const order=[1,9,0,5,2,3,4,6,7,8,10,11];
+    matches.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
     output.textContent=matches.length?matches.length+' of '+rows.length+' projects':'No results. Try a broader term or clear the filters.';
     results.replaceChildren(...matches.map(i=>card(i)));
     matches.forEach((id,i)=>results.children[i].querySelector('small').prepend(rows[id][2]+' · '));

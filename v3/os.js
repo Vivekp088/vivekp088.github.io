@@ -36,7 +36,7 @@
   add("Labs","Trace a packet","Diagnose a simulated network fault",()=>openExperiment("packet"),"packet");
   add("Labs","Pit strategy","Compare tire wear with a pit stop",()=>openExperiment("pitwall"),"pitwall");
   add("Labs","Network Diagnostics","Speed, latency, jitter and comparisons","/network/","speed");
-  add("Labs","Practice cases","Choose the next troubleshooting step",()=>showSection("Practice cases","#vp-trial"),"practice");
+  add("Labs","Practice cases","Choose the next troubleshooting step",()=>showSection("Practice cases","#vp-trial"),"quickcases");
   for (const [key, title] of Object.entries({json:"JSON formatter",diff:"Text comparison",qr:"QR generator",base64:"Base64",timestamp:"Timestamp converter",hash:"File integrity"}))
     add("Tools", title, "Local utility", () => utility(key, ""), key);
   add("Tools","Display settings","Motion, contrast and type",display,"display");
@@ -135,12 +135,8 @@
   one("#arrangeApps").onclick=layout.edit;
   one("#commandsButton").onclick=palette;
   function desktopIcon(row,key){
-    const [,label,color,path]=pins.find(pin=>pin[0]===key);
-    const icon=el("i"),ns="http://www.w3.org/2000/svg";
-    const svg=document.createElementNS(ns,"svg"),line=document.createElementNS(ns,"path");
-    svg.setAttribute("viewBox","0 0 24 24");
-    line.setAttribute("d",path);svg.append(line);
-    icon.style.setProperty("--tile",color);icon.setAttribute("aria-hidden","true");icon.append(svg);
+    const [,label]=pins.find(pin=>pin[0]===key);
+    const icon=appArtwork(key);
     row.dataset.pin=key;row.draggable=true;
     row.append(icon,el("strong",label));
   }
@@ -162,6 +158,7 @@
     one(".osHead h2").textContent = q ? "Search" : category==="Home" ? "Desktop" : category;
     const home=!q && category==="Home";
     browser.classList.toggle("desktopHome",home);
+    if(!home)browser.classList.remove("library5");
     const tools=!q && category==="Tools";
     pairActions.hidden=!tools;
     one("#osDisplay").classList.toggle("hideCompact",!tools);
@@ -176,7 +173,7 @@
       if(home){desktopIcon(row,item.key);list.append(row);continue;}
       const description=el("span");
       description.append(el("strong",item.name),el("small",item.detail));
-      const icon=el("i",sidebar.children[categories.indexOf(item.group)].dataset.symbol);
+      const icon=el("i");icon.append(appArtwork(item.key));
       icon.setAttribute("aria-hidden","true");
       if(item.key.startsWith("wall-")){
         const image=el("img");image.src="/v3/"+item.key.slice(5)+".webp";image.alt="";
@@ -233,7 +230,7 @@
     home.setAttribute("aria-label",active?"Back to desktop":"VivekOS");
   }
   function returnHome(){
-    browse("Home");
+    browser.classList.remove("library5");browse("Home");
     one("#osHome").focus({preventScroll:true});
   }
   function consoleView() {
@@ -437,7 +434,7 @@
     selected=(selected+step+previews.length)%previews.length;
     const [id,area,title,description,action]=previews[selected];
     one("#casePicker").dataset.topic=id;
-    one("#caseLabel").textContent=(selected===featured?"Today’s case":"0"+(selected+1)+" / 05")+" / "+area;
+    one("#caseLabel").textContent=area+" lab";
     one("#caseQuestion").textContent=title;
     one("#caseSignal").textContent=description;
     one(".caseLaunch").textContent=action+" →";
@@ -456,6 +453,20 @@
     openCase(previews[selected][0]);
   };
   preview(0);
+  function library(){
+    browse("Home");
+    browser.classList.add("library5");
+    one("#browseAll").focus({preventScroll:true});
+  }
+  one("#preferences5").onclick=settings;
+  one("#browseAll").onclick=()=>browse("Portfolio");
+  for(const [key,label] of [["profile","Profile"],["practice","Labs"],["builds","Monitor"],["calendar","F1 calendar"],["journal","Journal"],["more","All apps"]]){
+    const shortcut=btn("",key==="more"?library:()=>launchDesk(key));
+    if(key==="more")shortcut.id="homeApps";
+    shortcut.dataset.quick=key;
+    shortcut.append(appArtwork(key),el("span",label));
+    one("#shelf5").append(shortcut);
+  }
   function openRequestedDesktop(){
     if(nested)return;
     const params=new URLSearchParams(location.search);
@@ -574,7 +585,7 @@
       else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
       else if(!viewer.hidden)browse(category,true);
       else if(search.value){search.value="";render();}
-      else if(category!=="Home")browse("Home");
+      else if(category!=="Home"||browser.classList.contains("library5"))returnHome();
       else website();
     }else if(e.key==="/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,select,textarea,[contenteditable]")){
       e.preventDefault();e.stopImmediatePropagation();

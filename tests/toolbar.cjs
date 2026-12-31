@@ -17,8 +17,9 @@ const assert=require("node:assert/strict");
       assert.equal(await p.getAttribute("#desktop","data-period"),period);
       assert.equal(await p.innerText("#promptText"),"whoami");
     }
-    await p.click("#wallMenu");
+    await p.click("#homeApps");await p.click("#wallMenu");
     await p.locator("#osList button").filter({hasText:"Alpine winter"}).click();
+    await p.click("#homeApps");
     for(const [width,height] of [[320,680],[390,844],[768,800],[844,390],[1024,768],[1366,800]]){
       await p.setViewportSize({width,height});
       await p.waitForSelector("#osView");
@@ -34,6 +35,7 @@ const assert=require("node:assert/strict");
     await p.click("#osPause");
     await p.getByRole("button",{name:"Pause",exact:true}).waitFor();
     await p.click("#osPause");
+    await p.click("#osHome");
     for(const id of ["security","outage","support","data","pace"]){
       assert.equal(await p.getAttribute(".caseLaunch","href"),"/triage/#"+id);
       await p.click("#nextCase");

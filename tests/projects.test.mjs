@@ -176,7 +176,7 @@ test("directory shortcuts resolve to the matching project even without scripts",
   });
   assert.equal(new Set(ids).size, ids.length);
   for (const link of links) {
-    if (["practice", "coming-soon", "public-demos", "up-lab", "up-cubeiq", "up-apexdrive"].includes(link)) {
+    if (["practice", "coming-soon", "repos", "public-demos", "up-lab", "up-cubeiq", "up-apexdrive"].includes(link)) {
       assert.equal(html.split(`id="${link}"`).length, 2);
     } else assert.ok(ids.includes(link), link);
   }
