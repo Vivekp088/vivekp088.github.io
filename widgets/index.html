@@ -4,10 +4,11 @@
 <link rel="canonical" href="https://vivekp088.github.io/widgets/">
 <link rel="stylesheet" href="/practice/style.css"><script defer src="widgets.js"></script>
 <link rel="stylesheet" href="/v3/surfaces.css">
+<link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
 </head><body><main>
 <nav><a href="/" target="_top">VivekOS</a><a href="/calendar/">F1 calendar</a><a href="/practice/">Labs</a></nav>
 <header class="sky"><small id="day"></small><h1 id="time">World clocks</h1><span id="here"></span></header>
-<div class="row"><h2>World clock</h2><label><input type="checkbox" id="hours"> 24-hour time</label></div>
+<div class="row"><h2>World clock</h2><label>Appearance <select data-look></select></label><label><input type="checkbox" id="hours"> 24-hour time</label></div>
 <div class="tiles" id="clocks"></div>
 <section><h2>Weather</h2>
 <form id="forecast"><label for="city">City</label><div class="row"><input required maxlength="70" id="city" placeholder="Enter a city" autocomplete="off"><select aria-label="Temperature unit" id="unit"><option value="fahrenheit">°F</option><option value="celsius">°C</option></select><button>Check weather</button></div></form>

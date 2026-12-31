@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public engineering monitor | Vivek Patel</title>
+<meta name="description" content="Explore public GitHub Actions builds, deployment history and a simulated incident review. See how to calculate pass rates from completed checks.">
+<link rel="canonical" href="https://vivekp088.github.io/monitor/">
+<link rel="stylesheet" href="/practice/style.css"><link rel="stylesheet" href="/v3/surfaces.css">
+<script defer src="monitor.js"></script><link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
+</head>
+<body><main>
+<nav><a href="/" target="_top">VivekOS</a><a href="/practice/">Labs</a><a href="/feedback/">Feedback</a></nav>
+<header><small>GitHub Actions / public repositories</small><h1>Engineering monitor</h1>
+<p>Follow a change from build to deployment. Select a run to inspect its evidence on GitHub.</p></header>
+<section>
+<div class="row"><label>Project <select id="project"><option value="vivekp088.github.io">VivekOS</option><option value="soc-detection-lab">SOC Detection Lab</option><option value="f1-race-intelligence">Race Intelligence</option><option value="it-automation-toolkit">IT Automation Toolkit</option></select></label><button id="check">Refresh</button></div>
+<p id="source" role="status">Checking public workflows…</p><div class="tiles" id="numbers"></div>
+<div id="history" style="display:flex;gap:3px;flex-wrap:wrap" role="group" aria-label="Workflow history, newest first"></div><h2>Recent runs</h2><div id="runs"></div><p>Pass rate counts successes divided by successes plus failures and timeouts among the latest 30 runs on the main branch. Canceled, skipped and unfinished runs are excluded.</p>
+<details><summary>How it works</summary><p>Public GitHub Actions API → filter main-branch runs → group by result → link each check to the underlying run. This browser requests only public workflow metadata. A missing response is shown as unavailable.</p></details></section>
+<section><small>Simulated incident</small><h2>The deployment stopped.</h2>
+<pre>13:04  Build passed
+13:06  Browser test failed at 1366 × 800
+13:06  Last row overlaps the dock by 11 px
+13:07  Deployment paused</pre>
+<p>What would you test before releasing again?</p>
+<div id="choices"><button>Repeat only the build</button><button>Reduce the vertical gap and test the affected viewport</button></div>
+<p id="result" role="status"></p></section>
+</main></body></html>

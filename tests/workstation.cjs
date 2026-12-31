@@ -12,6 +12,7 @@ const assert=require("node:assert/strict");
     await p.route("**/*",route=>{
       const url=route.request().url();
       if(url.startsWith(base))return route.continue();
+      if(url.includes("api.github.com/repos/"))return route.fulfill({json:{workflow_runs:["success","failure","cancelled"].map((conclusion,id)=>({conclusion,id,name:"Build",created_at:"2026-12-31T15:00Z"}))}});
       network.push(url);
       if(url.includes("geocoding-api.open-meteo.com"))return route.fulfill({json:{results:[{name:"London",country:"UK",latitude:51.5,longitude:0}]}});
       if(url.includes("api.open-meteo.com"))return route.fulfill({json:{current:{temperature_2m:7,wind_speed_10m:3,relative_humidity_2m:82,time:"2026-12-31T15:00"},current_units:{temperature_2m:"°C"}}});
@@ -79,6 +80,16 @@ const assert=require("node:assert/strict");
         if(process.env.CAPTURE&&[390,1366].includes(width))await p.screenshot({path:"/tmp/"+path.replaceAll("/","-")+width+".png"});
       }
     }
+    await p.goto(base+"monitor/");
+    await p.waitForSelector("#history a");
+    assert.match(await p.innerText("#numbers"),/50%/);
+    assert.equal(await p.locator("#history a").count(),3);
+    await p.click("#choices button:last-child");
+    assert.match(await p.innerText("#result"),/viewport/);
+    await p.goto(base+"feedback/#race");
+    assert.equal(await p.innerText("#to"),"theracedecoded@gmail.com");
+    await p.selectOption("#area",{index:0});
+    assert.equal(await p.innerText("#to"),"vp376826@gmail.com");
     assert.deepEqual(errors,[]);
     console.log("Calendar rollover, ICS, terminal, widgets, 6 labs, repository links and responsive layout passed");
   }finally{await browser.close()}

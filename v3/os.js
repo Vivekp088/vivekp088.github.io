@@ -10,6 +10,8 @@
   add("Tools","F1 calendar","Race countdown and weekend times","/calendar/","calendar");
   add("Tools","Widgets","World clocks, weather and markets","/widgets/","widgets");
   add("Labs","Practice","Six interactive engineering simulations","/practice/","practice");
+  page("Feedback","Compose feedback by email","/feedback/","feedback");
+  page("Engineering monitor","Public builds and deployments","/monitor/","builds");
   page("Professional profile", "Experience, education and Resume", "/profile/", "profile");
   page("Skills in practice", "Explore five disciplines", "/profile/#skills", "skills");
   page("Engineering journal", "Experiments and decisions", "/journal/", "journal");
@@ -42,8 +44,18 @@
   function shelfFromButton(){one("#shelf").click();}
   add("Arcade","Lights out","Reaction test",lightsOut,"lights");
   for(const [key,[title,detail]] of Object.entries(gamesList)) add("Arcade",title,detail,()=>launchGame(key),key);
+  const photos={monaco:"Monaco blue hour",apex:"Silver Apex",decoded:"The Race Decoded"};
+  function setPhoto(key){
+    desktop.dataset.photo=key;
+    setWorld("classic");window.syncDesktopScene?.();
+    try{localStorage.setItem("vivekos.wall",key)}catch{}
+  }
+  for(const [key,title] of Object.entries(photos))add("Scenes",title,"Motorsport · Wallpaper",()=>{
+    setPhoto(key);activity.record("Wallpaper · "+title);browse("Home");
+  },"wall-"+key);
   for(const [key,title] of Object.entries(worldNames)) add("Scenes",title,key==="classic"?"Restore original artwork":"Preview scene",()=>{
-    setWorld(key);
+    delete desktop.dataset.photo;
+    setWorld(key);window.syncDesktopScene?.();
     activity.record("Wallpaper · "+title);
     try{localStorage.setItem("vivekos.wall",key);}catch{}
     browse("Home");
@@ -166,6 +178,11 @@
       description.append(el("strong",item.name),el("small",item.detail));
       const icon=el("i",sidebar.children[categories.indexOf(item.group)].dataset.symbol);
       icon.setAttribute("aria-hidden","true");
+      if(item.key.startsWith("wall-")){
+        const image=el("img");image.src="/v3/"+item.key.slice(5)+".webp";image.alt="";
+        image.width=65;image.height=43;image.style.cssText="object-fit:cover;border-radius:10px;max-width:100%";
+        icon.replaceChildren(image);icon.style.cssText="width:65px;height:43px;background:none";
+      }
       row.append(icon,description,el("span",external?"↗":pdf?"↓":"›"));
       list.append(row);
     }
@@ -245,7 +262,7 @@
     let data;
     try{data=JSON.parse(localStorage.getItem(saveKey));}catch{return;}
     if(!Array.isArray(data?.apps))return;
-    if(Object.hasOwn(worldNames,data.world))setWorld(data.world);
+    if(!desktop.dataset.photo&&Object.hasOwn(worldNames,data.world))setWorld(data.world);
     for(const pair of data.apps.slice(0,8)){
       if(!Array.isArray(pair))continue;
       const [key,mode]=pair,item=findApp(key);
@@ -266,6 +283,8 @@
       label.append(check,document.createTextNode(text));
       options.append(label);
     }
+    const styleLabel=el("label","Appearance ");
+    styleLabel.append(window.appearancePicker());options.append(styleLabel);
     toggle("Restore wallpaper and up to eight open apps next time",restore,value=>{
       restore=value;
       if(!saveSession()){restore=!value;throw Error();}
@@ -298,7 +317,10 @@
       initialized=true;
       let initial="classic";
       try{initial=localStorage.getItem("vivekos.wall")||initial;}catch{}
-      if(world==="classic")setWorld(Object.hasOwn(worldNames,initial)?initial:"classic");
+      if(world==="classic"){
+        if(Object.hasOwn(photos,initial))setPhoto(initial);
+        else setWorld(Object.hasOwn(worldNames,initial)?initial:"classic");
+      }
       if(restore)restoreSession();
     }
     window.syncDesktopScene();
@@ -333,7 +355,8 @@
   window.syncDesktopScene=()=>{
     one("#backDesk").textContent=isOS()?"← Desktop":"← Portfolio";
     desktop.toggleAttribute("data-custom",world!=="classic");
-    one("#wallMenu").title="Wallpaper · "+worldNames[world];
+    if(world!=="classic")delete desktop.dataset.photo;
+    one("#wallMenu").title="Wallpaper · "+(photos[desktop.dataset.photo]||worldNames[world]);
     one("#osView").hidden=one("#osPause").hidden=world==="classic";
     const playback=one("#osPause");
     playback.title=playback.ariaLabel=playback.querySelector("span").textContent=frozen?"Play":"Pause";
@@ -448,7 +471,7 @@
   openRequestedDesktop();
   raceTick();
   const request=new URLSearchParams(location.search).get("open");
-  if(!nested && ["practice","calendar","widgets","netlab"].includes(request)){
+  if(!nested && ["practice","calendar","widgets","netlab","builds","feedback"].includes(request)){
     if(!isOS())enter();
     if(request==="netlab"){consoleView();run("netlab")}
     else launchDesk(request);
@@ -490,7 +513,7 @@
       if(args.length&&!name){search.value=args.join(" ");render();search.focus();}
       return true;
     }
-    if(["practice","calendar","widgets","f1","markets","clocks"].includes(cmd)){
+    if(["practice","calendar","widgets","f1","markets","clocks","builds","feedback"].includes(cmd)){
       const key=cmd==="f1"?"calendar":["markets","clocks"].includes(cmd)?"widgets":cmd;
       if(nested)return false;
       if(!isOS())enter();
@@ -509,6 +532,12 @@
       const active=desktop.toggleAttribute("data-dusk");
       try{localStorage.setItem("vivekos.dusk",active?"on":"off");}catch{}
       returnHome();
+      return true;
+    }
+    if(cmd==="appearance" || cmd==="light" || cmd==="dark"){
+      const mode=cmd==="appearance"?args[0]:cmd;
+      if(["light","dark","system"].includes(mode)){window.applyLook(mode);write("Appearance · "+mode)}
+      else write("Try appearance light, appearance dark or appearance system.");
       return true;
     }
     if(cmd==="pitstop"){

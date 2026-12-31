@@ -96,6 +96,9 @@ setPalette("auto");
 palette.onchange = () => setPalette(palette.value);
 
 const commands = [
+  ["builds","Inspect public workflows"],
+  ["feedback","Open feedback form"],
+  ["appearance light","Choose light, dark or system appearance"],
   ["netlab","Solve a simulated DNS ticket"],
   ["ipconfig /all","View the simulated adapter, DHCP and DNS"],
   ["ping portal.test","Try a simulated host"],

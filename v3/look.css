@@ -1,0 +1,61 @@
+#desktop[data-photo=monaco]{--photo:url(/v3/monaco.webp);--crop:60%}
+#desktop[data-photo=apex]{--photo:url(/v3/apex.webp);--crop:50%}
+#desktop[data-photo=decoded]{--photo:url(/v3/decoded.webp);--crop:76%}
+#desktop[data-photo]:not([data-custom]) #wallpaper{background:#10161e var(--photo) var(--crop) center/cover no-repeat}
+#desktop[data-photo]:not([data-custom]) #wallpaper:before,#desktop[data-photo]:not([data-custom]) #wallpaper:after{background:linear-gradient(#070b1412,#070b1428)}
+#desktop[data-photo] #launchpad .identity{background:linear-gradient(140deg,#080e17e8,#101217af)}
+.contactMore{font:500 15px/1.6 system-ui;overflow-wrap:anywhere;margin-top:14px}
+.contactMore a{color:#95dfd9}
+select[data-look]{font:500 15px system-ui;padding:10px;border-radius:12px;min-height:44px;background:#212934;color:#f5f8ff;border:1px solid #ffffff38}
+#desktop #launchpad .shortcuts{gap:clamp(10px,1.3vw,22px)}
+@media(max-width:760px){
+ #desktop #launchpad .shortcuts{gap:4px}
+ #desktop #launchpad .shortcuts a{font-size:clamp(11px,3.1vw,13px)}
+}
+@media(max-width:355px){#desktop #launchpad .shortcuts a{font-size:10.8px}}
+html[data-look=light]{
+ color-scheme:light;--ink:#152535;--paper:#f5f7fb;--soft:#35475c;--mint:#056552;--accent:#8d3b16;--rule:#c1ced7;
+ --edge4:inset 0 1px 0 #ffffffc9;--float4:var(--edge4),0 12px 30px -18px #1127436b;
+ --glass4:linear-gradient(155deg,#fffffff7,#e8eff7ed);
+ --button4:linear-gradient(#fff,#edf2f7);--vp-text:#374859;--vp-mint:#006158;--vp-gold:#95390b;
+ background:#f5f7fb;color:#172638
+}
+html[data-look=light] body{background:linear-gradient(145deg,#e9eff6,#fafbfe);color:#192a40}
+html[data-look=light] #desktop{--ice:#006956;--surface:#f2f7fcf7;--hairline:1px solid #25384c25}
+html[data-look=light] #desktop :is(.osBar,#dock,.desktopHome .deskTitle,.desktopHome #osList,#launchpad .identity,#launchpad #casePicker,.windowBar){
+ color:#152437;background:var(--glass4);border-color:#ffffff9e;box-shadow:var(--float4)
+}
+html[data-look=light] #desktop :is(.osBar,#dock,.desktopHome .deskTitle,#launchpad,.windowBar) :is(button,a,strong,span,b,time,small,svg),
+html[data-look=light] #desktop #osBrowser.desktopHome .deskTitle #deskDate,
+html[data-look=light] #desktop #launchpad :is(#caseQuestion,.identity .lead,.identity p,.shortcuts a,.sig span,#caseLabel,#labShortcut,.links button),
+html[data-look=light] #desktop .desktopHome #osList strong{color:#142336;text-shadow:none}
+html[data-look=light] #desktop .osBar button,html[data-look=light] #desktop .deskControls button,
+html[data-look=light] #desktop #dock button,html[data-look=light] #desktop .windowBar button{color:#142336;background:#ffffff6b}
+html[data-look=light] #desktop .deskControls :is(#arrangeApps,#wallMenu,#osPause,#osView) svg{stroke:#00665f}
+html[data-look=light] #desktop #launchpad .links a:first-child,
+html[data-look=light] #desktop #launchpad .links a:first-child svg{background:#122a3a;color:#fff}
+html[data-look=light] #desktop #launchpad .sig,
+html[data-look=light] #desktop #launchpad .sig #promptText,
+html[data-look=light] #desktop #launchpad #casePicker .caseLaunch,
+html[data-look=light] #desktop #gpTime{color:#00655a}
+html[data-look=light] #desktop #caseArt{color:#00665d;background:radial-gradient(ellipse,#d1e7e5,transparent 70%)}
+html[data-look=light] #desktop #caseArt svg text{fill:#182a34}
+html[data-look=light] #desktop #casePicker[data-topic=pace] #caseArt{background:#090909 url(/v3/racer.webp) center/contain no-repeat;mask-image:none;-webkit-mask-image:none;border-radius:16px}
+html[data-look=light] #desktop #caseDots .selected{background:#006557}
+html[data-look=light] #desktop #osList [data-pin]:hover{background:#37466018}
+html[data-look=light] #desktop .osBar #osHome img{background:#172637;border-radius:10px}
+html[data-look=light] #desktop .osBar #clock{color:#152535}
+html[data-look=light] #desktop #osBrowser:not(.desktopHome){color-scheme:dark;color:#f8fcff}
+html[data-look=light] #desktop .osBar :is(#commandsButton,#activityButton,#switchApps){color:#152535}
+html[data-look=light] body:not(#top) :is(h1,h2,h3,p,small,code,output,.fine,.line,.role,.job,.intro,summary,.tile,.tile span,#status,.row,nav a:first-child,summary span){color:#182b40}
+html[data-look=light] body:not(#top) :is(a,small,output,code,.tile span){color:#005e57}
+html[data-look=light] body:not(#top) :is(header,article,.tile,.skill,.grid>a,section,details,pre,input,button,select,textarea,.links a,.cards a,#repos,.vp-project,.vp-soon>div,.actions a,.filters button,.focus,.degrees>div){
+ color:#1b3043;background:linear-gradient(135deg,#fff,#eef4f8);border-color:#22334a26
+}
+html[data-look=light] body:not(#top) :is(.action,.primary,button[aria-pressed=true],.actions .cta){background:#064e49;color:white}
+html[data-look=light] body:not(#top) details.next b{color:#8e3900}
+html[data-look=light] body:not(#top) #chart i{background:#137d70}
+html[data-look=light] #top>header,html[data-look=light] #top>footer{background:#f4f7fb;color:#142536}
+html[data-look=light] #top>header nav a,html[data-look=light] #top>footer a{color:#172e41}
+html[data-look=light] #top>main>section:not(.shell),html[data-look=light] #top>main>details{color-scheme:dark;background:#111a24;color:#e8edf6;border-radius:22px;padding:18px;--vp-mint:#94f2df;--vp-gold:#ffb67c;--vp-text:#ccdae8;--accent:#96ecdc}
+html[data-look=light] #top .shell:not(.os),html[data-look=light] #panel,html[data-look=light] #consolePane{color-scheme:dark;--accent:#98f3e0;color:#f1f7ff}
