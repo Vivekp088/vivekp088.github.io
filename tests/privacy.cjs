@@ -38,6 +38,18 @@ const key = "vp-analytics-consent-portfolio-v3";
     assert(await button("Accept").isVisible());
     assert.deepEqual(requests, []);
     await button("Decline").click();
+    await p.emulateMedia({reducedMotion:"reduce"});
+    await visit("/");
+    for(const width of [320,390,540,620]){
+      await p.setViewportSize({width,height:740});
+      const dock=await p.locator("#shelf5").boundingBox();
+      const privacy=await button("Privacy settings").boundingBox();
+      assert(dock.x>=0&&dock.x+dock.width<=privacy.x,"Dock clears privacy control at "+width);
+      await p.click("#homeApps");
+      await p.waitForSelector("#find9");
+      await p.click("#restoreWelcome");
+    }
+    await p.setViewportSize({width:320,height:550});
     await visit("/profile/");
     assert(await button("Privacy settings").isVisible());
     assert.equal(await button("Accept").count(), 0);
