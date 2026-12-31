@@ -151,3 +151,8 @@ html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{--base:#f5f7fbe
  .shell.osConsole #guide .guideTop{display:none}
 }
 .shell.osConsole #guide #examples{max-height:none;flex:1}.shell.osConsole #guide #examples:empty{display:none}
+.shell.osConsole #output .firstTasks{display:grid;justify-items:start;gap:8px;margin-top:12px}
+.shell.osConsole #output .firstTasks button{white-space:normal;text-align:left;font:500 14px system-ui;color:#eaf4ff;background:#233044;border:1px solid #ffffff24;border-radius:10px;padding:10px 14px;min-height:42px}
+.shell.osConsole #output .firstTasks button:hover{background:#324867}
+#guide #examples button span{font:500 14px/1.4 system-ui;color:#f1f6ff}
+#guide #examples button b{font:13px ui-monospace,monospace;color:#9ecaff}

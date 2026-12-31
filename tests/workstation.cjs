@@ -57,6 +57,12 @@ const assert=require("node:assert/strict");
     assert(await p.isVisible("#shelf5 #restoreWelcome"));
     await p.click("#restoreWelcome");
 
+    await p.reload();
+    await p.click("#launchTerminal");
+    await p.click(".firstTasks button:first-child");
+    for(let step=0;step<5;step++)await p.click(".firstTasks button");
+    assert.match(await p.innerText("#output"),/You fixed it!/);
+    assert.match(await p.innerText("#output"),/Ticket solved/);
     await p.goto(base+"?open=netlab");
     await p.locator("#output").getByText(/after a migration/).waitFor();
     await p.goto(base+"widgets/");

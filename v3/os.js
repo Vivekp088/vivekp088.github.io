@@ -235,12 +235,50 @@
     restoreWelcome();browser.classList.remove("library5");browse("Home");
     one("#osHome").focus({preventScroll:true});
   }
+  function startWalkthrough(){
+    const steps=[
+      ["A website moved. Your laptop can’t open it. Can it reach the new address directly?", "Test the new address", "ping 198.51.100.17"],
+      ["The server replied. Let’s see where the website name takes us.", "Try the website name", "ping portal.test"],
+      ["Your laptop tried an address ending in .8. Which address does the directory list?", "Look up the current address", "nslookup portal.test"],
+      ["The directory says .17. The laptop remembered the old address.", "Forget the old address", "ipconfig /flushdns"],
+      ["The saved address is gone. Will the name work now?", "Try the website again", "ping portal.test"]
+    ];
+    run("netlab reset");
+    output.replaceChildren();
+    write("Practice only. Nothing changes on your device.");
+    function next(i){
+      const box=el("div");
+      box.className="firstTasks";
+      if(i===steps.length){
+        write("You fixed it! The laptop found the new server once you cleared the old address.");
+        box.append(btn("Try another task",commandDirectory));
+      }else{
+        const [hint,label,command]=steps[i];
+        write((i+1)+" of "+steps.length+" · "+hint);
+        box.append(btn(label,()=>{box.remove();run(command);next(i+1)}));
+      }
+      output.append(box);
+      output.scrollTop=output.scrollHeight;
+      box.firstChild.focus({preventScroll:true});
+    }
+    next(0);
+  }
   function consoleView() {
     manager.hide();
     one("#osResume").hidden=!manager.windows.size;
     browser.hidden=true;
     setConsole(true);
-    if(!output.childElementCount)write("Choose Commands to browse by category, or type help.");
+    if(!output.childElementCount){
+      write("What would you like to try?");
+      const start=el("div");
+      start.className="firstTasks";
+      for(const [label,action] of [
+        ["Fix a website that won’t load",startWalkthrough],
+        ["Test your reaction time",()=>run("lights")],
+        ["Browse all commands",commandDirectory]
+      ])start.append(btn(label,action));
+      output.append(start);
+    }
     input.focus({preventScroll:true});
   }
   const saveKey="vivekos.layout.v1";
@@ -403,10 +441,10 @@
   }
   const previews = [
     ["security","Security","Would you close this alert?","PowerShell ran an encoded command. The parent process is missing.","Investigate"],
-    ["outage","Network","The site is up. Why can’t you reach it?","The IP address works, but the name fails. Compare two DNS resolvers.","Trace DNS"],
+    ["outage","Network","The site is up. Why can’t you reach it?","The IP address works, but the name fails. Compare two DNS resolvers.","Find the cause"],
     ["support","IT support","Is the disk really full?","15% free. A 10% alert threshold. Change the policy to reproduce the warning.","Check the rule"],
-    ["data","Data","Can you trust a 95% score?","Twenty tickets have no deadline. See how the missing data changes the result.","Audit the rate"],
-    ["pace","Race Intelligence","Where did 0.8 seconds go?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
+    ["data","Data","Can you trust a 95% score?","Twenty tickets have no deadline. See how the missing data changes the result.","Check the score"],
+    ["pace","Race Intelligence","Where did the driver lose 0.8 seconds?","The faster driver took the pit entry. Compare both routes before calling it.","Compare laps"]
   ];
   // Calendar snapshot from Race Intelligence. Use local calendar days, including across DST.
   const weekends=season27.map(r=>[r.start_date,r.end_date]);
