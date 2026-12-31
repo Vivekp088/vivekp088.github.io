@@ -1,16 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notebook · VivekOS</title><link rel="stylesheet" href="/v3/workspace.css"><script defer src="notebook.js"></script></head>
-<body><small>~/journal</small><h1>Engineering notebook</h1>
-<label>Choose an investigation
-<select id="topic">
-<option value="restore">Backup integrity</option><option value="evidence">Security evidence</option>
+<title>Notes · VivekOS</title>
+<script src="/v3/look.js"></script>
+<link rel="stylesheet" href="notes.css?v=16">
+<script defer src="notebook.js?v=16"></script></head>
+<body>
+<aside>
+  <h1>Notes</h1>
+  <input type="search" id="search" placeholder="Search notes" aria-label="Search notes">
+  <div id="topics"></div><p hidden id="noNotes">No matching notes</p>
+</aside>
+<main>
+  <header>
+    <select id="topic" aria-label="Choose a note"><option value="restore">Backup integrity</option><option value="evidence">Security evidence</option>
 <option value="pace">Race pace</option><option value="route">Route selection</option>
 <option value="queues">Service metrics</option><option value="stock">Available inventory</option>
-</select></label>
-<h2 id="question"></h2><p id="prompt"></p>
-<nav><a id="lab">Try the exercise</a><a id="article">Read the note</a></nav>
-<label>Lab notes<textarea id="notes" rows="8" maxlength="12000" placeholder="What do you expect? What happened? What would you try next?"></textarea></label>
-<p>Each exercise has its own temporary notes. Download before closing or leaving this window. Don’t enter sensitive information.</p>
-<button id="save">Download notes</button> <button id="template">Insert outline</button>
+<option value="scratch">Quick note</option></select>
+    <button id="template"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>Outline</button>
+    <button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download</button>
+  </header>
+  <article>
+    <h2 id="question"></h2>
+    <p id="prompt"></p>
+    <nav><a id="lab">Try exercise ↗</a><a id="article">Read article ↗</a></nav>
+    <textarea id="notes" aria-label="Lab notes" maxlength="12000" placeholder="Start typing…"></textarea>
+  </article>
+  <footer><span>Temporary notes · Download before closing</span><span id="count"></span></footer>
+</main>
 </body></html>

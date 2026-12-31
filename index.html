@@ -60,7 +60,7 @@
     <script defer src="play.js?v=skills3"></script>
   <link rel="stylesheet" href="evening.css?stage"><script defer src="evening.js?os5"></script><script defer src="games.js"></script><link rel="stylesheet" href="floor.css?reading2"><script defer src="floor.js?safe-nav1"></script><script defer src="/privacy.js?v=e8c462fe0687"></script>
   <link rel="stylesheet" href="/v3/folio.css?skills3">
-    <script defer src="/v3/icons.js?v=14"></script><script defer src="/v3/catalog.js?v=9"></script>
+    <script defer src="/v3/icons.js?v=16"></script><script defer src="/v3/catalog.js?v=9"></script>
     <link rel="stylesheet" href="/v3/os.css?v=5">
     <script defer src="/v3/windows.js?v=desktop12"></script>
     <script defer src="/v3/pitboard.js"></script>
@@ -73,14 +73,14 @@
     <link rel="stylesheet" href="/v3/control.css">
     <script defer src="/v3/control.js"></script>
     <script defer src="/v3/after.js?v=10"></script>
-    <script defer src="/v3/os.js?v=14"></script>
+    <script defer src="/v3/os.js?v=16"></script>
   <link rel="stylesheet" href="/triage/launch.css?v=5">
   <link rel="stylesheet" href="/v3/workstation.css">
   <link rel="stylesheet" href="/v3/projects.css">
   <script defer src="/v3/ticker.js?v=desktop8"></script>
   <link rel="stylesheet" href="/v3/surfaces.css">
 <link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
-<link rel="stylesheet" href="/v3/focus.css?v=6"><link rel="stylesheet" href="/v3/glass.css?v=7"><link rel="stylesheet" href="/v3/way.css?v=8"><link rel="stylesheet" href="/v3/launchpad.css?v=15"><script defer src="/v3/way.js?v=8"></script></head>
+<link rel="stylesheet" href="/v3/focus.css?v=6"><link rel="stylesheet" href="/v3/glass.css?v=7"><link rel="stylesheet" href="/v3/way.css?v=8"><link rel="stylesheet" href="/v3/launchpad.css?v=16"><script defer src="/v3/way.js?v=8"></script></head>
   <body id="top"><canvas id="skyline" aria-hidden="true" hidden></canvas>
 <div id="viewBar" hidden><button id="backDesk">← Portfolio</button><button id="stopSky">Pause</button><button id="cycleSky">Next scene →</button></div>
     <a href="#selected" class="skip">Skip to projects</a>
@@ -183,7 +183,7 @@
                 <button id="showTape" aria-controls="marketBar" aria-expanded="false" title="Load market quotes from TradingView, which receives your IP address">Markets</button>
               </div>
               <div class="deskControls"><div id="osSceneBar"><button id="osPause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button><button id="osView" title="Full screen" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Full screen</span></button></div><button id="wallMenu" aria-label="Wallpaper" title="Wallpaper"><span>Wallpaper</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg></button><button id="arrangeApps" aria-label="Arrange apps" title="Arrange apps"><span>Arrange</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4"/></svg></button></div></div><input type="search" id="osSearch" placeholder="Search apps and tools" aria-label="Search apps and tools"></div>
-              <div class="drawerLinks"><a href="/brief/" data-desk="brief">Career summary</a><a href="/brief/#activity" data-desk="pulse">Commit history</a><a href="/monitor/" data-desk="builds">Build status</a><a href="/feedback/" data-desk="feedback">Feedback</a><button id="browseAll">List view</button></div>
+              <div class="drawerLinks"><a href="/brief/" data-desk="brief">Career summary</a><a href="/brief/#activity" data-desk="pulse">Commit history</a><a href="/monitor/" data-desk="builds">Build status</a><a href="/feedback/" data-desk="feedback">Feedback</a><button id="browseAll">Explorer</button></div>
               <aside id="glance" aria-label="Desktop widgets">
             <button id="worldNow" data-desk="widgets"><span id="today8"></span><strong id="local8"></strong><span id="abroad8"></span><small id="weather8">Add weather →</small></button>
             <button id="next8" data-desk="calendar"><img src="/v3/race-mark.svg" width="32" height="32" alt=""><span>Next race</span><strong></strong><small></small></button>
@@ -247,7 +247,15 @@
                 </div>
               </div>
               </div><div class="osDesk">
-                <div><div id="padTop"><h2>All apps</h2><input id="find9" type="search" placeholder="Search apps" aria-label="Find an app"><button id="close9" aria-label="Close All apps">×</button></div><div id="filters9"><select id="appCategory" aria-label="App category"></select><span id="matchCount" role="status"></span><div role="group" aria-label="App layout"><button id="appGrid" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button><button id="appList" aria-label="List view" title="List view"><svg viewBox="0 0 20 20"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg></button></div></div><small id="osCount" role="status"></small><div id="osList"></div><div id="groups9"></div><p id="empty9" hidden>No matches. Try a different name.</p>
+                <div id="padTop">
+                  <h2 aria-label="Applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 10-16m-3 0 3 5m1 3 6 10M2 15h11m4 0h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+                  <input id="find9" type="search" placeholder="Applications" aria-label="Search applications" autocomplete="off">
+                  <button id="moreViews" aria-expanded="false" aria-controls="viewChoices" aria-label="View options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg></button>
+                  <div id="viewChoices" hidden><button id="appGrid">Grid</button><button id="appList">List</button></div>
+                  <button id="close9" aria-label="Close Applications">×</button>
+                </div>
+                <div id="filters9" role="group" aria-label="App category"></div>
+                <div id="results9"><span id="matchCount" role="status"></span><small id="osCount" role="status"></small><div id="osList"></div><div id="groups9"></div><p id="empty9" hidden>No matches. Try a different name.</p>
                   </div>
                 <div id="osDisplay">
                   <button id="osArt" aria-label="Open lap timer">

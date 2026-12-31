@@ -8,7 +8,11 @@ window.appArtwork=(()=>{
     contact:'<rect x="7" y="12" width="34" height="25" rx="5" fill="url(#paper)"/><path d="M8 16l13 10q3 2 6 0l13-10" fill="none" stroke="#d94165" stroke-width="2.4"/>',
     skills:'<rect x="9" y="24" width="8" height="13" rx="2" fill="#ffe777"/><rect x="20" y="17" width="8" height="20" rx="2" fill="#9effe7"/><rect x="31" y="10" width="8" height="27" rx="2" fill="white"/>',
     resume:'<path d="M12 11q0-3 3-3h13l9 9v20q0 3-3 3H15q-3 0-3-3Z" fill="url(#paper)"/><path fill="#83bcff" d="M27 8v10h10"/><path stroke="#3978bc" stroke-width="2" d="M17 17h6m-6 6h15m-15 5h15m-15 5h10"/>',
-    notebook:'<rect x="10" y="10" width="28" height="30" rx="4" fill="#fffbed"/><path stroke="#c1c8d4" stroke-width="1.2" d="M14 19h20M14 24h20M14 29h20M14 34h20"/><path stroke="#323658" stroke-width="3" stroke-linecap="round" d="M17 8v5m7-5v5m7-5v5"/>',
+    notebook:'<path d="M1.5 15H46.5V47H1.5Z" fill="#fffcf5"/><path stroke="#d5d5d7" d="M1 23h46M1 31h46M1 39h46"/><path d="M2 16H46" stroke="#c3a65c" stroke-dasharray="1 1"/>',
+    shift:'<path d="M10 26v-3a14 14 0 0 1 28 0v6q0 9-11 9" fill="none" stroke="white" stroke-width="3"/><rect x="6" y="20" width="10" height="14" rx="4" fill="url(#paper)"/><rect x="32" y="20" width="10" height="14" rx="4" fill="url(#paper)"/><rect x="19" y="35" width="10" height="6" rx="3" fill="white"/>',
+    speed:'<circle cx="24" cy="24" r="18" fill="#10233c"/><path d="M12 32a14 14 0 1 1 24 0" stroke="#8fe7ff" stroke-width="3" stroke-dasharray="2 3" fill="none"/><path fill="#ff7656" d="m21 24 15-10-11 14z"/><circle cx="24" cy="25" r="3" fill="white"/>',
+    after:'<path d="M8 21q2-9 10-6h12q8-3 10 6l3 12q-1 9-12-1H17Q6 42 5 33Z" fill="url(#paper)"/><path d="M11 24h10m-5-5v10" stroke="#344463" stroke-width="3"/><circle cx="30" cy="25" r="2.2" fill="#3470ff"/><circle cx="35" cy="21" r="2.2" fill="#ff4968"/>',
+    pitlink:'<path d="M11 13h26v22H11zm0 0 26 22" fill="none" stroke="#fff" stroke-width="2.5"/><g fill="#dcfaff"><circle cx="11" cy="13" r="5"/><circle cx="37" cy="13" r="5"/><circle cx="11" cy="35" r="5"/><circle cx="37" cy="35" r="5"/></g>',
     journal:'<rect x="11" y="8" width="27" height="32" rx="4" fill="url(#paper)"/><rect x="11" y="8" width="27" height="29" rx="4" fill="#4742af"/><path stroke="#b7baff" stroke-width="2" d="M16 9v27m5-19h12m-12 5h9"/><path fill="#ffbb57" d="M27 31h6v11l-3-3-3 3z"/>',
     soc:'<path fill="url(#paper)" d="M24 7l15 6q0 21-15 28Q9 34 9 13z"/><path fill="#137977" d="M24 11v25q11-5 11-20z"/><path d="M16 23l6 6 10-11" stroke="#0c373d" stroke-width="3" fill="none"/>'
   };
@@ -90,17 +94,17 @@ window.appArtwork=(()=>{
     else{
       const seed=Array.from(key).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0);
       const path=glyphs[key]||glyphs[key.replace(/^pair-/,"")]||glyphs.wallpapers;
-      const hue=({github:225,console:212,settings:217,apps:205,notebook:35,profile:218,resume:211,journal:249,skills:195,more:251,soc:169,contact:345})[key]??seed%360;
+      const hue=({after:258,speed:200,shift:146,pitlink:184,github:225,console:212,settings:217,apps:205,notebook:35,profile:218,resume:211,journal:249,skills:195,more:251,soc:169,contact:345})[key]??seed%360;
       const dark=["github","console","settings"].includes(key);
-      const color=dark?34:55;
+      const color=dark?34:57;
       const shape="M24 1C43 1 47 5 47 24S43 47 24 47 1 43 1 24 5 1 24 1Z";
       const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>
       <linearGradient id="paper" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c4e3ff"/></linearGradient>
       <linearGradient id="g" x2=".25" y2="1"><stop stop-color="hsl(${hue},${dark?28:89}%,${color+10}%)"/><stop offset=".56" stop-color="hsl(${hue+8},${dark?30:85}%,${color-9}%)"/><stop offset="1" stop-color="hsl(${hue+13},${dark?42:76}%,${color-25}%)"/></linearGradient>
       <linearGradient id="rim" x2=".3" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".58" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
       <path id="mark" transform="translate(5 5) scale(.79)" d="${path}" fill="none" stroke-width="${key==="more"?7:2.85}" stroke-linejoin="round" stroke-linecap="round"/></defs>
-      <path d="${shape}" fill="url(#g)" stroke="url(#rim)"/><path d="M3 21Q3 3 20 3H28Q45 3 45 21Q24 12 3 21" fill="url(#rim)" opacity=".16"/>
-      ${artwork[key]||`<use href="#mark" y=".8" stroke="#001434" opacity=".33"/><use href="#mark" stroke="${key==="console"?"#87ffdf":"white"}"/>`}</svg>`;
+      <clipPath id="mask"><path d="${shape}"/></clipPath><g clip-path="url(#mask)"><path d="${shape}" fill="${key==="notebook"?"#ffcc35":"url(#g)"}"/><path d="M3 21Q3 3 20 3H28Q45 3 45 21Q24 12 3 21" fill="url(#rim)" opacity=".09"/>
+      ${artwork[key]||`<use href="#mark" y=".8" stroke="#001434" opacity=".33"/><use href="#mark" stroke="${key==="console"?"#87ffdf":"white"}"/>`}</g><path d="${shape}" fill="none" stroke="url(#rim)" stroke-width=".7"/></svg>`;
       icon.src="data:image/svg+xml,"+encodeURIComponent(svg);
     }
     cache.set(key,icon);return icon;
