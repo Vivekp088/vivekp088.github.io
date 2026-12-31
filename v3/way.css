@@ -112,3 +112,14 @@ body.workspace6 #public-demos{color:var(--railInk)}
  #desktop #launchpad nav.way a{min-height:30px}
  #desktop #launchpad .canvas6{padding:8px}
 }
+html[data-look=light] body.workspace6 #raceTimer{color:#923e08}
+html[data-look=light] body.workspace6 header:not(.race){box-shadow:none;background:none}
+#desktop #launchpad .bio6,#desktop #launchpad .canvas6{max-width:100%}
+#desktop #launchpad #casePicker .caseHead button{flex-shrink:0}
+#desktop #launchpad .actions6{flex-wrap:wrap}
+#desktop #launchpad .actions6 :is(button,a):hover{filter:brightness(1.12)}
+#desktop #launchpad #casePicker .caseLaunch:hover{text-decoration:underline}
+@media(prefers-reduced-transparency:reduce){
+ #desktop #osBrowser.desktopHome #launchpad{background:#171b22!important}
+ html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{background:#fafbfd!important}
+}
