@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://vivekp088.github.io/sitemap.xml
+Sitemap: https://vivekp088.github.io/f1-race-intelligence/sitemap.xml
