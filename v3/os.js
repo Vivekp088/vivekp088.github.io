@@ -26,7 +26,7 @@
     release = () => marker.replaceWith(section);
   }
   page("Contact", "Email, LinkedIn and contact card", () => showSection("Contact", ".calling"), "contact");
-  page("Download Resume", "PDF", "/Vivek-Patel.pdf", "resume");
+  page("Resume", "PDF", "/Vivek-Patel.pdf", "resume");
   for (const app of window.portfolioApps) add("Projects",app.name,app.stack,app.url,app.slug);
   add("Labs","Case console","Try five cases in IT, security, data and motorsport","/triage/","triage");
   page("Overview","Experience, skills and selected projects","/brief/","brief");
