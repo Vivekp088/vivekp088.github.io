@@ -179,3 +179,30 @@ body>a.skip:focus{position:fixed;inset:6px auto auto 6px;z-index:2147483646;back
 @media(max-width:355px){
  #desktop .osBar #osExit{min-width:0;max-width:94px;white-space:normal;line-height:1.1;text-align:center;flex-shrink:1}
 }
+
+/* Keep project notes in the same reading order as the launchers. */
+#desktop #launchpad .canvas6 .credentials{align-items:center;gap:0 18px}
+#desktop #launchpad .canvas6 .credentials span{display:inline-flex;gap:16px;align-items:center}
+#desktop #launchpad .canvas6 .credentials>a:first-child{flex:0 1 auto;min-width:0}
+#desktop #launchpad .canvas6 .credentials span a:first-child{min-width:0;flex:auto}
+#desktop #launchpad .canvas6 .projectShelf{container-type:inline-size}
+#desktop #launchpad .canvas6 .projectNotes{width:100%;max-width:none;background:none;border:0;box-shadow:none;padding:0;margin:6px 0 0}
+#desktop #launchpad .projectNotes summary{padding:10px 0;line-height:24px}
+#desktop #launchpad .noteGrid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);padding:4px 0 10px}
+@container(min-width:580px){
+ #desktop #launchpad .noteGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#desktop #launchpad .canvas6 .noteGrid article{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px;background:color-mix(in srgb,currentColor 4%,transparent);border:var(--thin);border-radius:14px;min-width:0;overflow-wrap:anywhere}
+#desktop #launchpad .canvas6 .noteGrid h3{margin:0;color:var(--ink);font:650 16px/1.35 system-ui;letter-spacing:-.02em}
+#desktop #launchpad .canvas6 .noteGrid article p{width:100%;max-width:none;margin:0 0 4px;padding:0;font:400 15px/1.5 system-ui;color:var(--railInk)}
+#desktop #launchpad .canvas6 .noteGrid article a{align-self:flex-start;margin:auto 0 0;display:inline-flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;padding:8px 12px;font:600 14px/1.35 system-ui;white-space:normal}
+@media(min-width:761px) and (min-height:481px){
+ #desktop #osBrowser #launchpad #titleStrip{position:relative;display:flex;align-items:center;justify-content:center;padding:0;height:40px;min-height:40px}
+ #desktop #osBrowser #launchpad #titleStrip .traffic{position:absolute;inset-block:0;display:flex;align-items:center;margin:0;transform:none}
+ #desktop #osBrowser #launchpad #titleStrip strong{margin:0;padding:0;line-height:1.3;position:static;transform:none}
+}
+@media(min-width:901px) and (min-height:580px){
+ #desktop #osBrowser.desktopHome:not(.library5) #launchpad:not(.tucked){grid-template-rows:40px minmax(0,1fr);overflow:hidden}
+ #desktop #osBrowser.desktopHome #launchpad .canvas6{align-self:stretch;overflow:auto;min-height:0;scroll-padding:16px}
+ #desktop #osBrowser.desktopHome #launchpad nav.way{min-height:0;overflow:auto}
+}
