@@ -7,18 +7,18 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
     />
-    <title>Engineering · Service Desk Data Lab</title>
+    <title>Pipeline · Asteron Supply</title>
     <link rel="stylesheet" href="field.css" />
     <script defer src="engine.js"></script>
     <script defer src="data.js"></script>
     <script defer src="pipeline.js"></script>
-  <link rel="stylesheet" href="ocean.css"></head>
+  <link rel="stylesheet" href="ocean.css"><link rel="stylesheet" href="enterprise/reports.css"></head>
   <body class="field">
     <header>
-      <a href="index.html">← Service Desk Data Lab</a><a href="#bench">Local lab</a
+      <a href="enterprise/">← Asteron Supply</a><a href="#bench">Ticket analysis</a
       ><a href="guide.html#faq">FAQ</a
-      ><a href="https://github.com/Vivekp088/power-bi-service-desk">Repository ↗</a>
-    <a href="code.html">Run SQL &amp; Python</a><a href="index.html#files">Files ↓</a></header>
+      ><a href="https://github.com/Vivekp088/enterprise-data-lab">Repository ↗</a>
+    <a href="code.html">Run SQL &amp; Python</a><a href="enterprise/#data">Files ↓</a></header>
     <main>
       <small>DATA ENGINEERING / OPERATIONS RESEARCH</small>
       <h1>From tickets to decisions</h1>
@@ -29,7 +29,7 @@
       <section>
         <h2>01 / Ingest and validate</h2>
         <p>
-          Begin with 600 synthetic tickets or load a compatible CSV locally. Every row represents
+          Begin with 600 tickets or load a compatible CSV locally. Every row represents
           one ticket. An open ticket has no resolution time. Try a duplicate to see why a failed
           load should preserve the previous dataset.
         </p>
@@ -39,7 +39,7 @@
           ><button class="primary" id="csv">Export clean CSV</button>
         </div>
         <p id="source"></p>
-        <output id="quality"></output><a href="datasets.html">Schema and practice files →</a>
+        <output id="quality"></output><a href="datasets.html">Schema and data files →</a>
       </section>
       <section>
         <h2>02 / Explore the distribution</h2>
@@ -117,7 +117,7 @@
         <p>
           New groups use the global training median. Open tickets are excluded, which can bias the
           result toward shorter waits. No resolution timestamps are available to validate what was
-          known on a specific date. This is a retrospective exercise.
+          known on a specific date. These results describe past tickets.
         </p>
       </section>
       <section id="bench">
@@ -137,11 +137,11 @@ python verify_database.py --database restored.sqlite</pre>
         <p>
           Omit <code>--source clean.csv</code> for the benchmark. Compare the restored fact count
           and queue totals with the originals. Inspect
-          <a href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/sql/schema.sql"
+          <a href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/sql/schema.sql"
             >fact tables, dimensions and constraints</a
           >
           and
-          <a href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/sql/analysis.sql"
+          <a href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/sql/analysis.sql"
             >SQL joins, rankings and windows</a
           >.
         </p>
@@ -150,10 +150,10 @@ python verify_database.py --database restored.sqlite</pre>
           <p>
             Follow the
             <a
-              href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/docs/database-labs.md"
+              href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/docs/database-labs.md"
               >database setup guide</a
             >
-            for Docker and the local connection environment. Use a dedicated lab database. Compare
+            for Docker and the local connection environment. Use a separate database. Compare
             query plans and verify read-only access.
           </p>
           <pre>
@@ -172,22 +172,22 @@ python -m pip install openpyxl
 python analysis_pack.py</pre>
         <p>
           <a
-            href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/notebooks/01_service_desk_eda.ipynb"
+            href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/notebooks/01_service_desk_eda.ipynb"
             >Jupyter exploration</a
           >
           ·
           <a
-            href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/notebooks/03_resolution_model.ipynb"
+            href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/notebooks/03_resolution_model.ipynb"
             >Python model notebook</a
           >
           ·
-          <a href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/ServiceDesk.pbip"
+          <a href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/ServiceDesk.pbip"
             >Power BI project</a
           >
           ·
           <a
-            href="https://github.com/Vivekp088/power-bi-service-desk/blob/main/docs/visual-analysis.md"
-            >Excel and Tableau exercise</a
+            href="https://github.com/Vivekp088/enterprise-data-lab/blob/main/docs/visual-analysis.md"
+            >Excel and Tableau analysis</a
           >
           · <a href="index.html#top">Browser dashboard</a>
         </p>

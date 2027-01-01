@@ -81,8 +81,8 @@
   },
   {
     "slug": "bi",
-    "repo": "power-bi-service-desk",
-    "sha": "871013f1b77bdbf736aa9908d036f72f87a40010",
+    "repo": "enterprise-data-lab",
+    "sha": "f83f9eba4db881c87ac7735bac51accc05d4aa9b",
     "dir": "site",
     "files": [
       "index.html",
@@ -121,9 +121,42 @@
       "review.js",
       "duck-entry.js",
       "duck-client.js",
-      "arrow-license.txt"
+      "arrow-license.txt",
+      "enterprise/PHASES.md",
+      "enterprise/README.md",
+      "enterprise/book.js",
+      "enterprise/company.css",
+      "enterprise/company.js",
+      "enterprise/compare.m",
+      "enterprise/evaluation.sql",
+      "enterprise/forest.js",
+      "enterprise/history.js",
+      "enterprise/history.py",
+      "enterprise/index.html",
+      "enterprise/kernel.js",
+      "enterprise/lab.css",
+      "enterprise/lab.js",
+      "enterprise/ledger.js",
+      "enterprise/match.sql",
+      "enterprise/operations.ipynb",
+      "enterprise/operations.js",
+      "enterprise/orders.csv",
+      "enterprise/postings.js",
+      "enterprise/profit.dax",
+      "enterprise/profit.js",
+      "enterprise/query.js",
+      "enterprise/regional.m",
+      "enterprise/reports.css",
+      "enterprise/science.js",
+      "enterprise/simulation.js",
+      "enterprise/studio.js",
+      "enterprise/warehouse.svg",
+      "enterprise/workspace.js"
     ],
-    "test": "bi-site-smoke.cjs"
+    "test": "bi-site-smoke.cjs",
+    "extra_tests": {
+      "model-browser.cjs": "bi-model-browser.cjs"
+    }
   },
   {
     "slug": "monitor",

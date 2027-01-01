@@ -340,3 +340,21 @@ nav.tracks a:nth-last-child(2) {
     display: none !important;
   }
 }
+
+.embedded{--line:#dce1e6;--muted:#586875;--navy:#263845;--card:white;--type:#16233a;--rule:#ccdae8;--key:#493ab5;--bg:#f5f6fb;--base:#edf3f8;background:#f5f6fb;--accent:#493ab5;--ink:#16233a;--gold:#7161ef;color:var(--ink)}
+.embedded header,.embedded .tracks,.embedded footer,.embedded #files,.embedded .lede,.embedded .report-title h1,.embedded .kicker,.embedded a[href="guide.html"]{display:none}
+.embedded main{max-width:none;width:100%;padding:0;margin:0}
+.embedded .report-title{padding:4px 0;margin:0;background:none;box-shadow:none;border:none}
+.embedded .slicers,.embedded .report-page{border-radius:18px;background:white}
+.embedded .slicers{position:static}
+.embedded button[aria-pressed=true],.embedded #week{background:#5041c5;color:white}
+.embedded .report-layout{display:block}
+.embedded .filters,.embedded .imports{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.embedded .filters label{flex:1 1 145px}
+.embedded .imports label{flex:1 1 220px;min-width:0}
+.embedded .imports input{max-width:100%}
+.embedded .report-tabs{flex-wrap:wrap;margin:18px 0}
+.embedded button{min-height:42px}
+.embedded .slicers h2{font-size:18px}
+.embedded .tag{background:#e9e6ff;color:#433598}
+.embedded .report-title>div:empty{display:none}

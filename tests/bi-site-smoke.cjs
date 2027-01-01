@@ -8,6 +8,13 @@ const pw = require("playwright"),
     args: process.env.TEST_BROWSER === "webkit" ? [] : ["--no-sandbox"],
   });
   try {
+    // The portfolio mirrors the browser suite alongside the integrated workspace.
+    if (__filename.endsWith("bi-site-smoke.cjs")) {
+      await require("./bi-model-browser.cjs")(b);
+    } else {
+      require("./enterprise.cjs");
+      await require("./model-browser.cjs")(b);
+    }
     {
       const assert = require("node:assert/strict");
       const p = await b.newPage({ viewport: { width: 320, height: 740 } });
@@ -111,7 +118,7 @@ const pw = require("playwright"),
       assert.match(await p.innerText("#errors"), /1 used the fallback/);
       assert.equal(await p.locator("#groups tr").count(), 2);
       await p.click("#restore");
-      assert.match(await p.innerText("#source"), /600 synthetic/);
+      assert.match(await p.innerText("#source"), /Service desk · 600 tickets/);
       assert.equal(await p.innerText("#score"), previous);
       await p.selectOption("#dimension", "month");
       assert.equal(await p.locator("#groups tr").count(), 6);

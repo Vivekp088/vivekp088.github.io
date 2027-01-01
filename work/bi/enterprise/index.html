@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asteron Supply · Operations</title>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="company.css"></head>
+<body>
+<a class="skip" href="#content">Skip to workspace</a>
+<aside>
+<div class="mast"><a href="#company" class="brand"><span class="logo" aria-hidden="true"></span>Asteron Supply</a><button id="menu" aria-expanded="false" aria-controls="routes">Menu</button></div>
+<nav id="routes" aria-label="Workspace"><small>Company</small><a href="#company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21H21M5 21V12H9V21M10 21V7H14V21M15 21V3H19V21"/></svg>Dashboard</a><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Weekly operations</a><small>Operations</small>
+<a href="#sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H6L9 16H19L22 8H7M9 20H10M18 20H19"/></svg>Sales orders</a>
+<a href="#stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7L12 2L21 7V17L12 22L3 17ZM3 7L12 12L21 7M12 12V22M7 5L16 10"/></svg>Inventory</a>
+<a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2H18V22L15 20L12 22L9 20L6 22ZM9 7H15M9 11H15M9 15H12"/></svg>Purchasing</a>
+<a href="#sap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V21L15 18L12 21L9 18L5 21Z M8 8H16M8 12H14"/></svg>Invoice matching</a>
+<a href="#finance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8L12 3L21 8ZM6 11V18M12 11V18M18 11V18M3 21H21"/></svg>Finance</a>
+<a href="#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V11A9 9 0 0121 11V17H17V12H21M3 12H7V17H3ZM20 17Q20 21 13 21"/></svg>Service desk</a>
+<small>Analysis</small><a href="#profit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4V20M21 4V20M3 7C11 7 13 17 21 17M3 16C11 16 13 6 21 6"/></svg>Profit explorer</a><a href="#reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H22M8 16V12M13 16V6M18 16V9"/></svg>Service reports</a><small>Analytics tools</small><a href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H20V21H5ZM3 8H7M3 16H7M11 8L15 12L11 16"/></svg>Python notebook</a><a href="#sql"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21"/></svg>SQL studio</a>
+<a href="#model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H22M6 16L11 10L15 13L21 5M16 5H21V10"/></svg>Data science</a><a href="#ml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V10M5 17V10H19V17M3 17H7V21H3ZM17 17H21V21H17Z"/></svg>Model comparison</a><small>Resources</small><a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6A8 3 0 1019.99 6A8 3 0 104 6M4 6V18A8 3 0 0020 18V6M4 12A8 3 0 0020 12"/></svg>Data library</a>
+<a href="#engineering"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM7 12L11 15L17 8"/></svg>Data checks</a></nav>
+<div class="person"><b>AS</b><div>Asteron Supply<span>Operations manager</span></div></div>
+</aside>
+<main id="content" tabindex="-1">
+<header><div><strong id="area">Company</strong></div>
+<div><button id="openGuide">Guide</button><button id="reset">Restart week</button></div></header>
+<div id="status" role="status"></div>
+<section id="company" hidden>
+<div class="heading"><div><small>Financial overview · USD</small><h1>Company performance</h1></div><a class="go runWeek" href="#home">Weekly operations →</a></div>
+<p>Compare sales, costs and profit by year and region. Each fiscal year ends in June.</p>
+<div class="scopeBar"><label>Fiscal year<select id="fy"><option value="3">FY26</option><option value="2">FY25</option><option value="1">FY24</option><option value="0">FY23</option></select></label><label>Region<select id="hub"><option value="-1">All regions</option><option value="0">Northeast</option><option value="1">South</option><option value="2">Midwest</option><option value="3">West</option></select></label><a class="more" href="#book">Analyze in Python →</a></div>
+<div id="businessKpi" aria-live="polite"></div>
+<div class="pair">
+<article><div class="between"><h3>Monthly results</h3><select id="seriesMetric" aria-label="Monthly results metric"><option value="6">Profit</option><option value="2">Revenue</option></select></div><div id="monthBars"></div><p id="monthDetail" aria-live="polite"></p></article>
+<article><small>Operating statement · USD</small><h3>From revenue to profit</h3><div id="bridge"></div><a class="more" href="#profit">Explore regional profit share →</a></article>
+</div>
+<article class="between"><div><small>Accounts payable · Order 4112</small><h3>Why did the supplier bill two extra sensors?</h3></div><a class="more" href="#sap" data-sap="4112">Trace order 4112 →</a></article>
+<article><small>10 departments · 250 employees</small><h2>Where does overhead go?</h2><p>Select a team to see its budget and current work. Allocations use fixed percentages of recorded overhead. The plan assumes $75,000 per hub each month.</p>
+<div class="pair"><div id="teamBars"></div><div id="teamInfo" aria-live="polite"></div></div>
+<div class="files"><button id="budgetCSV">Department CSV ↓</button><a href="#sql" data-query="Department budget">Audit selection in SQL →</a><a href="#engineering">Data checks →</a></div></article>
+<article><small>Financial planning</small><h2>Price, volume and freight outlook</h2>
+<div class="pair"><div id="planning">
+<label>Price change<input type="range" value="0" min="-15" max="15"><output>0%</output></label>
+<label>Order volume<input type="range" value="0" min="-30" max="30"><output>0%</output></label>
+<label>Freight rate<input type="range" value="0" min="-30" max="30"><output>0%</output></label></div>
+<div id="estimate" aria-live="polite"></div></div>
+<p>Unit costs, product mix and overhead stay fixed. Price and volume move independently. This scenario leaves the weekly ledger unchanged.</p>
+<div class="files"><button id="baseline">Reset assumptions</button><button id="brief" class="go">Download management review ↓</button></div></article>
+<article><small>Product performance</small><h2>Quarterly operating margins</h2><p>Darker cells indicate higher profit per sales dollar within the selected year and region.</p><div class="plotScroll" tabindex="0"><table id="marginGrid" aria-label="Quarterly margin by product family"></table></div><p id="rangeNote"></p></article>
+<article id="validation"></article>
+</section>
+<section id="book" hidden><small>Analysis · Python 3 subset</small><h1>Python notebook</h1>
+<p>Run editable Python in your browser with Skulpt. Each cell runs independently on the selected company data. For full Python packages, export the notebook to Jupyter.</p>
+<div class="scopeBar"><strong id="bookScope"></strong><a href="#company" class="more">Change data →</a><button id="saveBook">Export .ipynb ↓</button></div>
+<p>Use <code>sales</code> for monthly records and <code>teams</code> for department totals. Press Shift + Enter to run. Edits last until reload. Only run code you trust.</p>
+<div id="cells"></div></section>
+<section id="home" hidden></section>
+<section id="sales" hidden></section>
+<section id="stock" hidden></section>
+<section id="finance" hidden></section>
+<section id="orders" hidden>
+<small>Purchasing · Original documents</small>
+<h2>Purchasing</h2>
+<p>Compare the order, warehouse receipt and invoice. Each order covers one product at a fixed price per box.</p>
+<div id="metrics" class="strip"></div><div class="workspace"><div class="list">
+<label>Invoices <select id="scope"><option value="all">All orders</option><option value="held">Needs review</option><option value="ok">Matched</option></select></label>
+<div id="rows"></div></div>
+<article id="detail" aria-live="polite"></article></div>
+</section>
+<section id="support" hidden><div id="desk"></div>
+<small>Company-wide performance</small>
+<h2>Where are we missing deadlines?</h2>
+<p>These 600 records include your three supplier cases. Only resolved tickets count toward the on-time rate.</p>
+<div class="board"><label>Priority <select id="priority"><option value="all">All priorities</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+<div id="chart" aria-live="polite"></div>
+<details><summary>Inspect individual tickets</summary><div id="tickets"></div><button id="prev">Previous</button> <button id="next">Next</button> <span id="page"></span></details>
+<a class="more" href="#reports">Full service report →</a></div>
+</section>
+<section id="reports" hidden><div class="heading"><h2>Service reports</h2><a class="more" href="#support">← Service desk</a></div>
+<p id="reportIntro"></p><div id="report"></div></section>
+<section id="profit" hidden>
+<small>Historical analysis · July 2022 – June 2026 · USD</small>
+<h1>Profit explorer</h1>
+<article>
+<h2 id="chartName">Share of operating profit</h2>
+<p>Largest contributors appear first. Select a name to follow its share. Fiscal years end in June.</p>
+<div class="rfilters">
+<label>Measure<select id="measure"><option value="9">Operating profit</option><option value="5">Revenue</option><option value="4">Units sold</option></select></label>
+<label>Breakdown<select id="by"><option value="1">Region</option><option value="2">Product family</option></select></label>
+<label>Period<select id="grain"><option value="12">Four years</option><option value="3">Last 8 quarters</option></select></label>
+<label>Scale<select id="scaleMode"><option value="share">Share (%)</option><option value="value">Amount</option></select></label>
+</div>
+<div id="bands" role="group" aria-label="Highlight a contributor"></div>
+<p class="scrollHint" hidden>Scroll sideways to compare all periods →</p><div id="ribbons" tabindex="0" aria-label="Scrollable ribbon chart"></div>
+<p class="insight" id="leaders" aria-live="polite"></p>
+<details><summary>Exact amounts by period</summary><div class="historyScroll" tabindex="0"><table id="exact"></table></div></details>
+</article>
+<article id="cut"></article>
+<article><h2>Check the figures</h2><p>1,008,000 sales, grouped into 1,152 monthly records. The export includes every region and family. The SQL example checks annual regional profit. Weekly entries leave these historical figures unchanged.</p>
+<div class="files"><button id="exportHistory">Download monthly CSV</button><a href="#sql" data-query="Regional profit">Check with SQL →</a><a href="#engineering">Data checks →</a><a href="profit.dax" download>Power BI measures ↓</a></div></article>
+</section>
+<section id="engineering" hidden>
+<small>Historical records</small><h1>Data checks</h1>
+<article><h2>From orders to operating profit</h2><p>Python creates a SQLite database for 4 hubs, 75 suppliers, 2,500 products and 1,500 customers. The staff directory has 250 employees across 10 departments. Each sales row represents one single-product order.</p>
+<p>Each monthly load replaces its own partition. The loader separates 48 deliberate zero-unit exceptions. It checks the monthly totals against the underlying sales before exporting the browser snapshot.</p>
+<div id="checksHistory" class="rfilters"></div>
+<div class="files"><a href="history.py" download>Rebuild with Python ↓</a><a href="operations.ipynb" download>Jupyter workbook ↓</a><a href="regional.m" download>MATLAB check ↓</a><a href="PHASES.md" download>Project guide ↓</a></div></article>
+<article><h2>Historical service quality</h2><p>25,000 incidents. Late means recorded hours exceeded the ticket deadline. These cases share hub names with sales but have no order-level link. They cannot establish a cause for profit changes.</p>
+<div id="incidentHistory"></div><p>The working service desk uses its own 600-ticket dataset. Open a current case to trace an invoice or investigate a delay.</p>
+<div class="files"><a href="#support">Service desk →</a><a href="#profit">Profit explorer →</a></div></article>
+</section>
+<section id="model" hidden>
+<div class="heading"><div><small>Asteron Supply · Service intelligence · Jan–Jun 2026</small><h2>Service forecasts</h2></div><a class="more" href="#home">Weekly operations →</a></div>
+<p class="introLab">Estimate resolution times, identify tickets at risk and review the open workload.</p><a class="more" href="#ml">Compare deadline risk models →</a><div id="caseContext"></div><div id="experiments" aria-label="Experiment" role="group">
+<button data-mode="time">Resolution time</button>
+<button data-mode="risk">SLA risk</button>
+<button data-mode="sim">Backlog outlook</button></div>
+<div class="filtersLab">
+<label id="fitLabel">Model<select id="method"><option value="ridge">Ridge regression</option><option value="line">Linear regression</option><option value="group">Queue × priority</option><option value="base">Mean baseline</option></select></label>
+<label>Queue<select id="segment"><option value="all">All queues</option><option>Applications</option><option>Connectivity</option><option>Devices</option><option>Identity</option></select></label>
+<label id="tune" hidden><span id="tuning"></span><input id="adjust" type="range"></label>
+<button id="predCSV">Export results ↓</button></div>
+<div id="result" aria-live="polite"></div>
+<article id="scenario" hidden><h3>What would trigger an alert?</h3>
+<div class="filtersLab"><label>Ticket queue<select id="hypQueue"><option>Devices</option><option>Applications</option><option>Identity</option><option>Connectivity</option></select></label>
+<label>Priority<select id="hypPriority"><option>P1</option><option>P2</option><option>P3</option></select></label></div><div id="explanation" aria-live="polite"></div></article>
+<div id="forecast"></div>
+<details class="replicate"><summary>How the models work · SQL, Python &amp; MATLAB</summary>
+<p>SQLite validates the ticket inputs in the notebook. The browser fits models on January–April opening cohorts. May–June is reserved for evaluation. Queue and priority are known at intake. All 55 originally open tickets stay out of fitting and scoring, including those you resolve. Missing closure dates prevent a strict historical backtest.</p>
+<a class="more" href="#sql">Audit in SQL studio →</a><div id="weights"></div>
+<p>Open the notebook with the original CSV files, matching SQL and evaluation.sql. The MATLAB file reproduces the single-variable regression. Power BI uses the original snapshot. Import the scored CSV as a separate table and relate TicketID to the ticket key for model-level analysis.</p>
+<div class="files"><a href="operations.ipynb" download>Jupyter notebook ↓</a><a href="evaluation.sql" download>SQL audit ↓</a><a href="compare.m" download>MATLAB ↓</a><a href="../files/PowerBI.zip" download>Power BI ↓</a><small>Resources</small><a href="#data">Source data →</a></div></details>
+</section>
+<section id="sql" hidden><small>Data engineering · SQLite</small><h2>SQL studio</h2>
+<p>Choose an example or write a read-only query. SQLite runs in your browser using the current week, model results and historical sales.</p>
+<div id="auditContext"></div><details class="lineageHelp"><summary>How the service data is prepared</summary><div class="lineage"><div><b>01 · Ingest</b>600 tickets</div><div><b>02 · Validate</b>Unique IDs, targets &amp; hours</div><div><b>03 · Fit</b>371 training · 174 test</div><div><b>04 · Join</b>3 supplier cases · 6 invoices</div></div></details>
+<article><div class="between"><label>Example <select id="examples"></select></label><button class="go" id="runSQL">Run query</button></div>
+<details class="schemaHelp"><summary>Tables and columns</summary><p id="schema"></p></details>
+<textarea aria-label="SQL query" spellcheck="false" id="sqlEditor" maxlength="4000"></textarea>
+<div role="status" tabindex="0" id="sqlResults"></div></article>
+<div class="files"><a href="evaluation.sql" download>Model audit ↓</a><a href="match.sql" download>Invoice matching ↓</a><a href="operations.ipynb" download>Jupyter ↓</a><a href="#model">Data science →</a></div>
+</section>
+<section id="data" hidden><small>Downloads and sources</small><h2>Data library</h2>
+<article><h3>Sources and limits</h3><p>Asteron Supply is a fictional distributor. Its sales, staffing, supplier records and service tickets are synthetic. The Olist orders below are an independent public dataset.</p>
+<p>Invoice matching follows SAP purchasing and accounting concepts. The workspace has no SAP connection. It records entries in this browser session and never sends orders or payments.</p>
+<p>Historical reports cover July 2022 through June 2026. Weekly actions affect current balances and tickets only. Model scores describe these records and do not establish how the models would perform at another company.</p>
+<a class="more" href="#guide">Read the step-by-step guide →</a></article>
+<article><small>Jupyter · External benchmark</small>
+<h3>How often do orders arrive late?</h3>
+<p>In the first 2,000 rows of Olist’s public orders file, 1,946 delivered orders had both dates. Of those, 128 arrived after the promised calendar date.</p>
+<div class="external"><strong>6.58% late</strong><span>1,818 on time</span></div>
+<p>These rows follow file order and may differ from the full dataset. Use the notebook to compare them with the full Kaggle file.</p>
+<div class="files"><a href="operations.ipynb" download="operations.ipynb">Jupyter notebook ↓</a>
+<a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist on Kaggle ↗</a>
+<a href="https://github.com/olist/work-at-olist-data/blob/master/datasets/olist_orders_dataset.csv" target="_blank" rel="noopener">Sample source ↗</a></div>
+</article><h3>Company records</h3>
+<p>Use these files to verify the figures. The Power BI project covers service desk performance. The purchasing model runs separately in SQLite.</p>
+<div class="files"><a href="../files/tickets.csv" download="tickets.csv">Tickets · CSV ↓</a><a href="orders.csv" download="orders.csv">Orders · CSV ↓</a><a href="match.sql" download="match.sql">Matching logic · SQL ↓</a><a href="../files/PowerBI.zip" download="PowerBI.zip">Power BI · ZIP ↓</a><a href="../pipeline.html" target="_blank" rel="noopener">Data pipeline ↗</a></div>
+<article><h3>Historical sales</h3><p>Rebuild the database or check regional profit using the same monthly figures as Profit explorer.</p><div class="files"><a href="#profit">Profit explorer →</a><a href="history.py" download>Python loader ↓</a><a href="profit.dax" download>Power BI measures ↓</a><a href="regional.m" download>MATLAB check ↓</a></div></article>
+</section>
+
+<section id="sap" hidden>
+<small>Accounts payable · SAP workflow</small>
+<h2>From purchase to payment</h2>
+<p>Match each invoice against the purchase order and the delivery record. Verify any difference with the right team before paying. Payments update this workspace only. No funds move.</p>
+<div id="sapTotals"></div>
+<article><label>Purchase order <select id="purchaseRef"></select></label><div id="paperTrail" aria-live="polite"></div></article>
+<article><div class="between"><h3>Accounting journal</h3><label>Show <select id="postingScope"><option value="order">Selected order</option><option value="all">All postings</option></select></label></div>
+<p id="trial"></p>
+<div class="plotScroll" tabindex="0" role="region" aria-label="Journal entries"><table><thead><tr><th>When</th><th>Reference</th><th>Event</th><th>Debit</th><th>Credit</th><th>USD</th></tr></thead><tbody id="journalRows"></tbody></table></div>
+<p>Materials management (MM) records deliveries. Financial accounting (FI) records the invoice and payment. The goods receipt and invoice receipt account (GR/IR) holds unmatched differences. Opening cash of $82,000 sits outside this journal.</p>
+<div class="files"><button id="journalFile">Export full journal ↓</button><a href="#sql" data-query="Journal audit">Audit entries in SQL →</a></div></article>
+<div id="costView"></div>
+<p><a href="#data">Accounting assumptions and sources →</a></p>
+</section>
+<section id="ml" hidden>
+<small>Service desk · Machine learning</small>
+<h2>Which tickets need attention?</h2>
+<p>Choose a model and adjust the risk threshold. A lower threshold flags more tickets for review. Check how many missed deadlines you catch and how much extra work you create.</p>
+<div class="scopeBar"><label>Model<select id="mlModel"><option value="forest">Random forest</option><option value="tree">Decision tree</option><option selected value="logistic">Logistic regression</option><option value="base">Training average</option></select></label><label>Flag at or above <output id="mlValue" for="mlCut"></output><input type="range" min="0" max="100" step="5" value="25" id="mlCut"></label></div>
+<div id="mlTotals" aria-live="polite"></div>
+<div class="pair"><article id="decisions"></article><article id="sensitivity"></article></div>
+<article><h3>Compare models on the same tickets</h3>
+<div class="plotScroll" tabindex="0" role="region" aria-label="Performance on later tickets"><table><thead><tr><th>Model</th><th>ROC AUC</th><th>Brier score</th><th>Precision</th><th>Recall</th></tr></thead><tbody id="compareML"></tbody></table></div>
+<p>Higher ROC AUC means better ranking. A lower Brier score means smaller probability errors. These two scores stay fixed when the threshold changes.</p>
+<details><summary>Training and evaluation</summary><p>Of 600 tickets, 371 resolved tickets opened from January through April supply the training data. We test on 174 resolved tickets opened in May and June. The 55 open cases have unknown outcomes and are excluded. Results may understate risk for unresolved work.</p><p>Only queue and priority are available to the models. The baseline gives every ticket the training late rate. The single tree splits on category indicators to depth four. The forest averages 51 trees trained on resampled tickets with random candidate splits and depth up to five. Both require ten observations per leaf. Use these results to explore tradeoffs. Tuning on this sample requires a fresh evaluation before deployment.</p></details>
+<div class="files"><button id="scoreFile">Export predictions ↓</button><a href="#sql" data-query="Compare models">Check scores in SQL →</a></div></article>
+<article><label>Apply to a supplier ticket <select id="intake"><option value="160">#160 · Invoice import</option><option value="109">#109 · Scanner</option><option value="123">#123 · Warehouse sync</option></select></label><div class="pair"><div id="riskCard"></div><div id="pathML"></div></div></article>
+</section>
+
+<section id="guide" hidden>
+<small>Getting started</small><h1>Workspace guide</h1>
+<p>Use the sidebar on a computer or tap <b>Menu</b> on a phone. Select any step below to open that screen. Use your browser’s Back button to return here, or select <b>Guide</b> at the top.</p>
+<article><h2>Review company performance</h2>
+<ol>
+<li><a href="#company">Dashboard</a>Choose a fiscal year and region. Select a month to see its results. Select a department to compare its spending with its budget.</li>
+<li><a href="#profit">Profit explorer</a>Use Breakdown to choose Region or Product family, then select a name. Follow its band across the chart. A wider band means a larger share. Switch to Amount to see whether profit in dollars also grew.</li>
+<li><a href="#book">Python notebook</a>Check the year and region above the first cell. Press Shift + Enter in the code box to run it. Each cell starts with the selected data.</li>
+</ol></article>
+<article><h2>Resolve a supplier invoice</h2>
+<p>Order 4112 covers 50 temperature sensors. The invoice lists 52. At $400 each, the two extra sensors put $800 in question.</p>
+<ol>
+<li><a href="#support" data-case="160">Service desk · Ticket #160</a>Read the message from Accounts payable. Select <b>Review PO 4112</b>. PO means purchase order.</li>
+<li><a href="#orders" data-po="4112">Purchasing</a>Compare the approved, received and billed quantities. Select <b>Purchasing</b> to verify the approved quantity, then select <b>Track this invoice</b>.</li>
+<li><a href="#sap" data-sap="4112">Invoice matching</a>If verification is still pending, choose <b>Verify with Purchasing</b>. Select <b>Apply supplier credit</b>. The amount due falls from $20,800 to $20,000. Review the journal before recording payment.</li>
+<li><a href="#finance">Finance</a>Check the supplier balance. If you already recorded payment, the balance is zero. Otherwise, use <b>Pay invoice</b> beside Atlas Instruments if cash is available. This entry only changes the local ledger.</li>
+</ol>
+<p>Skip completed steps. If cash is low, <a href="#sales">ship a sales order</a> to collect payment. See <a href="#home">Weekly operations</a> for remaining work. Each day adds three orders and $480 in costs. Each ticket correction takes two hours. The Friday report shows outstanding work.</p>
+<p>Reloading the page or choosing <b>Restart week</b> clears the week’s changes. Export the ledger from Finance first if you need a copy.</p></article>
+<article><h2>Read a model result</h2>
+<ol>
+<li><a href="#model">Data science</a>Choose <b>Resolution time</b> to estimate hours, <b>SLA risk</b> to estimate the chance of missing a service deadline, or <b>Backlog outlook</b> to see how many open tickets might run late.</li>
+<li><a href="#ml">Model comparison</a>Select <b>Logistic regression</b> and set the threshold to 25%. A ticket with an estimated risk of 25% or more gets flagged for review.</li>
+<li><a href="#ml">Read the results</a>Of 61 alerts, 23 were late and 38 were on time. That means 38% of alerts were correct. This is <b>precision</b>. The model caught 23 of the 43 late tickets, or 53%. This is <b>recall</b>.</li>
+<li><a href="#ml">Change one setting</a>Lower the threshold. Check how many extra alerts your team would handle. Return to 25% and switch models to compare them fairly.</li>
+<li><a href="#ml" data-intake="160">Check ticket #160</a>Scroll to the supplier ticket. The estimate uses the team and priority at the time the ticket opened. Only the order and receipt can confirm the amount owed.</li>
+</ol>
+<details><summary>What do the model names mean?</summary>
+<p><b>Training average</b> gives every ticket the same chance of being late. It sets a starting point for comparison.</p>
+<p><b>Logistic regression</b> combines priority and team to estimate a probability. A 25% risk means about one in four similar tickets would be late if the estimate is accurate.</p>
+<p><b>Decision tree</b> asks a series of yes or no questions and checks how often similar tickets were late. <b>Random forest</b> averages the estimates from 51 trees.</p>
+<p><b>Linear regression</b> fits a straight line between the deadline and the hours needed. <b>Ridge regression</b> limits how much individual inputs can influence the estimate. For hours, lower average error is better.</p>
+<p><b>ROC AUC</b> measures how well the model puts late tickets ahead of on-time tickets. A score of 0.5 is a tie with random ranking. <b>Brier score</b> measures how far the probabilities were from the results. Lower is better.</p></details>
+<div class="files"><a href="#sql" data-query="Compare models">Check the scores in SQL →</a><a href="#data">Sources and limits →</a></div>
+</article></section>
+<footer><a href="#data">Data sources</a><a href="#guide">Workspace guide</a><span>Vivek Patel</span></footer>
+</main>
+<dialog id="confirm"><h2>Restart the week?</h2><p>This clears all changes to orders, invoices and tickets for the current week.</p><form method="dialog"><button value="no">Cancel</button> <button value="yes" class="go">Restart week</button></form></dialog>
+<script src="../engine.js"></script><script src="../data.js"></script><script src="ledger.js"></script><script src="../visuals.js"></script><script src="../app.js"></script><script src="lab.js"></script>
+<script src="simulation.js"></script><script src="science.js"></script><script src="history.js"></script><script src="profit.js"></script><script src="company.js"></script><script src="studio.js"></script><script src="book.js"></script><script src="postings.js"></script><script src="forest.js"></script><script src="operations.js"></script><script src="workspace.js"></script>
+</body></html>

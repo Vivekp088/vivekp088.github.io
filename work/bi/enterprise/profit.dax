@@ -1,0 +1,8 @@
+// Import monthly.csv as monthly, keeping period as text. Create this calculated column.
+FiscalYear = VALUE(LEFT(monthly[period],4)) + IF(VALUE(RIGHT(monthly[period],2)) >= 7,1,0)
+
+// Add each measure individually. Ribbon chart axis FiscalYear, legend region, value Operating Profit.
+Operating Profit = SUM(monthly[revenue])-SUM(monthly[cogs])-SUM(monthly[freight])-SUM(monthly[overhead])
+Operating Margin = DIVIDE([Operating Profit], SUM(monthly[revenue]))
+Regional Profit Share = DIVIDE([Operating Profit], CALCULATE([Operating Profit], ALLSELECTED(monthly[region])))
+Audit Difference = [Operating Profit] - SUM(monthly[profit])
