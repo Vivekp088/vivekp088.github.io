@@ -206,3 +206,9 @@ body>a.skip:focus{position:fixed;inset:6px auto auto 6px;z-index:2147483646;back
  #desktop #osBrowser.desktopHome #launchpad .canvas6{align-self:stretch;overflow:auto;min-height:0;scroll-padding:16px}
  #desktop #osBrowser.desktopHome #launchpad nav.way{min-height:0;overflow:auto}
 }
+/* The illustration only uses space available inside the resizable window. */
+#desktop #launchpad .canvas6 .bio6{container-type:inline-size;position:relative;min-width:0}
+@container(min-width:720px){
+ #desktop #launchpad .canvas6 .bio6>p.roleCopy{max-width:min(54ch,58cqw)}
+ #desktop #launchpad .canvas6 .bio6::after{content:"";position:absolute;right:0;top:42%;transform:translateY(-50%);width:min(37cqw,395px);aspect-ratio:533/360;pointer-events:none;background:center/cover url(/v3/workbench.svg);border-radius:16px;box-shadow:0 7px 24px #070d211a}
+}
