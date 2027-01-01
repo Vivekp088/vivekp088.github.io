@@ -13,7 +13,7 @@
     }catch{}
   }
   if(window===window.top){
-    const script=document.createElement("script");script.src="/privacy.js?v=e8c462fe0687";document.head.append(script);
+    const script=document.createElement("script");script.src="/privacy.js?v=a652afcdb76c";document.head.append(script);
   }
   if(!id){
     function savedCases(){

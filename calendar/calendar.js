@@ -46,5 +46,14 @@ function tick(){
     document.querySelector(".next")?.classList.remove("next");next?.classList.add("next");
   }
 }
-zone.onchange=render;render();setInterval(()=>{if(!document.hidden)tick()},1000);
-document.addEventListener("visibilitychange",tick);
+if (window.season27 && window.raceClock) {
+  zone.onchange=render;render();setInterval(()=>{if(!document.hidden)tick()},1000);
+  document.addEventListener("visibilitychange",tick);
+} else {
+  zone.disabled = true;
+  get("raceName").textContent = "Calendar unavailable";
+  get("raceTimer").textContent = "";
+  const retry = make("button", "Retry");
+  retry.onclick = () => location.reload();
+  get("start").replaceChildren("Could not load the schedule. ", retry);
+}

@@ -1,0 +1,177 @@
+/* The banner is measured, including safe area and expanded details. */
+html #desktop{--reserve:98px;--dock:calc(var(--reserve) + var(--consent-height,0px))!important}
+html[data-consent] body:has(#vp-privacy-host) #desktop:has(#osBrowser) #shelf5:not([hidden]){bottom:calc(7px + var(--consent-height))!important;left:50%!important;width:min(96vw,550px)!important}
+#desktop #osWindow .windowBar button.mobileBack{display:none!important}
+#desktop #osBrowser.desktopHome #launchpad .canvas6{align-self:start;align-content:start;gap:20px;padding:clamp(20px,2.4vw,36px);min-width:0;overflow:visible}
+#desktop #launchpad .canvas6 .bio6{gap:9px}
+#desktop #launchpad .canvas6 .name5{font-size:clamp(36px,4vw,54px);letter-spacing:-.048em}
+#desktop #launchpad .canvas6 .bio6 p{font-size:clamp(15px,1.23vw,18px);max-width:55ch}
+#desktop #launchpad .canvas6 p.roleCopy{font-size:14px}
+#desktop #launchpad .canvas6 .actions6 a{min-height:44px;background:#0963c9}
+#desktop #launchpad .canvas6 .actions6 .reach{background:var(--active);color:var(--railInk)!important}
+.credentials{display:flex;flex-wrap:wrap;column-gap:16px}
+#launchpad .credentials a,#launchpad .projectShelf a,#launchpad .projectShelf summary{color:var(--blue);font:550 14px/1.45 system-ui;text-decoration:none;cursor:pointer;padding:6px 0}
+#desktop #launchpad .projectShelf{border-top:var(--thin);padding-top:15px;min-width:0}
+#desktop #launchpad .projectShelf h2{color:var(--ink);font:650 19px/1.25 system-ui;letter-spacing:-.025em;margin:0 0 12px}
+#projectLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+#desktop #projectLinks a{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;color:var(--railInk);background:color-mix(in srgb,var(--railInk) 5%,transparent);border:var(--thin);border-radius:13px}
+#projectLinks a>:first-child{width:34px;height:34px;flex:none}
+#desktop #projectLinks a:hover{background:var(--active)}
+#desktop #launchpad .credentials a:hover,#desktop #launchpad .projectShelf summary:hover{text-decoration:underline}
+#desktop #launchpad .projectShelf p{color:var(--railInk);font:400 15px/1.55 system-ui}
+#desktop #launchpad :focus-visible{outline:3px solid var(--blue)!important;outline-offset:1px}
+#bootScreen.osCurtain[open]{position:fixed;inset:var(--bar,52px) 0 auto;display:block;margin:0 auto;width:fit-content;max-width:100%;height:auto;min-height:0;padding:2px 8px;border-radius:15px;background:#161b25;color:white;pointer-events:none;animation:retire 1.16s steps(1,end) forwards}
+@keyframes retire{to{visibility:hidden}}
+#bootScreen[open] .bootStage{display:flex;gap:8px;align-items:center;padding:0;width:auto}
+#bootScreen[open] .bootStage>:not(.gridLights,.bootActions){display:none}
+#bootScreen[open] .gridLights{--lens:10px;margin:0}
+#bootScreen[open] .bootActions{margin:0;display:flex;gap:4px}
+#bootScreen[open] .bootActions button{pointer-events:auto;font:600 12px system-ui;padding:4px 8px;min-height:36px;background:#30394a;color:white}
+@media(max-width:760px),(max-height:480px){
+ html #desktop{--reserve:85px}
+ #desktop #osWindow .windowBar button.mobileBack{display:grid!important;background:none!important;font:600 14px system-ui!important;color:var(--blue)!important;order:-4;width:auto!important;min-width:60px;min-height:40px}
+ #desktop #osWindow .windowBar button[aria-label^=Minimize]{display:none!important}
+ #desktop #osBrowser.desktopHome #launchpad .canvas6{padding:16px;gap:12px}
+ #desktop #launchpad .canvas6 .actions6 a{padding:0 12px;font-size:14px}
+ #desktop #launchpad .canvas6 .bio6{gap:6px}
+ #desktop #launchpad .credentials a{font-size:13px}
+ #desktop #titleStrip strong{font-size:13px}
+}
+@media(max-width:520px){
+ #projectLinks{grid-template-columns:1fr}
+ #desktop #glance:has(#next8[hidden] + #markets8[hidden]){grid-template-columns:1fr}
+}
+@media(max-height:500px){html #desktop{--reserve:61px}}
+#bootScreen.osCurtain[open]{z-index:2147483000;top:50px;transform:none}
+#bootScreen[open] .bootActions button{margin:0}
+#desktop #launchpad .canvas6 .actions6{align-items:center}
+#desktop #launchpad .canvas6 .actions6 a{height:44px;margin:0;padding-block:0}
+#desktop #launchpad .canvas6 .credentials a{display:inline-flex;align-items:center;min-height:36px;background:none;border:none;box-shadow:none;padding:3px 0;color:var(--blue)!important}
+#desktop #launchpad .canvas6 .credentials{column-gap:14px}
+
+@media(max-height:500px){
+ #desktop #osBrowser.desktopHome #launchpad .canvas6{padding:9px 16px}
+ #desktop #launchpad .canvas6 .name5{font-size:27px}
+ #desktop #launchpad .canvas6 .bio6{gap:3px}
+ #desktop #launchpad .canvas6 .bio6 p.roleCopy{font-size:13px;max-width:65ch}
+}
+#bootScreen[open] .bootActions{position:static}
+#bootScreen[open] .bootStage{flex-direction:row}
+#desktop #launchpad .canvas6 .credentials a{width:auto;min-width:0}
+#desktop #launchpad .canvas6 .bio6 p.roleCopy{font-size:clamp(15px,1.25vw,18px)}
+#desktop .osBar #osExit{min-height:32px;padding-block:3px}
+@media(max-height:500px){
+ #desktop #osBrowser.desktopHome #launchpad .canvas6 .bio6 p.roleCopy{font-size:13px}
+}
+@media(max-width:375px){
+ #desktop .osBar #osExit{font-size:11px!important;padding-inline:2px!important}
+ #desktop .osBar{padding-inline:3px!important;gap:2px!important}
+}
+#desktop #launchpad .canvas6 .projectShelf,#desktop #launchpad .canvas6 .projectShelf *{text-shadow:none}
+@media(max-width:420px){
+ #desktop #launchpad #titleStrip strong{margin-left:124px;font-size:13px;line-height:1.15}
+}
+/* One persistent dock. The compact portfolio only repeats links when no dock exists. */
+#desktop #launchpad .canvas6 .credentials a,#desktop #launchpad .projectShelf summary{min-height:44px;align-content:center}
+#desktop #launchpad .credentials a:focus-visible,#desktop #shelf5 button:focus-visible{outline:2px solid var(--blue)!important;outline-offset:1px}
+#desktop #launchpad #projectLinks a{justify-content:flex-start;text-align:left}
+#desktop #launchpad #projectLinks .appArt{width:32px;height:32px}
+#desktop #osWindow .windowBar .mobileBack{border:0;box-shadow:none}
+#desktop #launchpad .canvas6 .bio6 p.roleCopy{max-width:56ch}
+@media(max-width:760px){
+ #desktop #launchpad nav.way{display:grid;grid-template-columns:1fr .75fr 1.2fr .9fr;gap:2px;padding:0 5px}
+ #desktop #launchpad nav.way a:is([href="/"],[href="/apps/"]){display:none}
+ #desktop #launchpad nav.way a{padding:0 2px;justify-content:center;font-size:clamp(12px,3.45vw,14px);min-height:44px;white-space:nowrap}
+ #desktop #launchpad nav.way a :is(img,svg){display:none}
+ #desktop #launchpad #titleStrip strong{margin-left:0;padding-left:100px;font-size:14px}
+ #desktop #launchpad .canvas6 .bio6 p.roleCopy{font-size:15px;line-height:1.38}
+ #desktop #launchpad .canvas6 .actions6{display:grid;width:100%;grid-template-columns:1fr 1fr;margin-top:6px}
+ #desktop #launchpad .canvas6 .credentials{display:flex;width:100%;gap:0 12px;align-items:center}
+ #desktop #launchpad .canvas6 .credentials a{font-size:13px;letter-spacing:-.012em}
+ #desktop #launchpad .canvas6 .credentials a:first-child{flex:1;min-width:124px}
+ #desktop #launchpad .canvas6{gap:8px!important}
+ #desktop #launchpad .projectShelf{padding-top:11px}
+ #desktop #launchpad .projectShelf h2{font-size:17px;margin-bottom:9px}
+ #desktop #launchpad #projectLinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #desktop #launchpad #projectLinks a{gap:7px;padding:9px 7px;font-size:13px;line-height:1.27;overflow-wrap:anywhere}
+ #desktop #launchpad #projectLinks .appArt{width:27px;height:27px}
+ #desktop #shelf5 button{min-height:44px}
+}
+@media(max-width:355px){
+ #desktop #launchpad #projectLinks a{flex-direction:column;align-items:center;text-align:center}
+ #desktop #launchpad .canvas6 .credentials{column-gap:8px}
+ #desktop #launchpad .canvas6 .credentials a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #desktop *,#desktop *::before,#desktop *::after,#bootScreen *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* Keep the conventional portfolio's dark panels legible in light mode. */
+html[data-look=light] #launch{color:#174375}
+html[data-look=light] :is(.bio .cmd,.hints button[data-run],#prompt label){color:#93f2da}
+html[data-look=light] :is(#prompt #command,#prompt button,.dispatch a h3,#messageForm :is(input,textarea,select,#copyMessage)){color:#f4f8ff}
+html[data-look=light] :is(#command,#messageForm input,#messageForm textarea)::placeholder{color:#bcc8da}
+#messageForm button{min-height:44px}
+body>a.skip:focus{position:fixed;inset:6px auto auto 6px;z-index:2147483646;background:#fff;color:#102c49;padding:12px;border-radius:9px}
+@media(max-width:900px){#widgetPlane #glance{visibility:hidden!important}}
+#contact #mailAddress{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+/* Reserve the consent panel as well as the dock when centering Terminal. */
+.shell.osConsole:not(.keyboardOpen) #consolePane{
+ top:calc(50% - 20px - var(--consent-height,0px)/2);
+ max-height:calc(100dvh - 162px - var(--consent-height,0px));min-height:0
+}
+@media(max-height:500px){
+ .shell.osConsole:not(.keyboardOpen) #consolePane{top:calc(50% - 7px - var(--consent-height,0px)/2);max-height:calc(100dvh - 128px - var(--consent-height,0px))}
+ .shell.osConsole #consolePane .sessions{display:none}
+}
+@media(max-height:500px){
+ .shell.osConsole:not(.keyboardOpen) #consolePane{container-type:size}
+ @container (max-height:150px){
+   .shell.osConsole #consolePane #output{padding-block:0}
+   .shell.osConsole #consolePane #prompt{padding-block:0}
+   .shell.osConsole #consolePane #termBar{min-height:40px}
+ }
+}
+/* Use the menu bar for local time and keep the secondary city in the widget. */
+@media(min-width:1041px){
+ #desktop #worldNow #local8{display:none}
+ #desktop #worldNow #abroad8{font-size:20px;font-weight:650}
+ #desktop #launchpad .credentials a{font-size:15px}
+ #desktop #launchpad .projectShelf h2{font-weight:650;font-size:21px}
+ html[data-look=light] #desktop #osBrowser.desktopHome #launchpad{background:linear-gradient(140deg,#fff,#edf4ff)!important;--active:#d3e6fc}
+}
+#desktop #launchpad #projectLinks a{line-height:1.32;text-wrap:balance}
+#desktop #launchpad #projectLinks a>:first-child{flex-shrink:0}
+@media(max-width:760px),(max-height:480px){
+ html body #desktop #shelf5 button:is([data-quick=notebook],[data-quick=website]){display:none!important}
+ html body #desktop #shelf5 button:is([data-quick],#restoreWelcome){font-size:clamp(11px,3vw,13px)!important;min-height:44px;min-width:44px;flex:1 1 0!important;padding-inline:0!important}
+ html body #desktop:has(#osBrowser) #shelf5:not([hidden]){gap:0!important;padding-inline:2px!important}
+ #desktop #osBrowser.desktopHome:not(.library5) .osWork{padding:5px 6px;gap:6px}
+ #desktop #osBrowser.desktopHome:not(.library5) #launchpad:not(.tucked){max-height:calc(100dvh - var(--bar) - var(--dock) - var(--tape) - 12px - env(safe-area-inset-bottom))}
+ #desktop #launchpad #titleStrip .traffic :is(#zoomWelcome,#closeWelcome){display:none}
+ #desktop #launchpad #titleStrip strong{padding:0;margin:0}
+ #desktop #launchpad #titleStrip .traffic #minWelcome{background:none!important;color:var(--blue)!important;width:auto;min-width:70px;height:44px;font:600 14px system-ui!important}
+ #desktop #osWindow .windowBar button.mobileBack{height:44px;min-width:74px;background:var(--active)!important;border-radius:12px;font-size:16px!important}
+ #desktop #osWindow .windowBar button[aria-label^="Close "]{width:44px;height:44px}
+ #desktop #launchpad .canvas6 .credentials{gap:0 16px;flex-wrap:wrap}
+ #desktop #launchpad .canvas6 .credentials a{font-size:14px}
+ #desktop #launchpad #projectLinks a{min-height:62px;align-items:center;padding:9px 8px;letter-spacing:-.015em}
+ #desktop #launchpad #projectLinks a .appArt{width:26px;height:26px}
+}
+
+#desktop #osWindow .resizeOutline{position:absolute;pointer-events:none;contain:strict;box-sizing:border-box;border:2px solid #69b8ff;box-shadow:inset 0 0 0 1px #123557;border-radius:14px}
+#desktop #osWindow .window.moving{box-shadow:none!important;transition:none!important;contain:layout paint}
+#desktop:has(.window.moving) :is(#glance button,#shelf5){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+@media(max-width:760px),(max-height:480px){
+ #desktop #osBrowser.desktopHome:not(.library5) #launchpad #projectLinks a{justify-content:flex-start}
+ #desktop #osBrowser.desktopHome #launchpad #titleStrip .traffic #minWelcome{font-size:14px!important}
+ .shell.osConsole #consolePane #prompt :is(input,button){min-height:44px}
+}
+@media(max-height:480px){#desktop .osBar #clock{display:none!important}}
+#panel #closePanel{min-height:44px;min-width:44px}
+/* At high zoom, Hide or Back returns to the dock. Keep consent reachable. */
+@media(max-height:300px){
+ html body #desktop:has(#osWindow:not([hidden]),#osBrowser.desktopHome:not(.library5,[hidden]) #launchpad:not(.tucked)){
+  --reserve:0px;--bar:0px!important;
+  & #shelf5:not([hidden]),& .osBar{display:none!important}
+ }
+}

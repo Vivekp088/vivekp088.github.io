@@ -49,30 +49,32 @@ function desktopPower({website,shutdown,isOS,reboot}) {
     boot.querySelectorAll(".lit").forEach(bank=>bank.classList.remove("lit"));
     if(boot.open){
       boot.close();
-      if(isOS() && animate && !reduced.matches)
-        one("#desktop").animate([{opacity:.35},{opacity:1}],{duration:290,easing:"cubic-bezier(.2,.8,.2,1)"});
+      if(!one("#osBrowser").hidden && document.activeElement===document.body)one("#desktop").focus({preventScroll:true});
     }
-    if(isOS())one("#desktop").focus({preventScroll:true});
     activity();
   }
   function start(force=false){
     arm();
     let seen=false;
-    try{seen=sessionStorage.getItem("vivekos.booted")==="yes";sessionStorage.setItem("vivekos.booted","yes");}catch{}
+    if(!force && (location.search||location.hash))return;
+    try{seen=localStorage.getItem("vivekos.booted")==="yes";localStorage.setItem("vivekos.booted","yes");}catch{return;}
     if((seen&&!force)||reduced.matches||!animate||(!force&&preference("startup")==="off"))return;
-    boot.showModal();
+    document.body.append(boot);
+    boot.setAttribute("open","");
+    const limit=performance.now()+1050;
     const banks=[...boot.querySelectorAll(".gridLights i")];
     let step=0;
     function advance(){
+      if(performance.now()>=limit){ready();return;}
       if(step===banks.length){
         banks.forEach(bank=>bank.classList.remove("lit"));
-        bootEnd=setTimeout(ready,160);
+        bootEnd=setTimeout(ready,90);
         return;
       }
       banks[step++].classList.add("lit");
-      bootEnd=setTimeout(advance,step===banks.length?420:275);
+      bootEnd=setTimeout(advance,step===banks.length?210:150);
     }
-    bootEnd=setTimeout(advance,120);
+    bootEnd=setTimeout(advance,60);
   }
   boot.oncancel=e=>{e.preventDefault();ready();};
   one("#skipBoot").onclick=ready;

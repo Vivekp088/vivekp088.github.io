@@ -1,7 +1,7 @@
 "use strict";
 
 // Both experiments use illustrative inputs only. No requests or user data.
-function openExperiment(command) {
+export function openExperiment(command) {
   const root = el("div");
   root.className = "experiment";
   const status = el("p");

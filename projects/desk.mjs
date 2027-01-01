@@ -1,4 +1,4 @@
-import { classify } from "./policy.mjs";
+const { classify } = await loadOptional("/projects/policy.mjs");
 const el = (id) => document.getElementById(id);
 const inventory = [
   { name: "Session", category: "essential" },

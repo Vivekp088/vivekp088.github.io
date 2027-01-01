@@ -32,7 +32,7 @@
     node.style.setProperty('--tint',colors[domain]);
     const github='https://github.com/Vivekp088/'+repo;
     const evidence=i===9?'https://github.com/Vivekp088/Vivekp088/blob/main/docs/race-study/README.md':github+'/blob/main/'+(i<10?'docs/case-study/README.md':'CONTRIBUTING.md');
-    const visual=i<10?'<img loading="lazy" decoding="async" src="/v3/shots/'+i+'.jpg" alt="'+title+' demo screenshot">':'<canvas aria-hidden="true" width="420" height="200"></canvas>';
+    const visual=i<10?'<img width="1348" height="926" loading="lazy" decoding="async" src="/v3/shots/'+i+'.jpg" alt="'+title+' demo screenshot">':'<canvas aria-hidden="true" width="420" height="200"></canvas>';
     node.innerHTML=`<a class="vp-shot" href="${demo}" aria-label="Launch ${title}">${visual}</a>
       <small>${domain} &nbsp; / &nbsp; ${stack}</small><h3><i class="repoIcon" style="--accent4:${marks[repo][1]}" aria-hidden="true">${marks[repo][0]}</i>${title}</h3>
       <p>${feature?detail:q}</p><div class="vp-links"><a href="${demo}">Try demo ↗</a><a href="/work/${slug}/">Case study</a>
@@ -46,7 +46,24 @@
   }
   const front=document.querySelector('#selected .selectedWork');
   if(front){
-    const load=()=>front.replaceChildren(...[0,1,9].map(i=>card(i,true)));
+    window.loadTrial=()=>{
+      if(document.querySelector("#vp-trial")&&!document.querySelector('script[src^="/v3/desk.js"]')){
+        const trial=document.createElement("script");
+        trial.src="/v3/desk.js";
+        document.head.append(trial);
+      }
+    };
+    const load=()=>{
+      window.loadTrial();
+      if(!document.querySelector('link[href^="/v3/projects.css"]')){
+        const style=document.createElement("link");
+        style.rel="stylesheet";
+        style.href="/v3/projects.css";
+        style.onerror=()=>style.remove();
+        document.head.append(style);
+      }
+      front.replaceChildren(...[0,1,9].map(i=>card(i,true)));
+    };
     if(window===window.top&&!location.hash&&!location.search){
       const shell=document.querySelector(".shell");
       const observe=new MutationObserver(()=>{
