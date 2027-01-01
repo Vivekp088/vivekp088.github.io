@@ -6,9 +6,9 @@ function desktopPower({website,shutdown,isOS,reboot}) {
   let saver="rain",stopRain=()=>{};
   try{if(localStorage.getItem("vivekos.saver")==="clock")saver="clock"}catch{}
   function activity(){last=Date.now();}
-  function track(target){
+  function track(target,signal){
     for(const type of ["pointerdown","pointermove","keydown","wheel","touchstart","input"])
-      target.addEventListener(type,activity,{capture:true,passive:true});
+      target.addEventListener(type,activity,{capture:true,passive:true,signal});
   }
   track(window);
   function wake(){

@@ -3,15 +3,15 @@ import sys, re, hashlib, subprocess
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 index = root / 'index.html'
-html = index.read_text()
+html = index.read_text(encoding="utf-8")
 def update(path, data):
-    if path.exists() and path.read_text() == data:
+    if path.exists() and path.read_text(encoding="utf-8") == data:
         return
     if '--check' in sys.argv:
         sys.exit('Rebuild with python tools/build_shell.py for '+path.name)
-    path.write_text(data)
+    path.write_text(data, encoding="utf-8", newline="\n")
 def source(file):
-    css = (root / file).read_text()
+    css = (root / file).read_text(encoding="utf-8")
     # Exclude standalone-only rules from the desktop concatenation. Preserve
     # nested blocks and mixed selector lists, and fail open if markup changes.
     if file in ("v3/way.css", "v3/folio.css"):
@@ -26,7 +26,7 @@ def source(file):
 
 for ext in ('css','js'):
     name = 'core.' + ext
-    files = (root / 'tools' / (name + '.txt')).read_text().splitlines()
+    files = (root / 'tools' / (name + '.txt')).read_text(encoding="utf-8").splitlines()
     sep = '\n;\n' if ext == 'js' else '\n'
     data = sep.join('/* '+file+' */\n'+source(file) for file in files)
     data = subprocess.check_output(["node", str(root / "tools/shell/minify.cjs"), ext], input=data.encode()).decode()

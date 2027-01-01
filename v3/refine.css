@@ -175,3 +175,7 @@ body>a.skip:focus{position:fixed;inset:6px auto auto 6px;z-index:2147483646;back
   & #shelf5:not([hidden]),& .osBar{display:none!important}
  }
 }
+/* Allow wider system fonts to wrap the exit label before pushing Power offscreen. */
+@media(max-width:355px){
+ #desktop .osBar #osExit{min-width:0;max-width:94px;white-space:normal;line-height:1.1;text-align:center;flex-shrink:1}
+}

@@ -118,6 +118,7 @@ function windowManager({onActive,onShow, onEmpty, onLink, switcher, track, recor
     windows.delete(w.item.key);
     w.task.remove();
     refreshCount();
+    w.dispose();
     w.win.remove();
     minimize(w);
   }
@@ -240,24 +241,40 @@ function windowManager({onActive,onShow, onEmpty, onLink, switcher, track, recor
     frame.name="vivekos-"+item.key;
     frame.title=item.name;
     frame.referrerPolicy="no-referrer";
-    let trackedDocument;
+    let trackedDocument, subscriptions;
+    w.dispose=()=>{
+      subscriptions?.abort();
+      subscriptions=null;
+      trackedDocument=null;
+      w.lastFocus=null;
+      frame.onload=null;
+      frame.remove();
+      bar.oncontextmenu=task.oncontextmenu=win.onpointerdown=null;
+      bar.ondblclick=bar.onpointerdown=grip.onpointerdown=null;
+      task.onclick=null;
+      for(const control of bar.querySelectorAll("button"))control.onclick=null;
+      win.replaceChildren();
+    };
     frame.onload=()=>{
       try{
         const child=frame.contentWindow;
         if(!child||!windows.has(item.key))return;
         if(child.location.pathname==="/"){onLink(child.location.hash);return;}
         if(trackedDocument===child.document)return;
+        subscriptions?.abort();
+        subscriptions=new AbortController();
+        const {signal}=subscriptions;
         trackedDocument=child.document;
-        track(child);
+        track(child,signal);
         w.lastFocus=null;
-        child.document.addEventListener("focusin",event=>{w.lastFocus=event.target;});
-        child.addEventListener("pointerdown",()=>foreground(w),true);
-        child.addEventListener("focus",()=>{if(!layer.hidden && !win.hidden)foreground(w);});
+        child.document.addEventListener("focusin",event=>{w.lastFocus=event.target;},{signal});
+        child.addEventListener("pointerdown",()=>foreground(w),{capture:true,signal});
+        child.addEventListener("focus",()=>{if(!layer.hidden && !win.hidden)foreground(w);},{signal});
         child.addEventListener("keydown",e=>{
           if(e.defaultPrevented || child.document.querySelector("dialog[open]"))return;
           if(e.key==="Escape"){e.preventDefault();if(!e.repeat)minimize(w);}
           else shortcuts(e);
-        });
+        },{signal});
       }catch{ /* Cross-origin pages retain their own keyboard controls. */ }
     };
     frame.src=item.action;
@@ -301,6 +318,6 @@ function windowManager({onActive,onShow, onEmpty, onLink, switcher, track, recor
     minimizeCurrent(){if(current)minimize(current);},
     resume(){foreground(current||top()||[...windows.values()].at(-1),true);},
     hide(){layer.hidden=true;updateDock();},
-    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;updateDock();}
+    reset(){for(const w of windows.values()){w.dispose();w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;updateDock();}
   };
 }
