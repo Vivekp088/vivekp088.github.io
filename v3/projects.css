@@ -9,3 +9,16 @@
 .repoNav details[open]{flex-basis:100%}
 .vp-project h3 .repoIcon,.vp-soon .repoIcon{margin-right:10px;vertical-align:middle;font-size:16px;width:36px;height:36px;border-radius:10px}
 @media(max-width:560px){.repoLaunch{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.repoLaunch a{font-size:13px}}
+/* Use the available library width inside VivekOS and in a standalone tab. */
+[data-library]{container-type:inline-size}
+body.workspace6 main [data-library] .vp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,28px)}
+[data-library] .vp-project h3{display:flex;align-items:center;gap:10px;font-size:clamp(21px,1.65vw,26px);text-wrap:balance}
+[data-library] .vp-project h3 .repoIcon{margin:0;flex:none}
+[data-library] .vp-project .vp-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding-top:14px;border-top:1px solid #8294b540}
+[data-library] .vp-links a{padding:8px;justify-content:center;text-align:center;border-radius:12px;background:#899dc713}
+[data-library] .vp-links a:first-child{background:color-mix(in srgb,var(--tint) 12%,transparent)}
+[data-library] .vp-links a:hover{background:#869fcb30}
+[data-library] .vp-links a:last-child:nth-child(odd){grid-column:1/-1}
+[data-library] .vp-project p{text-wrap:pretty;margin:12px 0 20px}
+@container(max-width:1010px){body.workspace6 main [data-library] .vp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:655px){body.workspace6 main [data-library] .vp-grid{grid-template-columns:1fr}}

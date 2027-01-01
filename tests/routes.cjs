@@ -37,6 +37,23 @@ const assert=require('node:assert/strict');
     await pulse.locator('#refresh').click();
     await pulse.getByText(/2 of 3 loaded/).waitFor();
     assert.deepEqual(errors,[]);
+    // GitHub may classify a PowerShell toolkit by the language of its demo.
+    await p.route("https://api.github.com/users/Vivekp088/repos**", route=>route.fulfill({json:[
+      {name:"it-automation-toolkit",language:"HTML",owner:{login:"Vivekp088"},private:false},
+      {name:"hidden",language:"PowerShell",owner:{login:"Vivekp088"},private:true}
+    ]}));
+    await p.goto('http://127.0.0.1:8921/github/');
+    await p.getByText(/Public GitHub repositories/).waitFor();
+    await p.fill("#query","PowerShell");
+    assert.equal(await p.locator("nav button").count(),1);
+    await p.locator("nav button").press("Enter");
+    assert.equal(await p.getAttribute("#demo","href"),"/work/tools/queue.html");
+    await p.setViewportSize({width:390,height:800});
+    await p.locator("nav button").press("Enter");
+    await p.waitForFunction(()=>document.activeElement.id==="back");
+    await p.keyboard.press("Enter");
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.repo),"it-automation-toolkit");
+    assert.deepEqual(errors,[]);
     console.log('Deep link, terminal, preserved score, resize, overview and partial GitHub response OK');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

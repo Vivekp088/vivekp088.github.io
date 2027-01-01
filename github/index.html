@@ -12,9 +12,17 @@ section{display:grid;grid-template-columns:minmax(230px,32%) minmax(0,1fr);gap:2
 nav{display:flex;flex-direction:column;gap:6px;max-height:60dvh;overflow:auto;padding:3px}nav button{text-align:left;overflow-wrap:anywhere}nav button small{display:block}article{padding:20px;border-radius:18px;background:#809cc011;border:1px solid var(--line);overflow-wrap:anywhere;align-self:start}article p{margin:12px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45dvh;overflow:auto;font:14px/1.65 ui-monospace,monospace}pre span,pre strong{display:block;font:15px/1.6 system-ui;margin:9px 0}pre strong{font-size:17px;font-weight:650;margin-top:18px;color:var(--accent)}#back{display:none}
 @media(max-width:650px){section{display:block}nav{max-height:none}article{display:none}section.reading article,section.reading #back{display:block}section.reading nav{display:none}#back{margin-bottom:12px}header a{margin:0}}
+[hidden]{display:none!important}
+header a,.row a{display:inline-flex;min-height:44px;align-items:center}
+#demo{padding:10px 16px;background:var(--accent);color:#08121f;border-radius:14px;text-decoration:none;font-weight:650}
+html[data-look=light] #demo{color:#fff}
+.row{gap:12px 18px}article{padding:clamp(16px,2.4vw,32px);border-radius:24px;corner-shape:squircle;box-shadow:0 12px 28px -22px #0008}
+nav{gap:10px}nav button{padding:13px 16px;border-radius:16px;corner-shape:squircle}nav button small{margin-top:4px}
+pre:empty{display:none}
+@media(max-width:480px){header img{width:40px}header h1{font-size:21px}header a{font-size:14px}.row>*{text-align:center;width:100%;justify-content:center}}
 </style></head><body><main>
-<header><img src="/mark.svg" alt=""><div><h1>Vivek Patel</h1><p>GitHub · @Vivekp088</p></div><a href="https://github.com/Vivekp088" target="_blank" rel="noopener noreferrer">Full profile ↗</a></header>
+<header><img src="/mark.svg" alt=""><div><h1>Vivek Patel</h1><p>GitHub · @Vivekp088</p></div><a href="https://github.com/Vivekp088" target="_blank" rel="noopener noreferrer">GitHub profile</a></header>
 <input type="search" id="query" aria-label="Search public repositories" placeholder="Find a project by name or language">
 <small id="status" role="status"></small>
-<section><nav aria-label="Repositories"></nav><article><button id="back">← All projects</button><h2></h2><p></p><div class="row"><button id="read">Read project notes</button><a id="source" target="_blank" rel="noopener noreferrer">Source code ↗</a></div><pre tabindex="0" aria-live="polite"></pre></article></section>
-</main><script src="/v3/icons.js?v=9"></script><script src="/v3/catalog.js?v=5"></script><script src="public.js"></script></body></html>
+<section><nav aria-label="Repositories"></nav><article><button id="back">← All projects</button><h2></h2><p></p><div class="row"><a id="demo" hidden target="_top">Open demo</a><button id="read">Read project notes</button><a id="source" target="_blank" rel="noopener noreferrer">Source code</a></div><pre tabindex="0" aria-live="polite"></pre></article></section>
+</main><script src="/v3/icons.js?v=9"></script><script src="/v3/catalog.js?v=7"></script><script src="public.js?v=2"></script></body></html>

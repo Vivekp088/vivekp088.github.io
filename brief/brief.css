@@ -43,3 +43,26 @@ header a{min-height:44px;display:inline-flex;align-items:center}
  header{padding:6px 0;gap:10px;font-size:14px;margin-bottom:18px}
 }
 @media(max-width:395px){header a[href="#work"]{display:none}.intro h1{margin-bottom:46px}}
+/* Keep all five filters available without leaving one by itself. */
+header,main{width:min(92%,1200px)}
+#filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#filters button{padding:9px 2px;min-width:0}
+#work .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#work .cards a:only-child,#work .cards:has([hidden]) a:not([hidden]){grid-column:1/-1}
+#work .cards a{padding:clamp(18px,2vw,28px)}
+@media(max-width:600px){
+ #work .cards{grid-template-columns:1fr}
+ #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #filters button:first-child{grid-column:1/-1}
+ .intro>.links{display:grid;grid-template-columns:auto 1fr auto}
+ .intro>.links a{padding:12px 5px;text-align:center}
+}
+@media(max-width:360px){.intro>.links{grid-template-columns:1fr 1fr}.intro>.links .primary{grid-column:1/-1}}
+/* The illustrated panel keeps its dark background in both themes. */
+html[data-look=light] body main .intro :is(h1,p,small){color:#edf5ff!important}
+html[data-look=light] body main .intro small{color:#91eed8!important}
+html[data-look=light] #work #filters button[aria-pressed=true]{background:#06554e;color:#fff}
+html[data-look=light] body main .intro .primary{background:#91eed8!important;color:#0b2532!important}
+html[data-look=light] #activity #feed a{background:#f7fafd;color:#193147;border-color:#ccd6e0}
+html[data-look=light] #activity #feed strong{color:#06554e}
+html[data-look=light] #work .cards a{border-color:#cedbe4}

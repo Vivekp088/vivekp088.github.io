@@ -215,3 +215,7 @@ body>a.skip:focus{position:fixed;inset:6px auto auto 6px;z-index:2147483646;back
 /* The canvas scrolls. Give each row its full content height even in short windows. */
 #desktop #osBrowser.desktopHome #launchpad .canvas6{grid-auto-rows:max-content}
 #desktop #osBrowser.desktopHome #launchpad .canvas6 #casePicker{min-height:min-content}
+@media(max-width:575px){
+ .hero .bio .vp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ .hero .bio .vp-actions a{border-radius:14px;min-height:44px}
+}
