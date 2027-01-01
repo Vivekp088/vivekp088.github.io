@@ -643,6 +643,7 @@
   }
   function exit(){expand(false);}
   window.leaveDesktop=()=>{
+    loadExercises();
     power.stop();timing.stop();saveSession();clearInterval(timer);manager.hide();
     const url = new URL(location.href);
     if(history.state?.vivekSurface)history.replaceState(null,"");
@@ -1005,19 +1006,12 @@
   window.addEventListener("hashchange",openRequestedDesktop);
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
-  // Classic project exercises are outside the desktop. Load them when needed.
-  if(!nested){
-    const exercises=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting))return;
-      exercises.disconnect();
-      import("/projects/demo.mjs");
-      import("/projects/desk.mjs?pit");
-    },{rootMargin:"500px"});
-    for(const id of ["finding","target","analytics","threshold","trust"]){
-      const section=document.getElementById(id)?.closest("article");
-      if(section)exercises.observe(section);
-    }
+  // A collapsed case may not intersect until its demo is initialized.
+  function loadExercises(){
+    import("/projects/demo.mjs");
+    import("/projects/desk.mjs?pit");
   }
+  if(!isOS())loadExercises();
   raceTick();
   const request=new URLSearchParams(location.search).get("open");
   if(!nested && ["practice","calendar","widgets","netlab","builds","feedback"].includes(request)){

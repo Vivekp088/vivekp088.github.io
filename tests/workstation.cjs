@@ -264,6 +264,8 @@ const assert=require("node:assert/strict");
     await p.mouse.up();
     await p.waitForFunction(()=>document.querySelector('[data-app=apps]').dataset.mode==="free");
     assert((await projects.boundingBox()).width<bounds.width);
+    await p.click("[data-quick=website]");
+    await p.waitForFunction(()=>document.querySelector("#findings").childElementCount>0 && document.querySelector("#decisions").childElementCount>0);
     // Delay the editor bundle until the first draft already has content.
     let loaded;
     const bundleReady=new Promise(resolve=>{loaded=resolve});
