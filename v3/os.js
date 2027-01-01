@@ -299,6 +299,7 @@
   });
   function returnHome(){
     restoreWelcome();browser.classList.remove("library5");browse("Home");
+    for(const panel of document.querySelectorAll("#launchpad, #launchpad .canvas6"))panel.scrollTo({top:0,behavior:"instant"});
     one("#osHome").focus({preventScroll:true});
   }
   function startWalkthrough(){
