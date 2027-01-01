@@ -17,7 +17,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
   const windows=new Map(), compact=matchMedia("(max-width: 760px), (max-height: 480px)");
   let serial=1, current=null;
   const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
-  const top=()=>[...windows.values()].filter(w=>!w.win.hidden).sort((a,b)=>b.z-a.z)[0];
+  const top=()=>[...windows.values()].filter(w=>!w.minimized).sort((a,b)=>b.z-a.z)[0];
   function layout(w) {
     const width=layer.clientWidth,height=layer.clientHeight;
     if(!width || !height)return;
@@ -30,6 +30,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     const y=mode==="free"?clamp(w.y,0,height-high):0;
     Object.assign(w.win.style,{left:x+"px",top:y+"px",width:wide+"px",height:high+"px"});
     w.win.dataset.mode=mode;
+    w.zoom.hidden=compact.matches;
     w.zoom.title=w.zoom.ariaLabel=mode==="free"?"Maximize":"Restore size";
   }
   function refreshCount(){
@@ -39,39 +40,75 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     if(windows.size && animate && !reduced.matches)
       number.animate([{transform:"translateY(4px)",opacity:.2},{transform:"none",opacity:1}],{duration:180});
   }
-  function foreground(w) {
-    if(!w)return;
-    onShow();
-    layer.hidden=false;
-    if(compact.matches)for(const other of windows.values())other.win.hidden=other!==w;
-    current=w;
-    w.win.hidden=false;
-    w.win.style.zIndex=w.z=++serial;
-    for(const a of windows.values()){
-      a.task.setAttribute("aria-pressed",String(a===w));
-      a.win.classList.toggle("front",a===w);
+  // Compact mode covers background windows without minimizing them.
+  function arrange() {
+    for(const w of windows.values()){
+      const active=w===current;
+      w.win.hidden=w.minimized || (compact.matches && !active);
+      w.task.setAttribute("aria-pressed",String(active));
+      w.win.classList.toggle("front",active);
+      if(!w.win.hidden)layout(w);
     }
-    layout(w);
+    updateDock();
   }
-  function minimize(w) {
-    record((windows.has(w.item.key)?"Minimized · ":"Closed · ")+w.item.name);
+  function updateDock(){
+    for(const button of document.querySelectorAll("#shelf5 [data-quick]")){
+      const w=windows.get(button.dataset.quick);
+      button.toggleAttribute("data-running",!!w);
+      button.toggleAttribute("data-current",!!w && w===current && !layer.hidden);
+    }
+  }
+  function focusWindow(w){
+    const field=w.lastFocus;
+    if(field?.isConnected && field.ownerDocument===w.frame.contentDocument && !field.disabled){
+      field.focus({preventScroll:true});
+      if(document.activeElement===w.frame)return;
+    }
+    w.win.querySelector("strong").focus({preventScroll:true});
+  }
+  function foreground(w,focus=false){
+    if(!w)return;
+    if(current!==w || layer.hidden || w.minimized){
+      const reveal=layer.hidden || w.win.hidden || !w.z;
+      if(layer.hidden)onShow();
+      layer.hidden=false;
+      current=w;
+      w.minimized=false;
+      w.win.style.zIndex=w.z=++serial;
+      arrange();
+      if(reveal && animate && !reduced.matches){
+        w.win.animate([{opacity:.72},{opacity:1}],{duration:140,easing:"ease-out"});
+      }
+    }
+    if(focus)focusWindow(w);
+  }
+  function minimize(w){
+    const closing=!windows.has(w.item.key);
+    record((closing?"Closed · ":"Minimized · ")+w.item.name);
+    w.minimized=true;
     w.win.hidden=true;
+    w.win.classList.remove("front");
     w.task.setAttribute("aria-pressed","false");
-    if(current!==w)return;
-    current=top();
-    if(current) foreground(current);
+    if(current!==w){updateDock();return;}
+    current=null;
+    const next=top();
+    if(next)foreground(next,true);
     else onEmpty();
   }
-  function close(w) {
+  function close(w){
+    const doc=w.frame.contentDocument;
+    if(w.item.key==="notebook" && (doc?.documentElement.hasAttribute("data-drafts") || doc?.querySelector("#notes")?.value.trim())
+      && !confirm("Close Notes and discard your temporary notes? Choose Cancel to keep writing or download them."))return;
     windows.delete(w.item.key);
     w.task.remove();
     refreshCount();
     w.win.remove();
     minimize(w);
   }
-  function snap(w,mode) {
+  function snap(w,mode){
     w.mode=mode;
-    foreground(w);
+    if(current===w && !layer.hidden)layout(w);
+    else foreground(w,true);
   }
   function context(x,y,items) {
     menu.replaceChildren(...items.map(([name,action])=>btn(name,()=>{menu.hidden=true;action();})));
@@ -82,6 +119,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
   }
   document.addEventListener("pointerdown",e=>{if(!menu.contains(e.target))menu.hidden=true;},true);
   function options(w,e) {
+    if(compact.matches)return;
     e.preventDefault();
     e.stopPropagation();
     context(e.clientX,e.clientY,[["Minimize",()=>minimize(w)],["Restore size",()=>snap(w,"free")],
@@ -92,18 +130,29 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
       if(e.button!==0||compact.matches||e.target.closest("button,a"))return;
       e.preventDefault();
       foreground(w);
-      const rect=w.win.getBoundingClientRect(),base=layer.getBoundingClientRect();
-      const dx=e.clientX-rect.left,dy=e.clientY-rect.top;
+      let rect=w.win.getBoundingClientRect();
+      const base=layer.getBoundingClientRect();
+      let dx=e.clientX-rect.left;
+      const dy=e.clientY-rect.top;
       const x=e.clientX,y=e.clientY;
       node.setPointerCapture(e.pointerId);
-      let snapTo=null;
+      let snapTo=null,moved=false;
       smoothMove(node,w.win,event=>{
-        if(Math.abs(event.clientX-x)+Math.abs(event.clientY-y)<3)return;
+        if(!moved && Math.abs(event.clientX-x)+Math.abs(event.clientY-y)<3)return;
+        moved=true;
         w.custom=true;
         if(w.mode!=="free"){
           w.mode="free";
-          w.x=rect.left-base.left;w.y=rect.top-base.top;
-          w.width=rect.width;w.height=rect.height;
+          if(resize){
+            w.x=rect.left-base.left;w.y=rect.top-base.top;
+          }else{
+            // Restore the previous floating size under the pointer.
+            const fraction=dx/rect.width;
+            layout(w);
+            const restored=w.win.getBoundingClientRect();
+            dx=restored.width*fraction;
+            rect=restored;
+          }
         }
         if(resize){
           w.width=clamp(rect.width+event.clientX-x,340,base.right-rect.left);
@@ -116,7 +165,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
         }
       },()=>{
         w.win.style.translate="";
-        if(snapTo)snap(w,snapTo);else layout(w);
+        if(moved){if(snapTo)snap(w,snapTo);else layout(w);}
       });
       node.onpointerup=event=>{
         if(!resize)snapTo=event.clientX<20?"left":event.clientX>base.right-20?"right":event.clientY<base.top+6?"full":null;
@@ -124,10 +173,10 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     };
   }
   function open(item,mode="free") {
-    if(windows.has(item.key)){foreground(windows.get(item.key));return;}
+    if(windows.has(item.key)){foreground(windows.get(item.key),true);return;}
     if(!/^\/(?!\/)/.test(item.action))return;
     const win=el("div"),bar=el("div"),frame=el("iframe"),grip=el("span");
-    const task=btn(item.name,()=>foreground(w));
+    const task=btn(item.name,()=>foreground(w,true));
     const w={win,frame,item,task,mode,width:Math.min(1620,innerWidth*.94),height:Math.max(420,innerHeight*.8),
       x:Math.max(innerWidth*.03,(innerWidth-1620)/2),y:8+(windows.size%3)*10};
     task.setAttribute("aria-label","Switch to "+item.name);
@@ -149,7 +198,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     const separate=linkTo("↗",item.action);
     separate.target="_blank";separate.rel="noopener noreferrer";
     separate.title=separate.ariaLabel="Open separately";
-    const zoom=()=>snap(w,w.mode==="free"?"full":"free");
+    const zoom=()=>{if(!compact.matches)snap(w,w.mode==="free"?"full":"free");};
     w.zoom=control("Maximize","+",zoom);
     bar.append(el("strong",item.name),separate,control("Minimize","−",()=>minimize(w)),w.zoom,
       control("Close "+item.name,"×",()=>close(w)));
@@ -167,11 +216,13 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
         if(!child||!windows.has(item.key))return;
         if(child.location.pathname==="/"){onLink(child.location.hash);return;}
         track(child);
+        w.lastFocus=null;
+        child.document.addEventListener("focusin",event=>{w.lastFocus=event.target;});
         child.addEventListener("pointerdown",()=>foreground(w),true);
         child.addEventListener("focus",()=>{if(!layer.hidden && !win.hidden)foreground(w);});
         child.addEventListener("keydown",e=>{
           if(e.defaultPrevented || child.document.querySelector("dialog[open]"))return;
-          if(e.key==="Escape")minimize(w);
+          if(e.key==="Escape"){e.preventDefault();if(!e.repeat)minimize(w);}
           else shortcuts(e);
         });
       }catch{ /* Cross-origin pages retain their own keyboard controls. */ }
@@ -201,16 +252,22 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     }
     if(!current || layer.hidden || !e.altKey || !e.shiftKey)return;
     const mode={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"full",ArrowDown:"free"}[e.key];
-    if(mode){e.preventDefault();snap(current,mode);}
+    if(mode && !compact.matches){e.preventDefault();snap(current,mode);}
   }
-  window.addEventListener("resize",()=>{
-    if(layer.hidden)return;
-    if(compact.matches && current)foreground(current);
-    windows.forEach(layout);
-  });
+  let pendingLayout=0;
+  function requestLayout(){
+    if(layer.hidden || pendingLayout)return;
+    pendingLayout=requestAnimationFrame(()=>{
+      pendingLayout=0;
+      if(!layer.hidden)arrange();
+    });
+  }
+  new ResizeObserver(requestLayout).observe(layer);
+  compact.addEventListener("change",requestLayout);
   return {open,pair,context,shortcuts,windows,snap,compact,
-    resume(){foreground(current||top()||[...windows.values()].at(-1));},
-    hide(){layer.hidden=true;},
-    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;}
+    minimizeCurrent(){if(current)minimize(current);},
+    resume(){foreground(current||top()||[...windows.values()].at(-1),true);},
+    hide(){layer.hidden=true;updateDock();},
+    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;updateDock();}
   };
 }

@@ -200,10 +200,42 @@
     resumeSky=world!=="classic"&&!frozen;
     if(resumeSky)pauseSky();
   }});
+  // One history entry per desktop visit to an app, independent of iframe navigation.
+  let replaying=false;
+  function rememberSurface(key){
+    if(nested || replaying || !isOS())return;
+    const state={...history.state,vivekSurface:key};
+    if(history.state?.vivekSurface)history.replaceState(state,"");
+    else history.pushState(state,"");
+  }
+  window.addEventListener("popstate",event=>{
+    if(nested || !isOS() || location.hash && location.hash!=="#terminal-os")return;
+    replaying=true;
+    try{
+      const key=event.state?.vivekSurface;
+      if(key==="console")consoleView();
+      else if(key==="library")library();
+      else if(key==="windows" && manager.windows.size)manager.resume();
+      else returnHome();
+    }finally{replaying=false;}
+  });
+  // Use the visible height while a soft keyboard covers the lower desktop.
+  if(window.visualViewport && !nested){
+    const viewport=window.visualViewport;
+    function fitKeyboard(){
+      const editing=viewport.scale===1 && innerHeight-viewport.height>120;
+      if(editing)shell.style.setProperty("--usable-height",Math.floor(viewport.height)+"px");
+      else shell.style.removeProperty("--usable-height");
+      shell.classList.toggle("keyboardOpen",editing);
+    }
+    viewport.addEventListener("resize",fitKeyboard);
+    fitKeyboard();
+  }
   const manager=windowManager({
     track:power.track,record:activity.record,palette,
     switcher,
     onShow(){
+      rememberSurface("windows");
       showWindowLayer();
       setConsole(false);
       one("#osResume").hidden=true;
@@ -225,10 +257,11 @@
     if(!preserve) search.value="";
     render();
     shell.scrollTop=0;browser.scrollTop=0;
-    if(name==="Home")positionWidgets();
+    if(name==="Home"){positionWidgets();updateGlance();}
     if(preserve)(browser.classList.contains("desktopHome")?one("#osHome"):search).focus({preventScroll:true});
   }
   function setConsole(active){
+    one("#launchTerminal").toggleAttribute("data-current",active);
     shell.classList.toggle("osConsole",active);
     if(!active)guide.hidden=true;
     else one("#launchTerminal").classList.remove("parked");
@@ -270,7 +303,15 @@
     }
     next(0);
   }
+  let previousApp=false;
+  function leaveConsole(){
+    if(previousApp && manager.windows.size)manager.resume();
+    else returnHome();
+    previousApp=false;
+  }
   function consoleView() {
+    if(!shell.classList.contains("osConsole"))previousApp=!viewer.hidden;
+    rememberSurface("console");
     manager.hide();
     one("#osResume").hidden=!manager.windows.size;
     showWindowLayer();
@@ -331,7 +372,7 @@
   const zones=["Europe/London","Asia/Tokyo","America/New_York","Asia/Kolkata"];
   let city=pref("city","London");
   function updateGlance(){
-    if(glance.hidden||document.hidden||!shell.classList.contains("os")||(!browser.hidden&&browser.classList.contains("library5")))return;
+    if((browser.hidden && manager.compact.matches)||glance.hidden||document.hidden||!shell.classList.contains("os")||(!browser.hidden&&browser.classList.contains("library5")))return;
     const now=new Date(),format=timeZone=>now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone});
     const key=city+Math.floor(now.getTime()/60000);
     if(glance.dataset.minute!==key){
@@ -602,8 +643,10 @@
   }
   function exit(){expand(false);}
   window.leaveDesktop=()=>{
+    loadExercises();
     power.stop();timing.stop();saveSession();clearInterval(timer);manager.hide();
     const url = new URL(location.href);
+    if(history.state?.vivekSurface)history.replaceState(null,"");
     if (url.hash === "#terminal-os") url.hash = "";
     if (url.searchParams.get("view") === "terminal") url.searchParams.delete("view");
     if (url.href !== location.href) history.replaceState(null, "", url);
@@ -688,9 +731,13 @@
     one("#gpName").textContent=label;
     one("#gpTime").textContent=timer;
   }
-  updateGlance();setInterval(updateGlance,1000);
-  setInterval(raceTick,1000);
-  document.addEventListener("visibilitychange",raceTick);
+  function updateRaceTime(){
+    if(browser.classList.contains("library5"))raceTick();
+    else updateGlance();
+  }
+  updateRaceTime();
+  setInterval(updateRaceTime,1000);
+  document.addEventListener("visibilitychange",updateRaceTime);
 
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     ["id -un","echo $USER","whoami"].forEach((command,i)=>{
@@ -825,6 +872,7 @@
   });
   one("#close9").onclick=returnHome;
   function library(){
+    rememberSurface("library");
     browse("Home");
     browser.classList.add("library5");
     raceTick();buildApps();toggleViews(false);categoryPicker.scrollLeft=0;scope="All";find.value="";filterApps();
@@ -839,6 +887,7 @@
     if(key==="more")shortcut.id="homeApps";
     if(key==="console")shortcut.id="launchTerminal";
     shortcut.dataset.quick=key;
+    shortcut.title=label;
     if(key==="website")shortcut.title=shortcut.ariaLabel="Classic View";
     shortcut.append(appArtwork(key),el("span",label));
     one("#shelf5").append(shortcut);
@@ -917,11 +966,11 @@
     term.classList.remove("maxTerm");resetTerm();
     term.style.removeProperty("width");term.style.removeProperty("height");
     one("#termZoom").title=one("#termZoom").ariaLabel="Maximize Terminal";
-    returnHome();
+    leaveConsole();
   };
   one("#termMin").onclick=()=>{
-    returnHome();one("#launchTerminal").classList.add("parked");
-    one("#launchTerminal").focus();
+    leaveConsole();one("#launchTerminal").classList.add("parked");
+    if(viewer.hidden)one("#launchTerminal").focus();
   };
   handle.ondblclick=e=>{if(!e.target.closest("button"))enlarge()};
   handle.onpointerdown=e=>{
@@ -957,6 +1006,12 @@
   window.addEventListener("hashchange",openRequestedDesktop);
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
   openRequestedDesktop();
+  // A collapsed case may not intersect until its demo is initialized.
+  function loadExercises(){
+    import("/projects/demo.mjs");
+    import("/projects/desk.mjs?pit");
+  }
+  if(!isOS())loadExercises();
   raceTick();
   const request=new URLSearchParams(location.search).get("open");
   if(!nested && ["practice","calendar","widgets","netlab","builds","feedback"].includes(request)){
@@ -1058,11 +1113,12 @@
     manager.shortcuts(e);
     if(e.key==="Escape"){
       e.stopImmediatePropagation();
+      if(e.repeat)return;
       if(!views.hidden){toggleViews(false);moreViews.focus()}
       else if(!one("#desktopMenu").hidden)one("#desktopMenu").hidden=true;
       else if(shell.classList.contains("osConsole")&&!guide.hidden){e.preventDefault();one("#dismiss").click();}
-      else if(shell.classList.contains("osConsole")){e.preventDefault();returnHome();}
-      else if(!viewer.hidden)browse(category,true);
+      else if(shell.classList.contains("osConsole")){e.preventDefault();leaveConsole();}
+      else if(!viewer.hidden){e.preventDefault();manager.minimizeCurrent();}
       else if(browser.classList.contains("library5")&&(find.value||scope!=="All")){find.value="";scope="All";filterApps();find.focus()}
       else if(search.value){search.value="";render();}
       else if(menu.querySelector("details[open]"))dismiss();

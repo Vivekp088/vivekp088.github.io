@@ -41,7 +41,7 @@ function missionControl(manager,find){
   }
   for(const w of windows){
     const tile=el("div"),choose=btn("",()=>activate(w));
-    choose.append(windowSketch(w),el("strong",w.item.name),el("small",w.win.hidden?"Minimized":w.win.dataset.mode));
+    choose.append(windowSketch(w),el("strong",w.item.name),el("small",w.minimized?"Minimized":w.win.hidden?"In background":w.win.dataset.mode));
     choose.draggable=true;
     choose.ondragstart=e=>{dragged=w;e.dataTransfer.setData("text/plain",w.item.name);};
     choose.ondragend=()=>{dragged=null;};

@@ -66,13 +66,13 @@ function desktopPower({website,shutdown,isOS,reboot}) {
     function advance(){
       if(step===banks.length){
         banks.forEach(bank=>bank.classList.remove("lit"));
-        bootEnd=setTimeout(ready,330);
+        bootEnd=setTimeout(ready,160);
         return;
       }
       banks[step++].classList.add("lit");
-      bootEnd=setTimeout(advance,step===banks.length?1000+Math.random()*700:1000);
+      bootEnd=setTimeout(advance,step===banks.length?420:275);
     }
-    bootEnd=setTimeout(advance,250);
+    bootEnd=setTimeout(advance,120);
   }
   boot.oncancel=e=>{e.preventDefault();ready();};
   one("#skipBoot").onclick=ready;
