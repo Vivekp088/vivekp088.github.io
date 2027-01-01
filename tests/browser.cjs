@@ -18,6 +18,31 @@ const { chromium } = require("playwright"),
     p.on("response", (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
+    // Project evidence must follow the launchers and Home must reset both scroll containers.
+    for (const width of [390, 1366]) {
+      const notes = await b.newPage({viewport:{width,height:844}, reducedMotion:"reduce"});
+      notes.setDefaultTimeout(6000);
+      await notes.goto(base);
+      await notes.click(".projectNotes summary");
+      const cards = notes.locator(".noteGrid article");
+      assert.equal(await cards.count(), 4);
+      const buttons = await cards.locator("a").evaluateAll(links => links.map(link => {
+        const {top,height} = link.getBoundingClientRect();
+        return {top,height};
+      }));
+      assert.equal(buttons.length, 4);
+      assert(buttons.every(button => button.height >= 44));
+      for (const i of [0, 2]) {
+        if (width === 390) assert(buttons[i].top < buttons[i+1].top);
+        else assert(Math.abs(buttons[i].top - buttons[i+1].top) < 1);
+      }
+      await cards.last().scrollIntoViewIfNeeded();
+      await notes.click("#restoreWelcome");
+      assert(await notes.locator("#launchpad, #launchpad .canvas6").evaluateAll(
+        panels => panels.every(panel => panel.scrollTop === 0 && panel.scrollWidth <= panel.clientWidth + 1)
+      ));
+      await notes.close();
+    }
     // Exercise automatic sleep without a three-minute delay in CI.
     const idlePage = await b.newPage({reducedMotion:"no-preference"});
     idlePage.setDefaultTimeout(5000);
