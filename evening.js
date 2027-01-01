@@ -114,6 +114,7 @@ function scheduleSky() {
 }
 function frameSky(ms) {
   if (world === "classic" || document.hidden || frozen) return;
+  if (typeof movingSurfaces!=="undefined" && movingSurfaces){skyId=requestAnimationFrame(frameSky);return;}
   if (!previousSky || ms - previousSky >= (sky.width <= 600 ? 82 : 56)) {
     skyTime += previousSky ? Math.min(100, ms - previousSky) / 1000 : 0;
     previousSky = ms;

@@ -40,6 +40,7 @@ function route(jump = true) {
     else link.removeAttribute("aria-current");
   }
   picker.value = card.dataset.group;
+  if (requested) window.loadPortfolioExercises?.();
   const active = requested || (id === "work" && document.body.dataset.theme);
   const color = active ? card.dataset.color : "#ffac72";
   const theme = active ? card.id : "home";
@@ -79,8 +80,11 @@ document.addEventListener("click", (e) => {
       getCard(link.hash.slice(1))?.focus({ preventScroll: true });
   }
 });
-route(false);
-window.addEventListener("load", () => route());
+// The desktop covers this canvas. Draw when the standard view becomes visible.
+if (!document.documentElement.hasAttribute("data-starting")) route(false);
+window.addEventListener("load", () => {
+  if (!document.querySelector(".shell.os")) route();
+});
 const input = one("#command"),
   output = one("#output");
 const palette = one("#palette");

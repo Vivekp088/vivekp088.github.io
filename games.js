@@ -1,23 +1,5 @@
 "use strict";
-const gamesList = {
-  racegame: ["Night shift", "The original three-lane racer"],
-  pong: ["Table tennis", "First to seven against the CPU"],
-  golf: ["Pocket greens", "Three holes with banks and sand"],
-  grandprix: ["Apex circuit", "Three laps against two rivals"],
-};
-function chooseGame() {
-  const grid = el("div");
-  grid.className = "worldGrid";
-  Object.entries(gamesList).forEach(([key, [title, detail]], i) => {
-    const b = btn(title, () => launchGame(key));
-    b.style.setProperty("--chip", tones[i + 2]);
-    b.append(el("small", detail));
-    grid.append(b);
-  });
-  show("After-hours arcade", grid);
-}
-one("#games").onclick = one("#racer").onclick = chooseGame;
-function launchGame(cmd) {
+export function launchGame(cmd) {
   if (cmd === "racegame") {
     arcade(cmd);
     return;
@@ -378,4 +360,126 @@ function launchGame(cmd) {
     document.removeEventListener("keydown", key);
     document.removeEventListener("keyup", key);
   };
+}
+
+function arcade(kind) {
+  const rain = kind === "matrix",
+    c = el("canvas"),
+    ctx = c.getContext("2d"),
+    status = el("p"),
+    keys = el("div");
+  keys.className = "chips";
+  c.width = 320;
+  c.height = 180;
+  c.setAttribute("aria-label", rain ? "Green falling characters" : "Three lane night race");
+  let lane = 1,
+    other = 0,
+    y = -20,
+    score = 0,
+    paused = true,
+    over = false,
+    last = 0,
+    frame,
+    elapsed = 0;
+  const drops = Array.from({ length: 40 }, () => Math.random() * 160);
+  const move = (d) => {
+    lane = Math.max(0, Math.min(2, lane + d));
+    if (paused && !rain) drawGame();
+  };
+  const toggle = btn("Play", () => {
+    if (over) {
+      score = 0;
+      y = -20;
+      other = 0;
+      over = false;
+      lane = 1;
+    }
+    paused = !paused;
+    toggle.textContent = paused ? "Play" : "Pause";
+    last = 0;
+    if (!paused) frame = requestAnimationFrame(step);
+    else cancelAnimationFrame(frame);
+  });
+  if (!rain)
+    keys.append(
+      btn("← Left", () => move(-1)),
+      btn("Right →", () => move(1)),
+    );
+  keys.append(toggle);
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  }
+  function car(n, h, color) {
+    const x = 104 + n * 56;
+    rect(x - 10, h + 4, 20, 19, "#06090c");
+    rect(x - 7, h, 14, 26, color);
+    rect(x - 5, h + 6, 10, 8, "#111829");
+    rect(x - 9, h + 21, 18, 3, "#ffe9af");
+  }
+  function drawGame() {
+    rect(0, 0, 320, 180, "#101223");
+    rect(75, 0, 170, 180, "#272b40");
+    for (let i = -1; i < 10; i++) {
+      const h = i * 20 + (y % 20);
+      for (const x of [132, 188]) rect(x, h, 2, 10, "#9494b9");
+      for (const x of [70, 245]) rect(x, h, 5, 14, "#ff925e");
+    }
+    car(lane, 143, "#67f4f6");
+    car(other, y, "#fc7057");
+    status.textContent =
+      (over ? "Run over · " : "") + "Passed " + score + " · Steer with ← and → or tap the buttons.";
+  }
+  function paintRain() {
+    rect(0, 0, 320, 180, "#01090533");
+    ctx.font = "9px monospace";
+    drops.forEach((h, i) => {
+      ctx.fillStyle = i % 4 ? "#33ed87" : "#b1ffcd";
+      ctx.fillText(Math.random().toString(16)[2], i * 8, h);
+      drops[i] = h > 190 ? 0 : h + 7;
+    });
+  }
+  function step(t) {
+    if (paused) return;
+    const dt = last ? Math.min(45, t - last) : 0;
+    last = t;
+    if (rain) {
+      elapsed += dt;
+      if (elapsed > 75) {
+        paintRain();
+        elapsed = 0;
+      }
+    } else {
+      y += dt * Math.min(0.32, 0.095 + score * 0.009);
+      if (y > 117 && y < 169 && lane === other) {
+        over = true;
+        paused = true;
+        toggle.textContent = "Restart";
+      }
+      if (y > 180) {
+        score++;
+        other = Math.floor(Math.random() * 3);
+        y = -30;
+      }
+      drawGame();
+    }
+    if (!paused) frame = requestAnimationFrame(step);
+  }
+  const control = (e) => {
+    if (!rain && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      move(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  };
+  show(rain ? "Digital rain" : "Night shift", c, status, keys);
+  document.addEventListener("keydown", control);
+  release = () => {
+    paused = true;
+    cancelAnimationFrame(frame);
+    document.removeEventListener("keydown", control);
+  };
+  if (rain) {
+    for (let i = 0; i < 10; i++) paintRain();
+    if (!reduced.matches && animate) toggle.click();
+  } else drawGame();
 }

@@ -18,6 +18,7 @@
   page("GitHub","Browse my public code and project notes","/github/","github");
   page("Projects", "Demos, evidence and upcoming work", "/apps/", "apps");
   function showSection(title, selector) {
+    if(selector==="#vp-trial")window.loadTrial();
     const section = one(selector);
     const marker = document.createComment(title);
     section.before(marker);
@@ -190,7 +191,10 @@
     if(home)one("#osCount").textContent="Favorites";
     list.scrollTop=0;
   }
-  const findApp = key => entries.find(a=>a.key===key);
+  page("Education","Rutgers and certifications","/profile/#education","education");
+  const registry=new Map();
+  for(const item of entries)if(!registry.has(item.key))registry.set(item.key,item);
+  const findApp = key => registry.get(key);
   switcher.onclick=()=>missionControl(manager,findApp);
   let resumeSky=false;
   const power=desktopPower({website,isOS,reboot(){
@@ -213,7 +217,8 @@
     replaying=true;
     try{
       const key=event.state?.vivekSurface;
-      if(key==="console")consoleView();
+      if(key==="windows" && event.state?.appKey && findApp(event.state.appKey))launchDesk(event.state.appKey);
+      else if(key==="console")consoleView();
       else if(key==="library")library();
       else if(key==="windows" && manager.windows.size)manager.resume();
       else returnHome();
@@ -234,6 +239,7 @@
   const manager=windowManager({
     track:power.track,record:activity.record,palette,
     switcher,
+    onActive:reflectApp,
     onShow(){
       rememberSurface("windows");
       showWindowLayer();
@@ -243,12 +249,26 @@
     onEmpty(){browse(category,true);},
     onLink(hash){if(!hash)returnHome();else{exit();location.hash=hash;}}
   });
+  function reflectApp(key){
+    if(nested || replaying || !isOS())return;
+    const url=new URL(location.href);
+    if(url.searchParams.has("case") && key==="triage")return;
+    url.searchParams.delete("case");
+    url.searchParams.delete("view");url.searchParams.set("open",key);
+    history.replaceState({...history.state,appKey:key},"",url);
+  }
   function open(item) {
     if(typeof item.action==="function")return item.action();
     manager.open(item);
   }
   function browse(name,preserve=false) {
     manager.hide();
+    if(!replaying && (history.state?.appKey || history.state?.vivekSurface==="console")){
+      const url=new URL(location.href);
+      url.searchParams.delete("case");url.searchParams.delete("open");
+      if(url.searchParams.get("view")==="terminal")url.searchParams.delete("view");
+      history.replaceState({...history.state,appKey:null},"",url);
+    }
     setConsole(false);
     browser.hidden=false;
     if(plane.contains(glance))one("#launchpad").before(glance);
@@ -271,8 +291,14 @@
     home.querySelector("span").textContent=active?"Home":"VivekOS";
     home.setAttribute("aria-label",active?"Back to desktop":"VivekOS");
   }
+  one("a.skip")?.addEventListener("click",event=>{
+    if(!shell.classList.contains("os"))return;
+    event.preventDefault();
+    returnHome();
+    one("#projectLinks a")?.focus();
+  });
   function returnHome(){
-    restoreWelcome();browser.classList.remove("library5");browse("Home");updateGlance();
+    restoreWelcome();browser.classList.remove("library5");browse("Home");
     one("#osHome").focus({preventScroll:true});
   }
   function startWalkthrough(){
@@ -309,9 +335,18 @@
     else returnHome();
     previousApp=false;
   }
-  function consoleView() {
+  function consoleView(destination) {
     if(!shell.classList.contains("osConsole"))previousApp=!viewer.hidden;
     rememberSurface("console");
+    if(!replaying){
+      const url=new URL(location.href);
+      url.searchParams.delete("case");url.searchParams.delete("open");
+      if(destination==="netlab"){
+        url.searchParams.delete("view");
+        url.searchParams.set("open","netlab");
+      }else url.searchParams.set("view","terminal");
+      history.replaceState({...history.state,appKey:null},"",url);
+    }
     manager.hide();
     one("#osResume").hidden=!manager.windows.size;
     showWindowLayer();
@@ -367,7 +402,12 @@
     if(!plane.contains(glance))plane.append(glance);
   }
   const widgetBounds=()=> (browser.hidden?plane:browser).getBoundingClientRect();
-  glance.hidden=pref("glance","on")==="off";
+  const touchLayout=matchMedia("(max-width:760px), (max-height:480px)");
+  const refreshVisibility=()=>{
+    glance.hidden=pref("glance",touchLayout.matches&&!["worldNow","next8","utcClock","markets8"].some(id=>pref("tile."+id)==="on")?"off":"on")==="off";
+  };
+  refreshVisibility();
+  touchLayout.addEventListener("change",()=>{refreshVisibility();updateGlance();positionWidgets()});
   const cities=["London","Tokyo","New York","Kolkata"];
   const zones=["Europe/London","Asia/Tokyo","America/New_York","Asia/Kolkata"];
   let city=pref("city","London");
@@ -383,6 +423,7 @@
     one("#utcClock small").textContent=now.toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"});
     one("#abroad8").textContent=city+" · "+format(zones[cities.indexOf(city)]);
     }
+    if(one("#next8").hidden)return;
     const race=raceClock();
     if(one("#next8 strong").textContent!==race.label)one("#next8 strong").textContent=race.label;
     one("#next8 small").textContent=race.timer;
@@ -390,7 +431,7 @@
   one("#markets8").onclick=()=>one("#showTape").click();
   // Each widget retains its relative location in the usable desktop.
   const widgets=[...glance.children];
-  const widgetNames={worldNow:"Local time and weather",next8:"Next race",markets8:"Markets",utcClock:"UTC clock"};
+  const widgetNames={worldNow:"World clock and weather",next8:"Next race",markets8:"Markets",utcClock:"UTC clock"};
   for(const tile of widgets)tile.hidden=pref("tile."+tile.id,tile.hidden?"off":"on")==="off";
   function sizeGrid(){
     const count=widgets.filter(t=>!t.hidden).length;
@@ -428,6 +469,7 @@
     return best;
   }
   function positionWidgets(dropped){
+    if(!dropped && !Object.keys(places).length && !widgets.some(tile=>tile.style.translate))return;
     if(!glance.offsetWidth||(!dropped&&glance.querySelector(".moving")))return;
     const base=widgetBounds(),occupied=[],pending=[];
     // Read all geometry before committing translations. Unmoved widgets keep their slots.
@@ -488,12 +530,12 @@
       return {x:r.x,y:r.y,width:r.width,height:r.height,tx:x||0,ty:y||0};
     }
     tile.onpointerdown=e=>{
-      if(e.button!==0||!e.isPrimary)return;
+      if(movingSurfaces||e.button!==0||!e.isPrimary)return;
       moved=false;
       const r=start(),base=widgetBounds();
       const handle=e.target===grip?grip:tile;
       handle.setPointerCapture(e.pointerId);
-      smoothMove(handle,tile,ev=>{
+      smoothMove(e.pointerId,handle,tile,ev=>{
         const dx=ev.clientX-e.clientX,dy=ev.clientY-e.clientY;
         if(!moved&&Math.hypot(dx,dy)<5)return;
         moved=true;move(r,base,dx,dy);
@@ -506,7 +548,7 @@
       positionWidgets(tile);
     };
   }
-  let rotating=pref("rotate","on")==="on", photoIndex=0,revision=0;
+  let rotating=pref("rotate","off")==="on", photoIndex=0,revision=0;
   function stopSlides(){
     revision++;slide.classList.remove("visible");rotating=false;save("rotate","off");
   }
@@ -534,7 +576,7 @@
     if(on){glance.hidden=false;save("glance","on")}
     sizeGrid();updateGlance();positionWidgets();
   }
-  one("#editTiles").onclick=()=>settings(true);
+
   function settings(widgetsOnly=false){
     widgetsOnly=widgetsOnly===true;
     const options=el("div");
@@ -637,7 +679,7 @@
       desktop.hidden=false;
       placeScene();
     }
-    browse(name);updateGlance();
+    browse(name);
     if(fresh)startDesktop();
     if(!one("#bootScreen").open)desktop.focus({preventScroll:true});
   }
@@ -653,6 +695,7 @@
     desktop.hidden=true;
     setConsole(false);
     shell.classList.remove("os");
+    route(false);
     placeScene();
     (previousFocus?.closest(".shell") ? previousFocus : launch).focus({preventScroll:true});
   };
@@ -669,6 +712,7 @@
   launch.hidden=nested;
 
   function website(){
+    const target=new URL(location.href);target.searchParams.delete("open");target.searchParams.delete("case");target.hash="";target.searchParams.set("view","site");history.replaceState(null,"",target);
     exit();
     if(!location.hash)window.scrollTo(0,0);
   }
@@ -685,12 +729,21 @@
     if(!isOS())enter();
     open(item);
   }
-  const routes=new Map([["/apps/","apps"],["/practice/","practice"],["/monitor/","builds"],["/calendar/","calendar"]]);
+  const routes=new Map([...registry.values()].filter(a=>typeof a.action==="string"&&a.action.startsWith("/")&&!a.action.includes("#")).map(a=>[a.action,a.key]));
+  one("#clock").onclick=()=>launchDesk("calendar");
+  one("[data-case-launch]").onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();openCase("pace");
+  };
+  for(const a of document.querySelectorAll("#projectLinks a")){
+    const icon=appArtwork(a.dataset.desk||"race");
+    icon.setAttribute("aria-hidden","true");a.prepend(icon);
+  }
   one("#launchpad .way").addEventListener("click",e=>{
     const a=e.target.closest("a");
     if(!a||a.origin!==location.origin||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
     if(a.pathname==="/"){e.preventDefault();returnHome()}
-    else if(routes.has(a.pathname)){e.preventDefault();launchDesk(routes.get(a.pathname))}
+    else if(!a.dataset.desk && routes.has(a.pathname)){e.preventDefault();launchDesk(routes.get(a.pathname))}
   });
   for(const link of document.querySelectorAll("[data-desk]")){
     link.addEventListener("click",e=>{
@@ -705,6 +758,9 @@
     const w=manager.windows.get("triage");
     if(!w)return;
     const route="/triage/#"+id;
+    const url=new URL(location.href);
+    url.searchParams.delete("open");url.searchParams.set("case",id);
+    history.replaceState({...history.state,appKey:"triage"},"",url);
     w.frame.src=route;
     w.win.querySelector(".windowBar a").href=route;
   }
@@ -855,7 +911,7 @@
   }
   find.onkeydown=e=>{
     if(e.isComposing)return;
-    if(e.key==="Enter")visibleApps()[0]?.click();
+    if(e.key==="Enter"){e.preventDefault();e.stopPropagation();visibleApps()[0]?.click();}
     if(e.key==="ArrowDown"){e.preventDefault();visibleApps()[0]?.focus()}
   };
   results.addEventListener("keydown",e=>{
@@ -882,13 +938,13 @@
   }
   one("#preferences5").onclick=settings;
   one("#browseAll").onclick=()=>{browse("Portfolio");search.focus()};
-  for(const [key,label] of [["apps","Projects"],["console","Terminal"],["notebook","Notes"],["settings","Settings"],["website","Classic"],["more","All apps"]]){
+  for(const [key,label] of [["apps","Projects"],["console","Terminal"],["notebook","Notes"],["settings","Settings"],["website","Standard"],["more","All apps"]]){
     const shortcut=btn("",key==="more"?library:key==="website"?website:()=>launchDesk(key));
     if(key==="more")shortcut.id="homeApps";
     if(key==="console")shortcut.id="launchTerminal";
     shortcut.dataset.quick=key;
     shortcut.title=label;
-    if(key==="website")shortcut.title=shortcut.ariaLabel="Classic View";
+    if(key==="website")shortcut.title=shortcut.ariaLabel="Standard portfolio";
     shortcut.append(appArtwork(key),el("span",label));
     one("#shelf5").append(shortcut);
   }
@@ -909,18 +965,24 @@
     centerWelcome();welcome.classList.toggle("zoomed");
   }
   one("#closeWelcome").onclick=()=>tuck(true);
+  function labelMinimize(){
+    const button=one("#minWelcome");
+    button.textContent=touchLayout.matches?"Hide":"−";
+    button.title=button.ariaLabel=touchLayout.matches?"Hide portfolio":"Minimize portfolio";
+  }
+  labelMinimize();touchLayout.addEventListener("change",labelMinimize);
   one("#minWelcome").onclick=()=>tuck(false);
   one("#zoomWelcome").onclick=zoomWelcome;
   restoreButton.onclick=returnHome;
   bar.ondblclick=e=>{if(!e.target.closest("button"))zoomWelcome()};
   bar.onpointerdown=e=>{
-    if(e.button!==0||e.target.closest("button")||welcome.classList.contains("zoomed")||innerWidth<850)return;
+    if(!e.isPrimary||movingSurfaces||e.button!==0||e.target.closest("button")||welcome.classList.contains("zoomed")||innerWidth<850)return;
     const frame=welcome.getBoundingClientRect(),bounds=browser.getBoundingClientRect();
     if(frame.height>bounds.height)return;
     const [x,y]=welcome.style.translate.split(" ").map(parseFloat);
     const clamp=(delta,min,max)=>Math.max(min,Math.min(max,delta));
     bar.setPointerCapture(e.pointerId);
-    smoothMove(bar,welcome,ev=>{
+    smoothMove(e.pointerId,bar,welcome,ev=>{
       const dx=clamp(ev.clientX-e.clientX,bounds.left-frame.left,bounds.right-frame.right);
       const dy=clamp(ev.clientY-e.clientY,bounds.top-frame.top,bounds.bottom-frame.bottom);
       welcome.style.translate=((x||0)+dx)+"px "+((y||0)+dy)+"px";
@@ -974,13 +1036,14 @@
   };
   handle.ondblclick=e=>{if(!e.target.closest("button"))enlarge()};
   handle.onpointerdown=e=>{
-    if(e.button!==0||e.target.closest("button")||term.classList.contains("maxTerm")||innerWidth<=720)return;
+    if(!e.isPrimary||movingSurfaces||e.button!==0||e.target.closest("button")||term.classList.contains("maxTerm")||innerWidth<=720)return;
     const r=term.getBoundingClientRect();
+    const bottom=one("#shelf5").getBoundingClientRect().top-6;
     handle.setPointerCapture(e.pointerId);
-    smoothMove(handle,term,ev=>{
+    smoothMove(e.pointerId,handle,term,ev=>{
       const clamp=(n,max)=>Math.max(0,Math.min(n,max));
       const w=r.width,h=r.height;
-      term.style.translate=(clamp(r.x+ev.clientX-e.clientX,innerWidth-w)-r.x)+"px "+(54+clamp(r.y-54+ev.clientY-e.clientY,innerHeight-h-154)-r.y)+"px";
+      term.style.translate=(clamp(r.x+ev.clientX-e.clientX,innerWidth-w)-r.x)+"px "+(54+clamp(r.y-54+ev.clientY-e.clientY,bottom-h-54)-r.y)+"px";
     },()=>{
       const end=term.getBoundingClientRect();term.style.translate="";
       term.style.left=end.x+end.width/2+"px";term.style.top=end.y+end.height/2+"px";
@@ -1005,22 +1068,23 @@
   }
   window.addEventListener("hashchange",openRequestedDesktop);
   window.addEventListener("pageshow",e=>{if(e.persisted)openRequestedDesktop();});
+  const initialQuery=new URLSearchParams(location.search);
   openRequestedDesktop();
   // A collapsed case may not intersect until its demo is initialized.
   function loadExercises(){
-    import("/projects/demo.mjs");
-    import("/projects/desk.mjs?pit");
+    window.loadPortfolioExercises();
   }
   if(!isOS())loadExercises();
   raceTick();
-  const request=new URLSearchParams(location.search).get("open");
-  if(!nested && ["practice","calendar","widgets","netlab","builds","feedback"].includes(request)){
+  const request=initialQuery.get("open");
+  if(!nested && (request==="netlab" || (typeof findApp(request)?.action==="string" && findApp(request).action.startsWith("/")))){
     if(!isOS())enter();
-    if(request==="netlab"){consoleView();run("netlab")}
+    if(request==="netlab"){consoleView("netlab");run("netlab")}
     else launchDesk(request);
   }
-  const target=new URLSearchParams(location.search).get("case");
+  const target=initialQuery.get("case");
   if(!nested && dispatch.includes(target))openCase(target);
+  if(!nested && !request && !target && initialQuery.get("view")==="terminal" && isOS())consoleView();
   delete document.documentElement.dataset.starting;
   one("#consoleHome").onclick=one("#osHome").onclick=returnHome;
   one("#osBack").onclick=()=>browse(category==="Home"?"Portfolio":category);
@@ -1106,12 +1170,14 @@
     return false;
   };
   document.addEventListener("keydown",e=>{
-    if(!isOS() || document.querySelector(".osCurtain[open]") || panel.open || document.body.classList.contains("immersive"))return;
+    if(!isOS() || document.querySelector(".osCurtain:not(#bootScreen)[open]") || panel.open || document.body.classList.contains("immersive"))return;
+    if(e.key==="Escape" && one("#bootScreen").open){e.preventDefault();one("#skipBoot").click();return;}
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
       e.preventDefault();e.stopImmediatePropagation();palette();return;
     }
     manager.shortcuts(e);
     if(e.key==="Escape"){
+      if(e.target.closest("#vp-privacy-host"))return;
       e.stopImmediatePropagation();
       if(e.repeat)return;
       if(!views.hidden){toggleViews(false);moreViews.focus()}

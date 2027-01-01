@@ -24,15 +24,17 @@ const { chromium } = require("playwright"),
     await idlePage.clock.install({time:new Date("2026-12-31T15:00:00Z")});
     await idlePage.clock.pauseAt(new Date("2026-12-31T15:00:10Z"));
     await idlePage.goto(base);
+    // The virtual JS clock cannot pause the CSS fallback timer.
+    await idlePage.addStyleTag({content:"#bootScreen.osCurtain[open]{animation-play-state:paused!important}"});
     await idlePage.waitForSelector("#bootScreen[open]");
     assert.equal(await idlePage.locator(".bootMark path").count(),1);
     await idlePage.screenshot({path:"vivekos-startup.png",animations:"disabled"});
     assert.equal(await idlePage.locator(".gridLights i b").count(),10);
-    await idlePage.clock.runFor(270);
+    await idlePage.clock.runFor(85);
     for(let bank=1;bank<=5;bank++){
       assert.equal(await idlePage.locator(".gridLights i.lit").count(),bank);
       assert.equal(await idlePage.locator(".gridLights .lit b:last-child").count(),bank);
-      if(bank<5)await idlePage.clock.runFor(275);
+      if(bank<5)await idlePage.clock.runFor(150);
     }
     await idlePage.clock.runFor(480);
     assert(await idlePage.isHidden("#bootScreen"));
@@ -65,9 +67,9 @@ const { chromium } = require("playwright"),
     };
     await fitsPhone();
     await phone.screenshot({path:"vivekos-phone.png"});
-    assert.equal(await phone.locator("#shelf5 button:visible").count(),7);
+    assert.equal(await phone.locator("#shelf5 button:visible").count(),5);
     await phone.tap("#homeApps");
-    for(const sel of ["#restoreWelcome","#launchTerminal","[data-quick=settings]","[data-quick=notebook]","#homeApps","[data-quick=apps]"]){
+    for(const sel of ["#restoreWelcome","#launchTerminal","[data-quick=settings]","#homeApps","[data-quick=apps]"]){
       const control=phone.locator(sel);
       const icon=await control.locator("img").boundingBox();
       const label=await control.locator("span").boundingBox();
@@ -199,7 +201,7 @@ const { chromium } = require("playwright"),
     await p.click("#osExit");
     await p.click("#osLaunch");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
-    await p.click("[data-quick=notebook]");
+    await p.click("[data-pin=notebook]");
     assert.equal(await pad.inputValue(),"keep this");
     await p.click("#powerMenu");
     await p.getByRole("button",{name:"Shut down…",exact:true}).click();
@@ -211,7 +213,7 @@ const { chromium } = require("playwright"),
     await p.click("#osExit");
     await p.setViewportSize({width:1280,height:740});
     await p.reload();
-    await p.waitForSelector("#launchpad");
+    await p.waitForSelector(".hero");assert.equal(p.url(),base+"?view=site");
     await p.goto(base+"?view=site");
     assert(await p.isVisible(".hero"));
     await p.evaluate(()=>history.replaceState(null,"","/"));
@@ -231,13 +233,13 @@ const { chromium } = require("playwright"),
     await p.waitForSelector("#osBrowser");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
-    assert.equal(p.url(), base);
+    assert.equal(p.url(), base+"?view=site");
     await p.goto(base + "terminal/");
-    await p.waitForSelector("#osBrowser");
+    await p.waitForSelector("#command");
     assert.equal(p.url(), base + "?view=terminal");
     if(await p.isVisible("#homeApps"))await p.click("#homeApps");
     await p.click("#osExit");
-    assert.equal(p.url(), base);
+    assert.equal(p.url(), base+"?view=site");
     await p.click(".lights button:first-child");
     await p.click("#reopen");
     await p.click(".lights button:nth-child(2)");
@@ -360,7 +362,7 @@ const { chromium } = require("playwright"),
     await keys.first().click();
     assert.equal(await p.locator(".pitTimer li").count(), 1);
     await close();
-    await p.click("#clock");
+    await p.click("#osArt");
     assert.equal(await keys.first().innerText(), "Resume");
     await keys.last().click();
     assert.equal(await p.locator(".pitTimer li").count(), 0);

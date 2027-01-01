@@ -13,12 +13,12 @@
  & #padTop{display:flex;align-items:center;gap:5px;padding:7px 12px 3px;position:relative;flex:none;z-index:3}
  & #padTop h2{display:grid;place-items:center;width:32px;margin:0}
  & #padTop svg{width:22px;height:22px}
- & #padTop :is(input,button){background:none;border:0;box-shadow:none;color:var(--label);font:400 21px/1.15 system-ui;padding:0;margin:0;min-height:40px}
- & #padTop button{display:grid;place-items:center;width:36px;min-width:32px;border-radius:50%}
+ & #padTop :is(input,button){background:none;border:0;box-shadow:none;color:var(--label);font:400 21px/1.15 system-ui;padding:0;margin:0;min-height:44px}
+ & #padTop button{display:grid;place-items:center;width:44px;min-width:44px;border-radius:50%}
  & #padTop button:hover{background:#8494b738}
  & #find9{flex:1;width:0;min-width:0;text-align:left;letter-spacing:-.035em}
  & #find9::placeholder{color:var(--label);opacity:1}
- & #find9:focus{outline:none}
+ & #find9:focus{outline:2px solid #5399ec;outline-offset:-2px;border-radius:9px}
  & #padTop:has(input:focus-visible) h2{color:#73baff}
  & #viewChoices{position:absolute;top:46px;right:34px;width:136px;padding:5px;background:#343641;border:1px solid #ffffff33;border-radius:15px;box-shadow:0 8px 30px #0004}
  & #viewChoices button{display:flex;width:100%;border-radius:10px;color:white;font:14px system-ui;min-height:35px;text-align:left}
@@ -149,11 +149,6 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
 }
 
 /* Applications share one search field and one ordered collection. */
-#desktop .osBar #editTiles{
- display:inline-flex;align-items:center;min-height:0;height:var(--bar);padding:0 7px;
- font:550 13px system-ui;background:none;border:0;box-shadow:none;color:inherit;white-space:nowrap
-}
-#desktop .osBar #editTiles:hover{background:#8199bf33}
 #desktop #glance.empty{display:none!important}
 /* Put both strokes and circle on the same center, independent of font baselines. */
 #desktop #launchpad #titleStrip .traffic button,#desktop #osWindow .windowBar button,.shell.osConsole #termBar>div button{
@@ -168,7 +163,6 @@ html #panel:has(.desktopOptions) button:hover{border-color:#368bef!important}
 :is(#zoomWelcome,#termZoom,#desktop #osWindow .windowBar button[aria-label^="Maximize"],#desktop #osWindow .windowBar button[aria-label^="Restore"]){
  --symbol:linear-gradient(#122a19 0 0) center/8px 2px no-repeat,linear-gradient(#122a19 0 0) center/2px 8px no-repeat!important
 }
-#desktop:not(:has(#osBrowser.desktopHome:not([hidden],.library5))) .osBar #editTiles{display:none}
 @media(max-width:460px){
  #desktop .osBar #osExit{padding-inline:5px;font-size:12px;white-space:nowrap}
  #desktop .osBar #shortDate{display:none}

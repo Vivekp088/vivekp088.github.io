@@ -1,6 +1,14 @@
 "use strict";
 // A closed lab. All hosts and responses are fictional and held in this tab.
-window.networkShell=(()=>{
+// Command dispatch reads the result synchronously. Allocate the session only
+// when a network command is used, then keep its lease and DNS cache in memory.
+window.networkShell = (cmd, args) => {
+  if (!["netlab","hostname","ip","route","ipconfig","ifconfig","arp","netstat",
+        "ping","nslookup","traceroute","tracert","dig"].includes(cmd)) return false;
+  window.networkShell = createNetworkSession();
+  return window.networkShell(cmd, args);
+};
+function createNetworkSession() {
   const gateway="192.0.2.1", address="192.0.2.24", server="198.51.100.17";
   let lease=true,stale=true;
   const hosts=new Map([["portal.test",server],["gateway.test",gateway],["localhost","127.0.0.1"],["dns.test","192.0.2.53"],["pit.test","198.51.100.44"]]);
@@ -50,4 +58,4 @@ window.networkShell=(()=>{
     if(cmd!=="ping")return emit((remote?"1  "+gateway+"  1 ms\n2  203.0.113.1  5 ms\n3  ":"1  ")+ip+(remote?"  12 ms":"  <1 ms"));
     return emit("Reply from "+ip+" · 32 bytes · "+(remote?"12 ms":"<1 ms")+"\n4 sent · 4 received · 0% loss"+(key==="portal.test"?"\nTicket solved. A stale local record pointed to the retired server.":""));
   };
-})();
+}

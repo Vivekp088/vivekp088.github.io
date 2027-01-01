@@ -1,18 +1,33 @@
 "use strict";
 // Coalesce pointer events and move a composited layer, committing geometry on release.
-function smoothMove(handle,target,paint,finish){
-  let frame=0,last;
+let movingSurfaces=0;
+function smoothMove(pointerId,handle,target,paint,finish){
+  let frame=0,last,ended=false;
   const draw=()=>{frame=0;if(last)paint(last);last=null};
   target.classList.add("moving");
-  handle.onpointermove=e=>{last=e;if(!frame)frame=requestAnimationFrame(draw)};
-  handle.onlostpointercapture=()=>{
-    cancelAnimationFrame(frame);draw();finish?.();
-    target.classList.remove("moving");
-    handle.onpointermove=handle.onpointerup=handle.onlostpointercapture=null;
-  };
+  movingSurfaces++;
+  handle.onpointermove=e=>{if(e.pointerId!==pointerId)return;last=e;if(!frame)frame=requestAnimationFrame(draw)};
+  // Cancellation and capture loss may both fire. Release state exactly once.
+  function end(e){
+    if(ended || (e.type!=="blur" && e.pointerId!==pointerId))return;
+    ended=true;
+    window.removeEventListener("blur",end);
+    cancelAnimationFrame(frame);
+    try { draw(); }
+    finally {
+      try { finish?.(); }
+      finally {
+        target.classList.remove("moving");
+        movingSurfaces--;
+        handle.onpointercancel=handle.onpointermove=handle.onpointerup=handle.onlostpointercapture=null;
+      }
+    }
+  }
+  handle.onpointercancel=handle.onlostpointercapture=end;
+  window.addEventListener("blur",end);
 }
 // Only local apps registered by the portfolio can become windows.
-function windowManager({onShow, onEmpty, onLink, switcher, track, record, palette}) {
+function windowManager({onActive,onShow, onEmpty, onLink, switcher, track, record, palette}) {
   const layer=one("#osWindow"), tasks=one("#tasks"), menu=one("#desktopMenu");
   const windows=new Map(), compact=matchMedia("(max-width: 760px), (max-height: 480px)");
   let serial=1, current=null;
@@ -73,6 +88,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
       if(layer.hidden)onShow();
       layer.hidden=false;
       current=w;
+      onActive(w.item.key);
       w.minimized=false;
       w.win.style.zIndex=w.z=++serial;
       arrange();
@@ -102,6 +118,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     windows.delete(w.item.key);
     w.task.remove();
     refreshCount();
+    w.dispose();
     w.win.remove();
     minimize(w);
   }
@@ -127,7 +144,7 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
   }
   function drag(w,node,resize) {
     node.onpointerdown=e=>{
-      if(e.button!==0||compact.matches||e.target.closest("button,a"))return;
+      if(!e.isPrimary||movingSurfaces||e.button!==0||compact.matches||e.target.closest("button,a"))return;
       e.preventDefault();
       foreground(w);
       let rect=w.win.getBoundingClientRect();
@@ -136,8 +153,10 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
       const dy=e.clientY-rect.top;
       const x=e.clientX,y=e.clientY;
       node.setPointerCapture(e.pointerId);
-      let snapTo=null,moved=false;
-      smoothMove(node,w.win,event=>{
+      let snapTo=null,moved=false,outline;
+      // Resize only the guide during the gesture. Reflow the iframe once on release.
+      const limits={width:base.right-rect.left,height:base.bottom-rect.top};
+      smoothMove(e.pointerId,node,w.win,event=>{
         if(!moved && Math.abs(event.clientX-x)+Math.abs(event.clientY-y)<3)return;
         moved=true;
         w.custom=true;
@@ -155,20 +174,28 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
           }
         }
         if(resize){
-          w.width=clamp(rect.width+event.clientX-x,340,base.right-rect.left);
-          w.height=clamp(rect.height+event.clientY-y,260,base.bottom-rect.top);
-          layout(w);
+          if(!outline){
+            outline=document.createElement("div");
+            outline.className="resizeOutline";
+            outline.setAttribute("aria-hidden","true");
+            Object.assign(outline.style,{left:(rect.left-base.left)+"px",top:(rect.top-base.top)+"px",zIndex:w.z,width:rect.width+"px",height:rect.height+"px",transformOrigin:"0 0"});
+            layer.append(outline);
+          }
+          w.width=clamp(rect.width+event.clientX-x,340,limits.width);
+          w.height=clamp(rect.height+event.clientY-y,260,limits.height);
+          outline.style.transform="scale("+w.width/rect.width+","+w.height/rect.height+")";
         }else{
           w.x=clamp(event.clientX-base.left-dx,0,base.width-rect.width);
           w.y=clamp(event.clientY-base.top-dy,0,base.height-rect.height);
           w.win.style.translate=(w.x+base.left-rect.left)+"px "+(w.y+base.top-rect.top)+"px";
         }
       },()=>{
+        outline?.remove();
         w.win.style.translate="";
         if(moved){if(snapTo)snap(w,snapTo);else layout(w);}
       });
       node.onpointerup=event=>{
-        if(!resize)snapTo=event.clientX<20?"left":event.clientX>base.right-20?"right":event.clientY<base.top+6?"full":null;
+        if(!resize&&event.pointerId===e.pointerId)snapTo=event.clientX<20?"left":event.clientX>base.right-20?"right":event.clientY<base.top+6?"full":null;
       };
     };
   }
@@ -195,13 +222,17 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
       button.setAttribute("aria-label",title);
       return button;
     }
-    const separate=linkTo("↗",item.action);
+    const back=btn("‹ Back",()=>minimize(w));
+    back.className="mobileBack";
+    const separate=linkTo("",item.action);
+    separate.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg>';
     separate.target="_blank";separate.rel="noopener noreferrer";
     separate.title=separate.ariaLabel="Open separately";
     const zoom=()=>{if(!compact.matches)snap(w,w.mode==="free"?"full":"free");};
     w.zoom=control("Maximize","+",zoom);
     bar.append(el("strong",item.name),separate,control("Minimize","−",()=>minimize(w)),w.zoom,
       control("Close "+item.name,"×",()=>close(w)));
+    bar.prepend(back);
     bar.ondblclick=e=>{if(!e.target.closest("button,a"))zoom();};
     bar.oncontextmenu=task.oncontextmenu=e=>options(w,e);
     win.onpointerdown=()=>foreground(w);
@@ -210,21 +241,40 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     frame.name="vivekos-"+item.key;
     frame.title=item.name;
     frame.referrerPolicy="no-referrer";
+    let trackedDocument, subscriptions;
+    w.dispose=()=>{
+      subscriptions?.abort();
+      subscriptions=null;
+      trackedDocument=null;
+      w.lastFocus=null;
+      frame.onload=null;
+      frame.remove();
+      bar.oncontextmenu=task.oncontextmenu=win.onpointerdown=null;
+      bar.ondblclick=bar.onpointerdown=grip.onpointerdown=null;
+      task.onclick=null;
+      for(const control of bar.querySelectorAll("button"))control.onclick=null;
+      win.replaceChildren();
+    };
     frame.onload=()=>{
       try{
         const child=frame.contentWindow;
         if(!child||!windows.has(item.key))return;
         if(child.location.pathname==="/"){onLink(child.location.hash);return;}
-        track(child);
+        if(trackedDocument===child.document)return;
+        subscriptions?.abort();
+        subscriptions=new AbortController();
+        const {signal}=subscriptions;
+        trackedDocument=child.document;
+        track(child,signal);
         w.lastFocus=null;
-        child.document.addEventListener("focusin",event=>{w.lastFocus=event.target;});
-        child.addEventListener("pointerdown",()=>foreground(w),true);
-        child.addEventListener("focus",()=>{if(!layer.hidden && !win.hidden)foreground(w);});
+        child.document.addEventListener("focusin",event=>{w.lastFocus=event.target;},{signal});
+        child.addEventListener("pointerdown",()=>foreground(w),{capture:true,signal});
+        child.addEventListener("focus",()=>{if(!layer.hidden && !win.hidden)foreground(w);},{signal});
         child.addEventListener("keydown",e=>{
           if(e.defaultPrevented || child.document.querySelector("dialog[open]"))return;
           if(e.key==="Escape"){e.preventDefault();if(!e.repeat)minimize(w);}
           else shortcuts(e);
-        });
+        },{signal});
       }catch{ /* Cross-origin pages retain their own keyboard controls. */ }
     };
     frame.src=item.action;
@@ -232,8 +282,8 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     layer.append(win);tasks.append(task);
     foreground(w);
 
-    bar.firstChild.tabIndex=-1;
-    bar.firstChild.focus({preventScroll:true});
+    bar.querySelector("strong").tabIndex=-1;
+    bar.querySelector("strong").focus({preventScroll:true});
   }
   function pair(primary,notes) {
     open(notes);
@@ -268,6 +318,6 @@ function windowManager({onShow, onEmpty, onLink, switcher, track, record, palett
     minimizeCurrent(){if(current)minimize(current);},
     resume(){foreground(current||top()||[...windows.values()].at(-1),true);},
     hide(){layer.hidden=true;updateDock();},
-    reset(){for(const w of windows.values()){w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;updateDock();}
+    reset(){for(const w of windows.values()){w.dispose();w.win.remove();w.task.remove();}windows.clear();refreshCount();current=null;layer.hidden=menu.hidden=true;updateDock();}
   };
 }

@@ -1,9 +1,14 @@
 // Home and the professional profile share a choice. F1 has a separate scope.
 (function () {
-  if (location.hostname !== "vivekp088.github.io" || location.pathname.startsWith("/f1-race-intelligence/")) return;
+  if (window.top!==window.self || location.hostname !== "vivekp088.github.io" || location.pathname.startsWith("/f1-race-intelligence/")) return;
   const key = "vp-analytics-consent-portfolio-v3";
   const oldKey = "vp-analytics-consent";
+  const refusalKey = key + "-withdrawn";
+  let tabRefusal = false;
+  try { tabRefusal = sessionStorage.getItem(refusalKey) === "no"; }
+  catch { /* Local storage may still work independently. */ }
   function read() {
+    if (tabRefusal) return null;
     try {
       // An outstanding profile rejection takes precedence during migration.
       if (localStorage.getItem(oldKey) === "no") localStorage.setItem(key, "no");
@@ -113,7 +118,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){window.dataLayer.push(arguments);};
     gtag("consent", "default", {analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
-    gtag("set", {allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+    gtag("set", {allow_google_signals:false,allow_ad_personalization_signals:false,page_referrer:"",page_location:location.origin+location.pathname});
     window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
     var tag = document.createElement("script");
     tag.async = true; tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TP3RPNCS";
@@ -127,37 +132,53 @@
     <style>
       :host { all:initial }
       section,button { font:14px/1.45 system-ui,sans-serif; color:#fff; box-sizing:border-box }
-      section,#settings { position:fixed; bottom:12px; right:12px; z-index:9999 }
-      section { width:min(320px,calc(100vw - 24px)); max-height:calc(100% - 24px);
-        overflow:auto; background:#151923; border:1px solid #697080; border-radius:12px;
-        padding:16px; box-shadow:0 4px 18px #0004 }
-      p { margin:6px 0 12px; color:#d5d9e2 }
-      div { display:grid; grid-template-columns:1fr 1fr; gap:8px }
-      summary { cursor:pointer; padding:12px 0 8px }
-      button { min-height:44px; font-weight:600; cursor:pointer;
-        border:1px solid #858b99; background:#242936; border-radius:7px }
-      button:focus-visible,summary:focus-visible { outline:2px solid white; outline-offset:2px }
-      #settings { width:44px; border-radius:50%; font-size:20px }
+      [hidden]{display:none!important}
+      section,#settings{position:fixed;z-index:9999}
+      section{inset:auto 0 0;background:#101823;color:#fff;box-shadow:0 -1px #9eabc566;
+        max-height:42dvh;overflow:auto;padding:5px max(6px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+      section:not([hidden]),div{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px}
+      summary,button{display:flex;align-items:center;justify-content:center;cursor:pointer;
+        font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border-radius:10px}
+      summary{text-decoration:underline;text-underline-offset:3px}
+      button{background:#213552;border:1px solid #899fbc;min-width:86px}
+      :focus-visible{outline:2px solid #95fced;outline-offset:1px}
+      details[open]{width:100%}
+      p{max-width:64ch;margin:0 auto 6px}
+      span:not(:empty){width:100%;text-align:center}
+      #settings{right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:44px;min-width:44px;border-radius:50%;font-size:18px;padding:0}
+      @media(max-width:500px){button,summary{padding:0 6px;font-size:13px;min-width:67px}summary{min-width:0}}
+      @media(max-width:310px){section:not([hidden]){display:block}summary{min-height:34px}}
     </style>
     <button id="settings" aria-label="Privacy settings" title="Privacy settings" hidden>⚙</button>
     <section aria-label="Privacy preferences" hidden>
-      <strong>Help improve this website</strong>
-      <p>Allow optional analytics to help me understand how this site is used. You can browse everything without accepting.</p>
-      <div><button id="no">Decline</button><button id="yes">Accept</button></div>
-      <details><summary>Privacy details</summary>
-        <p>Google Analytics measures visits, approximate location, engagement and page performance. Microsoft Clarity provides heatmaps to help improve the site. You can change your choice anytime in Privacy settings.</p>
+      <details><summary>Optional analytics?</summary>
+        <p>Google Analytics measures visits and performance. Microsoft Clarity provides heatmaps. Declining keeps all features available. Change your choice using Privacy settings.</p>
       </details>
+      <div><button id="no">Decline</button><button id="yes">Accept</button></div>
       <span role="status"></span>
     </section>`;
   document.body.appendChild(host);
   const panel = root.querySelector("section");
+  const reserve=()=>{
+    document.documentElement.style.setProperty("--consent-height",panel.offsetHeight+"px");
+    document.documentElement.toggleAttribute("data-consent",!panel.hidden);
+    const active=document.activeElement;
+    if(!panel.hidden && active && active!==document.body && active!==host &&
+        active.getBoundingClientRect().bottom>panel.getBoundingClientRect().top)active.scrollIntoView({block:"nearest"});
+  };
+  new ResizeObserver(reserve).observe(panel);
+  const space=document.createElement("style");
+  space.textContent="html{scroll-padding-bottom:calc(var(--consent-height,0px) + 12px)}body:not(:has(.shell.os)){padding-bottom:calc(var(--consent-height,0px) + 60px)}";
+  document.head.append(space);
   const status = root.querySelector("span");
+  if (tabRefusal) status.textContent = "Analytics are off in this tab. Your previous approval may still apply elsewhere. Retry Decline to save your choice.";
   const settings = root.getElementById("settings");
   let choice = read();
   function render(focus = false) {
     const known = choice === "yes" || choice === "no";
     panel.hidden = known;
     settings.hidden = !known;
+    reserve();
     if (focus) (known ? settings : root.getElementById("no")).focus();
   }
   function stop() {
@@ -169,12 +190,42 @@
   function choose(value) {
     try {
       localStorage.setItem(key, value);
+      if (localStorage.getItem(key) !== value) throw new Error("Preference was not saved");
+      if (tabRefusal) sessionStorage.removeItem(refusalKey);
+      tabRefusal = false;
+      status.textContent = "";
     } catch {
-      if (window.__vpAnalyticsStarted) stop();
-      status.textContent = "Your preference couldn’t be saved. Analytics are disabled for this page.";
+      // Never reload into an old "yes" when saving the withdrawal failed.
+      const active = window.__vpAnalyticsStarted;
+      if (active) stop();
+      let safeToReload = false;
+      if (value === "no") {
+        try {
+          if (localStorage.getItem(key) === "yes") localStorage.removeItem(key);
+          safeToReload = localStorage.getItem(key) !== "yes";
+        } catch { /* Fall back to a tab-scoped refusal below. */ }
+      }
+      if (!safeToReload && (active || value === "no")) {
+        tabRefusal = true;
+        try {
+          sessionStorage.setItem(refusalKey, "no");
+          safeToReload = sessionStorage.getItem(refusalKey) === "no";
+        } catch { /* Keep the in-memory refusal and avoid a reload. */ }
+      }
+      if (active && safeToReload) {
+        location.reload();
+        return;
+      }
+      choice = null;
+      status.textContent = "Analytics are off on this page. Could not save your choice. Retry before leaving.";
+      render();
       return;
     }
     choice = value;
+    if (value === "yes" && window["ga-disable-G-NNEPWDRP66"]) {
+      location.reload();
+      return;
+    }
     if (value === "yes") start();
     else if (window.__vpAnalyticsStarted) {
       stop();
@@ -186,12 +237,19 @@
   settings.onclick = () => {
     panel.hidden = false;
     settings.hidden = true;
+    reserve();
     status.textContent = choice === "yes" ? "Current preference: Analytics accepted." : "Current preference: Analytics declined.";
     root.getElementById("no").focus();
   };
-  panel.onkeydown = event => { if (event.key === "Escape") render(true); };
+  panel.onkeydown = event => {
+    if(event.key!=="Escape")return;
+    root.querySelector("details").open=false;
+    if(choice)render(true);
+    else root.querySelector("summary").focus();
+  };
   for (const value of ["yes","no"]) root.getElementById(value).onclick = () => choose(value);
   function sync() {
+    if (tabRefusal) return;
     choice = read();
     if (choice !== "yes" && window.__vpAnalyticsStarted) {
       stop();

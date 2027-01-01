@@ -83,7 +83,7 @@ function pitBoard(desktop) {
     release=()=>{face=null;update();};
     render();
   }
-  one("#osArt").onclick=clock.onclick=openTimer;
+  one("#osArt").onclick=openTimer;
   return {
     show:openTimer, ripples:()=>enabled,
     setRipples(value){localStorage.setItem("vivekos.ripples",value?"on":"off");enabled=value;},

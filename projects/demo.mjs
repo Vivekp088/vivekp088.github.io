@@ -1,5 +1,9 @@
-import {review} from './access-review.mjs';
-import {budget} from './reliability.mjs';
+// Share successful dependencies and retry only failed URLs.
+const [{review}, {budget}] = await Promise.all([
+  loadOptional("/projects/access-review.mjs"),
+  loadOptional("/projects/reliability.mjs"),
+]);
+
 
 const roster = [
   {id:'A17',active:true,roles:['Reader']},
