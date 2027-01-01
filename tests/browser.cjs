@@ -32,9 +32,9 @@ const { chromium } = require("playwright"),
     for(let bank=1;bank<=5;bank++){
       assert.equal(await idlePage.locator(".gridLights i.lit").count(),bank);
       assert.equal(await idlePage.locator(".gridLights .lit b:last-child").count(),bank);
-      if(bank<5)await idlePage.clock.runFor(1000);
+      if(bank<5)await idlePage.clock.runFor(275);
     }
-    await idlePage.clock.runFor(2100);
+    await idlePage.clock.runFor(480);
     assert(await idlePage.isHidden("#bootScreen"));
     assert.equal(await idlePage.locator(".gridLights .lit").count(),0);
     await idlePage.locator("#menuStrip summary").filter({hasText:"View"}).click();

@@ -55,6 +55,7 @@ function filterNotes(){
   get("noNotes").hidden=items.some(item=>!item.row.hidden);
 }
 function refresh(){
+  document.documentElement.toggleAttribute("data-drafts",[...drafts.values()].some(text=>text.trim()));
   for(const {row,option,preview} of items){
     row.setAttribute("aria-pressed",String(option.value===topic.value));
     preview.textContent=drafts.get(option.value)?.trim().slice(0,90)||investigations[option.value][0].replace(/^Quick note$/,"Empty note");
