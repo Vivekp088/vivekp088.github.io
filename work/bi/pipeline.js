@@ -144,7 +144,7 @@ $("bad").onclick = () => {
 };
 function restore() {
   ++request;
-  load(SERVICE_DESK_CSV, "Practice dataset · 600 synthetic tickets · Jan–Jun 2026");
+  load(SERVICE_DESK_CSV, "Service desk · 600 tickets · Jan–Jun 2026");
 }
 $("restore").onclick = restore;
 $("csv").onclick = () => {

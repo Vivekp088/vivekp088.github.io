@@ -5,7 +5,7 @@ function svgTag(name, props, text) {
   if (text !== undefined) n.textContent = text;
   return n;
 }
-function drawBI() {
+function drawBI({$, E, current, el, num, render}) {
   const grid = $("distribution"),
     trend = $("trend"),
     matrix = $("matrix");

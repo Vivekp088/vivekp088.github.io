@@ -21,6 +21,8 @@ def main():
             pairs.append((checkout/"tests/site-smoke.cjs",ROOT/"tests"/p["test"]))
         if p.get("accessibility_test"):
             pairs.append((checkout/"tests/accessibility.cjs",ROOT/"tests"/p["accessibility_test"]))
+        for src_name,dst_name in p.get("extra_tests",{}).items():
+            pairs.append((checkout/"tests"/src_name,ROOT/"tests"/dst_name))
         for src,dst in pairs:
             expected=src.read_bytes()
             if args.check:

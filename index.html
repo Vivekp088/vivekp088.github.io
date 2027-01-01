@@ -54,7 +54,7 @@
     <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="preload" href="/v3/core.css?v=9f486e1b8fb3" as="style">
-<link rel="preload" href="/v3/core.js?v=49bf3ee8217a" as="script">
+<link rel="preload" href="/v3/core.js?v=e20ae397944c" as="script">
   <script defer src="/privacy.js?v=a652afcdb76c"></script>
 
 <script src="/v3/look.js"></script>
@@ -65,7 +65,7 @@
     html[data-starting] #firstView{display:block;position:fixed;inset:0;background:#101624;color:white;z-index:10001;padding:16vh 9vw;font:17px/1.6 system-ui;overflow:auto}
     #firstView strong{font-size:clamp(32px,6vw,66px)}#firstView a{display:inline-block;padding:10px 12px 10px 0;color:#a6d5ff}
     </style><noscript><style>#firstView{display:block;padding:24px;background:#101624;color:white}#desktop,.shell .boot{display:none!important}</style></noscript><link rel="stylesheet" href="/v3/core.css?v=9f486e1b8fb3">
-<script defer src="/v3/core.js?v=49bf3ee8217a"></script>
+<script defer src="/v3/core.js?v=e20ae397944c"></script>
 </head>
   <body id="top">
     <div id="firstView"><strong>Vivek Patel</strong><p>IT operations · Windows · Microsoft 365 · Networking · Security · Automation</p>
@@ -648,7 +648,7 @@
                 <option value="soc">SOC detection</option>
                 <option value="tools">IT service desk</option>
                 <option value="network">Network &amp; monitoring</option>
-                <option value="bi">Service desk data lab</option>
+                <option value="bi">Asteron Supply</option>
                 <option value="consent">Consent Studio</option>
                 <option value="samples">Lab sample tracking</option>
                 <option value="assurance">Restore &amp; assurance</option>
@@ -659,7 +659,7 @@
               <a href="#soc"><small>02</small><div>SOC detection &amp; response<em>Sysmon · Wazuh · Triage</em></div></a>
               <a href="#tools"><small>03</small><div>IT automation &amp; service desk<em>PowerShell · Onboarding · Tickets</em></div></a>
               <a href="#network"><small>04</small><div>Network infrastructure &amp; monitoring<em>Routing · PCAP · Latency</em></div></a>
-              <a href="#bi"><small>05</small><div>Service desk data lab<em>SQL · Python · Power BI</em></div></a>
+              <a href="#bi"><small>05</small><div>Asteron Supply<em>SQL · Python · Power BI</em></div></a>
               <a href="#consent"><small>06</small><div>Consent Studio<em>WordPress · Privacy</em></div></a>
               <a href="#samples"><small>07</small><div>Laboratory Sample Tracking &amp; Validation<em>Python · SQLite · 2026</em></div></a>
               <a href="#assurance"><small>08</small><div>Infrastructure assurance<em>SHA-256 · PowerShell · Terraform</em></div></a>
@@ -898,15 +898,15 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
                   <a href="work/network/wire.html">Inspect packets →</a>
                   <a href="work/network/guide.html">Field guide →</a>
                 </div>
-              </div><a class="next" href="#bi">Next / Service desk data lab →</a>
+              </div><a class="next" href="#bi">Next / Asteron Supply →</a>
             </article>
             <article data-group="bi" id="bi" data-color="#ffca63" style="--accent: #ffca63" tabindex="-1">
               <div class="cover">
                 <canvas width="420" height="200" aria-hidden="true"></canvas>
                 <div>
                   <small>05 / 08</small>
-                  <h3>Service desk data lab</h3>
-                  <em>SQL · Python · Power BI</em><a class="launchLab" href="work/bi/review.html">Review service targets ↗</a>
+                  <h3>Asteron Supply</h3>
+                  <em>SQL · Python · Power BI</em><a class="launchLab" href="work/bi/enterprise/">Open dashboard ↗</a>
                 </div>
               </div>
               <div class="notes">
@@ -958,10 +958,11 @@ $state = <mark>if</mark> ($percent -lt $WarningPercent) {&#x27;Review&#x27;} <ma
               <div class="project-trial">
                 <div><h5>Try it yourself</h5><p>Validate a CSV, predict resolution time and compare the results in SQLite, Jupyter, Excel, Tableau and Power BI.</p></div>
                 <div class="trial-actions">
-                  <a href="work/bi/" aria-label="Open Service Desk Data Lab">Open data lab ↗</a>
+                  <a href="work/bi/">Service report ↗</a>
+                  <a href="work/bi/enterprise/#ml" aria-label="Compare ticket risk models">Compare models ↗</a>
                   <a href="work/bi/pipeline.html">Build the pipeline →</a>
                   <a href="work/bi/code.html">Run SQL &amp; Python →</a>
-                  <a href="work/bi/guide.html">Field guide →</a>
+                  <a href="work/bi/guide.html">Report guide →</a>
                 </div>
               </div><a class="next" href="#consent">Next / Consent Studio →</a>
             </article>
@@ -1156,7 +1157,7 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 </div>
               </div>
               <a class="perma" href="work/reliability/">Case study ↗</a
-              ><a class="next" href="#bi">Next / Service desk data lab →</a>
+              ><a class="next" href="#bi">Next / Asteron Supply →</a>
             </article>
             <article data-group="network" id="monitor" data-color="#62e7c0" style="--accent: #62e7c0" tabindex="-1">
               <div role="navigation" class="modules" aria-label="Project modules"><a href="#network">Overview</a><a href="#monitor" aria-current="page">Network monitoring</a><a href="#reliability">Uptime calculator</a></div>
@@ -1213,7 +1214,7 @@ covered = <mark>Math</mark>.max(covered, stop);</code></pre>
                 </div>
               </div>
               <a class="perma" href="apps/monitor/">Launch Latency Watch ↗</a> &nbsp; <a class="perma" href="work/monitor/">Case study ↗</a
-              ><a class="next" href="#bi">Next / Service desk data lab →</a>
+              ><a class="next" href="#bi">Next / Asteron Supply →</a>
             </article>
             <article data-group="consent" id="consent" data-color="#ffbd75" style="--accent: #ffbd75" tabindex="-1">
               <div class="cover">

@@ -1,0 +1,7 @@
+order_id,supplier,product,ordered,received,billed,unit_usd,ticket_id
+4108,Meridian Glass,Glass vials,1000,900,970,50,109
+4109,Cedar Print,Carton labels,600,600,600,18,
+4110,Helix Packaging,Insulated boxes,320,290,320,80,123
+4111,Northline Labs,Test strips,800,800,800,25,
+4112,Atlas Instruments,Temperature sensors,50,50,52,400,160
+4113,Meridian Glass,Sample tubes,500,400,400,20,

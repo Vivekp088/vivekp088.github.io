@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#07182e"/><stop offset="1" stop-color="#114299"/></linearGradient>
+<linearGradient id="top" x2="1" y2=".3"><stop stop-color="#fcffff"/><stop offset="1" stop-color="#85baff"/></linearGradient>
+<pattern id="grid" width="54" height="30" patternUnits="userSpaceOnUse"><path d="M0 0L54 30M0 30L54 0" stroke="#6999ff" opacity=".25" fill="none"/></pattern>
+<pattern id="roll" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="10" height="6" fill="#0c2955"/><path d="M0 1H10" stroke="#497abc"/></pattern>
+<g id="bay"><rect width="42" height="50" fill="url(#roll)" stroke="#e6f6ff" stroke-width="3"/><path d="M-5 52H48" stroke="#ffb958" stroke-width="4"/></g>
+<g id="crate" stroke="#874921" stroke-width=".7" stroke-linejoin="round"><path fill="#ffaf47" d="M0 0l22 12v24L0 24Z"/><path fill="#e56c2b" d="M22 12L44 0v24L22 36Z"/><path fill="#ffe3a8" d="M0 0l22-12L44 0 22 12Z"/><path stroke="#fff5d4" stroke-width="5" fill="none" d="M11-6L33 6v10"/><path stroke="white" stroke-width="4" d="M5 10l9 5"/></g>
+</defs>
+<rect width="600" height="420" fill="url(#sky)"/><rect width="600" height="420" fill="url(#grid)"/>
+<g font-family="monospace" fill="#d9ecff" font-size="13" letter-spacing="1.4"><text x="28" y="36">FIG. 01   /   RECEIVING</text><text x="495" y="36">WH–01</text></g>
+<path d="M40 235L293 94 558 240 302 384Z" fill="#07162c" opacity=".5"/>
+<path d="M58 220L296 88 542 223 302 357Z" stroke="#73aeff" fill="#234f99"/>
+<path d="M58 220L302 357 542 223v9L302 367 58 229Z" fill="#4982de"/>
+<g transform="translate(112 141) skewY(29)"><rect width="170" height="94" fill="#99beee"/><rect y="12" width="170" height="10" fill="#2761d4"/><use href="#bay" x="10" y="40"/><use href="#bay" x="64" y="40"/><use href="#bay" x="118" y="40"/></g>
+<path d="M282 235L453 140V234L282 329Z" fill="#477bd5"/>
+<g transform="translate(282 235) skewY(-29)"><path d="M0 16H171" stroke="#1246b3" stroke-width="10"/><text x="24" y="60" fill="white" font-family="system-ui" font-size="23" font-weight="700">ASTERON</text></g>
+<path d="M106 139L282 41 460 139 282 238Z" fill="url(#top)" stroke="#eafaff" stroke-width="3"/>
+<g stroke="#75a5df" fill="none"><path d="M130 151l174-97M153 164l174-97M176 177l174-97M199 190l174-97M222 203l174-97M245 216l174-97M268 229l174-97"/></g>
+<g transform="matrix(1 .55 -1 .55 270 75)" stroke="#457ad1" stroke-width="2"><rect width="105" height="73" fill="#173e8d"/><path d="M0 24H105M0 48H105M26 0V73M52 0V73M78 0V73"/></g>
+<path d="M467 266l65 36-104 58-47-26" stroke="#ffa845" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+<use href="#crate" x="369" y="281"/><use href="#crate" x="416" y="255"/><use href="#crate" x="393" y="295"/><use href="#crate" x="440" y="269"/><use href="#crate" x="416" y="231"/>
+<circle cx="437" cy="219" r="7" stroke="#ffe2a8" stroke-width="3" fill="#ff8130"/>
+<path d="M437 211l65-64v-36h66" stroke="#ffbf70" fill="none"/>
+<g fill="white" font-family="system-ui" font-weight="650"><text x="492" y="100" font-size="22">70 units</text><text x="28" y="386" font-size="15">PO 4108   /   Meridian Glass</text></g>
+</svg>

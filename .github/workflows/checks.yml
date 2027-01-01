@@ -109,8 +109,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: Vivekp088/power-bi-service-desk
-          ref: 871013f1b77bdbf736aa9908d036f72f87a40010
+          repository: Vivekp088/enterprise-data-lab
+          ref: 01e9718a0b662a8116ff501db6af8b6b971ebf08
           path: .sources/bi
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

@@ -44,12 +44,13 @@ const assert = require("node:assert/strict"),
     await download("bi", "large", (t) =>
       assert.equal(t.trim().split(/\r?\n/).length, 20001),
     );
+    assert.match(await p.locator("body").innerText(), /Synthetic records are fictional/);
     await p.locator('a[href="index.html?sample=large"]').click();
     await p.locator("#tickets").waitFor({ state: "attached" });
     await p.waitForFunction(
       () => document.getElementById("tickets").textContent === "20000",
     );
-    assert.match(await p.locator("#origin").textContent(), /Synthetic/);
+    assert.equal(await p.locator("#origin").textContent(), "Service desk · large dataset");
     assert.deepEqual(errors, []);
     console.log(
       "PASS: all three data libraries, large downloads and direct loading",
