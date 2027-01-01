@@ -21,7 +21,7 @@ const assert=require('node:assert/strict');
     await frame.locator('#outage').waitFor();
     await p.getByRole('button',{name:'Close Case console'}).click();
     await p.click('#homeApps');await p.click('[data-key="brief"]');
-    await p.frameLocator('iframe[name="vivekos-brief"]').getByText('View Resume ↗').waitFor();
+    await p.frameLocator('iframe[name="vivekos-brief"]').locator('.links').getByRole('link',{name:'Resume',exact:true}).waitFor();
     const overview=p.frameLocator('iframe[name="vivekos-brief"]');
     await overview.getByRole('button',{name:'Security'}).click();
     assert.equal(await overview.locator('.cards a:visible').count(),1);

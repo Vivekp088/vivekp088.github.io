@@ -16,7 +16,7 @@ const projects=window.portfolioApps.map(app=>{
 });
 folders.set("Projects",projects);
 folders.set("Career",[
-  file("Vivek Patel · Resume","/Vivek-Patel.pdf","PDF","Download Resume"),
+  file("Vivek Patel · Resume","/Vivek-Patel.pdf","PDF","Resume"),
   file("Experience","/profile/#career","DOC","Professional timeline"),
   file("Skills","/profile/#skills","DOC","Tools and practical examples"),
   file("Education","/profile/#education","DOC","Academic background"),

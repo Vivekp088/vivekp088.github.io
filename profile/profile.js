@@ -38,8 +38,6 @@ const buttons = document.querySelectorAll("[data-role]");
 function select(key, updateURL) {
   if (!views.has(key)) key = "all";
   [label.textContent, intro.textContent] = views.get(key);
-  const download = find(".cta");
-  download.href = key === "all" ? "/Vivek-Patel.pdf" : "/v3/" + key + ".pdf";
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.role === key));
   for (const panel of document.querySelectorAll("[data-view]")) panel.hidden = panel.dataset.view !== key;
   if (updateURL) {
@@ -48,11 +46,11 @@ function select(key, updateURL) {
     else url.searchParams.set("role", key);
     url.hash = "skills";
     history.replaceState(null, "", url);
-    find("#selection").textContent = label.textContent + " profile and Resume selected.";
+    find("#selection").textContent = label.textContent + " selected.";
   }
 }
 for (const button of buttons) button.onclick = () => select(button.dataset.role, true);
-find(".filters").hidden = find(".hint").hidden = false;
+find(".filters").hidden = false;
 function restore() {
   select(new URLSearchParams(location.search).get("role"), false);
 }
