@@ -120,14 +120,13 @@ footer{border-top:1px solid var(--rule);padding:24px 0 48px}
     border:1px solid var(--stroke);border-radius:clamp(20px,2vw,32px);corner-shape:squircle;
     box-shadow:var(--depth);
   }
-  #main :is(.projects,.degrees,.profileDemo) {gap:var(--space)}
+  #main :is(.projects,.degrees) {gap:var(--space)}
   #career {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space)}
-  #career :is(h2,.profileDemo,.earlier) {grid-column:1/-1;margin:0}
-  #career .profileDemo {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-  #main :is(.profileDemo a,.cta,.detail a,.filters button) {
+  #career :is(h2,.earlier) {grid-column:1/-1;margin:0}
+  #main :is(.cta,.detail a,.filters button) {
     border-radius:15px;corner-shape:squircle;min-height:44px;display:inline-flex;align-items:center;padding:9px 16px;
   }
-  #main :is(.profileDemo a,.detail a){border:1px solid var(--stroke);background:var(--card);box-shadow:var(--depth)}
+  #main :is(.detail a){border:1px solid var(--stroke);background:var(--card);box-shadow:var(--depth)}
   #career .job {display:flex;flex-direction:column;align-items:flex-start;gap:14px}
   #career .job span {display:flex;align-items:center;gap:10px;color:var(--mint)}
   #career .job span::before {content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 10%,transparent)}
@@ -158,14 +157,13 @@ footer{border-top:1px solid var(--rule);padding:24px 0 48px}
   }
   @media(max-width:620px) {
     #main .filters {grid-template-columns:repeat(2,1fr)}
-    #main .profileDemo a {font-size:14px;padding:8px 12px}
     #main .degrees {grid-template-columns:minmax(0,1fr)}
     #main #skills .skill {padding:16px 0 7px}
     #main .skill p {margin:6px 0 0}
     #contact .actions a {max-width:100%;overflow-wrap:anywhere}
   }
   @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-    #main :is(.profileDemo a,#notes>a,.detail a,.filters button) {transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
-    #main :is(.profileDemo a,#notes>a,.detail a,.filters button):hover {transform:translateY(-2px);border-color:var(--mint)}
+    #main :is(#notes>a,.detail a,.filters button) {transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+    #main :is(#notes>a,.detail a,.filters button):hover {transform:translateY(-2px);border-color:var(--mint)}
   }
 }
