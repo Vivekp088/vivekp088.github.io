@@ -34,11 +34,12 @@
       }
     </script>
 <script defer src="/privacy.js?v=a652afcdb76c"></script>
-    <script defer src="/profile/profile.js?v=4"></script>
+    <script defer src="/profile/profile.js?v=5"></script>
 
   <link rel="stylesheet" href="/v3/surfaces.css">
 <link rel="stylesheet" href="/v3/look.css"><script src="/v3/look.js"></script>
-</head>
+<script defer src="/profile/disk-check.js"></script>
+  </head>
   <body>
     <a class="skip" href="#main">Skip to profile</a>
     <header>
@@ -60,8 +61,8 @@
         <div>
           <small id="roleLabel">IT operations · Cybersecurity · Data analytics</small>
           <h1>Vivek Patel</h1>
-          <p id="roleIntro">I help coworkers with Windows and Microsoft 365 and track orders in Odoo. Outside the office, I install routers, switches and Wi-Fi equipment for clients.</p>
-          <p>I learn by testing what I think I know. When I removed a route from my network lab, the test still passed. It checked for a route, but never checked where it went.</p>
+          <p id="roleIntro">I coordinate orders and shipments at Amerise. When a coworker gets a new laptop, I help set it up and sort out any Microsoft 365 sign-in problems.</p>
+          <p>I also install networks with a teammate. Before we leave, I walk the customer through what to check if the Wi-Fi drops.</p>
           <div class="actions">
             <a class="cta" href="/Vivek-Patel.pdf" download>Resume</a>
             <a href="#contact">Contact</a>
@@ -70,7 +71,7 @@
           </div>
         </div>
         <aside aria-label="Professional overview">
-          <img src="/profile/contours.svg" width="520" height="139" alt="">
+          <desk-check></desk-check>
           <h2>Rutgers University</h2>
           <p>B.A. in Information Technology and Informatics<br>Minor in Critical Intelligence Studies</p>
           <dl><dt>Languages</dt><dd>English, Gujarati, Hindi</dd></dl>
@@ -81,7 +82,7 @@
         <article class="job">
           <span>2025 – Present</span>
           <div><h3>Amerise Pharmaceuticals</h3><p>Administrative Executive</p></div>
-          <p>I track quotes, orders and invoices in Odoo. My team introduced shared checklists and saw about 20% fewer repeat follow-ups on the tasks we tracked.</p>
+          <p>I use Odoo to follow orders from the initial quote to the invoice. Our team keeps a shared checklist so we can see which suppliers still need a follow-up.</p>
         </article>
         <article class="job">
           <span>2023 – Present</span>
@@ -98,7 +99,7 @@
         <article class="job">
           <span>May – Aug 2024</span>
           <div><h3>Amazon</h3><p>Operations intern · Quality</p></div>
-          <p>I completed 15+ quality audits using Excel, SQL and Power BI. I helped document where defects kept recurring and what the next shift needed to check.</p>
+          <p>I looked for recurring defects across quality audits using Excel, SQL and Power BI, then wrote down what the next shift needed to check.</p>
         </article>
         <article class="job">
           <span>Jan – Apr 2024</span>
@@ -119,13 +120,13 @@
           <article>
             <a href="/work/soc/shift.html" aria-label="Open SOC Detection Lab"><img src="/v3/shots/1.jpg" alt="SOC Detection Lab interface" loading="lazy"></a>
             <small>Wazuh · Sysmon · Python</small><h3>SOC Detection Lab</h3>
-            <p>I built a timeline of Windows events to investigate PowerShell alerts. The lab flags missing evidence so an incomplete record doesn’t look like a clean result.</p>
+            <p>Which process started PowerShell? I put the Windows events in order and marked three simulated alerts as unknown because the logs were incomplete.</p>
             <div><a href="/work/soc/shift.html">Try demo</a><a href="/work/soc/">Case study</a><a href="https://github.com/Vivekp088/soc-detection-lab">Code</a></div>
           </article>
           <article>
             <a href="/work/tools/queue.html" aria-label="Open IT Automation Toolkit"><img src="/v3/shots/0.jpg" alt="IT Automation Toolkit interface" loading="lazy"></a>
             <small>PowerShell · Python</small><h3>IT Automation Toolkit</h3>
-            <p>I built a read-only tool to compare two snapshots of a Windows device. Technicians can see what changed and export findings for the next person handling the ticket.</p>
+            <p>A laptop can pass a disk check and still trigger a warning in another report. Compare the readings and the rules behind them.</p>
             <div><a href="/work/tools/queue.html">Try demo</a><a href="/work/tools/">Case study</a><a href="https://github.com/Vivekp088/it-automation-toolkit">Code</a></div>
           </article>
           <article>
