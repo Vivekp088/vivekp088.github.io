@@ -72,6 +72,7 @@
   }
   form.oninput=render;
   form.onsubmit=e=>{e.preventDefault();render()};
-  form.onreset=()=>queueMicrotask(render);
+  // Read the controls after the browser finishes its native reset.
+  form.onreset=()=>setTimeout(render,0);
   render();
 })();

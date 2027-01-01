@@ -159,6 +159,7 @@ function display() {
       animate,
       (v) => {
         animate = v;
+        syncScenes();
         document.body.classList.toggle("flow", v);
         preference("motion", v);
       },
@@ -193,24 +194,37 @@ function display() {
 }
 one("#settings").onclick = display;
 const visible = new Set();
-const observer = new IntersectionObserver((entries) =>
-  entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))),
-);
+let sceneTimer, sceneFrame;
+function scenesActive() {
+  return visible.size && !document.hidden && animate && !reduced.matches && !panel.open;
+}
+function syncScenes() {
+  clearTimeout(sceneTimer);
+  cancelAnimationFrame(sceneFrame);
+  if (scenesActive()) sceneFrame = requestAnimationFrame(animateScene);
+}
+const observer = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+  syncScenes();
+});
 document.querySelectorAll(".hero canvas,.cover canvas").forEach((c) => observer.observe(c));
-let nextFrame = 0;
-function animateScene(time) {
-  requestAnimationFrame(animateScene);
-  if (time < nextFrame) return;
-  nextFrame = time + (innerWidth > 2200 ? 220 : 140);
-  if (document.hidden || !animate || reduced.matches || panel.open) return;
+document.addEventListener("visibilitychange", syncScenes);
+reduced.addEventListener("change", syncScenes);
+new MutationObserver(syncScenes).observe(panel, { attributes: true, attributeFilter: ["open"] });
+function animateScene() {
+  if (!scenesActive()) return;
   for (const canvas of visible) {
     const card = canvas.closest("article");
     const kind = card?.id || document.body.dataset.theme || "home";
     if (["race", "network", "soc", "monitor", "home", "inventory", "desk", "assurance"].includes(kind))
       draw(canvas, kind, card?.dataset.color || document.body.style.getPropertyValue("--accent"));
   }
+  // These small illustrations only need a few frames per second.
+  sceneTimer = setTimeout(syncScenes, innerWidth > 2200 ? 220 : 140);
 }
-requestAnimationFrame(animateScene);
 function menu() {
   const filter = el("input"),
     list = el("div");
