@@ -2,13 +2,15 @@
 const $=id=>document.getElementById(id);
 function make(tag,text){const node=document.createElement(tag);node.textContent=text;return node}
 function external(url,label){
-  const a=make("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a
+  const link=new URL(url);
+  if(link.origin!=="https://github.com" || !link.pathname.startsWith("/Vivekp088/"))throw Error("Unexpected run link");
+  const a=make("a",label);a.href=link.href;a.target="_blank";a.rel="noopener noreferrer";return a
 }
 function stat(label,value){
   const card=make("article","");card.append(make("small",label),make("h3",value));$("numbers").append(card);
 }
 async function refresh(){
-  const repo=$("project").value;
+  const repo=encodeURIComponent($("project").value);
   const base="https://github.com/Vivekp088/"+repo+"/actions";
   $("history").replaceChildren();$("numbers").replaceChildren();$("runs").replaceChildren();$("source").textContent="Checking public workflows…";
   $("check").disabled=$("project").disabled=true;
