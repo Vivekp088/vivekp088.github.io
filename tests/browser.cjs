@@ -41,6 +41,26 @@ const { chromium } = require("playwright"),
       assert(await notes.locator("#launchpad, #launchpad .canvas6").evaluateAll(
         panels => panels.every(panel => panel.scrollTop === 0 && panel.scrollWidth <= panel.clientWidth + 1)
       ));
+      for (const open of [true, false]) {
+        await notes.locator(".projectNotes").evaluate((el, value) => el.open = value, open);
+        const topics = new Set();
+        for (let i = 0; i < 5; i++) {
+          await notes.click("#nextCase");
+          const topic = await notes.locator("#casePicker").evaluate(card => {
+            const box = card.getBoundingClientRect();
+            for (const el of card.querySelectorAll(".caseHead, #caseArt, #caseQuestion, .caseLaunch, #caseSignal")) {
+              if (!el.offsetWidth) continue;
+              const r = el.getBoundingClientRect();
+              if (r.top < box.top - 1 || r.left < box.left - 1 ||
+                  r.bottom > box.bottom + 1 || r.right > box.right + 1)
+                throw Error(card.dataset.topic + " overflows at " + el.tagName);
+            }
+            return card.dataset.topic;
+          });
+          topics.add(topic);
+        }
+        assert.equal(topics.size, 5);
+      }
       await notes.close();
     }
     // Exercise automatic sleep without a three-minute delay in CI.
