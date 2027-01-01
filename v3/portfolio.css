@@ -1,0 +1,78 @@
+/* Fit the welcome window to the space left by the widget column. */
+#desktop #osBrowser.desktopHome #launchpad {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto 1fr;
+  container-type:inline-size;
+}
+#desktop #launchpad nav.way {
+  display:flex;flex-flow:row wrap;justify-content:center;gap:4px;
+  padding:5px;border:0;border-bottom:var(--thin);background:var(--base)
+}
+#desktop #launchpad nav.way a {width:auto;justify-content:center;min-height:36px;padding:0 10px;gap:6px;font-size:14px}
+#desktop #osBrowser.desktopHome #launchpad .canvas6 {
+  padding:0 18px 16px;gap:14px;grid-template-columns:minmax(0,1fr);align-content:start;align-self:start;
+}
+#desktop #launchpad .canvas6 .bio6 {
+  max-width:none;margin:0 -18px;padding:clamp(20px,3cqw,40px);gap:10px;
+  background:linear-gradient(90deg,#0a1635 29%,#0a1635eb 40%,transparent 72%),url(horizon.svg) right center / 76% 100% no-repeat,#0a1635;
+}
+#desktop #launchpad .canvas6 .bio6 .name5 {color:#fff;font-size:clamp(40px,5.4cqw,68px);letter-spacing:-.048em}
+#desktop #launchpad .canvas6 .bio6 p {color:#e0e9ff;max-width:min(46ch,55cqw);font-size:clamp(16px,1.6cqw,19px)}
+#desktop #launchpad .canvas6 .bio6 :is(.prompt5,#promptText){color:#8bf2de!important}
+#desktop #launchpad .canvas6 .actions6 a{background:#edf6ff;color:#0a1635!important}
+#desktop #launchpad .canvas6 .actions6 button{background:#253459;color:white!important;border:1px solid #ffffff52}
+#desktop #launchpad .demos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#desktop #launchpad .demos a {
+  display:flex;align-items:center;gap:12px;border:var(--thin);border-radius:16px;
+  background:linear-gradient(135deg,#8ba9e519,#839ed309);padding:14px;
+  color:var(--muted);font:450 14px/1.4 system-ui;text-decoration:none;
+}
+#desktop #launchpad .demos a:is(:hover,:focus-visible){background:var(--active);border-color:var(--blue)}
+#desktop #launchpad .demos strong {display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+#desktop #launchpad .demos svg {
+  box-sizing:border-box;flex:none;width:42px;height:42px;padding:9px;border-radius:12px;
+  fill:none;stroke:white;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;
+  background:linear-gradient(#45c9b0,#05786e);box-shadow:inset 0 1px 2px #fff8,0 3px 6px #0002
+}
+#desktop #launchpad .demos a:nth-child(2) svg{background:linear-gradient(#779fff,#3146d6)}
+#desktop #launchpad .demos a:last-child svg{background:linear-gradient(#bb8aff,#7c32cc)}
+#desktop #osBrowser.desktopHome #launchpad .canvas6 #casePicker {border-radius:16px;grid-template-columns:32% minmax(0,1fr);padding:9px 16px}
+@media(max-height:800px) {
+  #desktop #launchpad .canvas6 .bio6 {padding:16px 26px;gap:6px}
+  #desktop #launchpad .canvas6 .bio6 .name5 {font-size:44px}
+  #desktop #launchpad .canvas6 .bio6 p {font-size:16px;line-height:1.35}
+  #desktop #launchpad .demos a{padding:9px}
+}
+@container(max-width:810px) {
+  #desktop #launchpad nav.way a {padding:0 5px;font-size:13px}
+  #desktop #launchpad .demos a{padding:9px;gap:8px;font-size:13px}
+  #desktop #launchpad .demos strong{font-size:15px}
+  #desktop #launchpad .demos svg{width:34px;height:34px;padding:6px}
+}
+@container(max-width:690px) {
+  #desktop #launchpad nav.way{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  #desktop #launchpad nav.way a {padding:0 1px;font-size:12px}
+  #desktop #launchpad .canvas6 .bio6 {padding:20px;background-position:center,center,right top}
+  #desktop #launchpad .canvas6 .bio6 p {max-width:40ch;font-size:15px;text-shadow:0 1px 4px #000}
+  #desktop #launchpad .canvas6 .bio6 {background-image:linear-gradient(0deg,#0a1635 29%,#0a1635cc 58%,transparent),linear-gradient(90deg,#0a1635 12%,transparent 92%),url(horizon.svg);background-size:cover,cover,100% 130px}
+  #desktop #launchpad .canvas6 .actions6 :is(a,button){padding:0 12px;font-size:14px}
+  #desktop #launchpad .demos{grid-template-columns:1fr;gap:6px}
+  #desktop #launchpad .demos a:after{content:'›';margin-left:auto;font-size:21px}
+  #desktop #osBrowser.desktopHome #launchpad .canvas6 #casePicker{grid-template-columns:1fr;padding:12px}
+  #desktop #launchpad .canvas6 #casePicker #caseArt{display:none}
+  #desktop #launchpad .canvas6 #casePicker .caseHead{grid-column:1}
+}
+body.workspace6 main:has([data-library]){max-width:1320px;padding:clamp(16px,3vw,40px)}
+[data-library] .vp-filter{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:12px;margin:18px 0}
+[data-library] .vp-filter label{min-width:0;font-size:14px}
+[data-library] .vp-filter :is(input,select,button){min-height:44px;width:100%;box-sizing:border-box;font-size:16px;border-radius:11px}
+[data-library] .vp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+[data-library] .vp-grid .vp-project{padding:18px;border-radius:20px;min-width:0}
+[data-library] .vp-project h3{font-size:23px;letter-spacing:-.032em}
+[data-library] .vp-project .vp-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px}
+[data-library] .vp-links a[href*="/work/"][href*=".html"]{background:var(--active);color:var(--blue);padding:9px 12px;border-radius:10px}
+@media(max-width:780px){
+  [data-library] .vp-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-library] .vp-filter label:first-child{grid-column:1/-1}
+  [data-library] .vp-filter button{grid-column:1/-1}
+}
