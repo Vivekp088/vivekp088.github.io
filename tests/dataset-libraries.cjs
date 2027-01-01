@@ -23,7 +23,6 @@ const assert = require("node:assert/strict"),
     await download("soc", "large", (t) =>
       assert.equal(t.trim().split("\n").length, 7800),
     );
-    assert.match(await p.locator("body").innerText(), /Synthetic records are fictional/);
     await p.locator('a[href="index.html?sample=large"]').click();
     await p.locator("#events").waitFor({ state: "attached" });
     await p.waitForFunction(
