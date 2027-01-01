@@ -610,12 +610,20 @@ const { chromium } = require("playwright"),
         .readFileSync("sitemap.xml", "utf8")
         .matchAll(/<loc>https:\/\/vivekp088.github.io\/(.*?)<\/loc>/g),
     ].map((m) => m[1]);
-    assert.equal(urls.length, 50);
+    const asteron = "work/bi/enterprise/";
+    assert(urls.includes(asteron));
+    assert.equal(urls.length, 51);
     assert.equal(new Set(urls).size, urls.length);
     for (const url of urls) {
       await p.goto(base + url);
       await fits(url);
-      assert.equal(await p.locator("h1").count(), 1);
+      if (url === asteron) {
+        // The single-page workspace keeps inactive sections hidden.
+        assert.equal(await p.locator("h1:visible").count(), 1);
+        assert.equal(await p.innerText("h1:visible"), "Company performance");
+      } else {
+        assert.equal(await p.locator("h1").count(), 1);
+      }
     }
     assert.deepEqual(errors, []);
     console.log(
