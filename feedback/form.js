@@ -3,8 +3,9 @@ const field=id=>document.getElementById(id);
 const area=field("area"),bodyField=field("noteBody"),to=field("to"),statusField=field("messageStatus");
 if(location.hash==="#race")area.selectedIndex=2;
 function update(){
-  to.textContent=area.selectedIndex===2?"theracedecoded@gmail.com":"vp376826@gmail.com";
-  to.href="mailto:"+to.textContent;statusField.textContent="";
+  const recipient=area.selectedIndex===2?"theracedecoded@gmail.com":"vp376826@gmail.com";
+  to.textContent=recipient;
+  to.href="mailto:"+recipient;statusField.textContent="";
 }
 area.onchange=update;update();
 function draft(){

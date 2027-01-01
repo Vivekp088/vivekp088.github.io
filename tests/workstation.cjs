@@ -12,12 +12,12 @@ const assert=require("node:assert/strict");
     await p.route("**/*",route=>{
       const url=route.request().url();
       if(url.startsWith(base))return route.continue();
-      if(url.includes("api.github.com/users/Vivekp088/repos"))return route.fulfill({json:[{name:"sample",owner:{login:"Vivekp088"},private:false},{name:"hidden",owner:{login:"Vivekp088"},private:true}]});
+      if(new URL(url).origin==="https://api.github.com" && new URL(url).pathname==="/users/Vivekp088/repos")return route.fulfill({json:[{name:"sample",owner:{login:"Vivekp088"},private:false},{name:"hidden",owner:{login:"Vivekp088"},private:true}]});
       if(url.endsWith("/sample/readme"))return route.fulfill({body:"Demo README",contentType:"text/plain"});
-      if(url.includes("api.github.com/repos/"))return route.fulfill({json:{workflow_runs:["success","failure","cancelled"].map((conclusion,id)=>({conclusion,id,name:"Build",created_at:"2026-12-31T15:00Z"}))}});
+      if(new URL(url).origin==="https://api.github.com" && new URL(url).pathname.startsWith("/repos/"))return route.fulfill({json:{workflow_runs:["success","failure","cancelled"].map((conclusion,id)=>({conclusion,id,name:"Build",created_at:"2026-12-31T15:00Z"}))}});
       network.push(url);
-      if(url.includes("geocoding-api.open-meteo.com"))return route.fulfill({json:{results:[{name:"London",country:"UK",latitude:51.5,longitude:0}]}});
-      if(url.includes("api.open-meteo.com"))return route.fulfill({json:{current:{temperature_2m:7,wind_speed_10m:3,relative_humidity_2m:82,time:"2026-12-31T15:00"},current_units:{temperature_2m:"°C"}}});
+      if(new URL(url).origin==="https://geocoding-api.open-meteo.com")return route.fulfill({json:{results:[{name:"London",country:"UK",latitude:51.5,longitude:0}]}});
+      if(new URL(url).origin==="https://api.open-meteo.com")return route.fulfill({json:{current:{temperature_2m:7,wind_speed_10m:3,relative_humidity_2m:82,time:"2026-12-31T15:00"},current_units:{temperature_2m:"°C"}}});
       return route.fulfill({body:"External provider fixture",contentType:"text/html"});
     });
     await p.clock.setFixedTime(new Date("2027-03-14T14:59:59Z"));
