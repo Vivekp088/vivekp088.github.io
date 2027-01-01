@@ -28,11 +28,11 @@ const label = find("#roleLabel");
 const intro = find("#roleIntro");
 const views = new Map([
   ["all", [label.textContent, intro.textContent]],
-  ["it-support", ["IT support · Endpoint operations", "I help colleagues troubleshoot Windows devices, Microsoft 365 sign-ins and network connections. I also set up equipment and walk clients through their installations."]],
-  ["security", ["Cybersecurity · IT operations", "I support users and manage access requests at work. In my security labs, I use Windows event records to explore when an alert needs a closer look."]],
-  ["networking", ["Networking · Infrastructure", "I work on network and security installations as part of a two-person team. I configure equipment, test connections and explain the setup to clients."]],
-  ["analytics", ["Data analytics · Business operations", "I track orders and shipments in Odoo. My analytics projects explore how choices about which records to include can change a business decision."]],
-  ["automation", ["Automation · IT operations", "I support Windows and Microsoft 365 users. I build PowerShell and Python tools to make routine checks easier to repeat and compare."]]
+  ["it-support", ["IT support · Endpoint operations", "When a sign-in fails, I start by checking whether the same account works on another device."]],
+  ["security", ["Cybersecurity · IT operations", "I handle access requests at work. In my lab, I use Windows logs to trace what launched PowerShell."]],
+  ["networking", ["Networking · Infrastructure", "On installation jobs, I configure routers and switches, test Wi-Fi and walk customers through the setup."]],
+  ["analytics", ["Data analytics · Business operations", "I track orders in Odoo. In a sample service desk report, I found that including open tickets changed the on-time rate by seven percentage points."]],
+  ["automation", ["Automation · IT operations", "I use PowerShell to check free space and Python to compare restored files with their originals."]]
 ]);
 const buttons = document.querySelectorAll("[data-role]");
 function select(key, updateURL) {

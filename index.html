@@ -66,6 +66,7 @@
     #firstView strong{font-size:clamp(32px,6vw,66px)}#firstView a{display:inline-block;padding:10px 12px 10px 0;color:#a6d5ff}
     </style><noscript><style>#firstView{display:block;padding:24px;background:#101624;color:white}#desktop,.shell .boot{display:none!important}</style></noscript><link rel="stylesheet" href="/v3/core.css?v=9f486e1b8fb3">
 <script defer src="/v3/core.js?v=e20ae397944c"></script>
+<script defer src="/profile/disk-check.js"></script>
 </head>
   <body id="top">
     <div id="firstView"><strong>Vivek Patel</strong><p>IT operations · Windows · Microsoft 365 · Networking · Security · Automation</p>
@@ -109,7 +110,7 @@
             <h1>Vivek Patel<span>.</span></h1>
             <p>IT operations · Cybersecurity · Automation</p>
             <div>
-              I help coworkers with Microsoft 365 and Windows. I’ve also worked on 150+ network and security installations as part of a two-person crew.
+              At Amerise, I coordinate orders and help coworkers with Windows and Microsoft 365. I also install networks with a teammate.
             </div>
             <span class="vp-actions"><a class="primary" href="apps/">Projects</a><a href="/practice/">Labs</a><a href="Vivek-Patel.pdf" download>Resume</a><a href="#contact">Contact</a></span>
           </div>
@@ -188,7 +189,7 @@
                   <span class="prompt5">vivek@os ~ $ <span id="promptText">whoami</span></span>
                   <div class="name5" role="heading" aria-level="1">Vivek Patel</div>
                   <p>IT operations · Security · Automation</p>
-                  <p class="roleCopy">I help coworkers with Windows and Microsoft 365. I’ve also worked on 150+ network and security installations as part of a two-person crew.</p>
+                  <p class="roleCopy">At Amerise, I coordinate orders and help coworkers with Windows and Microsoft 365. I also install networks with a teammate.</p>
                   <div class="actions6"><a href="/Vivek-Patel.pdf" target="_blank" rel="noopener">Resume</a><a href="#contact" class="reach" data-desk="contact">Contact me</a></div>
                   <div class="credentials"><a href="/profile/#education" data-desk="education">CompTIA A+ · Network+ · Rutgers</a><span><a href="#experience">Experience</a><a href="#skills">Skills</a></span></div>
                 </div>
@@ -202,11 +203,12 @@
                   </div>
                   <details class="projectNotes"><summary>What I built and tested</summary>
                     <div class="noteGrid">
-                      <article><h3>SOC Detection Lab</h3><p>I used Wazuh and Sysmon to check which process launched PowerShell in eight simulated cases.</p><a href="https://github.com/Vivekp088/soc-detection-lab/blob/main/results.json">View test results</a></article>
-                      <article><h3>IT Automation Toolkit</h3><p>I tested how a change in the disk space threshold affects the same laptop reading. The checks are read-only.</p><a href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/test_diagnostic_policy.py">View policy tests</a></article>
-                      <article><h3>Network Infrastructure Lab</h3><p>I simulated DHCP, routing and DNS failures so you can trace where a connection breaks.</p><a href="/work/network/">Trace a connection</a></article>
+                      <article><h3>SOC Detection Lab</h3><p>What started PowerShell? I checked the parent process in Sysmon for eight simulated alerts.</p><a href="https://github.com/Vivekp088/soc-detection-lab/blob/main/results.json">View test results</a></article>
+                      <article><h3>IT Automation Toolkit</h3><p>The same laptop passed one disk check and failed another. Try changing the warning threshold below.</p><a href="https://github.com/Vivekp088/it-automation-toolkit/blob/main/test_diagnostic_policy.py">View policy tests</a></article>
+                      <article><h3>Network Infrastructure Lab</h3><p>A missing route slipped past my first test. The router still had a default route, so I had to check where the packet went.</p><a href="/work/network/">Trace a connection</a></article>
                       <article><h3>F1 Race Intelligence</h3><p>I compared laps in Python to see how pit entries and yellow flags can change the fastest time.</p><a href="/journal/pace/">Read the lap analysis</a></article>
                     </div>
+                    <desk-check></desk-check>
                   </details>
                 </section>
                 <div id="casePicker" role="group" aria-label="Interactive cases">
@@ -409,9 +411,7 @@
               <small>2023 – present · Freelance technology support</small>
               <h4>Independent network &amp; security installations</h4>
               <p>
-                As part of a two-person team, I’ve contributed to over 150 client installations. I
-                gather requirements, configure network devices, troubleshoot connectivity and verify
-                that equipment is ready. Before leaving, I walk the customer through the setup.
+                A teammate and I have worked on over 150 installations together. I set up the network equipment, test the connection and show customers what to check if a device drops offline.
               </p>
             </div>
             <div>
@@ -425,24 +425,21 @@
               <small>May – August 2024 · Operations internship</small>
               <h4>Amazon</h4>
               <p>
-                I completed 15+ quality audits using Excel, SQL and Power BI. I reviewed recurring defects with the operations team and documented the changes for the next shift.
+                I used Excel, SQL and Power BI to look for recurring defects across quality audits. I went over the findings with the operations team and left notes for the next shift.
               </p>
             </div>
             <div>
               <small>January – April 2024 · Rutgers MBS externship</small>
               <h4>Infragistics</h4>
               <p>
-                I co-led a five-person team studying how people used Slingshot. We identified ten
-                user segments and translated their different behaviors into product recommendations.
+                Our Rutgers team compared how different groups used Slingshot. I helped lead the study and worked with the team on which features to change.
               </p>
             </div>
             <div>
               <small>Since 2018 · Volunteer leadership</small>
               <h4>BAPS</h4>
               <p>
-                I help lead weekly programs for 50 to 100 children. At Robbinsville Akshardham I
-                worked alongside a volunteer community of over 12,500. Coordinating with people from
-                different trades taught me when to step up and when to listen.
+                I plan weekly activities for children with other volunteers. I also volunteered at Akshardham in Robbinsville.
               </p>
             </div>
           </div>
@@ -1600,7 +1597,7 @@ added = after.keys() - before.keys()</code></pre>
           </div>
           <div>
             <small>Community</small>
-            <h3>Serving at Akshardham</h3><p>I’m grateful for the opportunity of a lifetime to serve alongside thousands of volunteers and help build BAPS Swaminarayan Akshardham in Robbinsville. When I look at this monumental temple, I think of the people I worked beside and the friendships we built along the way.</p></div>
+            <h3>Serving at Akshardham</h3><p>I helped build BAPS Swaminarayan Akshardham in Robbinsville. When I visit now, I think about the people I worked beside and the friends I made there.</p></div>
           <div>
             <small>Track time</small>
             <h3>One more round</h3><p>When I’m away from the keyboard, I’m usually following F1, playing tennis or working on my golf swing.</p><button id="racer">Open arcade →</button></div>
