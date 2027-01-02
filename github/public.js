@@ -51,7 +51,7 @@
       if(/^\s*(```|~~~)/.test(raw)){code=!code;continue}
       if(code){body.append(raw+"\n");continue}
       // Display untrusted README content as text only.
-      const line=raw.replace(/<\/?[a-z][^>]*>/gi,"").replace(/!\[[^\]]*\]\([^)]*\)/g,"")
+      const line=raw.replace(/!\[[^\]]*\]\([^)]*\)/g,"")
         .replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/\*\*|`/g,"")
         .replace(/^\s*[-*+] /,"• ").replace(/&amp;/g,"&").trim();
       if(!line||/^[-|: ]+$/.test(line))continue;
